@@ -2123,6 +2123,42 @@ async def on_startup(app: web.Application) -> None:
     log.info("Webhook oʻrnatildi: %s", BASE_URL)
 
 
+# ===================== FANLAR NAVBATI (kun jumbogʻi va kanal postlari uchun) =====================
+# Matematikadan tashqari fanlar uchun savollar games/sets.json dagi tayyor toʻplamlardan olinadi
+# (faqat 4 variantli savollar). Har kuni / har postda navbatdagi fan keladi.
+FAN_ICONS = {"Matematika": "🧮", "Ona tili va adabiyot": "📖", "Biologiya": "🧬", "Ingliz tili": "🔤", "Tarix": "🏛️",
+             "Fizika": "⚛️", "Geografiya": "🗺️", "Rus tili": "🗣️", "Kimyo": "🧪", "Informatika": "💻",
+             "Tabiiy fan": "🌿", "Huquq": "⚖️", "Musiqa": "🎵", "Iqtisodiyot": "💰", "Texnologiya": "🛠️",
+             "Tarbiya": "🤝", "Tasviriy sanʼat": "🎨", "Jismoniy tarbiya": "⚽"}
+
+
+def _is_mc(it) -> bool:
+    return (isinstance(it, dict) and isinstance(it.get("q"), str) and isinstance(it.get("o"), list) and len(it["o"]) == 4
+            and isinstance(it.get("c"), int) and 0 <= it["c"] < 4 and 10 <= len(it["q"]) <= 250
+            and all(isinstance(o, str) and 0 < len(o) <= 100 for o in it["o"]) and len(set(it["o"])) == 4)
+
+
+def _load_kit_sets() -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    try:
+        for s in json.loads((GAMES_DIR / "sets.json").read_text(encoding="utf-8")):
+            items = [it for it in s.get("items", []) if _is_mc(it)]
+            if s.get("fan") and s.get("id") and len(items) >= 4:
+                out.setdefault(s["fan"], []).append({"id": s["id"], "name": s.get("name", ""), "sinf": str(s.get("sinf") or ""),
+                                                     "items": items})
+    except Exception as e:
+        log.warning("sets.json: %s", e)
+    return out
+
+
+KIT_SETS = _load_kit_sets()
+FAN_ORDER = ["Matematika"] + [f for f in FAN_ICONS if f in KIT_SETS] + sorted(f for f in KIT_SETS if f not in FAN_ICONS)
+
+
+def fan_icon(fan: str) -> str:
+    return FAN_ICONS.get(fan, "📚")
+
+
 # ===================== KUN JUMBOGʻI (har kuni kanalga) =====================
 # Har kuni ertalab bitta mantiqiy savol kanalga «viktorina» (quiz) koʻrinishida joylanadi
 # va saytning bosh sahifasida ham chiqadi. Render uxlab qolsa, GitHub Actions uni uygʻotadi
@@ -2255,6 +2291,35 @@ async def ai_puzzle(day: str) -> dict | None:
         return None
 
 
+def fan_puzzle(fan: str, day: str) -> dict | None:
+    """Matematikadan boshqa fan uchun kunlik savol (tayyor toʻplamlardan, har kuni boshqasi)."""
+    items = [it for s in KIT_SETS.get(fan, []) for it in s["items"]]
+    if not items:
+        return None
+    rng = random.Random("bk-daily-fan-" + day)
+    it = rng.choice(items)
+    order = list(range(4))
+    rng.shuffle(order)
+    return {"q": it["q"], "o": [it["o"][i] for i in order], "a": order.index(it["c"]), "e": "", "f": fan}
+
+
+def day_fan(day: str) -> str:
+    try:
+        n = datetime.date.fromisoformat(day).toordinal()
+    except ValueError:
+        n = 0
+    return FAN_ORDER[n % len(FAN_ORDER)]
+
+
+async def day_puzzle(day: str) -> dict:
+    fan = day_fan(day)
+    if fan != "Matematika":
+        p = fan_puzzle(fan, day)
+        if p:
+            return p
+    return {**(await ai_puzzle(day) or local_puzzle(day)), "f": "Matematika"}
+
+
 async def daily_get(create: bool) -> dict | None:
     global LIB_DIRTY
     lib = await lib_load()
@@ -2267,13 +2332,14 @@ async def daily_get(create: bool) -> dict | None:
     async with DAILY_LOCK:
         d = lib.get("daily")
         if not (d and d.get("d") == today):
-            p = await ai_puzzle(today) or local_puzzle(today)
+            p = await day_puzzle(today)
             d = {"d": today, **p, "posted": False, "tries": 0}
         if not d.get("posted"):
             if DAILY_CHANNEL:
                 try:
                     msg = await bot.send_poll(
-                        DAILY_CHANNEL, question=f"🧩 Kun jumbogʻi · {_uz_date(today)}\n\n{d['q']}"[:300],
+                        DAILY_CHANNEL, question=(f"🧩 Kun jumbogʻi · {fan_icon(d.get('f', ''))} {d.get('f') or 'Matematika'} · {_uz_date(today)}"
+                                  f"\n\n{d['q']}")[:300],
                         options=d["o"], type="quiz", correct_option_id=d["a"],
                         explanation=(d.get("e") or None), is_anonymous=True)
                     d["posted"], d["mid"] = True, msg.message_id
@@ -2301,7 +2367,7 @@ async def api_daily(request: web.Request) -> web.Response:
     d = await daily_get(True)
     if not d:
         return web.json_response({"ok": True, "p": None})
-    return web.json_response({"ok": True, "p": {k: d.get(k) for k in ("d", "q", "o", "a", "e")},
+    return web.json_response({"ok": True, "p": {k: d.get(k) for k in ("d", "q", "o", "a", "e", "f")},
                               "today": d.get("d") == _today(), "channel": DAILY_CHANNEL,
                               "posted": bool(d.get("mid")), "err": d.get("err", "") if not d.get("mid") else ""})
 
@@ -2324,7 +2390,7 @@ async def daily_loop(app: web.Application) -> None:
 
 # ===================== ERTANGI DARS UCHUN OʻYIN (haftasiga 2–3 marta kanalga) =====================
 # Dushanba, chorshanba, juma kechqurun kanalga «Ertangi darsingiz uchun tayyor oʻyin» posti chiqadi:
-# sinf + mavzu + oʻyin + «Oʻyinni ochish» tugmasi. Har safar boshqa sinf, mavzu va oʻyin.
+# fan + sinf + mavzu + oʻyin + «Oʻyinni ochish» tugmasi. Har safar navbatdagi fan, boshqa mavzu va oʻyin.
 # Kunlarni DARS_DAYS bilan oʻzgartirish mumkin (0=dushanba … 6=yakshanba); boʻsh qoldirilsa — oʻchadi.
 DARS_DAYS = {int(x) for x in os.environ.get("DARS_DAYS", "0,2,4").split(",") if x.strip().isdigit()}
 DARS_HOUR = int(os.environ.get("DARS_HOUR", "18") or 18)   # Toshkent vaqti bilan, shu soatdan keyin
@@ -2333,8 +2399,8 @@ DARS_LOCK = asyncio.Lock()
 DARS_GAMES = [x for x in GRADE_GAMES if x[1] not in ("mental", "zanjir")]   # mavzuga bogʻliq boʻlmagan oʻyinlar chiqmaydi
 
 
-def dars_pick(k: int) -> dict | None:
-    """k-chi post uchun sinf, mavzu va oʻyinni tanlaydi (navbat bilan, takrorlanmasdan)."""
+def dars_math(k: int) -> dict | None:
+    """Matematika: k-chi matematika posti uchun sinf, mavzu va oʻyin."""
     grades = [g for g in DARS_ORDER if GRADES.get(g)]
     if not grades or not DARS_GAMES:
         return None
@@ -2342,17 +2408,33 @@ def dars_pick(k: int) -> dict | None:
     topics = GRADES[g]
     t = topics[(k // len(grades)) % len(topics)]
     slug, gk, title, desc = DARS_GAMES[k % len(DARS_GAMES)]
-    url = f"{SITE_URL}games/{slug}.html?g={gk}&sinf={g}&t={t['i']}"
-    return {"g": g, "t": t["n"], "title": title, "desc": desc, "url": url}
+    return {"fan": "Matematika", "sinf": g, "t": t["n"], "title": title, "desc": desc,
+            "url": f"{SITE_URL}games/{slug}.html?g={gk}&sinf={g}&t={t['i']}"}
+
+
+def dars_pick(k: int) -> dict | None:
+    """k-chi post: fanlar navbat bilan; har fan ichida — navbatdagi mavzu yoki toʻplam va oʻyin."""
+    if not DARS_GAMES or not FAN_ORDER:
+        return None
+    fan = FAN_ORDER[k % len(FAN_ORDER)]
+    j = k // len(FAN_ORDER)   # shu fanning nechanchi posti
+    if fan == "Matematika" or not KIT_SETS.get(fan):
+        return dars_math(j)
+    sets = KIT_SETS[fan]
+    s = sets[j % len(sets)]
+    slug, gk, title, desc = DARS_GAMES[(k + j) % len(DARS_GAMES)]
+    return {"fan": fan, "sinf": s["sinf"], "t": s["name"], "title": title, "desc": desc,
+            "url": f"{SITE_URL}games/{slug}.html?g={gk}&set=k-{s['id']}"}
 
 
 def dars_text(p: dict) -> str:
+    sinf = f"{p['sinf']}-sinf · " if p.get("sinf") else ""
     return (f"🎮 <b>Ertangi darsingiz uchun tayyor oʻyin</b>\n\n"
-            f"📚 {p['g']}-sinf · Matematika\n"
+            f"{fan_icon(p['fan'])} {sinf}{h_esc(p['fan'])}\n"
             f"📌 Mavzu: <b>{h_esc(p['t'])}</b>\n"
             f"{p['title']} — {p['desc']}\n\n"
             f"👥 Sinf 2–4 guruhga boʻlinib, doskada bellashadi. Savollar tayyor — faqat oching va boshlang.\n\n"
-            f"💡 Boshqa sinf yoki mavzu kerakmi? Saytda tanlang: {SITE_URL}")
+            f"💡 Boshqa fan yoki mavzu kerakmi? Saytda tanlang: {SITE_URL}")
 
 
 async def dars_post() -> None:

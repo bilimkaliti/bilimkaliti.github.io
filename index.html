@@ -2220,7 +2220,7 @@ const UZM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentab
 const uzDate=d=>{const p=String(d||'').split('-');return p.length===3?`${+p[2]}-${UZM[+p[1]-1]||''}`:''};
 function dailyHtml(p,picked){
   const done=picked!=null;
-  return `<div class="daily reveal in"><div class="dh"><span class="di">🧩</span><div><b>Kun jumbogʻi</b><small>${esc(uzDate(p.d))} · har kuni yangi savol</small></div>
+  return `<div class="daily reveal in"><div class="dh"><span class="di">🧩</span><div><b>Kun jumbogʻi</b><small>${esc(uzDate(p.d))}${p.f?' · '+esc(p.f):''} · har kuni yangi savol</small></div>
     <a class="btn ghost sm" href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener">📢 Kanalga obuna</a></div>
    <p class="dq">${esc(p.q)}</p>
    <div class="dopts">${p.o.map((o,i)=>`<button data-o="${i}" class="${done?(i===p.a?'ok':i===picked?'bad':''):''}"${done?' disabled':''}><span>${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div>
