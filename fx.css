@@ -77,3 +77,26 @@ html.nofx .game:hover,html.nofx .grade:hover{transform:none}
  .go#startBtn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
  .gobar .go#startBtn{bottom:auto!important}
 }
+
+/* Ekranga moslash (fx.js): oʻyin davomida sahifa surilmaydi */
+html.bkfit,html.bkfit body{overflow:hidden}
+html.bkfit .wrap{padding-bottom:0!important}
+html.bkfit #play,html.bkfit #game{margin-bottom:0!important}
+.teams.fc1,.split.fc1{grid-template-columns:minmax(0,1fr)!important}
+.teams.fc2,.split.fc2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.teams.fc3,.split.fc3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.teams.fc4,.split.fc4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+/* Telefonda oʻyin paytidagi tepa tugmalar ixcham: nomi yashiriladi, hamma tugma koʻrinib turadi */
+@media (max-width:700px){
+ html.bkfit #play .bar{margin-bottom:6px}
+ html.bkfit #play .bar .ttl{display:none}
+ html.bkfit #play .bar .right{gap:4px;justify-content:center;width:100%}
+ html.bkfit #play .bar .right>*{padding:3px 7px;font-size:.82rem;min-height:0}
+}
+/* Past ekranlarda (yotiq telefon): oʻyin paytida bezak tugmalari yashiriladi, «Toʻliq ekran» — kichik ikonka */
+@media (max-height:500px){
+ html.bkfit #fxBot,html.bkfit #fxBtn{display:none!important}
+ html.bkfit #fsBtn{font-size:0!important;padding:0!important;width:34px;height:34px;opacity:.75;right:6px!important;bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}
+ html.bkfit #fsBtn::before{content:"⛶";font-size:18px}
+}
+#fitHint{display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:70;background:#14203a;color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}

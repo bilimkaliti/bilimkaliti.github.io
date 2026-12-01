@@ -85,3 +85,56 @@ window.BKLEAVE=function(){var home=location.pathname.replace(/games\/[^\/]*$/,''
  window.BKFX={spark:spark,shake:function(e){re(e,'fx-shake',500)},pop:function(e){re(e,'fx-pop',550)},get on(){return on},set:set};
  if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
 })();
+
+/* Ekranga moslash: oʻyin davomida savol, variantlar va guruhlar har doim bitta ekranga sigʻadi —
+   pastga surish kerak boʻlmaydi. Sigʻmasa — hammasi bir xil kichrayadi; doskada boʻsh joy qolsa — kattalashadi.
+   4 guruh uchun eng yaxshi joylashuv (4×1, 2×2, 1×4) avtomatik tanlanadi. */
+(function(){
+ if(!/\/games\//.test(location.pathname)||typeof CSS==='undefined'||!CSS.supports||!CSS.supports('zoom','1'))return;
+ var D=document.documentElement,cur=null,busy=false,T=0,lastH=0;
+ var MINZ=0.45,FIXED=['fxBot','fxBtn','fsBtn','musBtn'];
+ function host(){var l=document.querySelectorAll('#play,#game');for(var i=0;i<l.length;i++){var e=l[i];if(!e.classList.contains('hidden')&&e.offsetParent!==null&&e.offsetHeight>0)return e}return null}
+ function maxZ(){return innerWidth>=1200&&innerHeight>=650?1.6:1}
+ function reserve(){var top=innerHeight;FIXED.forEach(function(id){var e=document.getElementById(id);if(e&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'){var r=e.getBoundingClientRect();if(r.height&&r.top<top&&r.top>innerHeight*0.6)top=r.top}});return innerHeight-top+4}
+ function grid(el){var g=el.querySelector('.teams,.split');return g&&g.children.length>1?g:null}
+ function setCols(g,c){if(!g)return;g.classList.remove('fc1','fc2','fc3','fc4');if(c)g.classList.add('fc'+c)}
+ // Sigʻadimi: pastga chiqmasin, yonga chiqmasin va hech bir panel ichidan narsa toshib chiqmasin
+ function wide(e){return e.scrollWidth>e.clientWidth+2}
+ function fits(el,z,lim){el.style.zoom=z;var r=el.getBoundingClientRect();if(r.bottom>lim+1||D.scrollWidth>innerWidth+1||wide(el))return false;
+  var g=grid(el);if(g){for(var i=0;i<g.children.length;i++)if(wide(g.children[i]))return false}return true}
+ function best(el,lim){var lo=MINZ,hi=maxZ();if(fits(el,hi,lim))return hi;if(!fits(el,lo,lim))return 0;
+  for(var i=0;i<8;i++){var m=(lo+hi)/2;if(fits(el,m,lim))lo=m;else hi=m}return lo}
+ function fit(){
+  var el=host();
+  if(cur&&cur!==el){cur.style.zoom='';setCols(grid(cur),0);D.classList.remove('bkfit')}
+  cur=el;if(!el)return;
+  busy=true;scrollTo(0,0);D.classList.add('bkfit');
+  var lim=innerHeight-reserve(),g=grid(el),n=g?g.children.length:0;
+  var opts=[0];if(n===4)opts=[0,4,2,1];else if(n===3)opts=[0,3,1];else if(n===2)opts=[0,2,1];
+  var win={z:-1,c:0};
+  // Oʻyinning oʻz joylashuvi (0) faqat boshqasi sezilarli (12% dan koʻp) katta koʻrsatsa almashtiriladi
+  opts.forEach(function(c){setCols(g,c);var z=best(el,lim);if(c===0?z>win.z:z>(win.z>0?win.z*1.12:win.z+0.02))win={z:z,c:c}});
+  setCols(g,win.c);
+  if(win.z>0){el.style.zoom=win.z;hint(false)}
+  else{el.style.zoom=MINZ;D.classList.remove('bkfit');hint(innerWidth>innerHeight&&innerHeight<500)}   // juda kichik ekran: kichraytirib, surishga ruxsat
+  lastH=el.getBoundingClientRect().height;busy=false}
+ // Yotiq telefonda oʻyin sigʻmasa — «tik ushlang» maslahati (bir necha soniya)
+ var hb=null,hT=0;
+ function hint(show){if(!show){if(hb)hb.style.display='none';return}
+  if(!hb){hb=document.createElement('div');hb.id='fitHint';hb.textContent='📱 Telefonni tik ushlang — oʻyin toʻliq koʻrinadi';document.body.appendChild(hb)}
+  hb.style.display='block';clearTimeout(hT);hT=setTimeout(function(){hb.style.display='none'},5000)}
+ function later(ms){clearTimeout(T);T=setTimeout(fit,ms||120)}
+ addEventListener('resize',function(){later(150)});
+ document.addEventListener('fullscreenchange',function(){later(200)});
+ // Boʻlim almashganda (sozlash → oʻyin → natija) qayta moslash
+ // (oʻyin maydoni chizilib boʻlgach yana ikki marta tekshiriladi)
+ var T2=0,T3=0;
+ new MutationObserver(function(){var el=host();if(el!==cur){later(60);clearTimeout(T2);clearTimeout(T3);T2=setTimeout(fit,500);T3=setTimeout(fit,1500)}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+ // Har soniyada yengil tekshiruv: yangi savol uzunroq boʻlib maydon ekrandan chiqib ketsa — qayta moslash
+ function over(el){var r=el.getBoundingClientRect();if(r.bottom>innerHeight-reserve()+1||r.right>innerWidth+1||D.scrollWidth>innerWidth+1||wide(el))return true;
+  var g=grid(el);if(g)for(var i=0;i<g.children.length;i++)if(wide(g.children[i]))return true;return false}
+ var fails=0;
+ setInterval(function(){if(busy||!cur||document.hidden)return;if(cur!==host()){later(60);return}
+  if(over(cur)){if(fails<3||Math.abs(cur.getBoundingClientRect().height-lastH)>4){fails++;fit()}}else fails=0},1000);
+ if(document.readyState!=='loading')later(300);else addEventListener('DOMContentLoaded',function(){later(300)});
+})();
