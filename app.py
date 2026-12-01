@@ -17,6 +17,7 @@ import random
 import re
 import secrets
 import time
+from html import escape as h_esc
 from pathlib import Path
 from urllib.parse import parse_qsl
 
@@ -2313,8 +2314,96 @@ async def daily_loop(app: web.Application) -> None:
                 await daily_get(True)
             except Exception as e:
                 log.warning("daily loop: %s", e)
+            try:
+                await dars_post()
+            except Exception as e:
+                log.warning("dars loop: %s", e)
             await asyncio.sleep(900)
     app["daily_task"] = asyncio.create_task(loop())
+
+
+# ===================== ERTANGI DARS UCHUN OʻYIN (haftasiga 2–3 marta kanalga) =====================
+# Dushanba, chorshanba, juma kechqurun kanalga «Ertangi darsingiz uchun tayyor oʻyin» posti chiqadi:
+# sinf + mavzu + oʻyin + «Oʻyinni ochish» tugmasi. Har safar boshqa sinf, mavzu va oʻyin.
+# Kunlarni DARS_DAYS bilan oʻzgartirish mumkin (0=dushanba … 6=yakshanba); boʻsh qoldirilsa — oʻchadi.
+DARS_DAYS = {int(x) for x in os.environ.get("DARS_DAYS", "0,2,4").split(",") if x.strip().isdigit()}
+DARS_HOUR = int(os.environ.get("DARS_HOUR", "18") or 18)   # Toshkent vaqti bilan, shu soatdan keyin
+DARS_ORDER = ["5", "3", "6", "2", "7", "4", "1"]           # sinflar navbati (har post — boshqa sinf)
+DARS_LOCK = asyncio.Lock()
+DARS_GAMES = [x for x in GRADE_GAMES if x[1] not in ("mental", "zanjir")]   # mavzuga bogʻliq boʻlmagan oʻyinlar chiqmaydi
+
+
+def dars_pick(k: int) -> dict | None:
+    """k-chi post uchun sinf, mavzu va oʻyinni tanlaydi (navbat bilan, takrorlanmasdan)."""
+    grades = [g for g in DARS_ORDER if GRADES.get(g)]
+    if not grades or not DARS_GAMES:
+        return None
+    g = grades[k % len(grades)]
+    topics = GRADES[g]
+    t = topics[(k // len(grades)) % len(topics)]
+    slug, gk, title, desc = DARS_GAMES[k % len(DARS_GAMES)]
+    url = f"{SITE_URL}games/{slug}.html?g={gk}&sinf={g}&t={t['i']}"
+    return {"g": g, "t": t["n"], "title": title, "desc": desc, "url": url}
+
+
+def dars_text(p: dict) -> str:
+    return (f"🎮 <b>Ertangi darsingiz uchun tayyor oʻyin</b>\n\n"
+            f"📚 {p['g']}-sinf · Matematika\n"
+            f"📌 Mavzu: <b>{h_esc(p['t'])}</b>\n"
+            f"{p['title']} — {p['desc']}\n\n"
+            f"👥 Sinf 2–4 guruhga boʻlinib, doskada bellashadi. Savollar tayyor — faqat oching va boshlang.\n\n"
+            f"💡 Boshqa sinf yoki mavzu kerakmi? Saytda tanlang: {SITE_URL}")
+
+
+async def dars_post() -> None:
+    """Bugun post kuni boʻlsa va hali chiqmagan boʻlsa — kanalga joylaydi."""
+    global LIB_DIRTY
+    now = _tash_now()
+    if not DAILY_CHANNEL or now.weekday() not in DARS_DAYS or now.hour < DARS_HOUR:
+        return
+    lib = await lib_load()
+    today = _today()
+    st = lib.get("dars") or {}
+    if st.get("d") == today and st.get("posted"):
+        return
+    async with DARS_LOCK:
+        st = dict(lib.get("dars") or {})
+        if st.get("d") != today:
+            st = {"d": today, "k": int(st.get("k") or 0), "posted": False, "tries": 0}
+        if st.get("posted"):
+            return
+        p = dars_pick(st["k"])
+        if not p:
+            return
+        try:
+            kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="▶️ Oʻyinni ochish", url=p["url"])]])
+            msg = await bot.send_message(DAILY_CHANNEL, dars_text(p), parse_mode="HTML", reply_markup=kb,
+                                         disable_web_page_preview=True)
+            st.update(posted=True, mid=msg.message_id, k=st["k"] + 1)
+            st.pop("err", None)
+            stat_inc("dars")
+        except Exception as e:
+            log.warning("dars post: %s", e)
+            st["err"] = str(e)[:200]
+            st["tries"] = int(st.get("tries") or 0) + 1
+            if st["tries"] >= 6:
+                st["posted"] = True   # bugun boshqa urinmaymiz
+        async with LIB_LOCK:
+            lib["dars"] = st
+            if LIB_CHAT:
+                try:
+                    await lib_save_index()
+                except Exception as e:
+                    log.warning("dars save: %s", e)
+                    LIB_DIRTY = True
+
+
+async def api_dars(request: web.Request) -> web.Response:
+    """GitHub Actions shu manzilni chaqirib botni uygʻotadi va kerak boʻlsa postni joylatadi."""
+    await dars_post()
+    st = (await lib_load()).get("dars") or {}
+    return web.json_response({"ok": True, "d": st.get("d"), "posted": bool(st.get("mid")) and st.get("d") == _today(),
+                              "next": dars_pick(int(st.get("k") or 0)), "err": st.get("err", "")})
 
 
 # ===================== UY VAZIFASI =====================
@@ -2513,6 +2602,7 @@ def build_app() -> web.Application:
                      ("/api/hw/submit", api_hw_submit), ("/api/hw/list", api_hw_list), ("/api/hw/delete", api_hw_delete)):
         app.router.add_post(path, fn)
     app.router.add_get("/api/daily", api_daily)
+    app.router.add_get("/api/dars", api_dars)
     app.router.add_static("/games/", GAMES_DIR)
     SimpleRequestHandler(dispatcher=dp, bot=bot).register(app, path=WEBHOOK_PATH)
     setup_application(app, dp, bot=bot)
