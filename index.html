@@ -1124,7 +1124,7 @@ function fC(v,t,dt){
  var nt='navigate';try{nt=performance.getEntriesByType('navigation')[0].type}catch(e){}
  var inner=false;try{inner=nt!=='reload'&&!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- var t0=Date.now(),readyAsk=false,shown=false,ended=false,MIN=first?2600:500;
+ var t0=Date.now(),readyAsk=false,shown=false,ended=false,MIN=first?5200:1500;   // tayyor ekran oʻqishga ulgurilsin
  function reveal(){if(shown)return;shown=true;H.classList.add('ready');window.__afterReady&&window.__afterReady()}
  function end(){if(ended)return;ended=true;reveal();if(sp&&sp.parentNode)sp.parentNode.removeChild(sp)}
  window.__hideSplash=function(){readyAsk=true};
@@ -1135,14 +1135,14 @@ function fC(v,t,dt){
  netInit(v);window.addEventListener('resize',function(){if(!ended)netInit(v)});
  if(RM){ // harakatsiz: tayyor kadr, keyin sekin yoʻqoladi
   sp.classList.add('rm');fC(v,3.2,0);
-  (function wait(){if(readyAsk&&Date.now()-t0>=Math.min(MIN,900)){sp.classList.add('gone');reveal();setTimeout(end,400)}else setTimeout(wait,100)})();
+  (function wait(){if(readyAsk&&Date.now()-t0>=(first?2500:900)){sp.classList.add('gone');reveal();setTimeout(end,400)}else setTimeout(wait,100)})();
   document.getElementById('spSkip').onclick=function(){readyAsk=true;MIN=0};return}
- var HOLD=3.2,T=first?0:1.6,SP=first?1:2.4,exiting=false,last=performance.now();
+ var HOLD=3.2,T=first?0:1.6,SP=first?.85:1.6,exiting=false,last=performance.now();
  sp.classList.add('play');
  document.getElementById('spSkip').onclick=function(){readyAsk=true;MIN=0;if(T<HOLD)T=HOLD};
  (function loop(now){var dt=Math.min(.12,(now-last)/1000);last=now;   // sekin kompyuterda ham vaqt choʻzilmasin
   if(!exiting){T=Math.min(HOLD,T+dt*SP);if(T>=HOLD&&readyAsk&&Date.now()-t0>=MIN)exiting=true}
-  else T+=dt*(first?1:1.5);
+  else T+=dt*(first?.85:1.2);
   fC(v,T,dt);
   if(T>3.72)reveal();
   if(T>=4.2){end();return}
