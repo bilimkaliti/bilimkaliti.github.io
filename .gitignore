@@ -2,3 +2,6 @@ src_baza/__pycache__/
 __pycache__/
 *.pyc
 undefined/
+.github/nazorat/node_modules/
+.github/nazorat/package*.json
+nazorat-hisobot.md

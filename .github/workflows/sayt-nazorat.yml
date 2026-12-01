@@ -1,0 +1,48 @@
+# Sayt nazoratchisi: har kuni ertalab saytni, barcha oʻyinlarni (kompyuter va telefon) va botni tekshiradi.
+# Muammo topilsa — «Sayt nazorati» issue ochiladi (GitHub sizga xat yuboradi).
+# Keyingi tekshiruvda hammasi joyida boʻlsa — issue oʻzi yopiladi. Claude limitini sarflamaydi.
+name: Sayt nazorati
+
+on:
+  schedule:
+    - cron: "15 5 * * *"   # har kuni 10:15 Toshkent vaqti
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  tekshir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Brauzerni oʻrnatish
+        run: |
+          cd .github/nazorat
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Saytni tekshirish
+        id: check
+        continue-on-error: true
+        run: node .github/nazorat/tekshir.mjs
+      - name: Natijani GitHub'ga yozish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.check.outcome }}
+        run: |
+          cat nazorat-hisobot.md >> "$GITHUB_STEP_SUMMARY"
+          gh label create sayt-nazorat --color d73a4a --description "Sayt nazoratchisi topgan muammo" 2>/dev/null || true
+          open=$(gh issue list --label sayt-nazorat --state open --json number -q '.[0].number')
+          if [ "$RESULT" = "success" ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --comment "$(cat nazorat-hisobot.md)"; fi
+          else
+            if [ -n "$open" ]; then gh issue comment "$open" --body-file nazorat-hisobot.md
+            else gh issue create --title "Sayt nazorati: muammo topildi" --label sayt-nazorat --body-file nazorat-hisobot.md; fi
+            exit 1
+          fi
