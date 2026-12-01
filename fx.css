@@ -70,3 +70,10 @@ html.nofx .game:hover,html.nofx .grade:hover{transform:none}
 .bkfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-size:.86em}
 .bkfr>span{display:block;padding:0 .12em}
 .bkfr>span:first-child{border-bottom:.09em solid currentColor}
+
+/* Telefonda "Oʻyinni boshlash" tugmasi pastdagi suzuvchi tugmalar (Robo, Effekt, Toʻliq ekran) ostida qolmasin */
+@media (max-width:700px){
+ .gobar{bottom:calc(70px + env(safe-area-inset-bottom,0px))!important}
+ .go#startBtn{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+ .gobar .go#startBtn{bottom:auto!important}
+}

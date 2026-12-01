@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Kaliti — sinf uchun matematik oʻyinlar</title>
-<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 2–4 guruh bellashadigan 20 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), fanlar boʻyicha kutubxona va sinf vositalari.">
+<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 19 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), fanlar boʻyicha kutubxona va sinf vositalari.">
 <meta name="keywords" content="sinf uchun oʻyinlar, matematik oʻyinlar, elektron doska, interaktiv oʻyin, oʻqituvchi, dars ishlanma, test tuzish, taqdimot, AI, Bilim Kaliti">
 <meta name="theme-color" content="#f5b301">
 <link rel="canonical" href="https://bilimkaliti.github.io/">
@@ -25,7 +25,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bilim Kaliti">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<!-- GOOGLE-VERIFY: Search Console tasdiqlash kodi shu yerga qoʻyiladi -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css?v=1">
@@ -971,7 +970,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 @media (max-width:480px){#splash .sp-lock{width:220px;height:144px}#splash .sp-name{font-size:32px}}
 @media (prefers-reduced-motion:reduce){#splash *,#splash *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.15s!important}}
 </style>
-<link rel="stylesheet" href="fx.css?v=3"><script defer src="fx.js?v=4"></script>
+<link rel="stylesheet" href="fx.css?v=4"><script defer src="fx.js?v=4"></script>
 <script>try{var _t=JSON.parse(localStorage.getItem('bk_theme'));if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
 <div id="splash" role="status" aria-label="Yuklanmoqda">
  <div class="sp-door sp-l"></div><div class="sp-door sp-r"></div><div class="sp-seam"></div>
@@ -1166,7 +1165,7 @@ const PAGES={
    </div>
   </div></section>
   <section><div class="wrap">
-   <div class="sh"><div><h2>Mashhur oʻyinlar</h2><p class="sub">Har biri 2–4 guruh uchun, bitta kompyuter va doskada.</p></div><a class="btn ghost" href="#/oyinlar">Hammasi →</a></div>
+   <div class="sh"><div><h2>Mashhur oʻyinlar</h2><p class="sub">Har biri 1–4 guruh uchun, bitta kompyuter va doskada.</p></div><a class="btn ghost" href="#/oyinlar">Hammasi →</a></div>
    <div class="grid">${GAMES.slice(0,8).map(g=>gameCard(g)).join('')}</div>
   </div></section>
   <section><div class="wrap">
@@ -1182,7 +1181,7 @@ const PAGES={
      <div class="mrow"><a class="btn gold" href="${BOT}" target="_blank" rel="noopener">✈️ Taklif yuborish</a><a class="btn ghost" href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener">📢 Yangiliklar kanali</a></div></div>
     <div class="ab-r">
      <div class="ab-n"><b>${GAMES.length}</b><span>guruh oʻyini</span></div>
-     <div class="ab-n"><b>21</b><span>fan</span></div>
+     <div class="ab-n"><b>${FANLAR.length}</b><span>fan</span></div>
      <div class="ab-n"><b>${AI_TOOLS.length}</b><span>AI vosita</span></div>
      <div class="ab-n"><b>${TOOLS.length}</b><span>sinf vositasi</span></div>
      <div class="ab-n"><b>40+</b><span>tayyor toʻplam</span></div>
@@ -1197,7 +1196,7 @@ const PAGES={
     <details><summary>Roʻyxatdan oʻtish kerakmi?</summary><p>Oʻyinlar uchun — yoʻq. AI yordamchi, savollarni saqlash va kutubxonaga ulashish uchun Telegram orqali bir bosishda kirasiz: parol kerak emas.</p></details>
     <details><summary>Qaysi qurilmalarda ishlaydi?</summary><p>Kompyuter + elektron doska yoki proyektor — asosiy usul. Telefon va planshetda ham ishlaydi, @bilimkaliti_bot orqali Telegram ichida ham ochiladi.</p></details>
     <details><summary>Oʻz savollarimni qoʻsha olamanmi?</summary><p>Ha, uch xil yoʻl bilan: qoʻlda yozish, AI bilan mavzu boʻyicha yaratish yoki darslik sahifasini suratga olib (PDF, Word ham boʻladi) savollarga aylantirish. Tayyor toʻplamni kutubxonaga ulashib, hamkasblaringizga ham berasiz.</p></details>
-    <details><summary>Matematikadan boshqa fanlar ham bormi?</summary><p>Ha — 21 ta fan: ona tili, ingliz va rus tili, tarix, biologiya, kimyo, fizika, geografiya va boshqalar. «Toʻgʻri yoki notoʻgʻri», «Juftlash», «Tartibga sol», «Guruhlarga ajrat» oʻyinlari aynan shu fanlar uchun.</p></details>
+    <details><summary>Matematikadan boshqa fanlar ham bormi?</summary><p>Ha — ${FANLAR.length} ta fan: ona tili, ingliz va rus tili, tarix, biologiya, kimyo, fizika, geografiya va boshqalar. «Toʻgʻri yoki notoʻgʻri», «Juftlash», «Tartibga sol», «Guruhlarga ajrat» oʻyinlari aynan shu fanlar uchun.</p></details>
     <details><summary>Oʻquvchilarning maʼlumotlari soʻraladimi?</summary><p>Yoʻq. Oʻyinlarda faqat guruh nomlari yoziladi, oʻquvchilarning shaxsiy maʼlumotlari soʻralmaydi va saqlanmaydi.</p></details>
    </div>
   </div></section>

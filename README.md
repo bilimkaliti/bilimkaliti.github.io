@@ -1,15 +1,20 @@
-# Bilim Kaliti — sinf o‘yinlari boti
+# Bilim Kaliti — sinf uchun taʼlimiy oʻyinlar
 
-Telegram bot: o‘yinlarni Telegram ichida ochadi va javob kodlarini o‘qituvchiga yuboradi.
+Oʻqituvchilar uchun bepul sayt: elektron doskada guruhlar bellashadigan oʻyinlar, AI yordamchi, kutubxona va sinf vositalari.
+Sayt: https://bilimkaliti.github.io
 
 ## Fayllar
-- `app.py` — botning o‘zi
-- `games/` — o‘yinlar: Sirli xonalar, Kosmik baza, Eshik kodi
-- `requirements.txt`, `.python-version` — Render uchun sozlamalar
+- `index.html` — bosh sahifa (barcha boʻlimlar shu faylda)
+- `games/` — oʻyinlar: `toplam.html`, `bilim.html`, `sirli-xonalar.html`, `eshik-kodi.html`
+- `games/baza/` — fanlar boʻyicha tayyor savollar
+- `fx.css`, `fx.js` — animatsiya va Robo-doʻst
+- `sw.js`, `manifest.webmanifest` — ilova (PWA) rejimi
+- `app.py` — Telegram bot va sayt API (Render’da ishlaydi)
+- `src_baza/` — savollar bazasini yaratuvchi skriptlar
 
 ## Render’da ishga tushirish
 - Build Command: `pip install -r requirements.txt`
 - Start Command: `python app.py`
-- Environment Variable: `BOT_TOKEN` = BotFather bergan token
+- Environment Variables: `BOT_TOKEN` (majburiy), `ADMIN_ID`, `GEMINI_API_KEY`, `LIBRARY_CHAT_ID`
 
 Tokenni hech qachon fayllarga yoki GitHub’ga yozmang.
