@@ -295,8 +295,8 @@ html.bk #start .go{animation:none}
 </style><script>window.__BK_GAME="eshik";/* ===== Bilim Kaliti: eski oʻyinlar uchun yangi koʻrinish (build.py qoʻshadi) ===== */
 (function(){
   var CFG={
-    kosmik:{e:'🛸',tags:['👥 2–4 guruh','🔐 Kod topish','🚀 Bir ekranda bellashuv'],art:'<i class="orb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i>'},
-    sirli:{e:'🗝️',tags:['👥 2–4 guruh','🧩 Escape-room','🧠 Mantiq'],art:'<i class="orb"></i><i class="gl a">✨</i><i class="gl b">✨</i>'},
+    kosmik:{e:'🚀',tags:['👥 2–4 guruh','🔐 Kod topish','🚀 Bir ekranda bellashuv'],art:'<i class="orb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i>'},
+    sirli:{e:'🗝️',tags:['👥 2–4 guruh','🔐 Escape-room','💡 Mantiq'],art:'<i class="orb"></i><i class="gl a">✨</i><i class="gl b">✨</i>'},
     eshik:{e:'🏰',tags:['👥 Butun sinf','🔐 5 ta eshik','⭐ Yulduz toʻplash'],art:''}
   };
   var id=window.__BK_GAME||'',c=CFG[id]||{},R=document.documentElement;
@@ -346,7 +346,7 @@ html.bk #start .go{animation:none}
 (function(){
   var MATHF=['Matematika','Algebra','Geometriya','Boshlangʻich taʼlim'];
   var FANS=['Matematika','Ona tili va adabiyot','Ingliz tili','Rus tili','Tabiiy fan','Fizika','Kimyo','Biologiya','Tarix','Geografiya','Informatika','Huquq','Iqtisodiyot','Tarbiya','Texnologiya','Musiqa','Tasviriy sanʼat','Jismoniy tarbiya'];
-  var IC={'Matematika':'🧮','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'🧪','Biologiya':'🧬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
+  var IC={'Matematika':'➗','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'⚗️','Biologiya':'🔬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
   var A=/onrender\.com$/.test(location.hostname)?'':'https://bilim-kaliti.onrender.com';
   var TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp.initData:'';
   var E=function(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML};
@@ -395,7 +395,7 @@ html.bk #start .go{animation:none}
       var n=B.sel.reduce(function(a,id){var s=B.sets.filter(function(x){return x.id===id})[0];return a+(s&&s.items?s.items.filter(okMC).length:0)},0);
       B.on=!!(B.fan&&B.sel.length);
       if(mathBox)mathBox.classList.toggle('bkoff',B.on);
-      var opts='<option value="">🧩 Oddiy rejim (misollar)</option>'+FANS.filter(function(f){return f===B.fan||((FK[f]||{}).kinds||[]).indexOf('mc')>=0||SF[f]}).map(function(f){return '<option value="'+E(f)+'"'+(f===B.fan?' selected':'')+'>'+(IC[f]||'📘')+' '+E(f)+'</option>'}).join('');
+      var opts='<option value="">🖼️ Oddiy rejim (misollar)</option>'+FANS.filter(function(f){return f===B.fan||((FK[f]||{}).kinds||[]).indexOf('mc')>=0||SF[f]}).map(function(f){return '<option value="'+E(f)+'"'+(f===B.fan?' selected':'')+'>'+(IC[f]||'📘')+' '+E(f)+'</option>'}).join('');
       var all=sets(),grs=[];all.forEach(function(s){gradesOf(s).forEach(function(g){if(grs.indexOf(g)<0)grs.push(g)})});grs.sort(function(a,b){return a-b});
       if(B.gr&&grs.indexOf(B.gr)<0)B.gr='';
       var l=B.gr?all.filter(function(s){return gradesOf(s).indexOf(B.gr)>=0}):all;
@@ -570,7 +570,7 @@ const DOORS=[
   d=>{const k=R(4,9);return `${k}² ${M} ${k*k-d}`},
   d=>{const b=R(1,9),a=R(2,6);return `${a*(d+b)} : ${a} ${M} ${b}`}
  ]},
- {name:'Kasrlar va foizlar',tip:'Kasrlarni qoʻshing, sonning qismini va foizini toping.',treasure:'🪙',gens:[
+ {name:'Kasrlar va foizlar',tip:'Kasrlarni qoʻshing, sonning qismini va foizini toping.',treasure:'👑',gens:[
   d=>{const p=pick([10,20,25,50]);return `${d*100/p} sonining ${p}%`},
   d=>{const b=R(2,6),as=[];for(let a=1;a<b;a++)if(d%a===0&&gcd(a,b)===1)as.push(a);const a=pick(as);return `${d*b/a} sonining ${fr(a,b)} qismi`},
   d=>{const b=R(3,9),s=d*b,x=R(1,s-1);return `${fr(x,b)} + ${fr(s-x,b)}`},
@@ -609,7 +609,7 @@ function totalStars(){return st.stars.reduce((a,b)=>a+b,0)}
 
 const MATH_DOORS=DOORS.slice();
 function newGame(){
-  DOORS.length=0;if((window.BKQ&&BKQ.on))BKQ.chunks(5).forEach((c,i)=>DOORS.push({name:c.name,tip:'Har bir savolning toʻgʻri javob raqami — kodning bitta raqami.',treasure:['🗝️','🪙','📜','💎','💰'][i%5],bk:c.items}));else MATH_DOORS.forEach(d=>DOORS.push(d));
+  DOORS.length=0;if((window.BKQ&&BKQ.on))BKQ.chunks(5).forEach((c,i)=>DOORS.push({name:c.name,tip:'Har bir savolning toʻgʻri javob raqami — kodning bitta raqami.',treasure:['🗝️','👑','📜','💎','💰'][i%5],bk:c.items}));else MATH_DOORS.forEach(d=>DOORS.push(d));
   if(!DOORS.length)MATH_DOORS.forEach(d=>DOORS.push(d));
   st={door:0,stars:[],start:Date.now()};
   clearInterval(timerId);

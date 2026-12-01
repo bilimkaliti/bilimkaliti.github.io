@@ -329,8 +329,8 @@ html.bk #start .go{animation:none}
 </style><script>window.__BK_GAME="sirli";/* ===== Bilim Kaliti: eski oʻyinlar uchun yangi koʻrinish (build.py qoʻshadi) ===== */
 (function(){
   var CFG={
-    kosmik:{e:'🛸',tags:['👥 2–4 guruh','🔐 Kod topish','🚀 Bir ekranda bellashuv'],art:'<i class="orb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i>'},
-    sirli:{e:'🗝️',tags:['👥 2–4 guruh','🧩 Escape-room','🧠 Mantiq'],art:'<i class="orb"></i><i class="gl a">✨</i><i class="gl b">✨</i>'},
+    kosmik:{e:'🚀',tags:['👥 2–4 guruh','🔐 Kod topish','🚀 Bir ekranda bellashuv'],art:'<i class="orb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i>'},
+    sirli:{e:'🗝️',tags:['👥 2–4 guruh','🔐 Escape-room','💡 Mantiq'],art:'<i class="orb"></i><i class="gl a">✨</i><i class="gl b">✨</i>'},
     eshik:{e:'🏰',tags:['👥 Butun sinf','🔐 5 ta eshik','⭐ Yulduz toʻplash'],art:''}
   };
   var id=window.__BK_GAME||'',c=CFG[id]||{},R=document.documentElement;
@@ -380,7 +380,7 @@ html.bk #start .go{animation:none}
 (function(){
   var MATHF=['Matematika','Algebra','Geometriya','Boshlangʻich taʼlim'];
   var FANS=['Matematika','Ona tili va adabiyot','Ingliz tili','Rus tili','Tabiiy fan','Fizika','Kimyo','Biologiya','Tarix','Geografiya','Informatika','Huquq','Iqtisodiyot','Tarbiya','Texnologiya','Musiqa','Tasviriy sanʼat','Jismoniy tarbiya'];
-  var IC={'Matematika':'🧮','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'🧪','Biologiya':'🧬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
+  var IC={'Matematika':'➗','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'⚗️','Biologiya':'🔬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
   var A=/onrender\.com$/.test(location.hostname)?'':'https://bilim-kaliti.onrender.com';
   var TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp.initData:'';
   var E=function(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML};
@@ -429,7 +429,7 @@ html.bk #start .go{animation:none}
       var n=B.sel.reduce(function(a,id){var s=B.sets.filter(function(x){return x.id===id})[0];return a+(s&&s.items?s.items.filter(okMC).length:0)},0);
       B.on=!!(B.fan&&B.sel.length);
       if(mathBox)mathBox.classList.toggle('bkoff',B.on);
-      var opts='<option value="">🧩 Oddiy rejim (misollar va jumboqlar)</option>'+FANS.filter(function(f){return f===B.fan||((FK[f]||{}).kinds||[]).indexOf('mc')>=0||SF[f]}).map(function(f){return '<option value="'+E(f)+'"'+(f===B.fan?' selected':'')+'>'+(IC[f]||'📘')+' '+E(f)+'</option>'}).join('');
+      var opts='<option value="">🖼️ Oddiy rejim (misollar va jumboqlar)</option>'+FANS.filter(function(f){return f===B.fan||((FK[f]||{}).kinds||[]).indexOf('mc')>=0||SF[f]}).map(function(f){return '<option value="'+E(f)+'"'+(f===B.fan?' selected':'')+'>'+(IC[f]||'📘')+' '+E(f)+'</option>'}).join('');
       var all=sets(),grs=[];all.forEach(function(s){gradesOf(s).forEach(function(g){if(grs.indexOf(g)<0)grs.push(g)})});grs.sort(function(a,b){return a-b});
       if(B.gr&&grs.indexOf(B.gr)<0)B.gr='';
       var l=B.gr?all.filter(function(s){return gradesOf(s).indexOf(B.gr)>=0}):all;
@@ -1237,7 +1237,7 @@ function genMM(){
 /* ===== logic rooms ===== */
 const LOGIC=[
  {key:'tarozi',name:'Tarozilar',desc:'Shakllarning ogʻirligini topish',build:()=>{
-   const [a,b,c]=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3),T='🔺',B='🔵',G='🟩';
+   const [a,b,c]=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3),T='🔺',B='🔵',G='🔶';
    const eq=L===0?[[`${T} + ${T}`,2*a],[`${T} + ${B}`,a+b],[`${B} + ${G}`,b+c]]:L===1?[[`${T} + ${T} + ${T}`,3*a],[`${T} + ${B} + ${B}`,a+2*b],[`${B} + ${G} + ${G}`,b+2*c]]:[[`${T} + ${T} + ${B}`,2*a+b],[`${T} + ${B}`,a+b],[`${G} + ${G} + ${T}`,2*c+a]];
    return{hint:'Tarozilar muvozanatda. Har bir shakl necha kilogramm? (1–9 kg, hammasi har xil)',code:[a,b,c],slots:[T,B,G],
      clues:eq.map(e=>({sym:'⚖️',html:`${e[0]} = ${e[1]} kg`,wide:true})),

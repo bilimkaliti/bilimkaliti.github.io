@@ -1026,10 +1026,10 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
     <a class="logo" href="#/"><span class="k">🔑</span><span>Bilim <b>Kaliti</b></span></a>
     <nav class="top">
       <a href="#/" data-r="">🏠<span class="nlh"> Bosh sahifa</span></a>
-      <a href="#/oyinlar" data-r="oyinlar">Oʻyinlar</a>
+      <a href="#/oyinlar" data-r="oyinlar">🎮 Oʻyinlar</a>
       <a href="#/ai" data-r="ai">✨ AI<span class="nl"> yordamchi</span></a>
       <a href="#/kutubxona" data-r="kutubxona">📚 Kutubxona</a>
-      <a href="#/vositalar" data-r="vositalar">Vositalar</a>
+      <a href="#/vositalar" data-r="vositalar">🔧 Vositalar</a>
     </nav>
     <span class="sp"></span>
     <button class="icon-btn" id="themeBtn" aria-label="Rejimni almashtirish" title="Yorugʻ / qorongʻi">🌙</button>
@@ -1046,7 +1046,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
   <a href="#/" data-r=""><span>🏠</span>Asosiy</a>
   <a href="#/oyinlar" data-r="oyinlar"><span>🎮</span>Oʻyinlar</a>
   <a href="#/ai" data-r="ai"><span>✨</span>AI</a>
-  <a href="#/vositalar" data-r="vositalar"><span>🧰</span>Vositalar</a>
+  <a href="#/vositalar" data-r="vositalar"><span>🔧</span>Vositalar</a>
   <a href="#/kutubxona" data-r="kutubxona"><span>📚</span>Kutubxona</a>
   <a href="#" id="moreBtn" data-r="__more"><span>☰</span>Yana</a>
 </nav>
@@ -1059,7 +1059,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
    <a href="#/fayllar"><span>📁</span>Fayllarim</a>
    <a href="#/vosita/pifagor"><span>🔢</span>Pifagor jadvali</a>
    <a href="#/vosita/labirint"><span><svg class="mzic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#fff3bf"/><path d="M6 1.6V18H12V12H18V18H22.6" fill="none" stroke="#20c997" stroke-width="2" stroke-dasharray="2.2 1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3H21V15M21 21H3V3M9 3V15M15 9V21M9 9H15" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="4.2" r="1.9" fill="#f59f00" stroke="#1b1f3b" stroke-width=".8"/></svg></span>Labirint</a>
-   <a href="games/toplam.html?g=mental"><span>🧮</span>Mental arifmetika</a>
+   <a href="games/toplam.html?g=mental"><span>➗</span>Mental arifmetika</a>
    <a href="#/ai/darslik"><span>📸</span>Darslikdan oʻyin</a>
    <a href="#/admin" class="ms-adm hidden"><span>📊</span>Statistika</a>
    <a href="#" data-install><span>📲</span>Ilovani oʻrnatish</a>
@@ -1073,11 +1073,11 @@ const GAMES=[
  {id:'minora',f:'toplam',g:'minora',e:'🏗️',n:'Minora qurish',d:'Har bir toʻgʻri javob minoraga qavat qoʻshadi. Uch xato — tepadagi qavat qulaydi.',c:['#4f8dff','#7fb0ff'],t:['Poyga','Mavzular']},
  {id:'xazina',f:'toplam',g:'xazina',e:'🗺️',n:'Xazina xaritasi',d:'Kema orolma-orol suzadi. Ayrim orollarda tinch yoki boʻronli yoʻlni tanlash mumkin.',c:['#12a38f','#5fd1bf'],t:['Strategiya','Mavzular']},
  {id:'raketa',f:'toplam',g:'raketa',e:'🚀',n:'Raketa poygasi',d:'Guruh savol qiyinligini oʻzi tanlaydi: oson — 1 qadam, qiyin — 3 qadam. Meteorlardan ehtiyot boʻling!',c:['#7b5cff','#a993ff'],t:['Poyga','Tanlov']},
- {id:'mozaika',f:'toplam',g:'mozaika',e:'🧩',n:'Rasm ochish',d:'Har bir toʻgʻri javob yashirin rasmdan bitta katakni ochadi. Rasmni birinchi topgan guruh bonus oladi.',c:['#ff8a3d','#ffb37a'],t:['Diqqat','Mavzular']},
+ {id:'mozaika',f:'toplam',g:'mozaika',e:'🖼️',n:'Rasm ochish',d:'Har bir toʻgʻri javob yashirin rasmdan bitta katakni ochadi. Rasmni birinchi topgan guruh bonus oladi.',c:['#ff8a3d','#ffb37a'],t:['Diqqat','Mavzular']},
  {id:'bomba',f:'toplam',g:'bomba',e:'💣',n:'Bombani zararsizlantirish',d:'Misol javobi qaysi simni kesishni koʻrsatadi. Notoʻgʻri sim — taymer tezlashadi.',c:['#e5484d','#ff8589'],t:['Tezlik','1–9 javob']},
  {id:'tez',f:'toplam',g:'tez',e:'⚡',n:'Kim tezroq',d:'Ekranda bitta misol, har bir guruhda 4 ta javob. Birinchi toʻgʻri javob ball oladi.',c:['#f5b301','#ffd25c'],t:['Tezlik','Isinish']},
  {id:'nishon',f:'toplam',g:'nishon',e:'🎯',n:'Nishon',d:'Har guruhning oʻz nishoni bor, hamma bir vaqtda oʻq otadi. Markazga yaqin halqa — qiyinroq misol va koʻproq ball.',c:['#d6336c','#ff7aa8'],t:['Bir vaqtda','Tavakkal']},
- {id:'mental',f:'toplam',g:'mental',e:'🧮',n:'Mental arifmetika',d:'Sonlar va amallar ekranda birin-ketin chiqadi — ongda hisoblang. Toʻrt amal va 10 ta daraja.',c:['#0ca678','#63e6be'],t:['Diqqat','Ogʻzaki hisob']},
+ {id:'mental',f:'toplam',g:'mental',e:'➗',n:'Mental arifmetika',d:'Sonlar va amallar ekranda birin-ketin chiqadi — ongda hisoblang. Toʻrt amal va 10 ta daraja.',c:['#0ca678','#63e6be'],t:['Diqqat','Ogʻzaki hisob']},
  {id:'juft',f:'toplam',g:'juft',e:'🃏',n:'Juftini top',d:'Har guruhning oʻz kartalari bor: misolni javobi bilan juftlang. Hammasini birinchi topgan guruh gʻolib.',c:['#6d5dfc','#a69bff'],t:['Xotira','Mavzular']},
  {id:'zanjir',f:'toplam',g:'zanjir',e:'🔢',n:'Son zanjiri',d:'Sondan boshlab ketma-ket amallarni bajarib, zanjir oxiriga yeting.',c:['#0b7285','#3bb3c9'],t:['Ogʻzaki hisob']},
  {id:'togri',f:'bilim',g:'togri',e:'✅',n:'Toʻgʻri yoki notoʻgʻri',d:'Ekran guruhlarga boʻlinadi: har guruh oʻz gapini koʻrib, «Toʻgʻri» yoki «Notoʻgʻri»ni tanlaydi. Istalgan fan uchun.',c:['#0f9d8a','#2fb9a3'],t:['Barcha fanlar','Yangi']},
@@ -1099,21 +1099,21 @@ const SOON=[
 ];
 const TOOLS=[
  {e:'🎡',n:'Tasodifiy tanlash',d:'Gʻildirak doskaga chiqadigan oʻquvchini tanlaydi, sinfni guruhlarga boʻladi.',c:'#ff6b4a',href:'#/vosita/tanlash'},
- {e:'🤫',n:'Sukunat oʻlchagich',d:'Sinf jim boʻlsa sharlar tinch, shovqin oshsa — yoriladi. Mikrofon orqali.',c:'#12a38f',href:'#/vosita/sukunat'},
+ {e:'🔇',n:'Sukunat oʻlchagich',d:'Sinf jim boʻlsa sharlar tinch, shovqin oshsa — yoriladi. Mikrofon orqali.',c:'#12a38f',href:'#/vosita/sukunat'},
  {i:'clock',e:'⏱️',n:'Taymer va sekundomer',d:'Katta raqamli taymer: guruh ishi va mustaqil ish uchun.',c:'#f5b301',href:'#/vosita/taymer'},
  {i:'pencil',e:'✏️',n:'Chizish doskasi',d:'Qalam, chizgʻich, shakllar, katakli yoki qora doska foni.',c:'#2f8cff',href:'#/vosita/doska'},
  {e:'🔢',n:'Pifagor jadvali',d:'Karra jadvali: koʻrsatish, yashirib soʻrash va doskada mashq qilish.',c:'#7048e8',href:'#/vosita/pifagor'},
  {e:'<svg class="mzic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#fff3bf"/><path d="M6 1.6V18H12V12H18V18H22.6" fill="none" stroke="#20c997" stroke-width="2" stroke-dasharray="2.2 1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3H21V15M21 21H3V3M9 3V15M15 9V21M9 9H15" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="4.2" r="1.9" fill="#f59f00" stroke="#1b1f3b" stroke-width=".8"/></svg>',n:'Labirint',d:'Misollarni yechib uyga yoʻl toping: oʻynash, ikki guruh va chop etish.',c:'#e8a317',href:'#/vosita/labirint'},
- {i:'calculator',e:'🧮',n:'Mental arifmetika',d:'Ongda hisoblash: toʻrt amal, 10 ta daraja. Bitta oʻquvchi yoki 2–4 guruh.',c:'#0ca678',href:'games/toplam.html?g=mental'},
+ {i:'calculator',e:'➗',n:'Mental arifmetika',d:'Ongda hisoblash: toʻrt amal, 10 ta daraja. Bitta oʻquvchi yoki 2–4 guruh.',c:'#0ca678',href:'games/toplam.html?g=mental'},
  {i:'magic-trick',e:'✨',n:'AI yordamchi',d:'Test, taqdimot, dars ishlanma, krossvord, fleshkartalar va AI chat.',c:'#7b5cff',href:'#/ai'},
  {i:'chat-bubble',e:'🎮',n:'AI bilan oʻyin savollari',d:'Mavzuni yozing — AI qisqa savollar tuzadi va guruh oʻyinlariga qoʻshadi.',c:'#f5b301',href:'#/ai/savollar'},
 ];
-const SUBJECTS=[['🧮','Matematika',1],['📖','Ona tili va oʻqish'],['🔤','Ingliz tili'],['🗣️','Rus tili'],['🌍','Tabiiy fan'],['🧪','Kimyo'],['⚛️','Fizika'],['🧬','Biologiya'],['🏛️','Tarix'],['🗺️','Geografiya'],['💻','Informatika']];
+const SUBJECTS=[['➗','Matematika',1],['📖','Ona tili va oʻqish'],['🔤','Ingliz tili'],['🗣️','Rus tili'],['🌍','Tabiiy fan'],['⚗️','Kimyo'],['⚛️','Fizika'],['🔬','Biologiya'],['🏛️','Tarix'],['🗺️','Geografiya'],['💻','Informatika']];
 let GRADES={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* 3D ikonlar (3dicons.co, CC0) — boʻlmasa emoji qoladi */
-const I3D={'raketa':'rocket','mozaika':'picture','tez':'flash','nishon':'target','mental':'calculator','million':'dollar','togri':'tick','sirli':'key','eshik':'lock','juft':'puzzle','guruh':'folder','minora':'tower','xazina':'explorer'};
+const I3D={'raketa':'rocket','mozaika':'picture','tez':'flash','nishon':'target','mental':'calculator','million':'dollar','togri':'tick','sirli':'key','eshik':'lock','juft':'puzzle','guruh':'folder','minora':'tower','xazina':'map-pin','bomba':'fire','zanjir':'cube','jlash':'copy','tartib':'clock','timsoh':'gift','harf':'pencil'};
 const i3=(n,em,c='')=>n?`<img class="i3d ${c}" src="img/3d/${n}.webp" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(document.createTextNode(this.dataset.e))" data-e="${esc(em||'')}">`:em;
 const gIc=g=>i3(I3D[g.id],g.e);
 const store={get(k,d){try{const v=localStorage.getItem('bk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bk_'+k,JSON.stringify(v))}catch(e){}}};
@@ -1151,11 +1151,11 @@ const PAGES={
    </div>
    <div class="fmq" aria-label="Fanlar"><div class="fmq-t">${[0,1].map(k=>FANLAR.map(f=>`<a href="#/fan/${fanSlug(f)}"${k?' tabindex="-1" aria-hidden="true"':''}>${FAN_IC[f]||'📘'} ${esc(f)}</a>`).join('')).join('')}</div></div>
    <div class="bento">
-    <a class="bt big" href="#/oyinlar" style="--a:#6d4aff;--b:#9b7bff"><b>🎮 Oʻyinlar</b><small>${GAMES.length} ta oʻyin · 1–4 guruh · Robo bilan</small>${i3('puzzle','')}</a>
-    <a class="bt" href="#/ai" style="--a:#12a38f;--b:#3cc9b3"><b>✨ AI yordamchi</b><small>Test, taqdimot, dars ishlanma</small>${i3('magic-trick','')}</a>
-    <a class="bt dk" href="#/vositalar" style="--a:#f5b301;--b:#ffcf4d"><b>🧰 Vositalar</b><small>Taymer, gʻildirak, labirint</small>${i3('clock','')}</a>
-    <a class="bt" href="#/kutubxona" style="--a:#ef476f;--b:#ff7a95"><b>📚 Kutubxona</b><small>Tayyor toʻplamlar</small>${i3('notebook','')}</a>
-    <a class="bt" href="#/uy" style="--a:#1c7ed6;--b:#4dabf7"><b>📝 Uy vazifasi</b><small>Havola — oʻquvchi uyda yechadi</small>${i3('file-text','')}</a>
+    <a class="bt big" href="#/oyinlar" style="--a:#6d4aff;--b:#9b7bff"><b>Oʻyinlar</b><small>${GAMES.length} ta oʻyin · 1–4 guruh · Robo bilan</small>${i3('puzzle','')}</a>
+    <a class="bt" href="#/ai" style="--a:#12a38f;--b:#3cc9b3"><b>AI yordamchi</b><small>Test, taqdimot, dars ishlanma</small>${i3('magic-trick','')}</a>
+    <a class="bt dk" href="#/vositalar" style="--a:#f5b301;--b:#ffcf4d"><b>Vositalar</b><small>Taymer, gʻildirak, labirint</small>${i3('clock','')}</a>
+    <a class="bt" href="#/kutubxona" style="--a:#ef476f;--b:#ff7a95"><b>Kutubxona</b><small>Tayyor toʻplamlar</small>${i3('notebook','')}</a>
+    <a class="bt" href="#/uy" style="--a:#1c7ed6;--b:#4dabf7"><b>Uy vazifasi</b><small>Havola — oʻquvchi uyda yechadi</small>${i3('file-text','')}</a>
    </div>
   </div>
   <section><div class="wrap">
@@ -1323,7 +1323,7 @@ const AI_TOOLS=[
  {id:'fleshkarta',e:'🃏',n:'Fleshkartalar',d:'Savol–javob kartalari: aylantirib takrorlash.',c:'#0b7285',f:['mavzu','fan','sinf','n','til','extra','file'],nl:'Kartalar soni'},
  {id:'glossariy',e:'📚',n:'Glossariy',d:'Atamalar, taʼriflar va misollar jadvali.',c:'#5f3dc4',f:['mavzu','fan','sinf','n','til','extra','file'],nl:'Atamalar soni'},
  {id:'ishreja',e:'🗓️',n:'Ish reja',d:'Kalendar-tematik reja: mavzular, soatlar, nazorat ishlari.',c:'#8d5b2d',f:['mavzu','fan','sinf','davr','soat','til','extra'],ml:'Boʻlim yoki izoh',ph:'Masalan: butun yil uchun, darslik — 2024-yil nashri'},
- {id:'metodik',e:'🧭',n:'Metodik qoʻllanma',d:'Mavzuni oʻqitish usullari, xatolar va metodlar.',c:'#e5484d',f:['mavzu','fan','sinf','til','extra','file']},
+ {id:'metodik',e:'📗',n:'Metodik qoʻllanma',d:'Mavzuni oʻqitish usullari, xatolar va metodlar.',c:'#e5484d',f:['mavzu','fan','sinf','til','extra','file']},
  {id:'chat',e:'💬',n:'AI chat',d:'Istalgan savol: dars rejasi, tushuntirish, gʻoyalar.',c:'#16213e'},
 ];
 const TOOLMAP=Object.fromEntries(AI_TOOLS.map(t=>[t.id,t]));
@@ -1735,7 +1735,7 @@ const TOOLDEFS={
  pifagor:{e:'🔢',n:'Pifagor jadvali',d:'Karra jadvali: koʻrsatish, yashirib soʻrash va mashq.'},
  labirint:{e:'<svg class="mzic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#fff3bf"/><path d="M6 1.6V18H12V12H18V18H22.6" fill="none" stroke="#20c997" stroke-width="2" stroke-dasharray="2.2 1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3H21V15M21 21H3V3M9 3V15M15 9V21M9 9H15" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="4.2" r="1.9" fill="#f59f00" stroke="#1b1f3b" stroke-width=".8"/></svg>',n:'Labirint',d:'Misollarni yechib uyga yoʻl topish: oʻynash, ikki guruh bellashuvi va chop etish.'},
  tanlash:{e:'🎡',n:'Tasodifiy tanlash',d:'Gʻildirak doskaga chiqadigan oʻquvchini tanlaydi. Sinfni guruhlarga ham boʻlib beradi.'},
- sukunat:{e:'🤫',n:'Sukunat oʻlchagich',d:'Mikrofon sinf shovqinini oʻlchaydi: shovqin oshsa, sharlar yoriladi.'},
+ sukunat:{e:'🔇',n:'Sukunat oʻlchagich',d:'Mikrofon sinf shovqinini oʻlchaydi: shovqin oshsa, sharlar yoriladi.'},
  taymer:{i:'clock',e:'⏱️',n:'Taymer',d:'Katta raqamli taymer va sekundomer: guruh ishi, mustaqil ish uchun.'},
  doska:{i:'pencil',e:'✏️',n:'Chizish doskasi',d:'Qalam, shakllar, katakli fon. Elektron doskada barmoq yoki qalam bilan.'},
 };
@@ -1960,14 +1960,14 @@ function bindWheel(){
   drawLists();if(cur&&lists[cur])load(cur);else reset();
 }
 
-/* ---------- 🤫 sukunat oʻlchagich ---------- */
+/* ---------- 🔇 sukunat oʻlchagich ---------- */
 function noiseHtml(){return `
- <div class="thead"><h2>🤫 Sukunat oʻlchagich</h2>${fsBtn()}</div>
+ <div class="thead"><h2>🔇 Sukunat oʻlchagich</h2>${fsBtn()}</div>
  <div class="nbox">
   <div class="nface" id="nFace">😌</div>
   <div class="nballoons" id="nBal"></div>
   <div class="nmeter"><i id="nLvl"></i><b id="nThr"></b></div>
-  <div class="nstats"><span>🤫 Jim vaqt: <b id="nQuiet">00:00</b></span><span id="nState" class="small">Mikrofonni yoqing</span></div>
+  <div class="nstats"><span>🔇 Jim vaqt: <b id="nQuiet">00:00</b></span><span id="nState" class="small">Mikrofonni yoqing</span></div>
   <div class="mrow center"><button class="btn gold big" id="nStart">🎙 Boshlash</button><button class="btn ghost" id="nReset">↺ Qayta</button></div>
   <label class="f nslider"><span>Sezgirlik (chegara): <b id="nThrV"></b></span><input type="range" id="nThrIn" min="25" max="90" value="${store.get('nthr',60)}"></label>
   <p class="small">Mikrofon faqat shu sahifada, kompyuteringizning oʻzida ishlaydi — ovoz hech qayerga yuborilmaydi.</p>
@@ -2031,7 +2031,7 @@ function bindTimer(){
 /* ---------- ✏️ chizish doskasi ---------- */
 function drawHtml(){return `
  <div class="dtools" id="dTools">
-  <div class="dgrp" id="dTool"><button data-t="pen" class="on" title="Qalam">✏️</button><button data-t="line" title="Toʻgʻri chiziq">📏</button><button data-t="rect" title="Toʻrtburchak">▭</button><button data-t="circ" title="Doira">◯</button><button data-t="erase" title="Oʻchirgich">🧽</button></div>
+  <div class="dgrp" id="dTool"><button data-t="pen" class="on" title="Qalam">✏️</button><button data-t="line" title="Toʻgʻri chiziq">📏</button><button data-t="rect" title="Toʻrtburchak">▭</button><button data-t="circ" title="Doira">◯</button><button data-t="erase" title="Oʻchirgich">⌫</button></div>
   <div class="dgrp" id="dCol">${['#16213e','#e5484d','#2f8cff','#12a38f','#f5b301','#7b5cff','#ffffff'].map((c,i)=>`<button data-c="${c}" class="${i?'':'on'}" style="--c:${c}"></button>`).join('')}</div>
   <div class="dgrp" id="dSize">${[3,6,12].map((s,i)=>`<button data-s="${s}" class="${i===1?'on':''}"><i style="width:${s+4}px;height:${s+4}px"></i></button>`).join('')}</div>
   <div class="dgrp" id="dBg"><button data-b="plain" title="Oq">⬜</button><button data-b="grid" class="on" title="Katakli">▦</button><button data-b="lines" title="Chiziqli">☰</button><button data-b="dark" title="Qora doska">⬛</button></div>
@@ -2073,7 +2073,7 @@ function bindDraw(){
 let STATIC_SETS=null;
 async function staticSets(){if(STATIC_SETS)return STATIC_SETS;try{const r=await fetch('games/sets.json?v='+Date.now());STATIC_SETS=r.ok?await r.json():[]}catch(e){STATIC_SETS=[]}
   STATIC_SETS=STATIC_SETS.map(s=>({id:'k-'+s.id,name:s.name,fan:s.fan,sinf:s.sinf,mavzu:s.mavzu||'',author:s.author||'Bilim Kaliti',n:s.items.length,mc:s.items.some(i=>i.o),kind:setKind(s.items),plays:null,items:s.items,fixed:1}));return STATIC_SETS}
-const FAN_IC={'Matematika':'🧮','Algebra':'📐','Geometriya':'📏','Boshlangʻich taʼlim':'🎒','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'🧪','Biologiya':'🧬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
+const FAN_IC={'Matematika':'➗','Algebra':'📐','Geometriya':'📏','Boshlangʻich taʼlim':'🎒','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'⚗️','Biologiya':'🔬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
 const fanSlug=f=>encodeURIComponent(f);
 const itKind=it=>it.o?'mc':'t' in it?'tf':'b' in it?'pair':it.s?'order':it.g?'group':'num';
 const setKind=items=>{const k=new Set((items||[]).map(itKind));return k.size===1?[...k][0]:k.has('mc')?'mc':'mix'};
@@ -2117,7 +2117,7 @@ function libPage(fan){
     <input id="lQ" placeholder="🔍 Mavzu yoki nom boʻyicha qidirish"><select id="lSort"><option value="new">Yangilari</option><option value="top">Koʻp oʻynalgan</option></select></div>
    <div class="sgrid" id="lList">${skel(6)}</div>
   </div></section>`}
-const BZ_V='81ee2e30';const BAZA_FAN={'Matematika':'matematika','Ona tili va adabiyot':'ona-tili','Ingliz tili':'ingliz','Rus tili':'rus-tili'};
+const BZ_V='ecd2019e';const BAZA_FAN={'Matematika':'matematika','Ona tili va adabiyot':'ona-tili','Ingliz tili':'ingliz','Rus tili':'rus-tili'};
 const BZ_SINF=[1,2,3,4,5,6,7],BZ_CNT={1:5,2:7,3:10,4:9,5:30,6:29,7:14};
 const BZ_PH={'Matematika':'kasr, foiz, burchak','Ona tili va adabiyot':'sifat, kelishik, maqol','Ingliz tili':'animals, present simple, plural','Rus tili':'oila, kelishik, sifat, Pushkin'};
 function bazaBlock(sinf,fan){return `<div class="bz" id="bz"><h3>📘 ${sinf?sinf+'-sinf: tayyor mavzular':'Tayyor mavzular'}</h3><p class="sub" style="margin:4px 0 0">Darsda oʻtilgan mavzuni tanlang — savollar tayyor. Keyin darajani tanlab, oʻyinni boshlang.</p>
@@ -2125,7 +2125,7 @@ function bazaBlock(sinf,fan){return `<div class="bz" id="bz"><h3>📘 ${sinf?sin
 let BAZA={};
 try{fetch('games/kinds.json?v='+BZ_V).then(r=>r.json()).then(j=>{let ch=0;Object.entries(j).forEach(([fan,v])=>{if(v&&v.slug&&BAZA_FAN[fan]!==v.slug){BAZA_FAN[fan]=v.slug;ch=1}});if(ch&&typeof route==='function')route()}).catch(()=>{})}catch(e){}
 async function bazaGet(f){if(BAZA[f])return BAZA[f];const r=await fetch('games/baza/'+f+'.json?v='+BZ_V);if(!r.ok)throw new Error('Mavzular yuklanmadi');const j=await r.json();j.slug=f;return BAZA[f]=j}
-const BZ_LV=[[1,'🟢','Oson','#2f9e44','#51cf66'],[2,'🟡','Oʻrta','#e67700','#fab005'],[3,'🔴','Qiyin','#c92a2a','#ff6b6b'],[0,'🎲','Aralash','#5f3dc4','#845ef7']];
+const BZ_LV=[[1,'💚','Oson','#2f9e44','#51cf66'],[2,'💛','Oʻrta','#e67700','#fab005'],[3,'❤️','Qiyin','#c92a2a','#ff6b6b'],[0,'🎲','Aralash','#5f3dc4','#845ef7']];
 function bazaPlay(f,t){
   const md=modal(`<h3>▶️ ${esc(t.name)}</h3><p class="sub">Qaysi darajada oʻynaymiz?</p><div class="bzlv">${BZ_LV.map(([d,e,n,c1,c2])=>{const k=d?t.items.filter(i=>i.d===d).length:t.items.length;return `<button data-d="${d}" style="background:linear-gradient(135deg,${c1},${c2})"><span style="font-size:1.8rem">${e}</span>${n}<small>${k} ta savol</small></button>`}).join('')}</div>`);
   md.querySelector('.mbox').classList.add('wide');
@@ -2220,7 +2220,7 @@ const UZM=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentab
 const uzDate=d=>{const p=String(d||'').split('-');return p.length===3?`${+p[2]}-${UZM[+p[1]-1]||''}`:''};
 function dailyHtml(p,picked){
   const done=picked!=null;
-  return `<div class="daily reveal in"><div class="dh"><span class="di">🧩</span><div><b>Kun jumbogʻi</b><small>${esc(uzDate(p.d))}${p.f?' · '+esc(p.f):''} · har kuni yangi savol</small></div>
+  return `<div class="daily reveal in"><div class="dh"><span class="di">💡</span><div><b>Kun jumbogʻi</b><small>${esc(uzDate(p.d))}${p.f?' · '+esc(p.f):''} · har kuni yangi savol</small></div>
     <a class="btn ghost sm" href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener">📢 Kanalga obuna</a></div>
    <p class="dq">${esc(p.q)}</p>
    <div class="dopts">${p.o.map((o,i)=>`<button data-o="${i}" class="${done?(i===p.a?'ok':i===picked?'bad':''):''}"${done?' disabled':''}><span>${'ABCD'[i]}</span>${esc(o)}</button>`).join('')}</div>
@@ -2328,7 +2328,7 @@ const FX={
  minora:'<i class="fx blk"></i><i class="fx blk b2"></i>',
  xazina:'<span class="fx ship">⛵</span><i class="fx wave"></i>',
  raketa:'<i class="fx puff p1"></i><i class="fx puff p2"></i><i class="fx puff p3"></i><i class="fx star s1"></i><i class="fx star s2"></i>',
- mozaika:'<span class="fx pz pz1">🧩</span><span class="fx pz pz2">🧩</span>',
+ mozaika:'<span class="fx pz pz1">🖼️</span><span class="fx pz pz2">🖼️</span>',
  bomba:'<i class="fx spark k1"></i><i class="fx spark k2"></i><i class="fx spark k3"></i>',
  tez:'<i class="fx ring"></i><i class="fx ring r2"></i>',
  nishon:'<i class="fx arrow"></i><i class="fx hit"></i>',
@@ -2734,7 +2734,7 @@ function admBars(list,col,label){const max=Math.max(1,...list.map(x=>x[1]));
   return list.length?`<div class="adm-bars" style="--sc:${col}">${list.map(([n,v])=>`<div class="adm-bar"><span class="nm" title="${esc(label(n))}">${esc(label(n))}</span><span class="tr"><i style="width:${Math.max(3,v/max*100)}%"></i></span><span class="v">${nf(v)}</span></div>`).join('')}</div>`:'<p class="sub">Hali maʼlumot yoʻq.</p>'}
 const GNAME=g=>{const x=GAMES.find(k=>(k.g||k.id)===g||k.id===g||k.f===g);return x?x.e+' '+x.n:g};
 const TNAME=t=>{const x=(typeof TOOLMAP!=='undefined')&&TOOLMAP[t];return x?x.e+' '+x.n:t};
-const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🧰 Vositalar',vosita:'🧰 Vosita',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
+const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🔧 Vositalar',vosita:'🔧 Vosita',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
 function admUsers(){const d=ADM.data;if(!d)return'';const q=ADM.q.toLowerCase();
   const l=d.list.filter(u=>!q||`${u.n} ${u.u} ${u.id}`.toLowerCase().includes(q));
   return `<div class="adm-scroll"><table class="adm-tbl"><thead><tr><th>Foydalanuvchi</th><th>Qayerdan</th><th>Birinchi kirgan</th><th>Oxirgi faollik</th><th>Harakatlar</th></tr></thead><tbody>

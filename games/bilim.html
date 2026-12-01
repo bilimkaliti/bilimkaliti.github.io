@@ -207,7 +207,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const P=new URLSearchParams(location.search);const BZ_V='81ee2e30';
+const P=new URLSearchParams(location.search);const BZ_V='ecd2019e';
 const MODES={
  togri:{icon:'✅',name:'Toʻgʻri yoki notoʻgʻri',c:['#0f9d8a','#2fb9a3'],desc:'Ekran guruhlar uchun boʻlinadi. Har guruh oʻz gapini koʻradi (daraja bir xil) va oʻz tezligida «Toʻgʻri» yoki «Notoʻgʻri»ni tanlaydi. Har bir toʻgʻri javob — 1 ball.',kinds:['tf','mc'],len:{t:'Savollar soni',o:[10,16,20,30],d:16}},
  jlash:{icon:'🔗',name:'Juftlash',c:['#2f8cff','#6aa8ff'],desc:'Ekran guruhlar uchun boʻlinadi. Har guruh oʻz juftlarini oʻz tezligida ulaydi (daraja bir xil). Har bir toʻgʻri juft — 1 ball.',kinds:['pair','mc'],len:{t:'Juftlar soni',o:[10,15,20],d:15}},
@@ -218,7 +218,7 @@ const MODES={
  harf:{icon:'🔤',name:'Anagram',c:['#e8590c','#ffa94d'],desc:'Harflar aralashib ketgan — soʻzni toping. Birinchi urinishda +2, ikkinchisida +1 ball. Til fanlari uchun.',kinds:['mc','pair'],len:{t:'Soʻzlar soni',o:[5,8,10],d:8}},
 };
 const FANS=['Matematika','Boshlangʻich taʼlim','Ona tili va adabiyot','Ingliz tili','Rus tili','Tabiiy fan','Fizika','Kimyo','Biologiya','Tarix','Geografiya','Informatika','Huquq','Iqtisodiyot','Tarbiya','Texnologiya','Musiqa','Tasviriy sanʼat','Jismoniy tarbiya'];
-const FAN_IC={'Matematika':'🧮','Algebra':'📐','Geometriya':'📏','Boshlangʻich taʼlim':'🎒','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'🧪','Biologiya':'🧬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
+const FAN_IC={'Matematika':'➗','Algebra':'📐','Geometriya':'📏','Boshlangʻich taʼlim':'🎒','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'⚗️','Biologiya':'🔬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
 const TC=['var(--t1)','var(--t2)','var(--t3)','var(--t4)'],BC=['#0f9d8a','#d6336c','#f08c00','#7048e8'];
 const MK=MODES[P.get('g')]?P.get('g'):'togri',M=MODES[MK];
 const home=location.pathname.replace(/games\/[^\/]*$/,'');$('#backA').href=home+'#/oyinlar';$('#backA').onclick=e=>{e.preventDefault();(window.BKLEAVE||function(){location.href=location.pathname.replace(/games\/[^\/]*$/,'')+'#/oyinlar'})()};$('#brandA').href=home;
@@ -442,7 +442,7 @@ const IMPL={
   pts(p){const k=p.k,per=p.q.length;return k<per/3?1:k<2*per/3?2:3},
   draw(p,it){p.it=it;p.gone=[];p.perm=shuffle(it.o.map((_,i)=>i));this.paint(p)},
   paint(p){const it=p.it,c=G.teams[p.i].c;
-    p.pb.innerHTML=`<div class="lvl">🪜 Pogʻona ${p.k+1} / ${p.q.length} · <b>+${this.pts(p)} ball</b></div><div class="ttq">${QH(it.q)}</div><div class="mo">${p.perm.map((o,i)=>`<button data-o="${i}" class="${p.gone.includes(i)?'gone':''}" ${p.gone.includes(i)||p.lock?'disabled':''}>${esc(it.o[o])}</button>`).join('')}</div>
+    p.pb.innerHTML=`<div class="lvl">📶 Pogʻona ${p.k+1} / ${p.q.length} · <b>+${this.pts(p)} ball</b></div><div class="ttq">${QH(it.q)}</div><div class="mo">${p.perm.map((o,i)=>`<button data-o="${i}" class="${p.gone.includes(i)?'gone':''}" ${p.gone.includes(i)||p.lock?'disabled':''}>${esc(it.o[o])}</button>`).join('')}</div>
       <div class="ll" style="--tc:${c}"><button data-l="5" ${p.l5&&!p.lock?'':'disabled'}>50 / 50</button><button data-l="w" ${p.lw&&p.sp.length&&!p.lock?'':'disabled'}>🔄 Almashtirish</button></div>`;
     p.pb.querySelector('.mo').onclick=e=>{const b=e.target.closest('[data-o]');if(b)this.ans(p,+b.dataset.o)};
     p.pb.querySelector('.ll').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||p.lock)return;
