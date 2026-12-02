@@ -259,6 +259,9 @@ h1,h2,h3{margin:0}
 .step.cur{border-color:var(--tc);box-shadow:0 0 0 2px var(--tc)}
 .step.ok{opacity:.55}
 .step.ok .n{background:var(--good)}
+.step>span:last-child{flex:1;min-width:0}
+.step:not(.cur) .mco{display:none}
+.step .mco.l1,.step .mco.l2,.step .mco.l3{font-size:.78em}
 
 /* tez — viktorina sahnasi */
 .stage{position:relative;border-radius:22px;padding:22px 18px 18px;margin-bottom:12px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 20% -10%,rgba(255,255,255,.28),transparent 45%),radial-gradient(ellipse at 80% -10%,rgba(255,220,120,.28),transparent 45%),linear-gradient(160deg,#3a1c71,#1b1450 60%,#0d0a2e)}
@@ -364,12 +367,17 @@ body.tgfs{padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-
 .jb::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(255,255,255,.3);border-radius:10px}
 .jf{transform:rotateY(180deg);background:var(--card,#fff);border:3px solid #d8dcea;font-size:clamp(.85rem,1.5vw,1.25rem);line-height:1.25;text-align:center;color:#1d2433}
 .jf.ans{font-size:clamp(1.6rem,3.4vw,2.6rem);color:#2f6fe0}
-.jf .qf{flex-direction:column;gap:2px}.jf svg{max-height:70px;width:auto}
+.jf{overflow-wrap:break-word;hyphens:auto}.jf.sm{padding:3px 4px;line-height:1.15}.jf .qf{flex-direction:column;gap:2px}.jf svg{max-height:70px;width:auto}
 .jc.done .jf{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,#fff);animation:jok .5s}
 @keyframes jok{50%{transform:scale(1.06)}}
 .jside .board{margin-bottom:10px}
 .mco{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;font-size:.8em;font-weight:700;text-align:left}
 .mcn{cursor:default}.mcb{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;font-weight:800;color:var(--ink);background:var(--panel,#fff);border:2.5px solid var(--line);border-radius:14px;padding:10px 12px;min-height:56px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s,border-color .15s;line-height:1.2;word-break:normal;overflow-wrap:break-word;hyphens:none}
+.mcb>i,.mcn>i{font-style:normal;min-width:0;flex:1;overflow-wrap:anywhere;word-break:break-word;hyphens:auto;line-height:1.2}
+.mcb{min-width:0}
+.mco.l1{font-size:.72em}.mco.l2{font-size:.64em;grid-template-columns:1fr}.mco.l3{font-size:.56em;grid-template-columns:1fr}
+.mco.l2 .mcb,.mco.l3 .mcb{min-height:44px;padding:8px 10px}
+.mcq.q1{font-size:.9em}.mcq.q2{font-size:.78em}
 .mcb b{flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:9px;color:#fff;font-size:.85em}
 .mcb:nth-child(1) b{background:#e5484d}.mcb:nth-child(2) b{background:#2f8cff}.mcb:nth-child(3) b{background:#f5a300}.mcb:nth-child(4) b{background:#12a38f}
 .mcb:hover{border-color:var(--tc,#3e7bfa)}.mcb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
@@ -380,7 +388,7 @@ body.tgfs{padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-
 .tops button.mct{font-size:clamp(.95rem,1.6vw,1.3rem);line-height:1.2;text-align:left}
 .jf.ans.txt{font-size:clamp(.95rem,1.8vw,1.4rem);color:#2f6fe0}
 </style>
-<link rel="stylesheet" href="../fx.css?v=5"><script defer src="../fx.js?v=5"></script></head>
+<link rel="stylesheet" href="../fx.css?v=5"><script defer src="../fx.js?v=6"></script></head>
 <body>
 <div class="wrap">
 
@@ -1008,7 +1016,8 @@ const usable=s=>s.items.some(it=>isMC(it)||okAns(it.a,GK!=='bomba'));
 function setItem(s,wide){const ok=s.items.map((_,i)=>i).filter(i=>{const it=s.items[i];return isMC(it)||okAns(it.a,wide)});if(!ok.length)return null;
   const it=s.items[bag('s'+s.id+(wide?'w':'d')+GK,()=>shuffle(ok)).pop()];
   if(isMC(it)){const perm=shuffle(it.o.map((_,k)=>k)),ans=perm.indexOf(it.c)+1,opts=perm.map(k=>it.o[k]);
-    return{html:`${esc(it.q)}<span class="mco">${opts.map((o,i)=>GK==='bomba'?`<span class="mcb mcn"><b>${i+1}</b>${esc(o)}</span>`:`<button type="button" class="mcb" data-mcv="${i+1}"><b>${'ABCD'[i]}</b>${esc(o)}</button>`).join('')}</span>`,ans,topic:s.name,mc:{q:it.q,opts}}}
+    const ml=Math.max(...opts.map(o=>String(o).length)),lc=ml>60?' l3':ml>34?' l2':ml>18?' l1':'',ql=String(it.q).length;
+    return{html:`<span class="mcq${ql>140?' q2':ql>80?' q1':''}">${esc(it.q)}</span><span class="mco${lc}">${opts.map((o,i)=>GK==='bomba'?`<span class="mcb mcn"><b>${i+1}</b><i>${esc(o)}</i></span>`:`<button type="button" class="mcb" data-mcv="${i+1}"><b>${'ABCD'[i]}</b><i>${esc(o)}</i></button>`).join('')}</span>`,ans,topic:s.name,mc:{q:it.q,opts}}}
   return{html:esc(it.q),ans:it.a,topic:s.name}}
 /* mavzular va toʻplamlar navbat bilan: toʻplamlar umumiy hisobda yarmini egallaydi */
 function srcList(){const T=TOPS(),ss=selSets(),w=Math.max(1,Math.ceil(T.length/Math.max(1,ss.length)));return shuffle([...T,...ss.flatMap(s=>Array(w).fill('S'+s.id))])}
@@ -1320,6 +1329,10 @@ function reportText(rows){
     const weak=st.filter(x=>x.p<50&&x.n>=2);if(weak.length)s+=`\n\n⚠️ Takrorlash kerak: ${weak.map(x=>x.k).join(', ')}`}
   return s;
 }
+// Juftlik kartalari: uzun matn karta ichiga sigʻmasa — harfi sigʻguncha kichrayadi
+function jfFit(bd){if(!bd)return;bd.querySelectorAll('.jf').forEach(f=>{f.style.fontSize='';let fs=parseFloat(getComputedStyle(f).fontSize),n=0;
+  f.classList.remove('sm');while((f.scrollHeight>f.clientHeight+1||f.scrollWidth>f.clientWidth+1)&&fs>6.5&&n++<30){fs*=.92;f.style.fontSize=fs+'px';f.classList.add('sm')}})}
+addEventListener('resize',()=>{clearTimeout(jfFit.T);jfFit.T=setTimeout(()=>document.querySelectorAll('.jboard').forEach(jfFit),250)});
 function finishSoon(ms){S.ending=true;S.teams.forEach(t=>t.pad&&t.pad.disable(true));setTimeout(endGame,ms)}
 function endGame(){
   if(S.over&&!$('#final').classList.contains('hidden'))return;
@@ -1889,6 +1902,7 @@ IMPL.juft={
       t.cards=shuffle(t.qs.flatMap((x,i)=>[{id:i,k:'q',h:x.mc?esc(x.mc.q):qhtml(x).replace(/<span class="tn">.*?<\/span>/,'')},{id:i,k:'a',h:x.mc?esc(x.mc.opts[x.ans-1]):String(x.ans),txt:!!x.mc}])).map((c,j)=>({...c,j,done:false}));
       const bd=q(t,'.jboard');bd.innerHTML=t.cards.map(c=>`<button type="button" class="jc" data-j="${c.j}" aria-label="karta"><span class="jb">?</span><span class="jf ${c.k==='a'?(c.txt?'ans txt':'ans'):''}">${c.h}</span></button>`).join('');
       bd.addEventListener('click',e=>{const b=e.target.closest('.jc');if(b&&!t.robo)this.flip(t,+b.dataset.j)});
+      jfFit(bd);setTimeout(()=>jfFit(bd),700);setTimeout(()=>jfFit(bd),1800);
       setMsg(t,'Ikkita kartani oching: misol va uning javobi.');this.sc(t)});
     keyUpd();
   },

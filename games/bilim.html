@@ -125,8 +125,9 @@ details.adv h3{margin-top:12px}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .word{display:block;width:max-content;max-width:100%;margin:0 auto 18px;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;padding:12px 28px;border-radius:20px;background:var(--card);border:3px solid var(--tc);box-shadow:0 8px 0 color-mix(in srgb,var(--tc) 40%,transparent);animation:pop .4s var(--ease)}
 
-.split{display:grid;gap:12px;grid-template-columns:repeat(var(--n),1fr)}
-.split.g4{grid-template-columns:1fr 1fr}
+.split{display:grid;gap:12px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.split.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stmt{overflow-wrap:anywhere}.stmt .an.al{font-size:.66em;line-height:1.25}.stmt .an.al2{font-size:.5em}
 .pn{background:#fff;border:3px solid var(--tc);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:260px}
 .pn .ph{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--tc)}
 .fire{color:#e8590c;font-weight:900;margin-left:auto;margin-right:10px}.fire.pop{animation:fpop .5s}@keyframes fpop{0%{transform:scale(.6)}60%{transform:scale(1.4)}100%{transform:scale(1)}}.rp{font-style:normal;font-size:.8em;background:#fff3bf;border-radius:8px;padding:1px 8px;color:#8a6100;margin-left:8px}
@@ -136,7 +137,7 @@ details.adv h3{margin-top:12px}
 .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:min(100%,max(300px,calc(100vh - 340px)));margin:0 auto}
 .cell{aspect-ratio:1;border:0;border-radius:14px;background:linear-gradient(135deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#fff));color:#fff;font-weight:900;font-size:1.4rem;cursor:pointer;min-height:46px;box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 60%,#000)}
 .cell.pos{background:linear-gradient(135deg,#ffe066,#fcc419);color:#3b2f00;box-shadow:inset 0 0 0 3px #fff8db,0 0 0 2px #e0a800}.cell.neg{background:#343a40;color:#fff;box-shadow:inset 0 0 0 3px #868e96}.cell.mis{background:var(--line);color:var(--ink);box-shadow:none}.cell:disabled{cursor:default}
-.mo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mo button{border:2.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px;font-weight:800;min-height:54px;text-align:left;box-shadow:0 3px 0 var(--line)}
+.mo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mo button{overflow-wrap:anywhere;hyphens:auto;line-height:1.25}.mo.lo{grid-template-columns:minmax(0,1fr);font-size:.92em}.mo.lo button{min-height:44px;padding:9px 12px}.mo button{border:2.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px;font-weight:800;min-height:54px;text-align:left;box-shadow:0 3px 0 var(--line)}
 .mo button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--card))}.mo button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}.mo button.gone{opacity:.25}.mo button:disabled{cursor:default}
 .ll{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.ll button{border:2px solid var(--tc);background:var(--card);color:var(--tc);border-radius:999px;padding:5px 12px;font-weight:800}.ll button:disabled{opacity:.35}
 .lt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.lt .ls{width:42px;height:50px;border:2.5px dashed var(--line);border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1.35rem;text-transform:uppercase;background:var(--bg)}.lt .ls.full{border-style:solid;border-color:var(--tc);cursor:pointer}.lt .ls.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--card))}.lt .ls.no{border-color:var(--bad)}
@@ -160,7 +161,7 @@ details.adv h3{margin-top:12px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="../fx.css?v=5"><script defer src="../fx.js?v=5"></script></head>
+<link rel="stylesheet" href="../fx.css?v=5"><script defer src="../fx.js?v=6"></script></head>
 <body>
 <div class="wrap">
 <section id="setup">
@@ -354,7 +355,7 @@ const IMPL={
   init(){this.q=pool(['tf','mc']).map(it=>{if(it.k==='tf')return{txt:esc(it.q),t:it.t,why:'',pl:it.q,pa:it.t?'Toʻgʻri':'Notoʻgʻri'};
       const tr=Math.random()<.5,w=it.o.filter((_,i)=>i!==it.c),show=tr?it.o[it.c]:pick(w);
       const need=NEEDO(it.q),ol=need?`<span class="ol">${it.o.map(esc).join(' · ')}</span>`:'';
-      return{txt:`<small>${esc(it.q)}</small>${ol}<span class="an"><i>Javob:</i> ${esc(show)}</span>`,t:tr?1:0,why:tr?'':`Toʻgʻri javob: ${it.o[it.c]}`,pl:`${it.q}${need?' ('+it.o.join(', ')+')':''} — ${show}`,pa:tr?'Toʻgʻri':`Notoʻgʻri (toʻgʻrisi: ${it.o[it.c]})`}});
+      return{txt:`<small>${esc(it.q)}</small>${ol}<span class="an${String(show).length>70?' al al2':String(show).length>28?' al':''}"><i>Javob:</i> ${esc(show)}</span>`,t:tr?1:0,why:tr?'':`Toʻgʻri javob: ${it.o[it.c]}`,pl:`${it.q}${need?' ('+it.o.join(', ')+')':''} — ${show}`,pa:tr?'Toʻgʻri':`Notoʻgʻri (toʻgʻrisi: ${it.o[it.c]})`}});
     this.per=Math.min(lenOf(),Math.floor(this.q.length/cfg.n));G.total=this.per*cfg.n;return this.per>=3?'':'Kamida '+3*cfg.n+' ta savol kerak.'},
   step(){const n=G.teams.length,per=this.per;G.turn=-1;drawScores();this.P=G.teams.map((t,i)=>({i,k:0,lock:0,q:this.q.slice(i*per,(i+1)*per)}));G.pIv=[];
     $('#stage').innerHTML=`<div class="split${n>2?' g4':''}" style="--n:${n}">${G.teams.map((t,i)=>`<div class="pn" id="pn${i}" style="--tc:${t.c}"></div>`).join('')}</div>`;
@@ -426,7 +427,7 @@ const IMPL={
   grid(p,t){p.pb.innerHTML=`<div class="ttq">${t}</div><div class="cg" style="--tc:${G.teams[p.i].c}">${p.pz.map((z,k)=>{const o=p.open[k];return `<button class="cell${o?(z<0?' neg':' pos'):''}" data-k="${k}" ${o?'disabled':''}>${o?(z<0?'🐊':'+'+z):'?'}</button>`}).join('')}</div>`;
     p.pb.querySelector('.cg').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&p.ph==='cell'&&!p.lock)this.cell(p,+b.dataset.k)}},
   cell(p,k){p.ph='q';p.cur=k;const it=p.it,perm=shuffle(it.o.map((_,i)=>i));p.perm=perm;
-    p.pb.innerHTML=`<div class="ttq">${QH(it.q)}</div><div class="mo">${perm.map((o,i)=>`<button data-o="${i}">${esc(it.o[o])}</button>`).join('')}</div>`;
+    p.pb.innerHTML=`<div class="ttq">${QH(it.q)}</div><div class="mo${Math.max(...it.o.map(x=>String(x).length))>38?' lo':''}">${perm.map((o,i)=>`<button data-o="${i}">${esc(it.o[o])}</button>`).join('')}</div>`;
     p.pb.querySelector('.mo').onclick=e=>{const b=e.target.closest('[data-o]');if(b)this.ans(p,+b.dataset.o)}},
   ans(p,i){if(p.lock)return;if(p.ph==='cell'){const free=p.pz.map((_,k)=>k).filter(k=>!p.open[k]);p.cur=pick(free);p.ph='q';p.perm=p.perm||[]}p.lock=1;clearInterval(p.iv);
     const it=p.it,ok=i>=0&&p.perm[i]===it.c,z=p.pz[p.cur];
@@ -442,7 +443,7 @@ const IMPL={
   pts(p){const k=p.k,per=p.q.length;return k<per/3?1:k<2*per/3?2:3},
   draw(p,it){p.it=it;p.gone=[];p.perm=shuffle(it.o.map((_,i)=>i));this.paint(p)},
   paint(p){const it=p.it,c=G.teams[p.i].c;
-    p.pb.innerHTML=`<div class="lvl">🪜 Pogʻona ${p.k+1} / ${p.q.length} · <b>+${this.pts(p)} ball</b></div><div class="ttq">${QH(it.q)}</div><div class="mo">${p.perm.map((o,i)=>`<button data-o="${i}" class="${p.gone.includes(i)?'gone':''}" ${p.gone.includes(i)||p.lock?'disabled':''}>${esc(it.o[o])}</button>`).join('')}</div>
+    p.pb.innerHTML=`<div class="lvl">🪜 Pogʻona ${p.k+1} / ${p.q.length} · <b>+${this.pts(p)} ball</b></div><div class="ttq">${QH(it.q)}</div><div class="mo${Math.max(...it.o.map(x=>String(x).length))>38?' lo':''}">${p.perm.map((o,i)=>`<button data-o="${i}" class="${p.gone.includes(i)?'gone':''}" ${p.gone.includes(i)||p.lock?'disabled':''}>${esc(it.o[o])}</button>`).join('')}</div>
       <div class="ll" style="--tc:${c}"><button data-l="5" ${p.l5&&!p.lock?'':'disabled'}>50 / 50</button><button data-l="w" ${p.lw&&p.sp.length&&!p.lock?'':'disabled'}>🔄 Almashtirish</button></div>`;
     p.pb.querySelector('.mo').onclick=e=>{const b=e.target.closest('[data-o]');if(b)this.ans(p,+b.dataset.o)};
     p.pb.querySelector('.ll').onclick=e=>{const b=e.target.closest('[data-l]');if(!b||p.lock)return;

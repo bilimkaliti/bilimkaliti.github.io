@@ -100,10 +100,11 @@ window.BKLEAVE=function(){var home=location.pathname.replace(/games\/[^\/]*$/,''
  function setCols(g,c){if(!g)return;g.classList.remove('fc1','fc2','fc3','fc4');if(c)g.classList.add('fc'+c)}
  // Sigʻadimi: pastga chiqmasin, yonga chiqmasin va hech bir panel ichidan narsa toshib chiqmasin
  function wide(e){return e.scrollWidth>e.clientWidth+2}
- function fits(el,z,lim){el.style.zoom=z;var r=el.getBoundingClientRect();if(r.bottom>lim+1||D.scrollWidth>innerWidth+1||wide(el))return false;
+ // loose=true: ichki panel toshishini hisobga olmaydi (u kichraytirish bilan tuzalmaydi) — faqat balandlik va eni
+ function fits(el,z,lim,loose){el.style.zoom=z;var r=el.getBoundingClientRect();if(r.bottom>lim+1||D.scrollWidth>innerWidth+1)return false;if(loose)return true;if(wide(el))return false;
   var g=grid(el);if(g){for(var i=0;i<g.children.length;i++)if(wide(g.children[i]))return false}return true}
- function best(el,lim){var lo=MINZ,hi=maxZ();if(fits(el,hi,lim))return hi;if(!fits(el,lo,lim))return 0;
-  for(var i=0;i<8;i++){var m=(lo+hi)/2;if(fits(el,m,lim))lo=m;else hi=m}return lo}
+ function best(el,lim,loose){var lo=MINZ,hi=maxZ();if(fits(el,hi,lim,loose))return hi;if(!fits(el,lo,lim,loose))return 0;
+  for(var i=0;i<8;i++){var m=(lo+hi)/2;if(fits(el,m,lim,loose))lo=m;else hi=m}return lo}
  function fit(){
   var el=host();
   if(cur&&cur!==el){cur.style.zoom='';setCols(grid(cur),0);D.classList.remove('bkfit')}
@@ -113,10 +114,16 @@ window.BKLEAVE=function(){var home=location.pathname.replace(/games\/[^\/]*$/,''
   var opts=[0];if(n===4)opts=[0,4,2,1];else if(n===3)opts=[0,3,1];else if(n===2)opts=[0,2,1];
   var win={z:-1,c:0};
   // Oʻyinning oʻz joylashuvi (0) faqat boshqasi sezilarli (12% dan koʻp) katta koʻrsatsa almashtiriladi
-  opts.forEach(function(c){setCols(g,c);var z=best(el,lim);if(c===0?z>win.z:z>(win.z>0?win.z*1.12:win.z+0.02))win={z:z,c:c}});
+  function pass(loose){opts.forEach(function(c){setCols(g,c);var z=best(el,lim,loose);if(c===0?z>win.z:z>(win.z>0?win.z*1.12:win.z+0.02))win={z:z,c:c}})}
+  pass(false);
+  // Biror matn panel ichida sigʻmay qolsa ham butun oʻyinni mayda qilib yubormaymiz
+  if(win.z<=0){win={z:-1,c:0};pass(true)}
+  // Katta ekranda (doska, proyektor) oʻqib boʻlmas darajada kichraytirmaymiz — kerak boʻlsa pastga suriladi
+  var big=innerWidth>=1000&&innerHeight>=600,FLOOR=big?0.8:MINZ;
+  if(win.z>0&&win.z<FLOOR){win.z=0}
   setCols(g,win.c);
   if(win.z>0){el.style.zoom=win.z;hint(false)}
-  else{el.style.zoom=MINZ;D.classList.remove('bkfit');hint(innerWidth>innerHeight&&innerHeight<500)}   // juda kichik ekran: kichraytirib, surishga ruxsat
+  else{el.style.zoom=big?1:MINZ;D.classList.remove('bkfit');hint(innerWidth>innerHeight&&innerHeight<500)}   // juda kichik ekran: kichraytirib, surishga ruxsat
   lastH=el.getBoundingClientRect().height;busy=false}
  // Yotiq telefonda oʻyin sigʻmasa — «tik ushlang» maslahati (bir necha soniya)
  var hb=null,hT=0;
