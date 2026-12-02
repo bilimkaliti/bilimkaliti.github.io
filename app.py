@@ -2498,6 +2498,8 @@ HW_RES_MAX = 120
 HW_GAMES = {"minora", "xazina", "raketa", "mozaika", "bomba", "tez", "juft"}
 HW_ITEMS: dict[str, dict] = {}
 HW_RATE: dict[str, float] = {}
+HW_IP: dict[str, list] = {}      # bitta IPdan bitta vazifaga yuborishlar (spamdan himoya)
+HW_NOTE: dict[str, list] = {}    # o'qituvchiga yuborilgan xabarlar vaqti
 
 
 def _hw() -> dict:
@@ -2584,6 +2586,14 @@ async def api_hw_submit(request: web.Request) -> web.Response:
     now = time.time()
     if now - HW_RATE.get(key, 0) < 20:
         return web.json_response({"ok": True, "dup": True})
+    ipk = f"{hid}:{ip}"
+    hits = [t for t in HW_IP.get(ipk, []) if now - t < 3600]
+    if len(hits) >= 60:
+        return jerr("Juda koʻp urinish. Birozdan keyin qayta yuboring.", 429)
+    HW_IP[ipk] = hits + [now]
+    if len(HW_IP) > 5000:
+        for k in [k for k, v in HW_IP.items() if not v or now - v[-1] > 3600]:
+            HW_IP.pop(k, None)
     HW_RATE[key] = now
     if len(HW_RATE) > 5000:
         for k in [k for k, t in HW_RATE.items() if now - t > 600]:
@@ -2609,10 +2619,13 @@ async def api_hw_submit(request: web.Request) -> web.Response:
     if wrong:
         txt += "\n\n❌ Xato qilingan savollar:\n" + "\n".join("• " + w for w in wrong[:6])
     txt += f"\n\nBarcha natijalar: {SITE_URL}#/uy"
-    try:
-        await bot.send_message(m["u"], txt[:4000], disable_web_page_preview=True)
-    except Exception as e:
-        log.warning("hw notify: %s", e)
+    sent = [t for t in HW_NOTE.get(hid, []) if now - t < 3600]
+    if len(sent) < 50:
+        HW_NOTE[hid] = sent + [now]
+        try:
+            await bot.send_message(m["u"], txt[:4000], disable_web_page_preview=True)
+        except Exception as e:
+            log.warning("hw notify: %s", e)
     return web.json_response({"ok": True, "pct": pct})
 
 

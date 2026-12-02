@@ -1036,7 +1036,7 @@ function genQ(level,wide){
 }
 const BIG=()=>!!(GAMES[GK]&&GAMES[GK].big&&(cfg.big||setNeedsBig()));
 const PADMAX=()=>BIG()?4:1;
-const qhtml=q=>{let x=q.html;if(x.startsWith('<svg class="fig"')){const i=x.indexOf('</svg>')+6;x=`<span class="qf">${x.slice(0,i)}<span>${x.slice(i)}</span></span>`}return `<span class="tn">${q.topic}</span>${x}`};
+const qhtml=q=>{let x=q.html;if(x.startsWith('<svg class="fig"')){const i=x.indexOf('</svg>')+6;x=`<span class="qf">${x.slice(0,i)}<span>${x.slice(i)}</span></span>`}return `<span class="tn">${esc(q.topic||'')}</span>${x}`};
 
 /* ===== sound ===== */
 let AC=null;
@@ -1685,7 +1685,7 @@ IMPL.nishon={
   aim(t,r){
     if(S.over||S.ending||t.phase!=='choose'||t.finished)return;
     t.phase='answer';t.ring=r;t.q=genQ(r-1,BIG());
-    q(t,'.qc').innerHTML=`<span class="tn">${['','🔵 1 ball · oson','🟡 2 ball · oʻrta','🔴 3 ball · qiyin'][r]} · ${t.q.topic}</span>${t.q.html}`;
+    q(t,'.qc').innerHTML=`<span class="tn">${['','🔵 1 ball · oson','🟡 2 ball · oʻrta','🔴 3 ball · qiyin'][r]} · ${esc(t.q.topic||'')}</span>${t.q.html}`;
     if(!locked(t))t.pad.disable(false);keyUpd();
   },
   arrow(t,x,y,color,ok,done){
