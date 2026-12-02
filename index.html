@@ -632,7 +632,12 @@ html.vt-theme::view-transition-old(root){z-index:1}html.vt-theme::view-transitio
 .fsrc:hover,.fsrc.over{border-color:var(--gold);transform:translateY(-1px)}.fsrc>b{font-size:26px;flex:none}.fsrc>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fsrc small{color:var(--ink2);font-weight:600;line-height:1.4}.fsrc>i{font-style:normal;font-weight:900;font-size:20px;color:var(--gold)}
 .fsl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fsc{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:6px 8px 6px 10px;font-weight:800}
 .fsc small{color:var(--muted);font-weight:700;white-space:nowrap}.fsc button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px;padding:2px 4px}.fsc{overflow-wrap:anywhere}
-.dl-alt{display:block;text-align:center;margin-top:14px;font-weight:800;color:var(--teal)}
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin:0 0 20px;background:var(--bg2);border:1.5px solid var(--line);border-radius:18px}
+.mtabs a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:13px;color:var(--ink2);font-weight:900;font-size:17px;text-decoration:none;transition:background .2s,box-shadow .2s,color .2s}
+.mtabs a>i{font-style:normal;font-size:26px;flex:none}.mtabs a span{display:flex;flex-direction:column;min-width:0}.mtabs small{font-weight:700;font-size:12.5px;color:var(--muted);line-height:1.3}
+.mtabs a:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.mtabs a.on{background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.08),inset 0 0 0 2px var(--gold)}
+@media (max-width:520px){.mtabs a{padding:11px 8px;gap:7px;font-size:15px;justify-content:center}.mtabs a>i{font-size:21px}.mtabs small{display:none}}
 .dl-drop:hover,.dl-drop.over{border-color:var(--gold);transform:translateY(-2px)}
 .dl-drop.over{background:color-mix(in srgb,var(--gold) 14%,var(--card))}
 .dl-ic{position:relative;width:86px;height:86px;margin:0 auto 12px;border-radius:24px;background:linear-gradient(135deg,#ffd25c,#f5b301);display:grid;place-items:center;font-size:42px;box-shadow:0 12px 26px rgba(245,179,1,.35);animation:dlBob 3s ease-in-out infinite}
@@ -1468,7 +1473,7 @@ const AUTH={get tok(){return store.get('token',null)},get name(){return store.ge
 const FANLAR=['Matematika','Boshlangʻich taʼlim','Ona tili va adabiyot','Ingliz tili','Rus tili','Tabiiy fan','Fizika','Kimyo','Biologiya','Tarix','Geografiya','Informatika','Huquq','Iqtisodiyot','Tarbiya','Texnologiya','Musiqa','Tasviriy sanʼat','Jismoniy tarbiya'];
 const AI_TOOLS=[
  {id:'darslik',e:'📸',n:'Darslikdan oʻyin',d:'Darslik rasmi, PDF yoki Word → AI savollar → darhol guruh oʻyini.',c:'#12a38f'},
- {id:'savollar',e:'🎮',n:'Oʻyin uchun savollar',d:'Mavzu nomidan yoki fayldan (darslik rasmi, PDF, Word, tayyor test) — darhol guruh oʻyinlarida oʻynaladi.',c:'#f5b301',f:['mavzu','fan','sinf','tur','til','extra','file'],ph:'Masalan: kasrlarni qoʻshish / soʻz turkumlari / hayvonlar (ingliz tili)'},
+ {id:'savollar',e:'🎮',n:'Oʻyin uchun savollar',d:'Mavzu nomidan yoki fayldan (darslik rasmi, PDF, Word, tayyor test) — darhol guruh oʻyinlarida oʻynaladi.',c:'#f5b301',f:['mavzu','fan','sinf','tur','til','extra'],ph:'Masalan: kasrlarni qoʻshish / soʻz turkumlari / hayvonlar (ingliz tili)'},
  {id:'test',e:'📝',n:'Testlar',d:'Javob variantli test, javoblar kaliti va doskada test-shou.',c:'#7b5cff',f:['mavzu','fan','sinf','n','qiyinlik','til','extra','file'],nl:'Savollar soni'},
  {id:'taqdimot',e:'🖥️',n:'Taqdimot',d:'Slaydlar: doskada namoyish va PowerPoint (.pptx) yuklab olish.',c:'#2f8cff',f:['mavzu','fan','sinf','n','til','extra','file'],nl:'Slaydlar soni'},
  {id:'dars',e:'📒',n:'Dars ishlanma',d:'Maqsadlar, bosqichlar, metodlar va uyga vazifa bilan.',c:'#12a38f',f:['mavzu','fan','sinf','vaqt','til','extra','file']},
@@ -1599,7 +1604,8 @@ function formPage(t){
   return `<section><div class="wrap fade narrow">
    <div class="crumbs"><a href="#/ai">AI yordamchi</a><span>›</span><span>${esc(t.n)}</span></div>
    <div class="formcard">
-    <div class="fhead"><span class="ic" style="background:color-mix(in srgb,${t.c} 15%,transparent)">${t.e}</span><div><h2>${esc(t.n)}</h2><p class="sub">${esc(t.d)}</p></div></div>
+    <div class="fhead"><span class="ic" style="background:color-mix(in srgb,${t.c} 15%,transparent)">${t.e}</span><div><h2>${esc(t.n)}</h2><p class="sub">${esc(t.id==='savollar'?'Mavzuni yozing yoki fayl yuklang — savollar darhol guruh oʻyinlarida oʻynaladi va kutubxonaga ulashiladi.':t.d)}</p></div></div>
+    ${t.id==='savollar'?mTabs('m'):''}
     <form id="aiForm" class="fgrid">${t.f.map(k=>field(k,t,v)).join('')}
      <div class="wide factions"><button class="btn gold big" type="submit">✨ Yaratish</button><span class="small" id="fMsg"></span></div>
     </form>
@@ -1647,6 +1653,9 @@ async function fsrcAdd(list){
     if(x.pdf||x.docx){FSRC=[x];break}if(FSRC.some(y=>y.pdf||y.docx))FSRC=[];if(FSRC.length>=6){toast('Eng koʻpi 6 ta rasm');break}FSRC.push(x)}catch(e){toast(e.message)}}
   fsrcDraw()}
 function bindSrc(t){
+  const ft=document.querySelector('.mtabs a[href="#/ai/darslik"]');
+  if(ft&&$('#aiForm'))ft.onclick=()=>{const fd=new FormData($('#aiForm')),v=k=>String(fd.get(k)||'').trim();
+    Object.assign(DL.opt,{fan:v('fan')||DL.opt.fan,sinf:v('sinf')||DL.opt.sinf,til:v('til')||DL.opt.til,extra:v('extra')||DL.opt.extra,mavzu:v('mavzu')||DL.opt.mavzu,tur:v('tur')||DL.opt.tur})};
   const go=$('#fToDl'),gi=$('#fToDlIn');
   if(go){go.onclick=()=>gi.click();gi.onchange=()=>{const fd=new FormData($('#aiForm')),v=k=>String(fd.get(k)||'').trim();
     Object.assign(DL.opt,{fan:v('fan')||DL.opt.fan,sinf:v('sinf')||DL.opt.sinf,til:v('til')||'uz',extra:v('extra'),mavzu:v('mavzu'),tur:v('tur')||'auto',manba:'mavzu',betlar:''});
@@ -2624,11 +2633,15 @@ function themeSwitch(apply,btn){
 /* ================= DARSLIKDAN OʻYIN (rasm / PDF → savollar) ================= */
 const DL={files:[],res:null,opt:{fan:'Matematika',sinf:5,tur:'auto',n:12,qiyin:2,til:'uz',manba:'mavzu',kalit:'',dan:''}};
 const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const mTabs=on=>`<nav class="mtabs" aria-label="Savollar qayerdan olinsin">
+  <a href="#/ai/savollar" class="${on==='m'?'on':''}"${on==='m'?' aria-current="page"':''}><i>✏️</i><span>Mavzudan<small>Mavzuni yozasiz — fayl kerak emas</small></span></a>
+  <a href="#/ai/darslik" class="${on==='f'?'on':''}"${on==='f'?' aria-current="page"':''}><i>📎</i><span>Fayldan<small>Rasm, PDF, Word, PowerPoint, tayyor test</small></span></a></nav>`;
 function darslikPage(){
   return `<section><div class="wrap fade narrow">
-   <div class="crumbs"><a href="#/ai">AI yordamchi</a><span>›</span><a href="#/ai/savollar">Oʻyin uchun savollar</a><span>›</span><span>Fayldan</span></div>
+   <div class="crumbs"><a href="#/ai">AI yordamchi</a><span>›</span><span>Oʻyin uchun savollar</span></div>
    <div class="formcard">
-    <div class="fhead"><span class="ic" style="background:color-mix(in srgb,#f5b301 16%,transparent)">🎮</span><div><h2>Oʻyin uchun savollar — fayldan</h2><p class="sub">Darslik sahifasini suratga oling yoki PDF, Word, PowerPoint, Excel fayl yuklang — AI aynan shu manba boʻyicha savollar tuzadi, tayyor testni esa oʻzgartirmay oladi. Tekshirib, bir bosishda sinf bilan oʻynaysiz.</p></div></div>
+    <div class="fhead"><span class="ic" style="background:color-mix(in srgb,#f5b301 16%,transparent)">🎮</span><div><h2>Oʻyin uchun savollar</h2><p class="sub">Darslik sahifasini suratga oling yoki PDF, Word, PowerPoint, Excel fayl yuklang — AI aynan shu manba boʻyicha savollar tuzadi, tayyor testni esa oʻzgartirmay oladi.</p></div></div>
+    ${mTabs('f')}
     <div class="dl-steps" id="dlSteps"><span data-s="1" class="on"><b>1</b>Manba</span><i></i><span data-s="2"><b>2</b>Sozlash</span><i></i><span data-s="3"><b>3</b>Tekshirish va oʻyin</span></div>
     <div id="dlBody"></div>
    </div>
@@ -2643,8 +2656,7 @@ function dlSrcHtml(){
    :`<div class="dl-drop" id="dlDrop" tabindex="0" role="button" aria-label="Fayl tanlash">
       <div class="dl-ic">📖</div><h3>Faylni shu yerga tashlang</h3><p>yoki tanlang — darslik rasmi (6 tagacha sahifa), PDF, Word, PowerPoint, Excel yoki matn fayl</p>
       <div class="dl-btns"><button class="btn gold" type="button" id="dlPick">📁 Fayl tanlash</button><button class="btn ghost" type="button" id="dlShot">📷 Suratga olish</button></div>
-      <div class="dl-hint"><span>🖼 Rasm</span><span>📄 PDF · 300 MB gacha</span><span>📝 Word</span><span>📊 PowerPoint</span><span>📈 Excel</span><span>🗒 TXT</span><span>⌨️ Ctrl+V</span></div></div>
-     <a class="dl-alt" href="#/ai/savollar">✏️ Fayl yoʻqmi? Faqat mavzu nomini yozing →</a>`}
+      <div class="dl-hint"><span>🖼 Rasm</span><span>📄 PDF · 300 MB gacha</span><span>📝 Word</span><span>📊 PowerPoint</span><span>📈 Excel</span><span>🗒 TXT</span><span>⌨️ Ctrl+V</span></div></div>`}
    ${f.length?`<div class="fgrid ${o.manba==='test'?'dl-test':''}" id="dlGrid" style="margin-top:20px">
      <div class="f wide"><span>Faylda nima bor?</span>${seg('manba',[['mavzu','📖 Mavzu yoki darslik','AI yangi savollar tuzadi'],['test','📝 Tayyor test','oʻzgartirmasdan olinadi']])}</div>
      <label class="f wide dl-tonly"><span>Javoblar kaliti <em>(ixtiyoriy)</em></span><textarea id="dlKey" rows="2" maxlength="3000" placeholder="Masalan: 1-B, 2-A, 3-D, 4-C …">${esc(o.kalit||'')}</textarea><small class="small">Kalit boshqa betda boʻlsa, oʻsha betning rasmini ham fayllarga qoʻshing. Kalit boʻlmasa, AI javoblarni oʻzi topadi va ikkinchi marta tekshiradi.</small></label>
