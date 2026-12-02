@@ -1559,14 +1559,14 @@ Faqat JSON qaytar, har doim BIRINCHI variant — toʻgʻri javob:
 {{"name": "toʻplam uchun qisqa nom", "items": [{{"q": "savol", "o": ["toʻgʻri", "xato", "xato", "xato"]}}]}}"""
 
 
-async def gemini_mc(fan: str, sinf: str, topic: str, lang: str, n: int = 12, extra: str = "", file: dict | None = None) -> tuple[str, list]:
+async def gemini_mc(fan: str, sinf: str, topic: str, lang: str, n: int = 12, extra: str = "", file: dict | list | None = None) -> tuple[str, list]:
     text = MC_PROMPT.format(fan=fan, sinf=sinf or "koʻrsatilmagan", topic=topic, n=n, lang=lang)
     if extra:
         text += f"\nOʻqituvchining qoʻshimcha istagi: {extra}"
     parts = []
     if file:
-        parts.append({"inline_data": file})
-        text += "\nIlova qilingan manbaga (rasm yoki PDF) tayanib tuz."
+        parts.extend(file if isinstance(file, list) else [{"inline_data": file}])
+        text += "\nIlova qilingan manbaga (rasm, PDF yoki hujjat matni) tayanib tuz."
     parts.append({"text": text})
     obj = parse_json_text(await gemini_call([{"role": "user", "parts": parts}], temperature=0.8))
     raw = obj.get("items") if isinstance(obj, dict) else obj
@@ -1594,7 +1594,7 @@ KIND_N = {"tf": 14, "pair": 12, "order": 5, "group": 3}
 KIND_ALIAS = {"togri": "tf", "juft": "pair", "jlash": "pair", "tartib": "order", "guruh": "group"}
 
 
-async def gemini_kind(kind: str, fan: str, sinf: str, topic: str, lang: str, extra: str = "", file: dict | None = None) -> tuple[str, list]:
+async def gemini_kind(kind: str, fan: str, sinf: str, topic: str, lang: str, extra: str = "", file: dict | list | None = None) -> tuple[str, list]:
     text = (f"Sen «{fan}» fani oʻqituvchisining yordamchisisan. Sinf: {sinf or 'koʻrsatilmagan'}. Mavzu: «{topic}». "
             f"Sinfda guruh oʻyini uchun material tuz. Faktlar aniq va xatosiz, sinf darajasiga mos boʻlsin. Til: {lang}.\n"
             + KIND_FMT[kind].format(n=KIND_N[kind]) + "\nFaqat JSON qaytar.")
@@ -1602,8 +1602,8 @@ async def gemini_kind(kind: str, fan: str, sinf: str, topic: str, lang: str, ext
         text += f"\nOʻqituvchining qoʻshimcha istagi: {extra}"
     parts = []
     if file:
-        parts.append({"inline_data": file})
-        text += "\nIlova qilingan manbaga (rasm yoki PDF) tayanib tuz."
+        parts.extend(file if isinstance(file, list) else [{"inline_data": file}])
+        text += "\nIlova qilingan manbaga (rasm, PDF yoki hujjat matni) tayanib tuz."
     parts.append({"text": text})
     obj = parse_json_text(await gemini_call([{"role": "user", "parts": parts}], temperature=0.7))
     raw = obj.get("items") if isinstance(obj, dict) else obj
@@ -1801,6 +1801,24 @@ def clip(v, n: int = 300) -> str:
     return str(v or "").strip()[:n]
 
 
+def src_parts(data: dict, p: dict) -> list:
+    """Saytdan kelgan manba: rasmlar/PDF (files yoki eski file) va hujjat matni (Word, PowerPoint, Excel, TXT)."""
+    fl = data.get("files") if isinstance(data.get("files"), list) else []
+    if isinstance(data.get("file"), dict):
+        fl = [data["file"]] + fl
+    out = []
+    for f in fl[:6]:
+        if not (isinstance(f, dict) and f.get("data")):
+            continue
+        mime = str(f.get("mime", ""))
+        if mime == "application/pdf" or mime.startswith("image/"):
+            out.append({"inline_data": {"mime_type": mime, "data": str(f["data"])}})
+    matn = str(p.get("matn") or "").strip()[:60000]
+    if matn:
+        out.append({"text": "Manba — oʻqituvchi yuklagan hujjat matni:\n<<<\n" + matn + "\n>>>"})
+    return out
+
+
 async def api_ai(request: web.Request) -> web.Response:
     data = await read_json(request)
     u = site_user(data)
@@ -1821,17 +1839,16 @@ async def api_ai(request: web.Request) -> web.Response:
     stat_inc("ai_t", sub="tools", name=tool)
     try:
         kind = KIND_ALIAS.get(str(p.get("tur") or ""), str(p.get("tur") or ""))
+        src = src_parts(data, p)
         if tool == "savollar" and kind in KIND_FMT:
-            f = data.get("file")
-            fobj = {"mime_type": str(f["mime"]), "data": str(f["data"])} if isinstance(f, dict) and f.get("data") else None
+            fobj = src or None
             name, items = await gemini_kind(kind, fan, sinf, mavzu, LANGS.get(str(p.get("til")), LANGS["uz"]), clip(p.get("extra"), 600), fobj)
             if len(items) < (2 if kind in ("order", "group") else 4):
                 return jerr("AI yetarlicha material tuza olmadi. Mavzuni boshqacharoq yozing.")
             s, _ = await add_set(uid, name, items, "ai", fan, sinf=re.sub(r"\D", "", sinf)[:2], mavzu=mavzu[:100])
             return web.json_response({"ok": True, "result": {"title": s["name"], "set": s}, "left": ai_left(uid)})
-        if tool == "savollar" and (fan.lower() not in MATH_FANS or str(p.get("tur")) == "mc"):
-            f = data.get("file")
-            fobj = {"mime_type": str(f["mime"]), "data": str(f["data"])} if isinstance(f, dict) and f.get("data") else None
+        if tool == "savollar" and (fan.lower() not in MATH_FANS or str(p.get("tur")) == "mc" or src):
+            fobj = src or None
             name, items = await gemini_mc(fan, sinf, mavzu, LANGS.get(str(p.get("til")), LANGS["uz"]), 12, clip(p.get("extra"), 600), fobj)
             if len(items) < 4:
                 return jerr("AI yetarlicha toʻgʻri savol tuza olmadi. Mavzuni boshqacharoq yozing.")
@@ -1857,11 +1874,9 @@ async def api_ai(request: web.Request) -> web.Response:
         extra = clip(p.get("extra"), 600)
         if extra:
             head += f"Oʻqituvchining qoʻshimcha istagi: {extra}\n"
-        parts = []
-        f = data.get("file")
-        if isinstance(f, dict) and f.get("data") and str(f.get("mime", "")).split("/")[0] in ("image", "application"):
-            parts.append({"inline_data": {"mime_type": str(f["mime"]), "data": str(f["data"])}})
-            head += "Ilova qilingan manbaga (rasm yoki PDF) tayanib tuz.\n"
+        parts = list(src)
+        if parts:
+            head += "Ilova qilingan manbaga (rasm, PDF yoki hujjat matni) tayanib tuz.\n"
         parts.append({"text": head + TOOL_PROMPTS[tool].format(**fmt) + "\nFaqat JSON qaytar."})
         text = await gemini_call([{"role": "user", "parts": parts}])
         result = parse_json_text(text)

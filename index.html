@@ -628,6 +628,11 @@ html.vt-theme::view-transition-old(root){z-index:1}html.vt-theme::view-transitio
 .dl-steps span.ok b{background:var(--teal);color:#fff}
 .dl-steps i{width:22px;height:2px;background:var(--line);border-radius:2px}
 .dl-drop{position:relative;border:2px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:22px;padding:34px 20px;text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 6%,var(--card)),var(--card));transition:border-color .25s,background-color .25s,transform .25s var(--ease);cursor:pointer}
+.fsrc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:2px dashed color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--gold) 6%,var(--card));transition:border-color .2s,transform .2s}
+.fsrc:hover,.fsrc.over{border-color:var(--gold);transform:translateY(-1px)}.fsrc>b{font-size:26px;flex:none}.fsrc>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fsrc small{color:var(--ink2);font-weight:600;line-height:1.4}.fsrc>i{font-style:normal;font-weight:900;font-size:20px;color:var(--gold)}
+.fsl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fsc{display:inline-flex;align-items:center;gap:8px;max-width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:6px 8px 6px 10px;font-weight:800}
+.fsc small{color:var(--muted);font-weight:700;white-space:nowrap}.fsc button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px;padding:2px 4px}.fsc{overflow-wrap:anywhere}
+.dl-alt{display:block;text-align:center;margin-top:14px;font-weight:800;color:var(--teal)}
 .dl-drop:hover,.dl-drop.over{border-color:var(--gold);transform:translateY(-2px)}
 .dl-drop.over{background:color-mix(in srgb,var(--gold) 14%,var(--card))}
 .dl-ic{position:relative;width:86px;height:86px;margin:0 auto 12px;border-radius:24px;background:linear-gradient(135deg,#ffd25c,#f5b301);display:grid;place-items:center;font-size:42px;box-shadow:0 12px 26px rgba(245,179,1,.35);animation:dlBob 3s ease-in-out infinite}
@@ -1463,7 +1468,7 @@ const AUTH={get tok(){return store.get('token',null)},get name(){return store.ge
 const FANLAR=['Matematika','Boshlangʻich taʼlim','Ona tili va adabiyot','Ingliz tili','Rus tili','Tabiiy fan','Fizika','Kimyo','Biologiya','Tarix','Geografiya','Informatika','Huquq','Iqtisodiyot','Tarbiya','Texnologiya','Musiqa','Tasviriy sanʼat','Jismoniy tarbiya'];
 const AI_TOOLS=[
  {id:'darslik',e:'📸',n:'Darslikdan oʻyin',d:'Darslik rasmi, PDF yoki Word → AI savollar → darhol guruh oʻyini.',c:'#12a38f'},
- {id:'savollar',e:'🎮',n:'Oʻyin uchun savollar',d:'Istalgan fandan qisqa savollar — darhol guruh oʻyinlarida oʻynaladi va kutubxonaga ulashiladi.',c:'#f5b301',f:['mavzu','fan','sinf','tur','til','extra','file'],ph:'Masalan: kasrlarni qoʻshish / soʻz turkumlari / hayvonlar (ingliz tili)'},
+ {id:'savollar',e:'🎮',n:'Oʻyin uchun savollar',d:'Mavzu nomidan yoki fayldan (darslik rasmi, PDF, Word, tayyor test) — darhol guruh oʻyinlarida oʻynaladi.',c:'#f5b301',f:['mavzu','fan','sinf','tur','til','extra','file'],ph:'Masalan: kasrlarni qoʻshish / soʻz turkumlari / hayvonlar (ingliz tili)'},
  {id:'test',e:'📝',n:'Testlar',d:'Javob variantli test, javoblar kaliti va doskada test-shou.',c:'#7b5cff',f:['mavzu','fan','sinf','n','qiyinlik','til','extra','file'],nl:'Savollar soni'},
  {id:'taqdimot',e:'🖥️',n:'Taqdimot',d:'Slaydlar: doskada namoyish va PowerPoint (.pptx) yuklab olish.',c:'#2f8cff',f:['mavzu','fan','sinf','n','til','extra','file'],nl:'Slaydlar soni'},
  {id:'dars',e:'📒',n:'Dars ishlanma',d:'Maqsadlar, bosqichlar, metodlar va uyga vazifa bilan.',c:'#12a38f',f:['mavzu','fan','sinf','vaqt','til','extra','file']},
@@ -1565,7 +1570,7 @@ function aiPage(sub){
     <div class="aihead"><div><span class="pill"><i></i>Gemini AI · bepul, kunlik limit bilan</span>
       <h2 style="margin-top:12px">✨ AI yordamchi</h2><p class="sub">Mavzuni yozing — test, taqdimot, dars ishlanma va boshqalar bir daqiqada tayyor. Natijani doskada koʻrsating, chop eting yoki Word va PowerPoint qilib yuklab oling.</p></div>
       <a class="btn ghost" href="#/fayllar">📁 Mening fayllarim</a></div>
-    <div class="aigrid">${AI_TOOLS.map(t=>`<a class="aitool" href="#/ai/${t.id}"><span class="ic" style="background:color-mix(in srgb,${t.c} 15%,transparent)">${t.e}</span><b>${esc(t.n)}</b><small>${esc(t.d)}</small></a>`).join('')}</div>
+    <div class="aigrid">${AI_TOOLS.filter(t=>t.id!=='darslik').map(t=>`<a class="aitool" href="#/ai/${t.id}"><span class="ic" style="background:color-mix(in srgb,${t.c} 15%,transparent)">${t.e}</span><b>${esc(t.n)}</b><small>${esc(t.d)}</small></a>`).join('')}</div>
     <p class="note">ℹ️ AI baʼzan xato qilishi mumkin — darsdan oldin koʻzdan kechiring. Yaratilganlar shu brauzerdagi «Mening fayllarim»da saqlanadi; xohlasangiz Telegram'ga yuborib qoʻyishingiz mumkin.</p>
   </div></section>`}
 
@@ -1584,7 +1589,9 @@ function field(k,t,v){
    case 'davr':return `<label class="f"><span>Davr</span><select name="davr">${opt(['bir yillik','1-chorak','2-chorak','3-chorak','4-chorak','1-yarim yillik','2-yarim yillik'].map(x=>[x,x[0].toUpperCase()+x.slice(1)]),v.davr||'bir yillik')}</select></label>`;
    case 'soat':return `<label class="f"><span>Haftalik soat</span><input name="soat" type="number" min="1" max="8" value="${v.soat||5}"></label>`;
    case 'extra':return `<label class="f wide"><span>Qoʻshimcha istaklar <em>(ixtiyoriy)</em></span><textarea name="extra" rows="2" maxlength="600" placeholder="Masalan: hayotiy misollar koʻproq boʻlsin">${esc(v.extra||'')}</textarea></label>`;
-   case 'file':return `<label class="f wide file"><span>Manba: darslik sahifasi rasmi yoki PDF <em>(ixtiyoriy, 7 MB gacha)</em></span><input name="file" type="file" accept="image/*,application/pdf"></label>`;
+   case 'file':return t.id==='savollar'
+     ?`<div class="f wide"><span>Yoki fayldan <em>(ixtiyoriy)</em></span><button type="button" class="fsrc" id="fToDl"><b>📎</b><span><b>Fayldan yaratish</b><small>Darslik rasmi, PDF (300 MB gacha), Word, PowerPoint, Excel yoki tayyor test — AI aynan shu fayldan savol tuzadi</small></span><i>→</i></button><input type="file" id="fToDlIn" multiple hidden></div>`
+     :`<div class="f wide"><span>Manba: darslik yoki hujjat <em>(ixtiyoriy)</em></span><div class="fsrc" id="fSrc" tabindex="0" role="button"><b>📎</b><span><b>Fayl tanlang yoki shu yerga tashlang</b><small>Rasm, PDF (300 MB gacha), Word, PowerPoint, Excel, matn — AI shu manbaga tayanib tuzadi</small></span></div><input type="file" id="fSrcIn" multiple hidden><div id="fSrcList"></div></div>`;
   }return ''}
 
 function formPage(t){
@@ -1606,14 +1613,14 @@ async function submitForm(t,form){
   if(!AUTH.tok){toast('Avval kiring');const ok=await login();if(!ok)return}
   const fd=new FormData(form),p={};
   for(const [k,v] of fd.entries())if(k!=='file')p[k]=String(v).trim();
-  let file=null;const fi=form.querySelector('input[type=file]');
-  if(fi&&fi.files[0]){const f=fi.files[0];if(f.size>7*1024*1024){toast('Fayl 7 MB dan katta');return}
-    file={mime:f.type||'application/octet-stream',data:await fileToB64(f)}}
-  const btn=form.querySelector('[type=submit]'),msg=$('#fMsg');btn.disabled=true;
+  const msg=$('#fMsg');let src={files:[],matn:''};
+  if(FSRC.length){try{msg.textContent='⏳ Fayl tayyorlanmoqda…';src=await srcPayload(FSRC,(($('#fSrcPg')||{}).value||'').trim())}catch(e){msg.textContent='⚠️ '+e.message;toast(e.message);return}}
+  const ps={...p};if(src.matn)ps.matn=src.matn;if(src.betlar)ps.extra=(ps.extra?ps.extra+'. ':'')+'PDFdan faqat shu betlardan foydalan: '+src.betlar;
+  const btn=form.querySelector('[type=submit]');btn.disabled=true;
   const steps=['Mavzu tahlil qilinmoqda…','AI yozmoqda…','Tekshirilmoqda…','Deyarli tayyor…'];let si=0;
   msg.textContent='⏳ '+steps[0]+' (20–60 soniya)';const iv=setInterval(()=>{si=Math.min(si+1,steps.length-1);msg.textContent='⏳ '+steps[si]},9000);
   try{
-    const j=await api('/api/ai',{token:AUTH.tok,tool:t.id,p,file});
+    const j=await api('/api/ai',{token:AUTH.tok,tool:t.id,p:ps,files:src.files},src.files.length||src.matn?240000:undefined);
     const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),tool:t.id,title:String(j.result.title||p.mavzu).slice(0,120),t:Date.now(),p,data:j.result,theme:Math.floor(Math.random()*THEMES.length)};
     if(t.id==='krossvord')rec.layout=crossLayout(rec.data.words||[]);
     DOCS.add(rec);toast(`Tayyor! Bugun yana ${j.left} ta yaratish mumkin.`);location.hash='#/doc/'+rec.id;setTimeout(()=>burstTop(130),450);
@@ -1627,7 +1634,28 @@ function bindAi(sub){
   if(sub==='darslik')return bindDarslik();
   const t=TOOLMAP[sub];if(!t)return;
   $('#aiForm').onsubmit=e=>{e.preventDefault();submitForm(t,e.target)};
+  FSRC=[];bindSrc(t);
 }
+// Oddiy AI vositalarida manba fayl (katta PDF, Word, PowerPoint, Excel, rasm)
+let FSRC=[],DL_PEND=null;
+function fsrcDraw(){const b=$('#fSrcList');if(!b)return;const pdf=FSRC.find(x=>x.pdf);
+  b.innerHTML=FSRC.length?`<div class="fsl">${FSRC.map((x,i)=>`<span class="fsc"><b>${x.pdf?'📄':x.docx?SRC_IC[x.kind]||'📝':'🖼'}</b>${esc(x.name)}<small>${x.pdf&&x.pages?x.pages+' bet · ':x.docx?nf(x.words)+' soʻz · ':''}${fmtSize(x.size)}</small><button type="button" data-frm="${i}" aria-label="Olib tashlash">✕</button></span>`).join('')}</div>
+   ${pdf&&pdf.pages?`<label class="f" style="margin-top:10px"><span>PDF betlari ${pdf.must?'<em style="color:var(--coral)">(majburiy — fayl katta)</em>':'<em>(ixtiyoriy)</em>'}</span><input id="fSrcPg" maxlength="60" placeholder="Masalan: 24-26 yoki 12, 15-17"><small class="small">Jami ${pdf.pages} bet. Faqat shu betlar AIʼga yuboriladi (${PDF_MAXP} tagacha).</small></label>`:''}`:'';
+  b.querySelectorAll('[data-frm]').forEach(x=>x.onclick=()=>{FSRC.splice(+x.dataset.frm,1);fsrcDraw()})}
+async function fsrcAdd(list){
+  for(const f of [...list]){try{if(f.size>3*1048576)toast('⏳ Fayl ochilmoqda…');const x=await srcRead(f);
+    if(x.pdf||x.docx){FSRC=[x];break}if(FSRC.some(y=>y.pdf||y.docx))FSRC=[];if(FSRC.length>=6){toast('Eng koʻpi 6 ta rasm');break}FSRC.push(x)}catch(e){toast(e.message)}}
+  fsrcDraw()}
+function bindSrc(t){
+  const go=$('#fToDl'),gi=$('#fToDlIn');
+  if(go){go.onclick=()=>gi.click();gi.onchange=()=>{const fd=new FormData($('#aiForm')),v=k=>String(fd.get(k)||'').trim();
+    Object.assign(DL.opt,{fan:v('fan')||DL.opt.fan,sinf:v('sinf')||DL.opt.sinf,til:v('til')||'uz',extra:v('extra'),mavzu:v('mavzu'),tur:v('tur')||'auto',manba:'mavzu',betlar:''});
+    DL.files=[];DL.res=null;DL_PEND=[...gi.files];gi.value='';location.hash='#/ai/darslik'};return}
+  const z=$('#fSrc'),fi=$('#fSrcIn');if(!z)return;
+  z.onclick=()=>fi.click();z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};fi.onchange=()=>{fsrcAdd(fi.files);fi.value=''};
+  ['dragenter','dragover'].forEach(k=>z.addEventListener(k,e=>{e.preventDefault();z.classList.add('over')}));
+  ['dragleave','drop'].forEach(k=>z.addEventListener(k,e=>{e.preventDefault();z.classList.remove('over')}));
+  z.addEventListener('drop',e=>{if(e.dataTransfer.files.length)fsrcAdd(e.dataTransfer.files)})}
 
 /* ---------- fayllar sahifasi ---------- */
 function filesPage(){
@@ -2598,9 +2626,9 @@ const DL={files:[],res:null,opt:{fan:'Matematika',sinf:5,tur:'auto',n:12,qiyin:2
 const fmtSize=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
 function darslikPage(){
   return `<section><div class="wrap fade narrow">
-   <div class="crumbs"><a href="#/ai">AI yordamchi</a><span>›</span><span>Darslikdan oʻyin</span></div>
+   <div class="crumbs"><a href="#/ai">AI yordamchi</a><span>›</span><a href="#/ai/savollar">Oʻyin uchun savollar</a><span>›</span><span>Fayldan</span></div>
    <div class="formcard">
-    <div class="fhead"><span class="ic" style="background:color-mix(in srgb,#12a38f 16%,transparent)">📸</span><div><h2>Darslikdan oʻyin</h2><p class="sub">Darslik sahifasini suratga oling, PDF yoki Word hujjat yuklang — AI aynan shu manba boʻyicha savollar tuzadi. Tekshirib, bir bosishda sinf bilan oʻynaysiz.</p></div></div>
+    <div class="fhead"><span class="ic" style="background:color-mix(in srgb,#f5b301 16%,transparent)">🎮</span><div><h2>Oʻyin uchun savollar — fayldan</h2><p class="sub">Darslik sahifasini suratga oling yoki PDF, Word, PowerPoint, Excel fayl yuklang — AI aynan shu manba boʻyicha savollar tuzadi, tayyor testni esa oʻzgartirmay oladi. Tekshirib, bir bosishda sinf bilan oʻynaysiz.</p></div></div>
     <div class="dl-steps" id="dlSteps"><span data-s="1" class="on"><b>1</b>Manba</span><i></i><span data-s="2"><b>2</b>Sozlash</span><i></i><span data-s="3"><b>3</b>Tekshirish va oʻyin</span></div>
     <div id="dlBody"></div>
    </div>
@@ -2608,14 +2636,15 @@ function darslikPage(){
 function dlStep(n){document.querySelectorAll('#dlSteps span').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k===n);s.classList.toggle('ok',k<n)})}
 function dlSrcHtml(){
   const f=DL.files,hasPdf=f.some(x=>x.pdf),single=f.some(x=>x.pdf||x.docx),pdf=f.find(x=>x.pdf);
-  const thumbs=f.map((x,i)=>`<div class="dl-th">${x.pdf?`<div class="pdf"><b>📄</b>${esc(x.name)}${x.pages?`<small>${x.pages} bet</small>`:''}</div>`:x.docx?`<div class="pdf"><b>📝</b>${esc(x.name)}<small>${nf(x.words)} soʻz${x.imgs.length?` · ${x.imgs.length} rasm`:''}</small></div>`:`<img src="${x.url}" alt="${i+1}-sahifa">`}<span class="no">${x.pdf?'PDF':x.docx?'Word':(i+1)+'-bet'}</span><button class="x" data-rm="${i}" aria-label="Olib tashlash">✕</button><span class="sz">${fmtSize(x.size)}</span></div>`).join('');
+  const thumbs=f.map((x,i)=>`<div class="dl-th">${x.pdf?`<div class="pdf"><b>📄</b>${esc(x.name)}${x.pages?`<small>${x.pages} bet</small>`:''}</div>`:x.docx?`<div class="pdf"><b>${SRC_IC[x.kind]||'📝'}</b>${esc(x.name)}<small>${nf(x.words)} soʻz${x.imgs.length?` · ${x.imgs.length} rasm`:''}</small></div>`:`<img src="${x.url}" alt="${i+1}-sahifa">`}<span class="no">${x.pdf?'PDF':x.docx?(x.kind||'Word'):(i+1)+'-bet'}</span><button class="x" data-rm="${i}" aria-label="Olib tashlash">✕</button><span class="sz">${fmtSize(x.size)}</span></div>`).join('');
   const o=DL.opt,seg=(k,arr)=>`<div class="dl-seg" data-k="${k}">${arr.map(([v,l,s])=>`<button type="button" data-v="${v}" class="${String(o[k])===String(v)?'on':''}">${l}${s?`<small>${s}</small>`:''}</button>`).join('')}</div>`;
-  return `<input type="file" id="dlFile" accept="image/*,application/pdf,.pdf,.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><input type="file" id="dlCam" accept="image/*" capture="environment" hidden>
+  return `<input type="file" id="dlFile" multiple hidden><input type="file" id="dlCam" accept="image/*" capture="environment" hidden>
    ${f.length?`<div class="dl-thumbs">${thumbs}${!single&&f.length<6?`<button class="dl-add" id="dlMore" type="button"><b>＋</b>Yana sahifa</button>`:''}</div>`
    :`<div class="dl-drop" id="dlDrop" tabindex="0" role="button" aria-label="Fayl tanlash">
-      <div class="dl-ic">📖</div><h3>Darslik sahifasini shu yerga tashlang</h3><p>yoki tanlang — rasm (6 tagacha sahifa), PDF yoki Word hujjat</p>
+      <div class="dl-ic">📖</div><h3>Faylni shu yerga tashlang</h3><p>yoki tanlang — darslik rasmi (6 tagacha sahifa), PDF, Word, PowerPoint, Excel yoki matn fayl</p>
       <div class="dl-btns"><button class="btn gold" type="button" id="dlPick">📁 Fayl tanlash</button><button class="btn ghost" type="button" id="dlShot">📷 Suratga olish</button></div>
-      <div class="dl-hint"><span>🖼 JPG, PNG</span><span>📄 PDF · 300 MB gacha</span><span>📝 Word (.docx)</span><span>⌨️ Ctrl+V — nusxadan qoʻyish</span></div></div>`}
+      <div class="dl-hint"><span>🖼 Rasm</span><span>📄 PDF · 300 MB gacha</span><span>📝 Word</span><span>📊 PowerPoint</span><span>📈 Excel</span><span>🗒 TXT</span><span>⌨️ Ctrl+V</span></div></div>
+     <a class="dl-alt" href="#/ai/savollar">✏️ Fayl yoʻqmi? Faqat mavzu nomini yozing →</a>`}
    ${f.length?`<div class="fgrid ${o.manba==='test'?'dl-test':''}" id="dlGrid" style="margin-top:20px">
      <div class="f wide"><span>Faylda nima bor?</span>${seg('manba',[['mavzu','📖 Mavzu yoki darslik','AI yangi savollar tuzadi'],['test','📝 Tayyor test','oʻzgartirmasdan olinadi']])}</div>
      <label class="f wide dl-tonly"><span>Javoblar kaliti <em>(ixtiyoriy)</em></span><textarea id="dlKey" rows="2" maxlength="3000" placeholder="Masalan: 1-B, 2-A, 3-D, 4-C …">${esc(o.kalit||'')}</textarea><small class="small">Kalit boshqa betda boʻlsa, oʻsha betning rasmini ham fayllarga qoʻshing. Kalit boʻlmasa, AI javoblarni oʻzi topadi va ikkinchi marta tekshiradi.</small></label>
@@ -2681,25 +2710,75 @@ async function dlDocx(f){
   text=text.replace(/\n{3,}/g,'\n\n').trim();
   if(text.length<40&&!imgs.length)throw new Error('Word hujjatda matn topilmadi. Agar u skanerlangan boʻlsa, PDF yoki rasm qilib yuklang.');
   return {name:f.name,size:f.size,docx:true,text:text.slice(0,60000),cut:text.length>60000,words:text.split(/\s+/).filter(Boolean).length,imgs}}
+const unx=s=>{const t=document.createElement('textarea');t.innerHTML=s;return t.value};
+const SRC_IC={Word:'📝',PowerPoint:'📊',Excel:'📈',Matn:'🗒'};
+async function zipImgs(z,re){const imgs=[];
+  for(const n of Object.keys(z.files).filter(n=>re.test(n)).slice(0,14)){if(imgs.length>=4)break;const blob=await z.file(n).async('blob');if(blob.size<12000)continue;
+    try{imgs.push(await dlImage(new File([blob],n.split('/').pop(),{type:/png$/i.test(n)?'image/png':'image/jpeg'})))}catch(e){}}return imgs}
+const srcDoc=(f,kind,text,imgs)=>{text=String(text||'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+  if(text.length<20&&!(imgs||[]).length)throw new Error(`${f.name}: ichida matn topilmadi. Skanerlangan boʻlsa — PDF yoki rasm qilib yuklang.`);
+  return {name:f.name,size:f.size,docx:true,kind,text:text.slice(0,60000),cut:text.length>60000,words:text.split(/\s+/).filter(Boolean).length,imgs:imgs||[]}};
+async function dlOffice(f,kind){
+  if(f.size>150*1048576)throw new Error(`${kind} fayl 150 MB dan katta.`);
+  const Z=await zipLib();let z;try{z=await Z.loadAsync(await f.arrayBuffer())}catch(e){throw new Error(`${kind} faylni ochib boʻlmadi. Uni PDF qilib saqlab yuklang.`)}
+  const num=n=>+(n.match(/(\d+)\.xml$/)||[0,0])[1];let text='';
+  if(kind==='PowerPoint'){
+    const sl=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>num(a)-num(b));
+    if(!sl.length)throw new Error('Bu .pptx fayl emas.');
+    for(const [i,n] of sl.entries()){const x=await z.file(n).async('string');
+      const paras=x.split(/<\/a:p>/).map(pp=>[...pp.matchAll(/<a:t>([^<]*)<\/a:t>/g)].map(m=>unx(m[1])).join('')).filter(t=>t.trim());
+      text+=`\n— ${i+1}-slayd —\n`+paras.join('\n')}
+    return srcDoc(f,kind,text,await zipImgs(z,/^ppt\/media\/.+\.(png|jpe?g|gif|bmp|webp)$/i))}
+  const sst=z.file('xl/sharedStrings.xml'),ss=sst?[...(await sst.async('string')).matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m=>[...m[1].matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(t=>unx(t[1])).join('')):[];
+  const sh=Object.keys(z.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>num(a)-num(b));
+  if(!sh.length)throw new Error('Bu .xlsx fayl emas.');
+  for(const [i,n] of sh.entries()){const x=await z.file(n).async('string');text+=`\n— ${i+1}-varaq —\n`;
+    for(const row of x.matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)){
+      const cells=[...row[1].matchAll(/<c([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map(c=>{const a=c[1]||'',b=c[2]||'';
+        if(/t="s"/.test(a)){const v=(b.match(/<v>(\d+)<\/v>/)||[])[1];return v!=null?ss[+v]||'':''}
+        if(/t="inlineStr"/.test(a))return [...b.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map(t=>unx(t[1])).join('');
+        return unx((b.match(/<v>([^<]*)<\/v>/)||[])[1]||'')}).filter(v=>String(v).trim());
+      if(cells.length)text+=cells.join(' | ')+'\n';if(text.length>70000)break}}
+  return srcDoc(f,kind,text,[])}
+async function dlText(f){
+  if(f.size>30*1048576)throw new Error('Matn fayl 30 MB dan katta.');
+  let t=await f.text();const nm=(f.name||'').toLowerCase();
+  if(/\.html?$/.test(nm)||/html/.test(f.type))t=new DOMParser().parseFromString(t,'text/html').body.innerText||'';
+  else if(/\.rtf$/.test(nm))t=t.replace(/\\par[d]?/g,'\n').replace(/\{\\\*[^{}]*\}/g,'').replace(/\\'([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'');
+  return srcDoc(f,'Matn',t,[])}
+// Istalgan manba faylni oʻqish: rasm, PDF, Word, PowerPoint, Excel, matn
+async function srcRead(f){
+  const nm=(f.name||'').toLowerCase(),ty=f.type||'';
+  if(ty==='application/pdf'||nm.endsWith('.pdf'))return dlPdf(f);
+  if(nm.endsWith('.docx')||/wordprocessingml/.test(ty))return dlDocx(f);
+  if(nm.endsWith('.pptx')||/presentationml/.test(ty))return dlOffice(f,'PowerPoint');
+  if(nm.endsWith('.xlsx')||/spreadsheetml/.test(ty))return dlOffice(f,'Excel');
+  const old=(nm.match(/\.(doc|ppt|xls|odt|odp|ods)$/)||[])[1];
+  if(old)throw new Error(`«${f.name}» — bu format brauzerda ochilmaydi. Faylni ochib «Saqlash» orqali ${({doc:'.docx',odt:'.docx',ppt:'.pptx',odp:'.pptx',xls:'.xlsx',ods:'.xlsx'})[old]} yoki PDF qilib saqlang.`);
+  if(/\.(heic|heif)$/.test(nm))throw new Error('HEIC (iPhone) rasmni brauzer ocha olmaydi — JPG qilib saqlang yoki skrinshot oling.');
+  if(/^image\//.test(ty)||/\.(jpe?g|png|webp|gif|bmp|avif)$/.test(nm))return dlImage(f);
+  if(/^text\//.test(ty)||/\.(txt|csv|md|markdown|html?|rtf|json|tex)$/.test(nm))return dlText(f);
+  throw new Error(`«${f.name}» turidagi faylni oʻqib boʻlmaydi. Rasm, PDF, Word, PowerPoint, Excel yoki matn fayl yuklang.`)}
 async function dlAdd(list){
   dlReadOpts();
   for(const f of [...list]){
-    const nm=(f.name||'').toLowerCase();
     try{
-      if(f.type==='application/pdf'||nm.endsWith('.pdf')){toast('⏳ PDF ochilmoqda…');DL.files=[await dlPdf(f)];DL.opt.betlar='';toast(DL.files[0].must?'PDF katta — kerakli betlarni yozing':'PDF qoʻshildi');break}
-      if(nm.endsWith('.docx')||f.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){toast('⏳ Word oʻqilmoqda…');const d=await dlDocx(f);DL.files=[d];if(DL.opt.manba!=='test'&&((d.text||'').match(/(^|\s)[A-DА-Г]\s*\)\s*\S/gm)||[]).length>=8){DL.opt.manba='test';setTimeout(()=>toast('📝 Fayl tayyor testga oʻxshaydi — «Tayyor test» tanlandi'),900)}toast(d.cut?'Hujjat uzun — birinchi qismi olindi':'Word hujjat qoʻshildi');break}
-      if(nm.endsWith('.doc')){toast('Eski .doc format: Word’da «Saqlash» → .docx yoki PDF qilib qayta saqlang');continue}
-      if(!/^image\//.test(f.type)){toast('Faqat rasm, PDF yoki Word (.docx)');continue}
-      if(DL.files.some(x=>x.pdf||x.docx))DL.files=[];
+      if(f.size>3*1048576)toast('⏳ Fayl ochilmoqda…');
+      const x=await srcRead(f);
+      if(x.pdf){DL.files=[x];DL.opt.betlar='';toast(x.must?'PDF katta — kerakli betlarni yozing':'PDF qoʻshildi');break}
+      if(x.docx){DL.files=[x];if(DL.opt.manba!=='test'&&((x.text||'').match(/(^|\s)[A-DА-Г]\s*\)\s*\S/gm)||[]).length>=8){DL.opt.manba='test';setTimeout(()=>toast('📝 Fayl tayyor testga oʻxshaydi — «Tayyor test» tanlandi'),900)}toast(x.cut?'Hujjat uzun — birinchi qismi olindi':`${x.kind||'Word'} fayl qoʻshildi`);break}
+      if(DL.files.some(y=>y.pdf||y.docx))DL.files=[];
       if(DL.files.length>=6){toast('Eng koʻpi 6 ta sahifa');break}
-      DL.files.push(await dlImage(f))
+      DL.files.push(x)
     }catch(e){toast(e.message)}
   }
   dlDraw()}
-async function dlPayload(){
-  const o=DL.opt,files=[];let matn='',betlar=o.betlar;
-  for(const f of DL.files){
-    if(f.docx){matn=f.text;files.push(...f.imgs.map(x=>({mime:x.mime,data:x.data})));continue}
+async function dlPayload(){return srcPayload(DL.files,DL.opt.betlar)}
+// Tanlangan manbalarni AIʼga yuboriladigan koʻrinishga keltirish (katta PDFdan faqat kerakli betlar ajratiladi)
+async function srcPayload(list,bet){
+  const o={betlar:bet},files=[];let matn='',betlar=o.betlar;
+  for(const f of list){
+    if(f.docx){matn=(f.kind&&f.kind!=='Word'?`[${f.kind} fayl: ${f.name}]\n`:'')+f.text;files.push(...f.imgs.map(x=>({mime:x.mime,data:x.data})));continue}
     if(f.pdf){let ab=f.ab;
       if(f.pages&&(o.betlar||f.must)){
         if(!o.betlar)throw new Error('PDF katta. Qaysi betlardan savol tuzilsin? Masalan: 24-26');
@@ -2840,7 +2919,7 @@ function pubModal(s,def={}){
   md.querySelector('#pbGo').onclick=async()=>{const m=md.querySelector('#pbMsg');m.textContent='⏳…';
     try{const pj=await api('/api/lib/publish',{token:AUTH.tok,set_id:s.id,name:md.querySelector('#pbName').value,fan:md.querySelector('#pbFan').value,sinf:md.querySelector('#pbSinf').value,mavzu:md.querySelector('#pbMav').value});
       closeModal();toast(pj&&pj.wait?'⏳ Yuborildi! Administrator tekshirgach, kutubxonada hammaga koʻrinadi.':'📚 Kutubxonaga qoʻshildi!');burstTop(120)}catch(err){m.textContent='⚠️ '+err.message}}}
-function bindDarslik(){wake();if(DL.res)dlResult();else dlDraw();document.removeEventListener('paste',dlPaste);document.addEventListener('paste',dlPaste)}
+function bindDarslik(){wake();if(DL.res)dlResult();else dlDraw();if(DL_PEND){const l=DL_PEND;DL_PEND=null;dlAdd(l)}document.removeEventListener('paste',dlPaste);document.addEventListener('paste',dlPaste)}
 
 /* ================= TASHRIF HISOBI (anonim) ================= */
 const VID=(()=>{let v=store.get('vid',null);if(!v||!/^[\w-]{6,32}$/.test(v)){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,20);store.set('vid',v)}return v})();
