@@ -1200,6 +1200,136 @@ async def cmd_stat(message: Message) -> None:
         InlineKeyboardButton(text="📊 Batafsil (saytda)", url=SITE_URL + "#/admin")]]))
 
 
+LIB_REPORTS: dict[str, float] = {}
+
+
+def lib_mod_on(lib: dict) -> bool:
+    """Moderatsiya: yangi toʻplamlar admin tasdigʻidan keyin koʻrinadi (standart — yoqilgan)."""
+    return bool(ADMIN_ID) and lib.get("mod", True) is not False
+
+
+def lib_visible(m: dict) -> bool:
+    return m.get("ok", True) is not False
+
+
+def mod_kb(lid: str, approve: bool = True) -> InlineKeyboardMarkup:
+    row = [InlineKeyboardButton(text="✅ Tasdiqlash" if approve else "✅ Qoldirish", callback_data=f"lm:ok:{lid}"),
+           InlineKeyboardButton(text="🗑 Oʻchirish", callback_data=f"lm:del:{lid}")]
+    return InlineKeyboardMarkup(inline_keyboard=[row, [InlineKeyboardButton(text="👁 Koʻrish", url=f"{SITE_URL}games/bilim.html?g=togri&lib={lid}")]])
+
+
+async def mod_notify(m: dict, title: str, extra: str = "", approve: bool = True) -> None:
+    if not ADMIN_ID:
+        return
+    items = []
+    try:
+        items = await lib_items(m)
+    except Exception:
+        pass
+    sample = "\n".join("• " + clip(re.sub(r"<[^>]+>", "", str(it.get("q") or it.get("a") or "")), 90) for it in items[:5])
+    txt = (f"{title}\n\n📚 {m.get('name')}\n{m.get('fan')}{' · ' + str(m.get('sinf')) + '-sinf' if m.get('sinf') else ''} · "
+           f"{m.get('n')} ta savol\n✍️ {m.get('author')} (id {m.get('uid')})" + (f"\n\n{extra}" if extra else "") +
+           (f"\n\nNamuna:\n{sample}" if sample else ""))
+    try:
+        await bot.send_message(ADMIN_ID, txt[:4000], reply_markup=mod_kb(m["id"], approve), disable_web_page_preview=True)
+    except Exception as e:
+        log.warning("mod notify: %s", e)
+
+
+async def lib_remove(lid: str) -> dict | None:
+    lib = await lib_load()
+    m = next((x for x in lib["sets"] if x.get("id") == lid), None)
+    if not m:
+        return None
+    async with LIB_LOCK:
+        lib["sets"] = [x for x in lib["sets"] if x.get("id") != lid]
+        LIB_ITEMS.pop(lid, None)
+        try:
+            await bot.delete_message(LIB_CHAT, m["mid"])
+        except Exception:
+            pass
+        await lib_save_index()
+    return m
+
+
+@dp.callback_query(F.data.startswith("lm:"))
+async def on_lib_mod(call: CallbackQuery) -> None:
+    if not ADMIN_ID or call.from_user.id != ADMIN_ID:
+        await call.answer("Ruxsat yoʻq", show_alert=True)
+        return
+    _, act, lid = (call.data.split(":", 2) + ["", ""])[:3]
+    lib = await lib_load()
+    m = next((x for x in lib["sets"] if x.get("id") == lid), None)
+    if not m:
+        await call.answer("Toʻplam allaqachon oʻchirilgan")
+        return
+    if act == "ok":
+        async with LIB_LOCK:
+            m["ok"] = True
+            m.pop("rep", None)
+            await lib_save_index()
+        note = "✅ Tasdiqlandi — kutubxonada koʻrinadi"
+    else:
+        await lib_remove(lid)
+        note = "🗑 Oʻchirildi"
+        try:
+            await bot.send_message(m["uid"], f"«{m.get('name')}» toʻplami kutubxonadan olib tashlandi (qoidalarga mos kelmadi). "
+                                             "Savollarni tekshirib, qayta ulashishingiz mumkin.")
+        except Exception:
+            pass
+    await call.answer(note)
+    try:
+        await call.message.edit_text((call.message.text or "")[:3800] + f"\n\n{note}")
+    except Exception:
+        pass
+
+
+@dp.message(Command("moderatsiya"))
+async def cmd_mod(message: Message) -> None:
+    if not ADMIN_ID or message.from_user.id != ADMIN_ID:
+        return
+    lib = await lib_load()
+    arg = (message.text or "").split()[1:2]
+    if arg and arg[0].lower() in ("on", "off", "yoq", "ochir"):
+        async with LIB_LOCK:
+            lib["mod"] = arg[0].lower() in ("on", "yoq")
+            await lib_save_index()
+    wait = [m for m in lib["sets"] if not lib_visible(m)]
+    await message.answer(f"🛡 Moderatsiya: {'YOQILGAN' if lib_mod_on(lib) else 'OʻCHIRILGAN'}\n⏳ Tekshiruv kutayotganlar: {len(wait)}\n\n"
+                         "Yoqish: /moderatsiya on\nOʻchirish: /moderatsiya off")
+    for m in wait[:10]:
+        await mod_notify(m, "⏳ Tekshiruv kutmoqda")
+
+
+async def api_lib_report(request: web.Request) -> web.Response:
+    data = await read_json(request)
+    lid, why = clip(data.get("id"), 20), clip(re.sub(r"<[^>]+>", "", str(data.get("why") or "")), 300)
+    ip = request.headers.get("X-Forwarded-For", request.remote or "").split(",")[0].strip()
+    now = time.time()
+    if now - LIB_REPORTS.get(f"{lid}:{ip}", 0) < 86400:
+        return web.json_response({"ok": True, "dup": True})
+    if sum(1 for k, t in LIB_REPORTS.items() if k.endswith(":" + ip) and now - t < 3600) >= 10:
+        return jerr("Juda koʻp shikoyat. Keyinroq urinib koʻring.", 429)
+    LIB_REPORTS[f"{lid}:{ip}"] = now
+    if len(LIB_REPORTS) > 5000:
+        for k in [k for k, t in LIB_REPORTS.items() if now - t > 86400]:
+            LIB_REPORTS.pop(k, None)
+    lib = await lib_load()
+    m = next((x for x in lib["sets"] if x.get("id") == lid), None)
+    if not m:
+        return jerr("Toʻplam topilmadi", 404)
+    u = site_user(data) if data.get("token") else None
+    async with LIB_LOCK:
+        m["rep"] = int(m.get("rep") or 0) + 1
+        hidden = m["rep"] >= 3 and m.get("ok", True) is not False and m.get("uid") != ADMIN_ID
+        if hidden:
+            m["ok"] = False
+        await lib_save_index()
+    await mod_notify(m, f"⚠️ Shikoyat ({m['rep']}-chi)" + (" — toʻplam vaqtincha yashirildi" if hidden else ""),
+                     (f"Sabab: {why}\n" if why else "") + (f"Kimdan: {u.get('n')}" if u else "Kimdan: mehmon"), approve=False)
+    return web.json_response({"ok": True})
+
+
 def lib_meta(m: dict) -> dict:
     return {k: m.get(k) for k in ("id", "name", "fan", "sinf", "mavzu", "author", "n", "mc", "kind", "t", "plays")}
 
@@ -1211,6 +1341,9 @@ async def api_lib_list(request: web.Request) -> web.Response:
     u = site_user(data) if data.get("token") else None
     res = []
     for m in lib["sets"]:
+        own = bool(u and (u["u"] == m.get("uid") or u["u"] == ADMIN_ID))
+        if not lib_visible(m) and not own:
+            continue
         if fan and m.get("fan") != fan:
             continue
         if sinf and str(m.get("sinf")) != sinf:
@@ -1218,7 +1351,9 @@ async def api_lib_list(request: web.Request) -> web.Response:
         if qq and qq not in f"{m.get('name','')} {m.get('mavzu','')} {m.get('author','')}".lower():
             continue
         x = lib_meta(m)
-        x["mine"] = bool(u and (u["u"] == m.get("uid") or u["u"] == ADMIN_ID))
+        x["mine"] = own
+        if not lib_visible(m):
+            x["wait"] = True
         res.append(x)
     order = str(data.get("sort", "new"))
     if order == "top":
@@ -1286,7 +1421,8 @@ async def api_lib_publish(request: web.Request) -> web.Response:
     except Exception as e:
         log.warning("publish: %s", e)
         return jerr("Kanalga yozib boʻlmadi. Bot kanalda administrator ekanini tekshiring.", 502)
-    return web.json_response({"ok": True, "id": lid})
+    m = next((x for x in lib["sets"] if x.get("id") == lid), {})
+    return web.json_response({"ok": True, "id": lid, "wait": not lib_visible(m)})
 
 
 def items_sig(items: list) -> str:
@@ -1305,10 +1441,14 @@ async def lib_add(uid: int, author: str, src: str, name: str, fan: str, sinf: st
             disable_notification=True)
         lib["sets"].insert(0, {"id": lid, "name": name, "fan": fan, "sinf": sinf, "mavzu": mavzu, "author": author, "uid": uid,
                                "src": src, "n": len(items), "mc": any("o" in it for it in items), "kind": set_kind(items), "t": int(time.time()),
-                               "plays": 0, "fid": doc.document.file_id, "mid": doc.message_id, "sig": items_sig(items), "auto": auto})
+                               "plays": 0, "fid": doc.document.file_id, "mid": doc.message_id, "sig": items_sig(items), "auto": auto,
+                               "ok": not lib_mod_on(lib) or uid == ADMIN_ID})
         LIB_ITEMS[lid] = items
         await lib_save_index()
     stat_inc("pub")
+    meta = next((x for x in lib["sets"] if x.get("id") == lid), None)
+    if meta and not meta.get("ok"):
+        await mod_notify(meta, "🆕 Kutubxonaga yangi toʻplam — tekshirib tasdiqlang")
     return lid
 
 
@@ -2608,14 +2748,38 @@ async def api_hw_submit(request: web.Request) -> web.Response:
     right = min(right, total)
     wrong = [clip(re.sub(r"<[^>]+>", "", str(x)), 120) for x in (data.get("wrong") or [])[:12]] if isinstance(data.get("wrong"), list) else []
     pct = round(100 * right / total) if total else 0
+    # natijani serverda tekshirish: savollar soni, vaqt va xato savollar vazifaga mosmi
+    flags = []
+    try:
+        hp = await hw_payload(hid, m)
+        hitems = hp.get("items") or []
+    except Exception:
+        hitems = []
+    if hitems:
+        if total > max(len(hitems) * 3, 30):
+            flags.append("savollar soni vazifadan koʻp")
+        norm = lambda t: re.sub(r"[^\w]+", "", str(t).lower())
+        qset = {norm(it.get("q") or it.get("a") or "") for it in hitems}
+        if wrong and qset and not any(any(norm(w)[:25] and norm(w)[:25] in q or q[:25] in norm(w) for q in qset if q) for w in wrong):
+            flags.append("xato savollar vazifada yoʻq")
+    if total and right and sec and sec < right:
+        flags.append(f"juda tez ({sec} soniyada {right} ta toʻgʻri)")
+    if total and not sec:
+        flags.append("vaqt koʻrsatilmagan")
+    prev = sum(1 for r in m.get("r", []) if r.get("n", "").lower() == name.lower() and (r.get("k") or "") == cls)
     rec = {"n": name, "k": cls, "r": right, "t": total, "s": score, "p": pct, "sec": sec, "ts": int(now), "w": wrong[:8]}
+    if flags:
+        rec["f"] = "; ".join(flags)
+    if prev:
+        rec["a"] = prev + 1
     m.setdefault("r", []).append(rec)
     m["r"] = m["r"][-HW_RES_MAX:]
     LIB_DIRTY = True
     stat_inc("hw_done")
     icon = "🟢" if pct >= 80 else "🟡" if pct >= 50 else "🔴"
     txt = (f"📝 Uy vazifasi: «{m['n']}»\n\n{icon} {name}{' (' + cls + ')' if cls else ''}\n"
-           f"✅ {right}/{total} toʻgʻri ({pct}%) · ball: {score}" + (f" · ⏱ {sec // 60}:{sec % 60:02d}" if sec else ""))
+           f"✅ {right}/{total} toʻgʻri ({pct}%) · ball: {score}" + (f" · ⏱ {sec // 60}:{sec % 60:02d}" if sec else "")
+           + (f"\n🔁 {prev + 1}-urinish" if prev else "") + (f"\n⚠️ Shubhali natija: {rec['f']}" if flags else ""))
     if wrong:
         txt += "\n\n❌ Xato qilingan savollar:\n" + "\n".join("• " + w for w in wrong[:6])
     txt += f"\n\nBarcha natijalar: {SITE_URL}#/uy"
@@ -2690,7 +2854,7 @@ def build_app() -> web.Application:
     for path, fn in (("/api/ping", api_ping), ("/api/login/start", api_login_start), ("/api/login/check", api_login_check),
                      ("/api/me", api_me), ("/api/ai", api_ai), ("/api/chat", api_chat), ("/api/send", api_send),
                      ("/api/lib/list", api_lib_list), ("/api/lib/get", api_lib_get), ("/api/lib/play", api_lib_play),
-                     ("/api/lib/publish", api_lib_publish), ("/api/lib/delete", api_lib_delete),
+                     ("/api/lib/publish", api_lib_publish), ("/api/lib/delete", api_lib_delete), ("/api/lib/report", api_lib_report),
                      ("/api/sets/save", api_sets_save), ("/api/sets/delete", api_sets_delete),
                      ("/api/hit", api_hit), ("/api/admin/stats", api_admin_stats), ("/api/darslik", api_darslik),
                      ("/api/daily", api_daily), ("/api/hw/create", api_hw_create), ("/api/hw/get", api_hw_get),

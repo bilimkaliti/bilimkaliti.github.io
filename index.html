@@ -231,7 +231,7 @@ button.pmg{border:0;font:inherit;cursor:pointer;text-align:left}.pmg.on{outline:
 .hwtbl{overflow-x:auto;margin-top:12px}.hwtbl table{width:100%;border-collapse:collapse;font-size:.95rem}
 .hwtbl th{text-align:left;color:var(--muted);font-weight:800;padding:8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
 .hwtbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.hwtbl td small{color:var(--muted)}
-.hww{color:var(--muted);font-size:.82rem;margin-top:3px}
+.tag.wait{background:#fff3bf;color:#a15c00}.rpl{display:grid;gap:6px;margin-top:8px}.rpl label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.hwf{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#fff3bf;color:#a15c00;font-size:12px;font-weight:800;cursor:help}.hww{color:var(--muted);font-size:.82rem;margin-top:3px}
 .pct{padding:3px 9px;border-radius:999px;font-weight:900;white-space:nowrap}.pct.g{background:color-mix(in srgb,var(--good) 18%,transparent)}.pct.y{background:color-mix(in srgb,var(--gold) 22%,transparent)}.pct.r{background:color-mix(in srgb,var(--bad) 16%,transparent)}
 .hwempty{margin:12px 0 0;color:var(--muted)}
 .msgta{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;font:inherit;background:var(--bg2);color:var(--ink);resize:vertical}
@@ -2226,8 +2226,12 @@ function viewModal(name,items){
   md.querySelector('.mbox').classList.add('wide')}
 function setCard(s){
   return `<div class="scard"><div class="sct"><span class="ic">${FAN_IC[s.fan]||'📦'}</span><div><b>${esc(s.name)}</b><small>${esc(s.fan||'')}${s.sinf?` · ${esc(s.sinf)}-sinf`:''}${s.mavzu?` · ${esc(s.mavzu)}`:''}</small></div></div>
-   <div class="scm"><span>✍️ ${esc(s.author||'')}</span><span>📝 ${s.n} ta</span>${s.plays!=null?`<span>▶️ ${s.plays}</span>`:''}${s.kind&&s.kind!=='num'?`<span class="tag">${KIND_LBL[s.kind]||'test'}</span>`:s.mc?'<span class="tag">test</span>':''}</div>
-   <div class="sca"><button class="btn gold sm" data-play="${esc(s.id)}">▶️ Oʻynash</button><button class="btn ghost sm" data-view="${esc(s.id)}">👁 Koʻrish</button><button class="btn ghost sm" data-hw="${esc(s.id)}" title="Uy vazifasi qilib berish">📝 Uy vazifasi</button><button class="btn ghost sm" data-copy="${esc(s.id)}" title="Toʻplamlarimga nusxa olish">📥</button>${s.mine?`<button class="btn ghost sm" data-ldel="${esc(s.id)}">🗑</button>`:''}</div></div>`}
+   <div class="scm"><span>✍️ ${esc(s.author||'')}</span><span>📝 ${s.n} ta</span>${s.plays!=null?`<span>▶️ ${s.plays}</span>`:''}${s.kind&&s.kind!=='num'?`<span class="tag">${KIND_LBL[s.kind]||'test'}</span>`:s.mc?'<span class="tag">test</span>':''}${s.wait?'<span class="tag wait" title="Administrator tekshirgach hammaga koʻrinadi">⏳ tekshiruvda</span>':''}</div>
+   <div class="sca"><button class="btn gold sm" data-play="${esc(s.id)}">▶️ Oʻynash</button><button class="btn ghost sm" data-view="${esc(s.id)}">👁 Koʻrish</button><button class="btn ghost sm" data-hw="${esc(s.id)}" title="Uy vazifasi qilib berish">📝 Uy vazifasi</button><button class="btn ghost sm" data-copy="${esc(s.id)}" title="Toʻplamlarimga nusxa olish">📥</button>${s.mine?`<button class="btn ghost sm" data-ldel="${esc(s.id)}">🗑</button>`:(!s.fixed&&!s.bz&&s.plays!=null?`<button class="btn ghost sm" data-rep="${esc(s.id)}" title="Xato yoki nomaqbul toʻplam haqida xabar berish">⚠️</button>`:'')}</div></div>`}
+function reportModal(s){const R=['Savollarda xato bor','Javoblar notoʻgʻri','Nomaqbul yoki haqoratli','Reklama yoki spam','Boshqa'];
+  const md=modal(`<h3>⚠️ Shikoyat: ${esc(s.name)}</h3><p class="small">Administrator koʻrib chiqadi. Bir nechta shikoyat boʻlsa, toʻplam vaqtincha yashiriladi.</p><div class="rpl">${R.map((r,i)=>`<label><input type="radio" name="rp" value="${esc(r)}"${i?'':' checked'}> ${esc(r)}</label>`).join('')}</div><textarea id="rpTx" rows="2" maxlength="250" placeholder="Qisqacha izoh (ixtiyoriy)" style="width:100%;margin-top:8px;font:inherit;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea><div class="mrow" style="margin-top:10px"><button class="btn gold" id="rpGo">Yuborish</button></div><p class="small" id="rpM"></p>`);
+  md.querySelector('#rpGo').onclick=async()=>{const b=md.querySelector('#rpGo');b.disabled=true;const why=(md.querySelector('input[name=rp]:checked')||{}).value+(md.querySelector('#rpTx').value.trim()?': '+md.querySelector('#rpTx').value.trim():'');
+    try{await api('/api/lib/report',{id:s.id,why,token:AUTH.tok||''},30000);closeModal();toast('✅ Rahmat! Xabaringiz administratorga yuborildi.')}catch(err){md.querySelector('#rpM').textContent='⚠️ '+err.message;b.disabled=false}}}
 
 /* ---------- kutubxona ---------- */
 function libPage(fan){
@@ -2292,7 +2296,8 @@ function bindLib(fan){
   ['#lFan','#lSinf','#lSort'].forEach(s=>$(s).onchange=load);let tm;$('#lQ').oninput=()=>{clearTimeout(tm);tm=setTimeout(load,350)};
   $('#libAi').onclick=()=>{PREFILL={tool:'savollar',p:{fan:$('#lFan').value||'Matematika',sinf:$('#lSinf').value||5}}};
   $('#lList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
-    const id=b.dataset.play||b.dataset.view||b.dataset.ldel||b.dataset.hw||b.dataset.copy,s=by[id];if(!s)return;
+    const id=b.dataset.play||b.dataset.view||b.dataset.ldel||b.dataset.hw||b.dataset.copy||b.dataset.rep,s=by[id];if(!s)return;
+    if(b.dataset.rep)return reportModal(s);
     if(b.dataset.hw)return hwModal(s);if(b.dataset.copy){b.disabled=true;await copyToMine(s);b.disabled=false;return}
     if(b.dataset.play&&s.bz){const t=BAZA[s.bz].topics.find(x=>x.id===s.tid);return bazaPlay(s.bz,t)}
     if(b.dataset.play)playModal(s,s.fixed?`&set=${encodeURIComponent(s.id)}`:`&lib=${encodeURIComponent(s.id)}`);
@@ -2429,7 +2434,7 @@ function bindHw(){
         return `<div class="hwcard"><div class="hwh"><div><b>${esc(h.name)}</b><small>${g.e} ${esc(g.n)} · ${h.c} ta savol · ${fmtD(h.t)}</small></div>
           <div class="hwst"><span><b>${rs.length}</b> bajardi</span>${rs.length?`<span><b>${avg}%</b> oʻrtacha</span>`:''}</div>
           <div class="sca"><button class="btn gold sm" data-link="${hi}">🔗 Havola / QR</button>${rs.length?`<button class="btn ghost sm" data-cls="${hi}">📋 Sinf hisoboti</button>`:''}<button class="btn ghost sm" data-del="${hi}">🗑</button></div></div>
-          ${rs.length?`<div class="hwtbl"><table><thead><tr><th>Oʻquvchi</th><th>Natija</th><th>Ball</th><th>Vaqt</th><th>Qachon</th><th></th></tr></thead><tbody>${rs.map((r,ri)=>`<tr><td><b>${esc(r.n)}</b>${r.k?` <small>${esc(r.k)}</small>`:''}${r.w&&r.w.length?`<div class="hww">❌ ${r.w.slice(0,3).map(esc).join(' · ')}</div>`:''}</td>
+          ${rs.length?`<div class="hwtbl"><table><thead><tr><th>Oʻquvchi</th><th>Natija</th><th>Ball</th><th>Vaqt</th><th>Qachon</th><th></th></tr></thead><tbody>${rs.map((r,ri)=>`<tr><td><b>${esc(r.n)}</b>${r.k?` <small>${esc(r.k)}</small>`:''}${r.a?` <small title="Necha marta yechgani">🔁${r.a}</small>`:''}${r.f?` <span class="hwf" title="${esc(r.f)}">⚠️ shubhali</span>`:''}${r.w&&r.w.length?`<div class="hww">❌ ${r.w.slice(0,3).map(esc).join(' · ')}</div>`:''}</td>
             <td><span class="pct ${r.p>=80?'g':r.p>=50?'y':'r'}">${r.r}/${r.t} · ${r.p}%</span></td><td>${r.s}</td><td>${fmtS(r.sec)}</td><td>${fmtD(r.ts)}</td>
             <td><button class="btn ghost sm" data-par="${hi}:${(h.r.length-1-ri)}" title="Ota-onaga xabar">👪 Ota-onaga</button></td></tr>`).join('')}</tbody></table></div>`
             :`<p class="small hwempty">Hali hech kim bajarmadi. Havolani oʻquvchilarga yuboring — natijalar shu yerda paydo boʻladi.</p>`}</div>`}).join('')
@@ -2811,8 +2816,8 @@ function pubModal(s,def={}){
     <label class="f"><span>Mavzu</span><input id="pbMav" maxlength="100" placeholder="Masalan: Oddiy kasrlar" value="${esc(def.mavzu||'')}"></label></div>
     <div class="mrow"><button class="btn gold" id="pbGo">📚 Ulashish</button><span class="small" id="pbMsg"></span></div>`);
   md.querySelector('#pbGo').onclick=async()=>{const m=md.querySelector('#pbMsg');m.textContent='⏳…';
-    try{await api('/api/lib/publish',{token:AUTH.tok,set_id:s.id,name:md.querySelector('#pbName').value,fan:md.querySelector('#pbFan').value,sinf:md.querySelector('#pbSinf').value,mavzu:md.querySelector('#pbMav').value});
-      closeModal();toast('📚 Kutubxonaga qoʻshildi!');burstTop(120)}catch(err){m.textContent='⚠️ '+err.message}}}
+    try{const pj=await api('/api/lib/publish',{token:AUTH.tok,set_id:s.id,name:md.querySelector('#pbName').value,fan:md.querySelector('#pbFan').value,sinf:md.querySelector('#pbSinf').value,mavzu:md.querySelector('#pbMav').value});
+      closeModal();toast(pj&&pj.wait?'⏳ Yuborildi! Administrator tekshirgach, kutubxonada hammaga koʻrinadi.':'📚 Kutubxonaga qoʻshildi!');burstTop(120)}catch(err){m.textContent='⚠️ '+err.message}}}
 function bindDarslik(){wake();if(DL.res)dlResult();else dlDraw();document.removeEventListener('paste',dlPaste);document.addEventListener('paste',dlPaste)}
 
 /* ================= TASHRIF HISOBI (anonim) ================= */
