@@ -1240,7 +1240,7 @@ let GRADES={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* 3D ikonlar (3dicons.co, CC0) — boʻlmasa emoji qoladi */
-const I3D={'raketa':'rocket','mozaika':'picture','tez':'flash','nishon':'target','mental':'calculator','million':'dollar','togri':'tick','sirli':'key','eshik':'lock','juft':'puzzle','guruh':'folder','minora':'crane','xazina':'explorer'};
+const I3D={'raketa':'rocket','mozaika':'picture','tez':'flash','nishon':'target','mental':'calculator','million':'dollar','togri':'tick','sirli':'key','eshik':'lock','juft':'puzzle','guruh':'folder','minora':'crane','xazina':'treasure'};
 const i3=(n,em,c='')=>n?`<img class="i3d ${c}" src="img/3d/${n}.webp" alt="" loading="lazy" decoding="async" onerror="this.replaceWith(document.createTextNode(this.dataset.e))" data-e="${esc(em||'')}">`:em;
 const gIc=g=>i3(I3D[g.id],g.e);
 const store={get(k,d){try{const v=localStorage.getItem('bk_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bk_'+k,JSON.stringify(v))}catch(e){}}};
