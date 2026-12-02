@@ -843,6 +843,20 @@ header .bar{gap:12px}
 .how{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);position:relative}
 .how>b{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#1b1400;background:linear-gradient(135deg,#ffd25c,#f5b301);box-shadow:0 8px 18px rgba(245,179,1,.3)}
 .how h3{margin:0 0 4px;font-size:18px}.how p{margin:0;color:var(--ink2);font-weight:600;font-size:15px;line-height:1.5}
+#inBtn .ib-i{display:none}
+@media (max-width:480px){header .bar{gap:6px!important;padding-left:12px;padding-right:12px}.logo{font-size:18px;gap:7px}.logo .k{width:32px;height:32px;font-size:17px;border-radius:10px}
+ header #themeBtn{width:36px;height:36px}header .startbtn{padding:8px 12px}#inBtn{padding:8px 12px}}
+@media (max-width:420px){#inBtn .ib-t{display:none}#inBtn .ib-i{display:inline}}
+@media (max-width:340px){.logo span:not(.k){display:none}}
+.hav{flex:none;width:36px;height:36px;border-radius:50%;padding:0;border:2.5px solid var(--gold);overflow:hidden;background:var(--card);box-shadow:0 3px 10px rgba(245,179,1,.3);transition:transform .2s var(--ease)}
+.hav img{width:100%;height:100%;object-fit:cover;display:block}.hav:hover{transform:scale(1.08)}
+@media (max-width:420px){.hav{width:30px;height:30px;border-width:2px}}
+.mu{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:26px 30px;box-shadow:var(--shadow);margin-bottom:22px}
+.mu-av{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid var(--gold);box-shadow:0 10px 30px rgba(245,179,1,.3)}
+.mu .ey{display:inline-block;font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.mu h2{margin:0 0 2px}.mu .rl{font-weight:800;color:var(--gold);margin:0 0 10px}
+.mu p{color:var(--ink2);font-weight:600;line-height:1.6;margin:0 0 12px}
+@media (max-width:640px){.mu{grid-template-columns:1fr;text-align:center;padding:22px 18px}.mu-av{margin:0 auto;width:120px;height:120px}.mu .mrow{justify-content:center}}
 .about{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--card)),var(--card));border:1.5px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
 .ab-k{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;font-size:30px;background:linear-gradient(135deg,#ffd25c,#f5b301);box-shadow:0 10px 22px rgba(245,179,1,.35);margin-bottom:10px}
 .about h2{margin:0 0 10px}.about p{color:var(--ink2);font-weight:600;line-height:1.6;margin:0 0 12px}
@@ -1159,6 +1173,7 @@ function fC(v,t,dt){
       <a href="#/vositalar" data-r="vositalar">Vositalar</a>
     </nav>
     <span class="sp"></span>
+    <a class="hav" href="#/" onclick="goAuthor();return false" title="Muallif: Bekhruzbey Mashrapov" aria-label="Muallif haqida"><img src="img/muallif.webp" width="36" height="36" alt="Bekhruzbey Mashrapov" decoding="async"></a>
     <button class="icon-btn" id="themeBtn" aria-label="Rejimni almashtirish" title="Yorugʻ / qorongʻi">🌙</button>
     <button class="btn gold startbtn" data-wiz="" title="Darsni boshlash">▶<span class="sb-l"> Darsni boshlash</span><span class="sb-s"> Boshlash</span></button>
     <span id="authBox"></span>
@@ -1301,6 +1316,13 @@ const PAGES={
   </div></section>
 
   <section id="about"><div class="wrap">
+   <div class="mu" id="muallif">
+    <img class="mu-av" src="img/muallif.webp" width="150" height="150" alt="Bekhruzbey Mashrapov" loading="lazy" decoding="async">
+    <div><span class="ey">Muallif haqida</span><h2>Bekhruzbey Mashrapov</h2><p class="rl">Matematika oʻqituvchisi · Bilim Kaliti asoschisi</p>
+     <p>Bilim Kaliti — oʻqituvchi tomonidan, oʻqituvchilar uchun yaratilgan. Har bir oʻyin va vosita avval oʻz darslarimda, elektron doskada sinab koʻriladi. Sizning taklif va fikrlaringiz sayt rivojiga asos boʻladi.</p>
+     <div class="mrow"><a class="btn gold" href="${BOT}" target="_blank" rel="noopener">✈️ Muallifga yozish</a><a class="btn ghost" href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener">📢 @bilimkaliti_uz</a></div>
+    </div>
+   </div>
    <div class="about">
     <div class="ab-l"><span class="ab-k">🔑</span><h2>Biz haqimizda</h2>
      <p><b>Bilim Kaliti</b> — Oʻzbekistondagi maktab oʻqituvchisi tomonidan yaratilgan bepul taʼlim loyihasi. Maqsadimiz — har bir sinfda darsni qiziqarli, faol va samarali qilish: oʻquvchi bilimni oʻyin orqali mustahkamlasin, oʻqituvchi esa tayyorgarlikka kam vaqt sarflasin.</p>
@@ -1497,7 +1519,7 @@ function restoreScroll(){const y=HS().sy;if(!y){return}let n=0;const t=()=>{if(d
 function drawAuth(){
   const b=$('#authBox');if(!b)return;
   b.innerHTML=AUTH.tok?`<button class="btn ghost ubtn" id="uBtn">👤 <span class="hide-s">${esc(AUTH.name||'Profil')}</span></button>`
-    :`<button class="btn main" id="inBtn">Kirish</button>`;
+    :`<button class="btn main" id="inBtn" aria-label="Kirish"><span class="ib-i">👤</span><span class="ib-t">Kirish</span></button>`;
   const ib=$('#inBtn');if(ib)ib.onclick=()=>login();
   const ub=$('#uBtn');if(ub)ub.onclick=()=>{const m=modal(`<h3>👤 ${esc(AUTH.name)}</h3><p class="sub" id="meInfo">Limitlar yuklanmoqda…</p>
      <div class="mrow"><a class="btn ghost" href="#/fayllar">📁 Mening fayllarim</a><button class="btn ghost" id="outBtn">Chiqish</button></div>`);
@@ -2866,6 +2888,7 @@ function admBars(list,col,label){const max=Math.max(1,...list.map(x=>x[1]));
   return list.length?`<div class="adm-bars" style="--sc:${col}">${list.map(([n,v])=>`<div class="adm-bar"><span class="nm" title="${esc(label(n))}">${esc(label(n))}</span><span class="tr"><i style="width:${Math.max(3,v/max*100)}%"></i></span><span class="v">${nf(v)}</span></div>`).join('')}</div>`:'<p class="sub">Hali maʼlumot yoʻq.</p>'}
 const GNAME=g=>{const x=GAMES.find(k=>(k.g||k.id)===g||k.id===g||k.f===g);return x?x.e+' '+x.n:g};
 const TNAME=t=>{const x=(typeof TOOLMAP!=='undefined')&&TOOLMAP[t];return x?x.e+' '+x.n:t};
+function goAuthor(){const go=()=>{const a=document.getElementById('muallif');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});return true}};if(!(location.hash===''||location.hash==='#/')||!go()){location.hash='#/';setTimeout(go,450)}}
 const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🧰 Vositalar',vosita:'🧰 Vosita',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
 function admUsers(){const d=ADM.data;if(!d)return'';const q=ADM.q.toLowerCase();
   const l=d.list.filter(u=>!q||`${u.n} ${u.u} ${u.id}`.toLowerCase().includes(q));
