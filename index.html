@@ -2163,8 +2163,8 @@ const matHead=(t,sub)=>`<div class="mh"><div><b>${esc(t)}</b>${sub?`<span>${esc(
 const matName=on=>on?`<div class="mn"><span>Ism: ________________________</span><span>Sana: ____________</span></div>`:'';
 
 function matHusnixat(o){
-  const H={katta:104,orta:84,kichik:66}[o.olcham]||84,rows=Math.max(4,Math.min(14,+o.qator||10));
-  const fit=Math.floor((1000-70-(o.ism==='1'?40:0))/H),n=Math.min(rows,fit);
+  const H={katta:104,orta:84,kichik:66}[o.olcham]||84,n=Math.max(1,Math.min(200,parseInt(o.qator)||10));
+  const fit=Math.max(1,Math.floor((1000-70-(o.ism==='1'?40:0))/H));
   const txt=String(o.matn||'').trim().slice(0,40)||'Aa',len=[...txt].length;
   const fs=Math.min(H*.62,700/(len*.56)),base=H*.74,mid=base-fs*.52,top=base-fs*.76;
   const trace=o.tur==='chiziq'?0:Math.max(1,Math.floor((n-1)/2));
@@ -2173,7 +2173,10 @@ function matHusnixat(o){
     if(k===0)t=`<text ${at} fill="#1d2433">${esc(txt)}</text>`;
     else if(k<=trace)t=o.tur==='kontur'?`<text ${at} fill="none" stroke="#7f8aa3" stroke-width="1.1">${esc(txt)}</text>`:`<text ${at} fill="none" stroke="#8f9ab0" stroke-width="1.3" stroke-dasharray="2.2 2.4">${esc(txt)}</text>`;
     return `<svg class="hr" viewBox="0 0 704 ${H}" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${lines}${t}</svg>`};
-  return [matHead('Husnixat',{punktir:'Punktir ustidan yozing',kontur:'Kontur ustidan yozing',chiziq:'Namunaga qarab yozing'}[o.tur])+`<div class="hx">${Array.from({length:n},(_,k)=>row(k)).join('')}</div>`+matName(o.ism==='1')]}
+  const sub={punktir:'Punktir ustidan yozing',kontur:'Kontur ustidan yozing',chiziq:'Namunaga qarab yozing'}[o.tur],pages=[];
+  for(let p=0;p*fit<n;p++){const ks=Array.from({length:Math.min(fit,n-p*fit)},(_,j)=>p*fit+j);
+    pages.push(matHead('Husnixat',sub)+`<div class="hx">${ks.map(row).join('')}</div>`+matName(o.ism==='1'))}
+  return pages}
 
 function matKarra(o){const N=+o.n===9?9:10,R=matRng(o.seed),hid=new Set();
   if(o.tur==='aralash'){const all=[];for(let a=1;a<=N;a++)for(let b=1;b<=N;b++)all.push(a+'x'+b);
@@ -2192,7 +2195,7 @@ function matBlank(q){const e=esc(String(q).trim());if(/=\s*\?\s*$/.test(e))retur
 function matMisollar(o){const tp=matTopics(o.sinf),t=tp.find(x=>x.id===o.mavzu)||tp[0];
   if(!t)return[matHead('Misollar','')+'<p class="mt-empty">Mavzular yuklanmoqda…</p>'];
   const R=matRng(o.seed),it=t.items.slice();for(let i=it.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[it[i],it[j]]=[it[j],it[i]]}
-  const n=o.soni==='all'?it.length:Math.min(it.length,+o.soni||20),qs=it.slice(0,n),long=qs.some(x=>x.q.length>34),per=long?16:30,pages=[];
+  const n=Math.max(1,Math.min(it.length,parseInt(o.soni)||20)),qs=it.slice(0,n),long=qs.some(x=>x.q.length>34),per=long?16:30,pages=[];
   for(let p=0;p*per<n;p++){const part=qs.slice(p*per,p*per+per);
     pages.push((p?'':matHead('Misollar: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+matName(true).replace('mn"','mn top"'))+`<ol class="mq${long?' one':''}" start="${p*per+1}">${part.map(x=>`<li>${matBlank(x.q)}</li>`).join('')}</ol>`)}
   if(o.kalit==='1')pages.push(matHead('Javoblar kaliti: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+`<ol class="mk">${qs.map(x=>`<li>${esc(x.a)}</li>`).join('')}</ol>`);
@@ -2203,15 +2206,16 @@ function matForm(id,o){const sel=(k,lab,opts)=>`<label class="f"><span>${lab}</s
   const chk=(k,lab)=>`<label class="mchk"><input type="checkbox" data-k="${k}"${o[k]==='1'?' checked':''}> ${lab}</label>`;
   if(id==='husnixat')return `<label class="f"><span>Nima yozilsin <em>(40 belgigacha)</em></span><input data-k="matn" maxlength="40" value="${esc(o.matn)}"></label>
     ${sel('tur','Yozuv turi',[['punktir','Punktir ustidan'],['kontur','Kontur ustidan'],['chiziq','Faqat namuna va chiziq']])}
-    <div class="m2">${sel('qator','Qatorlar soni',[['8','8 qator'],['10','10 qator'],['12','12 qator']])}${sel('olcham','Harf oʻlchami',[['katta','Katta (1-sinf)'],['orta','Oʻrta (2-sinf)'],['kichik','Kichik (3–4-sinf)']])}</div>
-    ${chk('ism','Pastida ism va sana qatori')}<p class="small">Katta harflarda varaqqa sigʻadigan qatorlar soni kamroq boʻladi.</p>`;
+    <div class="m2"><label class="f"><span>Qatorlar soni</span><input type="number" inputmode="numeric" min="1" max="200" data-k="qator" value="${esc(o.qator)}"></label>${sel('olcham','Harf oʻlchami',[['katta','Katta (1-sinf)'],['orta','Oʻrta (2-sinf)'],['kichik','Kichik (3–4-sinf)']])}</div>
+    ${chk('ism','Pastida ism va sana qatori')}<p class="small">Bir varaqqa: katta harfda 8, oʻrtada 10, kichikda 13 qatorgacha sigʻadi. Koʻproq yozsangiz, keyingi betlarga oʻtadi.</p>`;
   if(id==='karra')return `${sel('tur','Varaq turi',[['toliq','Toʻliq jadval (yodlash uchun)'],['bosh','Boʻsh jadval (toʻldirish)'],['aralash','Aralash (baʼzi kataklar boʻsh)']])}
     ${sel('n','Jadval oʻlchami',[['9','1 dan 9 gacha'],['10','1 dan 10 gacha']])}
     ${chk('kalit','2-betda javoblar (toʻliq jadval)')}
     ${o.tur==='aralash'?`<div class="mseed"><span>Variant № <b>${esc(o.seed)}</b></span><button class="btn ghost sm" type="button" id="matNew">🔄 Yangi variant</button></div>`:''}`;
   const tp=matTopics(o.sinf);
-  return `<div class="m2">${sel('sinf','Sinf',[1,2,3,4,5,6,7].map(n=>[n,n+'-sinf']))}${sel('soni','Misollar soni',[['10','10 ta'],['20','20 ta'],['30','30 ta'],['all','Hammasi']])}</div>
+  return `<div class="m2">${sel('sinf','Sinf',[1,2,3,4,5,6,7].map(n=>[n,n+'-sinf']))}<label class="f"><span>Misollar soni</span><input type="number" inputmode="numeric" min="1" max="${Math.max(1,(tp.find(t=>t.id===o.mavzu)||tp[0]||{items:[]}).items.length)||60}" data-k="soni" value="${esc(o.soni==='all'?30:o.soni)}"></label></div>
     ${MATBZ?(tp.length?sel('mavzu','Mavzu',tp.map(t=>[t.id,`${t.name} (${t.items.length})`])):'<p class="small">Bu sinf uchun son javobli mavzu topilmadi.</p>'):'<p class="small">⏳ Mavzular yuklanmoqda…</p>'}
+    ${tp.length?`<p class="small" style="margin-top:-6px">Mavzuda ${(tp.find(t=>t.id===o.mavzu)||tp[0]).items.length} ta misol bor — koʻpi bilan shuncha olinadi.</p>`:''}
     ${chk('kalit','Oxirida javoblar kaliti')}
     <div class="mseed"><span>Variant № <b>${esc(o.seed)}</b></span><button class="btn ghost sm" type="button" id="matNew">🔄 Yangi variant</button></div>
     <p class="small">Misollar «Matematika bazasi»dan olinadi — javoblari dastur bilan tekshirilgan.</p>`}
