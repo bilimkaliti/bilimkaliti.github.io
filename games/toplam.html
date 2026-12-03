@@ -2005,7 +2005,9 @@ addEventListener('popstate',()=>{if(!(history.state&&history.state.bkd)&&!$('#pl
 function toSetupCore(){clearInterval(S.tickId);S.over=true;MUSIC.stop();['final','keyOv'].forEach(id=>$('#'+id).classList.add('hidden'));renderSettings();show('setup')}
 $('#startBtn').onclick=startGame;
 $('#againBtn').onclick=startGame;
-$('#reviewBtn').onclick=showReview;$('#mPrint').onclick=mentalPrint;$('#mDaily').onclick=()=>{IMPL.mental.daily=true;startGame()};
+$('#reviewBtn').onclick=showReview;$('#mPrint').onclick=mentalPrint;
+// «Materiallar»dan kelinganda: chop etish tugmasini koʻrsatib qoʻyamiz
+if(new URLSearchParams(location.search).get('chop')&&/[?&]g=mental/.test(location.search))setTimeout(()=>{const b=$('#mPrint');if(!b)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.style.outline='3px solid #f5b301';b.style.outlineOffset='3px'},700);$('#mDaily').onclick=()=>{IMPL.mental.daily=true;startGame()};
 $('#reviewClose').onclick=()=>$('#review').classList.add('hidden');
 $('#fSettings').onclick=toSetup;const BKHOME=()=>location.pathname.replace(/games\/[^\/]*$/,'')+'#/oyinlar';$('#exitEnd').onclick=()=>{(window.BKLEAVE||function(){location.href=location.pathname.replace(/games\/[^\/]*$/,'')+'#/oyinlar'})()};$('#exitBtn').onclick=()=>ask('Oʻyindan chiqamizmi? Natija saqlanmaydi.',()=>{(window.BKLEAVE||function(){location.href=location.pathname.replace(/games\/[^\/]*$/,'')+'#/oyinlar'})()});
 $('#settingsBtn').onclick=()=>ask('Oʻyin toʻxtatilib, sozlamalarga qaytilsinmi?',toSetup);

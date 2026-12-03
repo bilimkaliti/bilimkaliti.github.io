@@ -944,6 +944,34 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .hidden{display:none!important}
 .fade{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
+
+/* Materiallar */
+.mat{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.mat{grid-template-columns:1fr}.matf{position:static}}
+.matf{position:sticky;top:84px;padding:22px}.matf h2{margin:0 0 4px}.mform{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+.m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mchk{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:800;color:var(--ink2);cursor:pointer}.mchk input{width:20px;height:20px;accent-color:var(--gold)}
+.mseed{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--ink2)}.mbtn{display:flex;gap:10px;flex-wrap:wrap}
+.matpv{background:var(--bg2);border-radius:22px;padding:16px;min-width:0}.mpvh{display:flex;justify-content:space-between;margin:0 4px 12px;font-weight:800;color:var(--ink2)}
+.mpvw{position:relative;overflow:hidden}.a4o{position:relative;width:calc(794px*var(--s,1));height:calc(1123px*var(--s,1));margin:0 auto 14px}
+.a4o .a4{width:794px;height:1123px;transform:scale(var(--s,1));transform-origin:0 0;box-shadow:0 12px 30px rgba(22,33,62,.16);border-radius:4px}
+.a4n{position:absolute;right:8px;bottom:8px;background:#16213e;color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+.a4,.a4p{background:#fff;color:#111;font-family:Nunito,Arial,sans-serif;padding:45px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.a4 .mh,.a4p .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid #1d2433;padding-bottom:8px}
+.mh b{display:block;font-size:24px;font-weight:900}.mh span{display:block;font-size:14px;color:#444;font-weight:700;margin-top:2px}.mh small{font-size:11px;color:#666;font-weight:700;white-space:nowrap}
+.mn{display:flex;justify-content:space-between;gap:16px;font-size:15px;font-weight:700;margin-top:auto;padding-top:10px}.mn.top{margin-top:0;padding-top:0}
+.hx{display:flex;flex-direction:column}.hr{width:100%;height:auto;display:block}
+.kt{border-collapse:collapse;width:100%;table-layout:fixed;font-size:22px;font-weight:800;text-align:center}.kt th,.kt td{border:1.5px solid #333;height:calc(660px/var(--n));padding:0}
+.kt th{background:#f1ecdf}.kt th.x{background:#1d2433;color:#fff}.kt td.d{background:#fbf6e4}
+.mq{margin:6px 0 0;padding-left:30px;columns:2;column-gap:40px;font-size:18px;font-weight:700;line-height:1.3}.mq.one{columns:1}.mq li{break-inside:avoid;margin:0 0 17px;padding-left:4px}
+.bl{display:inline-block;min-width:70px;border-bottom:1.5px solid #333;height:1.05em;vertical-align:bottom}.bl.s{min-width:44px}
+.mk{columns:5;column-gap:20px;font-size:16px;font-weight:800;padding-left:30px;margin:6px 0 0}.mk li{margin:0 0 8px}
+.mt-empty{color:#666;font-weight:700}
+.hilite{outline:3px solid var(--gold);outline-offset:3px;animation:hil 1.2s ease 3}@keyframes hil{50%{outline-color:transparent}}
+#matPrint0{display:none}
+@media print{body.matprint>*:not(#matPrint0){display:none!important}body.matprint #matPrint0{display:block!important}
+ #matPrint0 .a4p{width:100%;height:auto;min-height:0;padding:0;break-after:page;page-break-after:always}#matPrint0 .a4p:last-child{break-after:auto;page-break-after:auto}
+ #matPrint0 .mn{margin-top:18px}}
+@page{size:A4}
 </style>
 <style id="splashCss">
 #splash{position:fixed;inset:0;z-index:9999;container-type:size;--u:min(1cqw,1.9cqh);--gold3:#d98f00;--spf:Satoshi,Nunito,system-ui,sans-serif;
@@ -1182,6 +1210,7 @@ function fC(v,t,dt){
       <a href="#/ai" data-r="ai">✨ AI<span class="nl"> yordamchi</span></a>
       <a href="#/kutubxona" data-r="kutubxona">📚 Kutubxona</a>
       <a href="#/vositalar" data-r="vositalar">Vositalar</a>
+      <a href="#/materiallar" data-r="materiallar">Materiallar</a>
     </nav>
     <span class="sp"></span>
     <a class="hav" href="#/" onclick="goAuthor();return false" title="Muallif: Bekhruzbey Mashrapov" aria-label="Muallif haqida"><img src="img/muallif.webp" width="36" height="36" alt="Bekhruzbey Mashrapov" decoding="async"></a>
@@ -1206,6 +1235,7 @@ function fC(v,t,dt){
 <div class="msheet hidden" id="msheet" role="dialog" aria-label="Boʻlimlar"><div class="ms-bg" data-msc></div><div class="ms-p">
   <div class="ms-h"><b>Boʻlimlar</b><button class="icon-btn" data-msc aria-label="Yopish">✕</button></div>
   <div class="ms-g">
+   <a href="#/materiallar" data-r="materiallar"><span>📄</span>Materiallar</a>
    <a href="#/sinflar"><span>🎒</span>Sinflar</a>
    <a href="#/toplamlar"><span>📦</span>Toʻplamlarim</a>
    <a href="#/uy"><span>📝</span>Uy vazifalari</a>
@@ -1403,6 +1433,7 @@ const PAGES={
   <section><div class="wrap fade">
    <div class="sh"><div><h2>Sinf uchun vositalar</h2><p class="sub">Darsni jonli va tartibli oʻtkazish uchun kichik yordamchilar.</p></div></div>
    <div class="tools">${TOOLS.map(soonCard).join('')}</div>
+   <p class="small" style="margin-top:22px">🖨️ Chop etiladigan varaqlar (husnixat, misollar, karra jadvali, labirint) — <a href="#/materiallar">Materiallar</a> boʻlimida.</p>
   </div></section>`,
 };
 
@@ -1442,9 +1473,9 @@ function doRoute(){
   if(CLEANUP){try{CLEANUP()}catch(e){}CLEANUP=null}
   if($('#modal')&&!$('#modal .lg'))closeModal();
   try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
-  const html=r==='kutubxona'?libPage(''):r==='fan'?libPage(decodeURIComponent(parts[1]||'')):r==='toplamlar'?mySetsPage():r==='vosita'?toolPage(parts[1]):r==='sinf'?PAGES.sinf(parts[1]):r==='ai'?aiPage(parts[1]):r==='doc'?docPage(parts[1]):r==='fayllar'?filesPage():r==='admin'?adminPage():r==='uy'?hwPage():(PAGES[r]||PAGES[''])();
+  const html=r==='kutubxona'?libPage(''):r==='fan'?libPage(decodeURIComponent(parts[1]||'')):r==='toplamlar'?mySetsPage():r==='vosita'?toolPage(parts[1]):r==='materiallar'?matHome():r==='material'?matPage(parts[1]):r==='sinf'?PAGES.sinf(parts[1]):r==='ai'?aiPage(parts[1]):r==='doc'?docPage(parts[1]):r==='fayllar'?filesPage():r==='admin'?adminPage():r==='uy'?hwPage():(PAGES[r]||PAGES[''])();
   $('#app').innerHTML=html;
-  const nav={sinf:'sinflar',doc:'ai',fayllar:'ai',vosita:'vositalar',fan:'kutubxona',toplamlar:'kutubxona',uy:'kutubxona'}[r]||r;
+  const nav={sinf:'sinflar',doc:'ai',fayllar:'ai',vosita:'vositalar',material:'materiallar',fan:'kutubxona',toplamlar:'kutubxona',uy:'kutubxona'}[r]||r;
   document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===nav));
   {const mb=document.getElementById('moreBtn');if(mb)mb.classList.toggle('on',!['','oyinlar','ai','vositalar','kutubxona'].includes(nav))}
   if(r==='sinf')bindGrade(parts[1]);
@@ -1453,6 +1484,8 @@ function doRoute(){
   if(r==='fayllar')bindFiles();
   if(r==='kutubxona')bindLib('');if(r==='fan')bindLib(decodeURIComponent(parts[1]||''));if(r==='toplamlar')bindMySets();
   if(r==='vosita'&&TOOLDEFS[parts[1]])bindTool(parts[1]);
+  if(r==='material')bindMat(parts[1]);
+  if(r==='vosita'&&parts[2]==='chop')setTimeout(()=>{const b=$('#labPrint');if(!b)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.add('hilite');toast('Amal va qiyinlikni tanlang, soʻng «🖨 Chop etish»ni bosing')},450);
   if(r==='oyinlar')bindGames();
   if(r==='admin')bindAdmin();
   if(r==='uy')bindHw();
@@ -2094,6 +2127,114 @@ function labPrint(){let d=$('#labPrint0');if(!d){d=document.createElement('div')
   const head=`<h1>Labirint · Variant № ${LAB.seed}</h1><p>Ism: ____________________ &nbsp; Sana: ____________ &nbsp; Misolni yeching, javobi yozilgan tomondan keyingi katakchaga oʻting. 🐝 ➜ 🏠</p>`;
   d.innerHTML=`<section>${head}${labSvg(LAB.M,null,false)}</section><section style="break-before:page"><h1>Javob · Variant № ${LAB.seed}</h1>${labSvg(LAB.M,null,true)}</section>`;
   document.body.classList.add('labprint');const done=()=>{document.body.classList.remove('labprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print()},150)}
+
+/* ---------- 📄 Materiallar: chop etiladigan varaqlar ---------- */
+const LABIC='<svg class="mzic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#fff3bf"/><path d="M6 1.6V18H12V12H18V18H22.6" fill="none" stroke="#20c997" stroke-width="2" stroke-dasharray="2.2 1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3H21V15M21 21H3V3M9 3V15M15 9V21M9 9H15" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="4.2" r="1.9" fill="#f59f00" stroke="#1b1f3b" stroke-width=".8"/></svg>';
+const MATS=[
+ {id:'husnixat',i:'pencil',e:'✍️',n:'Husnixat varagʻi',d:'Harf, soʻz yoki gap: namuna, punktir ustidan yozish va mustaqil yozish qatorlari.',c:'#f5b301',href:'#/material/husnixat'},
+ {id:'misollar',i:'notebook',e:'📝',n:'Misollar varagʻi',d:'Sinf va mavzu boʻyicha 10–60 ta misol, javoblar kaliti bilan. Javoblar dastur bilan tekshirilgan.',c:'#0f9d8a',href:'#/material/misollar'},
+ {id:'karra',e:'🔢',n:'Karra jadvali varagʻi',d:'Toʻliq jadval, boʻsh jadval yoki aralash — oʻquvchi boʻsh kataklarni toʻldiradi.',c:'#7048e8',href:'#/material/karra'},
+ {e:LABIC,n:'Labirint varagʻi',d:'Misollarni yechib uyga yoʻl topish. Har safar yangi variant, javobi bilan.',c:'#e8a317',href:'#/vosita/labirint/chop'},
+ {i:'calculator',e:'🧮',n:'Mental arifmetika varagʻi',d:'24 ta misol: amal va daraja tanlanadi, ism va sana qatori bilan.',c:'#0ca678',href:'games/toplam.html?g=mental&chop=1'},
+];
+const MATS_SOON=[
+ {i:'paint-kit',e:'🎨',n:'Rang-misol',d:'Misolni yech, javob rangini top va rasmni boʻya.',c:'#ff6b4a'},
+ {i:'headphone',e:'🎧',n:'Matematik diktant',d:'Oʻqituvchi oʻqiydi, oʻquvchi faqat javobni yozadi.',c:'#3b5bdb'},
+ {i:'fav-folder',e:'📚',n:'Tayyor varaqlar galereyasi',d:'Oʻqituvchilar ulashgan varaqlar — bir bosishda chop etish.',c:'#12a38f'},
+];
+function matHome(){return `<section><div class="wrap fade">
+  <div class="sh"><div><h2>📄 Tayyor materiallar</h2><p class="sub">Chop etishga tayyor ish varaqlari. Sozlang, oldindan koʻring va A4 varaqda chop eting yoki PDF qilib saqlang.</p></div></div>
+  <div class="tools">${MATS.map(soonCard).join('')}</div>
+  <h3 style="margin:30px 0 12px">Tez orada</h3>
+  <div class="tools">${MATS_SOON.map(soonCard).join('')}</div>
+  <p class="small" style="margin-top:22px">💡 Doskada ishlatiladigan vositalar (labirint oʻyini, Pifagor jadvali, taymer) <a href="#/vositalar">Vositalar</a> boʻlimida.</p>
+ </div></section>`}
+
+// takrorlanadigan tasodif: bir xil «Variant №» — bir xil varaq
+function matRng(seed){let a=(+seed||1)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const MATST={
+ husnixat:{matn:'Oʻzbekiston — mening Vatanim',tur:'punktir',qator:'10',olcham:'orta',ism:'1'},
+ karra:{tur:'aralash',n:'10',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},
+ misollar:{sinf:'2',mavzu:'',soni:'20',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},
+};
+try{const sv=store.get('matst',null);if(sv)for(const k in MATST)Object.assign(MATST[k],sv[k]||{})}catch(e){}
+const matSave=()=>store.set('matst',MATST);
+const matHead=(t,sub)=>`<div class="mh"><div><b>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div><small>bilimkaliti.github.io</small></div>`;
+const matName=on=>on?`<div class="mn"><span>Ism: ________________________</span><span>Sana: ____________</span></div>`:'';
+
+function matHusnixat(o){
+  const H={katta:104,orta:84,kichik:66}[o.olcham]||84,rows=Math.max(4,Math.min(14,+o.qator||10));
+  const fit=Math.floor((1000-70-(o.ism==='1'?40:0))/H),n=Math.min(rows,fit);
+  const txt=String(o.matn||'').trim().slice(0,40)||'Aa',len=[...txt].length;
+  const fs=Math.min(H*.62,700/(len*.56)),base=H*.74,mid=base-fs*.52,top=base-fs*.76;
+  const trace=o.tur==='chiziq'?0:Math.max(1,Math.floor((n-1)/2));
+  const row=k=>{const lines=`<line x1="0" x2="704" y1="${top.toFixed(1)}" y2="${top.toFixed(1)}" stroke="#c9d1e0" stroke-dasharray="4 4"/><line x1="0" x2="704" y1="${mid.toFixed(1)}" y2="${mid.toFixed(1)}" stroke="#d9dfea" stroke-dasharray="2 5"/><line x1="0" x2="704" y1="${base.toFixed(1)}" y2="${base.toFixed(1)}" stroke="#8d99b3" stroke-width="1.3"/>`;
+    let t='';const at=`x="6" y="${base.toFixed(1)}" font-size="${fs.toFixed(1)}" font-family="Nunito,Arial,sans-serif" font-weight="700"`;
+    if(k===0)t=`<text ${at} fill="#1d2433">${esc(txt)}</text>`;
+    else if(k<=trace)t=o.tur==='kontur'?`<text ${at} fill="none" stroke="#7f8aa3" stroke-width="1.1">${esc(txt)}</text>`:`<text ${at} fill="none" stroke="#8f9ab0" stroke-width="1.3" stroke-dasharray="2.2 2.4">${esc(txt)}</text>`;
+    return `<svg class="hr" viewBox="0 0 704 ${H}" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${lines}${t}</svg>`};
+  return [matHead('Husnixat',{punktir:'Punktir ustidan yozing',kontur:'Kontur ustidan yozing',chiziq:'Namunaga qarab yozing'}[o.tur])+`<div class="hx">${Array.from({length:n},(_,k)=>row(k)).join('')}</div>`+matName(o.ism==='1')]}
+
+function matKarra(o){const N=+o.n===9?9:10,R=matRng(o.seed),hid=new Set();
+  if(o.tur==='aralash'){const all=[];for(let a=1;a<=N;a++)for(let b=1;b<=N;b++)all.push(a+'x'+b);
+    for(let i=all.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[all[i],all[j]]=[all[j],all[i]]}all.slice(0,Math.round(all.length*.45)).forEach(k=>hid.add(k))}
+  const tbl=full=>{let s=`<table class="kt" style="--n:${N+1}"><tr><th class="x">×</th>`;for(let b=1;b<=N;b++)s+=`<th>${b}</th>`;s+='</tr>';
+    for(let a=1;a<=N;a++){s+=`<tr><th>${a}</th>`;for(let b=1;b<=N;b++){const show=full||o.tur==='toliq'||(o.tur==='aralash'&&!hid.has(a+'x'+b));s+=`<td${a===b?' class="d"':''}>${show?a*b:''}</td>`}s+='</tr>'}return s+'</table>'};
+  const sub={toliq:'Jadvalni yod oling',bosh:'Jadvalni toʻldiring',aralash:'Boʻsh kataklarni toʻldiring'}[o.tur];
+  const pages=[matHead('Karra jadvali',sub+(o.tur==='aralash'?' · Variant № '+o.seed:''))+tbl(false)+matName(o.tur!=='toliq')];
+  if(o.kalit==='1'&&o.tur!=='toliq')pages.push(matHead('Karra jadvali — javoblar',o.tur==='aralash'?'Variant № '+o.seed:'')+tbl(true));
+  return pages}
+
+let MATBZ=null;
+function matTopics(sinf){if(!MATBZ)return[];return MATBZ.topics.filter(t=>(t.sinf||[]).map(String).includes(String(sinf))).map(t=>({id:t.id,name:t.name,items:(t.items||[]).filter(i=>i&&typeof i.q==='string'&&i.a!=null&&!i.o)})).filter(t=>t.items.length>=6)}
+function matBlank(q){const e=esc(String(q).trim());if(/=\s*\?\s*$/.test(e))return e.replace(/\?\s*$/,'<span class="bl"></span>');
+  if(/[?☐□]/.test(e)&&/=/.test(e))return e.replace(/[?☐□]/,'<span class="bl s"></span>');return e+' <span class="bl"></span>'}
+function matMisollar(o){const tp=matTopics(o.sinf),t=tp.find(x=>x.id===o.mavzu)||tp[0];
+  if(!t)return[matHead('Misollar','')+'<p class="mt-empty">Mavzular yuklanmoqda…</p>'];
+  const R=matRng(o.seed),it=t.items.slice();for(let i=it.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[it[i],it[j]]=[it[j],it[i]]}
+  const n=o.soni==='all'?it.length:Math.min(it.length,+o.soni||20),qs=it.slice(0,n),long=qs.some(x=>x.q.length>34),per=long?16:30,pages=[];
+  for(let p=0;p*per<n;p++){const part=qs.slice(p*per,p*per+per);
+    pages.push((p?'':matHead('Misollar: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+matName(true).replace('mn"','mn top"'))+`<ol class="mq${long?' one':''}" start="${p*per+1}">${part.map(x=>`<li>${matBlank(x.q)}</li>`).join('')}</ol>`)}
+  if(o.kalit==='1')pages.push(matHead('Javoblar kaliti: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+`<ol class="mk">${qs.map(x=>`<li>${esc(x.a)}</li>`).join('')}</ol>`);
+  return pages}
+
+const MATGEN={husnixat:matHusnixat,karra:matKarra,misollar:matMisollar};
+function matForm(id,o){const sel=(k,lab,opts)=>`<label class="f"><span>${lab}</span><select data-k="${k}">${opts.map(([v,t])=>`<option value="${v}"${String(o[k])===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  const chk=(k,lab)=>`<label class="mchk"><input type="checkbox" data-k="${k}"${o[k]==='1'?' checked':''}> ${lab}</label>`;
+  if(id==='husnixat')return `<label class="f"><span>Nima yozilsin <em>(40 belgigacha)</em></span><input data-k="matn" maxlength="40" value="${esc(o.matn)}"></label>
+    ${sel('tur','Yozuv turi',[['punktir','Punktir ustidan'],['kontur','Kontur ustidan'],['chiziq','Faqat namuna va chiziq']])}
+    <div class="m2">${sel('qator','Qatorlar soni',[['8','8 qator'],['10','10 qator'],['12','12 qator']])}${sel('olcham','Harf oʻlchami',[['katta','Katta (1-sinf)'],['orta','Oʻrta (2-sinf)'],['kichik','Kichik (3–4-sinf)']])}</div>
+    ${chk('ism','Pastida ism va sana qatori')}<p class="small">Katta harflarda varaqqa sigʻadigan qatorlar soni kamroq boʻladi.</p>`;
+  if(id==='karra')return `${sel('tur','Varaq turi',[['toliq','Toʻliq jadval (yodlash uchun)'],['bosh','Boʻsh jadval (toʻldirish)'],['aralash','Aralash (baʼzi kataklar boʻsh)']])}
+    ${sel('n','Jadval oʻlchami',[['9','1 dan 9 gacha'],['10','1 dan 10 gacha']])}
+    ${chk('kalit','2-betda javoblar (toʻliq jadval)')}
+    ${o.tur==='aralash'?`<div class="mseed"><span>Variant № <b>${esc(o.seed)}</b></span><button class="btn ghost sm" type="button" id="matNew">🔄 Yangi variant</button></div>`:''}`;
+  const tp=matTopics(o.sinf);
+  return `<div class="m2">${sel('sinf','Sinf',[1,2,3,4,5,6,7].map(n=>[n,n+'-sinf']))}${sel('soni','Misollar soni',[['10','10 ta'],['20','20 ta'],['30','30 ta'],['all','Hammasi']])}</div>
+    ${MATBZ?(tp.length?sel('mavzu','Mavzu',tp.map(t=>[t.id,`${t.name} (${t.items.length})`])):'<p class="small">Bu sinf uchun son javobli mavzu topilmadi.</p>'):'<p class="small">⏳ Mavzular yuklanmoqda…</p>'}
+    ${chk('kalit','Oxirida javoblar kaliti')}
+    <div class="mseed"><span>Variant № <b>${esc(o.seed)}</b></span><button class="btn ghost sm" type="button" id="matNew">🔄 Yangi variant</button></div>
+    <p class="small">Misollar «Matematika bazasi»dan olinadi — javoblari dastur bilan tekshirilgan.</p>`}
+function matPage(id){const m=MATS.find(x=>x.id===id);if(!m||!MATGEN[id])return matHome();
+  return `<div class="wrap fade"><div class="crumbs"><a href="#/materiallar">Materiallar</a><span>›</span><span>${m.n}</span></div>
+   <div class="mat"><div class="matf card"><h2>${m.e} ${m.n}</h2><p class="sub">${m.d}</p><div id="matForm" class="mform"></div>
+    <div class="mbtn"><button class="btn gold" id="matPrint">🖨️ Chop etish / PDF</button></div><p class="small">PDF kerak boʻlsa, chop etish oynasida «PDF sifatida saqlash»ni tanlang.</p></div>
+    <div class="matpv"><div class="mpvh"><b>Oldindan koʻrish</b><span id="matPg"></span></div><div class="mpvw" id="matPv"></div></div></div></div>`}
+function bindMat(id){if(!MATGEN[id])return;const o=MATST[id];let pages=[];
+  const fit=()=>{const w=$('#matPv');if(!w)return;const s=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--s',s);w.style.height=(pages.length*(1123*s+14))+'px'};
+  const draw=()=>{if(!$('#matForm'))return;$('#matForm').innerHTML=matForm(id,o);pages=MATGEN[id](o);
+    $('#matPv').innerHTML=pages.map((p,i)=>`<div class="a4o"><div class="a4">${p}</div>${pages.length>1?`<span class="a4n">${i+1}-bet</span>`:''}</div>`).join('');
+    $('#matPg').textContent=pages.length>1?`${pages.length} bet`:'1 bet';fit()};
+  $('#matForm').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||e.target.type==='checkbox')return;o[k]=e.target.value;if(k==='sinf')o.mavzu='';matSave();
+    if(e.target.tagName==='SELECT')draw();else{pages=MATGEN[id](o);$('#matPv').innerHTML=pages.map((p,i)=>`<div class="a4o"><div class="a4">${p}</div>${pages.length>1?`<span class="a4n">${i+1}-bet</span>`:''}</div>`).join('');fit()}});
+  $('#matForm').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k||e.target.type!=='checkbox')return;o[k]=e.target.checked?'1':'0';matSave();draw()});
+  $('#matForm').addEventListener('click',e=>{if(e.target.closest('#matNew')){o.seed=String(1+Math.floor(Math.random()*9999));matSave();draw()}});
+  $('#matPrint').onclick=()=>{let d=$('#matPrint0');if(!d){d=document.createElement('div');d.id='matPrint0';document.body.appendChild(d)}
+    d.innerHTML=pages.map(p=>`<section class="a4p">${p}</section>`).join('');document.body.classList.add('matprint');
+    const done=()=>{document.body.classList.remove('matprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);hit('print',{m:id});setTimeout(()=>window.print(),120)};
+  addEventListener('resize',fit);CLEANUP=()=>removeEventListener('resize',fit);
+  draw();
+  if(id==='misollar'&&!MATBZ)bazaGet('matematika').then(j=>{MATBZ=j;draw()}).catch(()=>{toast('Mavzular yuklanmadi. Internetni tekshiring.')})}
 
 /* ---------- 🎡 tasodifiy tanlash ---------- */
 function wheelHtml(){return `
@@ -2989,7 +3130,7 @@ function admBars(list,col,label){const max=Math.max(1,...list.map(x=>x[1]));
 const GNAME=g=>{const x=GAMES.find(k=>(k.g||k.id)===g||k.id===g||k.f===g);return x?x.e+' '+x.n:g};
 const TNAME=t=>{const x=(typeof TOOLMAP!=='undefined')&&TOOLMAP[t];return x?x.e+' '+x.n:t};
 function goAuthor(){const go=()=>{const a=document.getElementById('muallif');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});return true}};if(!(location.hash===''||location.hash==='#/')||!go()){location.hash='#/';setTimeout(go,450)}}
-const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🧰 Vositalar',vosita:'🧰 Vosita',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
+const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🧰 Vositalar',vosita:'🧰 Vosita',materiallar:'📄 Materiallar',material:'📄 Material',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
 function admUsers(){const d=ADM.data;if(!d)return'';const q=ADM.q.toLowerCase();
   const l=d.list.filter(u=>!q||`${u.n} ${u.u} ${u.id}`.toLowerCase().includes(q));
   return `<div class="adm-scroll"><table class="adm-tbl"><thead><tr><th>Foydalanuvchi</th><th>Qayerdan</th><th>Birinchi kirgan</th><th>Oxirgi faollik</th><th>Harakatlar</th></tr></thead><tbody>
