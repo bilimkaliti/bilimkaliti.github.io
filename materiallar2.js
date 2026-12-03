@@ -305,7 +305,7 @@ function clockSvg(h,m,hands){const c=150,r=128;let s=`<svg viewBox="0 0 300 300"
     s+=`<line x1="${c}" y1="${c}" x2="${c+62*Math.sin(ha)}" y2="${c-62*Math.cos(ha)}" stroke="#e03131" stroke-width="9" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+92*Math.sin(ma)}" y2="${c-92*Math.cos(ma)}" stroke="#1971c2" stroke-width="5.5" stroke-linecap="round"/>`}
   return s+`<circle cx="${c}" cy="${c}" r="7" fill="#1d2433"/></svg>`}
 function genSoat(o){const R=matRng(o.seed),lv=o.daraja,n=num(o.soni,6,2,6),mode=o.tur==='oqi'?'oqi':'chiz',times=[];
-  const mins={soat:[0],yarim:[30],chorak:[15,45],besh:[0,5,10,15,20,25,30,35,40,45,50,55],aralash:[0,15,30,45,5,10,20,25,35,40,50,55]}[lv]||[0];
+  const mins={soat:[0],yarim:[30],chorak:[15,45],besh:[0,5,10,15,20,25,30,35,40,45,50,55],aralash:[0,15,30,45,5,10,20,25,35,40,50,55,0,30,15,45]}[lv]||[0];
   while(times.length<n){const t=[ri(R,1,12),pick(R,mins)];if(!times.some(x=>x[0]===t[0]&&x[1]===t[1]))times.push(t)}
   const fmt=t=>`${t[0]}:${String(t[1]).padStart(2,'0')}`,pad=['0','',''];
   const cell=(t,i,ans)=>`<div style="text-align:center"><b style="font-size:16px">${i+1}</b>${clockSvg(t[0],t[1],mode==='oqi'||ans)}<div style="font-size:24px;font-weight:900;height:30px;line-height:30px">${mode==='chiz'?(`Vaqt: ${fmt(t)}`):(ans?`<span style="color:#1971c2">${fmt(t)}</span>`:'___ : ___')}</div></div>`;
@@ -314,7 +314,7 @@ function genSoat(o){const R=matRng(o.seed),lv=o.daraja,n=num(o.soni,6,2,6),mode=
   if(o.kalit==='1')pages.push(matHead('Soat — javoblar',sub)+`<div class="z-grid2" style="justify-items:center;row-gap:10px">${times.map((t,i)=>cell(t,i,true)).join('')}</div>`);
   return pages}
 reg('soat',{e:'🕒',n:'Soat va vaqt',d:'Soat yuzalari: vaqtga qarab strelka chizish yoki strelkaga qarab vaqtni yozish. Butun soatdan 5 daqiqagacha.',c:'#0c8599'},
-  {tur:'chiz',daraja:'soat',soni:'6',kalit:'1'},genSoat,
+  {tur:'chiz',daraja:'aralash',soni:'6',kalit:'1'},genSoat,
   (o,F)=>F.two(F.sel('tur','Topshiriq',[['chiz','Vaqt berilgan — strelka chizing'],['oqi','Strelka berilgan — vaqtni yozing']]),F.sel('daraja','Daraja',[['soat','Butun soat (1-sinf)'],['yarim','Yarim soat'],['chorak','Chorak soat'],['besh','5 daqiqa aniqligida'],['aralash','Aralash']]))+F.num('soni','Soatlar soni',2,6)+F.chk('kalit','2-betda javoblar')+F.seed(),
   o=>`Soat: ${o.tur==='oqi'?'vaqtni yozing':'strelkalarni chizing'}`);
 
@@ -365,7 +365,80 @@ const RKPIC={
      rg('O','ellipse','cx="400" cy="228" rx="115" ry="82" transform="rotate(25 400 228)"',410,226,150),
      rg('K','ellipse','cx="300" cy="300" rx="20" ry="125"',0,0,0,1),
      rg('Y','circle','cx="525" cy="80" r="50"',525,80,80),
-     rg('S','ellipse','cx="92" cy="80" rx="72" ry="34"',92,80,112)]}
+     rg('S','ellipse','cx="92" cy="80" rx="72" ry="34"',92,80,112)]},
+ mashina:{n:'Mashina',defs:'',top:'',
+  r:[rg('K','rect','x="0" y="480" width="600" height="120"',300,568,300),
+     rg('Y','circle','cx="520" cy="85" r="50"',520,85,80),
+     rg('S','ellipse','cx="95" cy="90" rx="75" ry="36"',95,90,115),
+     rg('B','path','d="M175 345L232 245H372L430 345Z"',0,0,0,1),
+     rg('S','rect','x="214" y="268" width="72" height="62" rx="6"',250,299,58),
+     rg('S','rect','x="314" y="268" width="72" height="62" rx="6"',350,299,58),
+     rg('R','rect','x="100" y="340" width="400" height="104" rx="26"',300,392,230),
+     rg('O','circle','cx="205" cy="448" r="48"',205,448,66),
+     rg('O','circle','cx="395" cy="448" r="48"',395,448,66)]},
+ kema:{n:'Kema',defs:'',top:'<path d="M300 130V250" stroke="#1d2433" stroke-width="4"/>',
+  r:[rg('Y','circle','cx="510" cy="90" r="52"',510,90,84),
+     rg('S','ellipse','cx="95" cy="95" rx="75" ry="36"',95,95,115),
+     rg('R','rect','x="272" y="170" width="56" height="86"',300,213,50),
+     rg('Y','rect','x="215" y="255" width="170" height="85"',300,298,130),
+     rg('B','path','d="M0 600V440Q75 410 150 440T300 440T450 440T600 440V600Z"',300,540,320),
+     rg('N','path','d="M95 340H505L435 470H165Z"',300,405,250)]},
+ raketa:{n:'Raketa',defs:'',top:'',
+  r:[rg('V','circle','cx="505" cy="125" r="58"',505,125,90),
+     rg('Y','circle','cx="90" cy="110" r="34"',90,110,52),
+     rg('Y','circle','cx="150" cy="300" r="30"',150,300,46),
+     rg('R','path','d="M222 345L135 470L222 440Z"',185,435,50),
+     rg('R','path','d="M378 345L465 470L378 440Z"',415,435,50),
+     rg('O','path','d="M248 440Q300 580 352 440Z"',300,485,70),
+     rg('S','path','d="M300 85Q385 170 385 345V440H215V345Q215 170 300 85Z"',300,370,130),
+     rg('R','path','d="M300 85Q342 125 364 185H236Q258 125 300 85Z"',300,165,80),
+     rg('B','circle','cx="300" cy="258" r="40"',300,258,64)]},
+ archa:{n:'Archa',defs:'',top:'',
+  r:[rg('S','rect','x="0" y="520" width="600" height="80"',300,562,300),
+     rg('N','rect','x="268" y="470" width="64" height="70"',300,507,50),
+     rg('E','path','d="M95 500L300 300L505 500Z"',300,452,200),
+     rg('G','path','d="M130 385L300 190L470 385Z"',300,342,150),
+     rg('E','path','d="M175 270L300 100L425 270Z"',300,228,106),
+     rg('Y','circle','cx="300" cy="82" r="28"',300,82,44),
+     rg('R','circle','cx="215" cy="470" r="26"',215,470,38),
+     rg('B','circle','cx="390" cy="468" r="26"',390,468,38),
+     rg('R','circle','cx="300" cy="380" r="24"',300,380,36),
+     rg('O','circle','cx="300" cy="268" r="22"',300,268,34)]},
+ daraxt:{n:'Olma daraxti',defs:'',top:'',
+  r:[rg('G','path','d="M0 600V520Q150 480 300 515T600 505V600Z"',300,568,290),
+     rg('Y','circle','cx="520" cy="85" r="50"',520,85,80),
+     rg('S','ellipse','cx="90" cy="90" rx="72" ry="34"',90,90,110),
+     rg('N','rect','x="265" y="330" width="70" height="195"',300,440,56),
+     rg('E','circle','cx="200" cy="260" r="98"',150,285,100),
+     rg('E','circle','cx="400" cy="260" r="98"',450,285,100),
+     rg('G','circle','cx="300" cy="185" r="105"',300,150,120),
+     rg('R','circle','cx="235" cy="335" r="27"',235,335,40),
+     rg('R','circle','cx="365" cy="335" r="27"',365,335,40),
+     rg('R','circle','cx="300" cy="265" r="27"',300,265,40)]},
+ qoziqorin:{n:'Qoʻziqorin',defs:'',top:'',
+  r:[rg('G','path','d="M0 600V515Q150 480 300 510T600 505V600Z"',300,568,290),
+     rg('Y','circle','cx="520" cy="85" r="50"',520,85,80),
+     rg('S','ellipse','cx="90" cy="90" rx="72" ry="34"',90,90,110),
+     rg('N','path','d="M235 330H365L382 520H218Z"',300,430,110),
+     rg('R','path','d="M105 335Q115 105 300 100Q485 105 495 335Z"',300,300,230),
+     rg('W','circle','cx="195" cy="225" r="38"',195,225,58),
+     rg('W','circle','cx="405" cy="225" r="38"',405,225,58),
+     rg('Y','circle','cx="300" cy="170" r="32"',300,170,50)]},
+ kamalak:{n:'Kamalak',defs:'',top:'',
+  r:[rg('G','rect','x="0" y="500" width="600" height="100"',300,560,300),
+     rg('Y','circle','cx="520" cy="85" r="48"',520,85,76),
+     ...[['R',270],['O',226],['Y',182],['G',138],['B',94]].map(([c,R],i)=>{const r=R-44;return rg(c,'path',`d="M${300-R} 460A${R} ${R} 0 0 1 ${300+R} 460H${300+r}A${r} ${r} 0 0 0 ${300-r} 460Z"`,300,460-(R+r)/2,96)}),
+     rg('S','ellipse','cx="85" cy="465" rx="85" ry="45"',85,465,120),
+     rg('S','ellipse','cx="515" cy="465" rx="85" ry="45"',515,465,120)]},
+ qorodam:{n:'Qor odam',defs:'',top:'<circle cx="270" cy="170" r="6" fill="#1d2433"/><circle cx="330" cy="170" r="6" fill="#1d2433"/><path d="M300 185L335 198L300 205Z" fill="#fd7e14" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><circle cx="300" cy="320" r="7" fill="#1d2433"/><circle cx="300" cy="360" r="7" fill="#1d2433"/><circle cx="300" cy="400" r="7" fill="#1d2433"/>',
+  r:[rg('S','rect','x="0" y="520" width="600" height="80"',300,562,300),
+     rg('W','circle','cx="300" cy="425" r="120"',300,470,130),
+     rg('W','circle','cx="300" cy="295" r="92"',210,300,60),
+     rg('W','circle','cx="300" cy="180" r="68"',300,128,60),
+     rg('R','path','d="M232 232Q300 268 368 232V272Q300 308 232 272Z"',300,262,70),
+     rg('K','rect','x="248" y="62" width="104" height="58" rx="6"',300,92,84),
+     rg('B','circle','cx="105" cy="100" r="42"',105,100,66),
+     rg('B','circle','cx="500" cy="150" r="42"',500,150,66)]}
 };
 function rkSvg(P,val,R,lv,ans){let s=`<svg class="z-svg" viewBox="0 0 600 600" aria-hidden="true"><rect x="2" y="2" width="596" height="596" rx="18" fill="#fff" stroke="#1d2433" stroke-width="3"/>${P.defs?`<defs>${P.defs}</defs>`:''}`;
   P.r.forEach(r=>{const fill=ans?(RKP[r.c]||RKP.W)[1]:'#fff';s+=`<${r.tag} ${r.a} fill="${fill}" stroke="#1d2433" stroke-width="4" stroke-linejoin="round"/>`;
@@ -377,7 +450,7 @@ function genRangKontur(o){const P=RKPIC[o.rasm]||RKPIC.baliq,lv=MLEV[o.daraja]?o
   const pages=[matHead('Rang-misol: '+P.n,sub)+`<p class="rp">Har bir boʻlakdagi misolni yeching va javobiga mos rang bilan boʻyang. Misol yozilmagan boʻlaklarni oʻzingiz xohlagan rangda boʻyang.</p>${leg}${rkSvg(P,val,R,lv,false)}`+matName(true)];
   if(o.kalit==='1')pages.push(matHead('Rang-misol: '+P.n+' — javob',sub)+leg+rkSvg(P,val,R,lv,true));
   return pages}
-reg('rangkontur',{e:'🖍️',n:'Rang-misol (konturli rasm)',d:'Chiroyli konturli rasm: har bir boʻlakda misol, javobiga qarab boʻyaladi. 4 ta rasm, 5 ta daraja.',c:'#f76707'},
+reg('rangkontur',{e:'🖍️',n:'Rang-misol (konturli rasm)',d:'Chiroyli konturli rasm: har bir boʻlakda misol, javobiga qarab boʻyaladi. 12 ta rasm, 5 ta daraja.',c:'#f76707'},
   {rasm:'baliq',daraja:'q10',kalit:'1'},genRangKontur,
   (o,F)=>F.two(F.sel('rasm','Rasm',Object.entries(RKPIC).map(([k,v])=>[k,v.n])),F.sel('daraja','Misollar',Object.entries(MLEV)))+F.chk('kalit','2-betda rangli javob')+F.seed()+F.note('Rang nomi va javobi jadvalda yozilgan, shuning uchun oq-qora printerda ham ishlaydi.'),
   o=>`Rang-misol: ${(RKPIC[o.rasm]||{}).n||''} — ${MLEV[o.daraja]||''}`);
