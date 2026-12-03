@@ -1,0 +1,17 @@
+# Render bepul serverini uxlatmaslik: har 10 daqiqada /api/ping ga murojaat qiladi.
+# Claude limitini sarflamaydi. Ochiq repoda GitHub Actions bepul.
+name: Server uygʻoq
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS -m 60 https://bilim-kaliti.onrender.com/api/ping || echo "javob yoʻq"

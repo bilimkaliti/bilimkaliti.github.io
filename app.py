@@ -1367,6 +1367,10 @@ MAT_GENS = {
     "hisobot": {"tur": 8},
     "ragbat": {"tur": 10, "kun": 2, "ism": 40, "sabab": 70},
     "rasmkarta": {"mavzu": 10, "soz": 1, "seed": 6},
+    "yashirin": {"daraja": 6, "soni": 2, "kalit": 1, "seed": 6},
+    "diplom": {"tur": 8, "rang": 8, "ism": 50, "sabab": 90, "maktab": 50, "yil": 12},
+    "ingliz": {"mavzu": 10, "tur": 8, "soni": 2, "kalit": 1, "seed": 6},
+    "rus": {"mavzu": 10, "tur": 8, "soni": 2, "kalit": 1, "seed": 6},
 }
 MAT_PER_TEACHER = 100
 

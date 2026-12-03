@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bilimkaliti.github.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://bilimkaliti.github.io/games/bilim.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bilimkaliti.github.io/games/eshik-kodi.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bilimkaliti.github.io/games/kosmik-baza.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bilimkaliti.github.io/games/sirli-xonalar.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bilimkaliti.github.io/games/toplam.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

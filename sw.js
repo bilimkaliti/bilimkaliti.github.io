@@ -10,7 +10,7 @@ const CORE = [
   '/fx.css',
   '/fx.js',
   '/materiallar2.js',
-  '/materiallar3.js',
+  '/materiallar3.js','/materiallar4.js',
   '/fonts.css',
   '/fonts/Satoshi-Variable.woff2',
   '/fonts/ClashDisplay-Variable.woff2',
