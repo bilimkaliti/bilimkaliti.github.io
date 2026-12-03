@@ -67,8 +67,10 @@ html.nofx .game:hover,html.nofx .grade:hover{transform:none}
 @media (prefers-reduced-motion:reduce){.fx-pod .fpb{height:var(--h)}}
 
 /* kasr: surat ustida, maxraj pastda */
-.bkfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-size:.86em}
-.bkfr>span{display:block;padding:0 .12em}
+.bkfr{display:inline-flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-size:.86em}
+.bkfr>span{display:block!important;padding:0 .12em;flex:none!important;width:auto!important;min-width:0!important}
+.bkfw{display:inline!important;flex:none!important}
+.bkmx{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:.12em!important;flex:none!important;width:auto!important;align-items:center;gap:.06em;vertical-align:middle;white-space:nowrap}.bkmx>.bkfr{vertical-align:baseline;margin-left:.08em}
 .bkfr>span:first-child{border-bottom:.09em solid currentColor}
 
 /* Telefonda "Oʻyinni boshlash" tugmasi pastdagi suzuvchi tugmalar (Robo, Effekt, Toʻliq ekran) ostida qolmasin */
