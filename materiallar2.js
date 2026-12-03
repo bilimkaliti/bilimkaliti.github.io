@@ -114,27 +114,34 @@ reg('qator',{e:'🔗',n:'Mantiqiy qator',d:'Davomini top: sonlar, shakllar yoki 
    2. ORTIQCHASINI TOP
    ===================================================================== */
 const CAT={
- meva:['olma','nok','behi','uzum','shaftoli','anor','oʻrik','gilos','qovun','tarvuz'],
- sabzavot:['sabzi','piyoz','kartoshka','pomidor','bodring','baqlajon','karam','lavlagi','rediska','qalampir'],
- hayvon:['sher','fil','tulki','boʻri','ayiq','zebra','jirafa','maymun','yolbars','karkidon'],
+ meva:['olma','nok','behi','uzum','shaftoli','anor','oʻrik','gilos','qovun','tarvuz','anjir','xurmo','banan','limon','apelsin'],
+ sabzavot:['sabzi','piyoz','kartoshka','pomidor','bodring','baqlajon','karam','lavlagi','rediska','qalampir','sholgʻom','qovoq','sarimsoq'],
+ hayvon:['sher','fil','tulki','boʻri','ayiq','zebra','jirafa','maymun','yolbars','karkidon','bugʻu','begemot','panda','kenguru','gepard'],
  uyhayvon:['sigir','qoʻy','echki','ot','eshak','tuya','mushuk','it'],
- qush:['chumchuq','qaldirgʻoch','kaptar','burgut','toʻti','laylak','qargʻa','oʻrdak','bulbul','musicha'],
+ qush:['chumchuq','qaldirgʻoch','kaptar','burgut','toʻti','laylak','qargʻa','oʻrdak','bulbul','musicha','qizilishton','kakku','qirgʻovul','bedana'],
  hasharot:['chumoli','ari','kapalak','pashsha','qoʻngʻiz','ninachi','chivin','chigirtka'],
- transport:['mashina','avtobus','poyezd','samolyot','kema','velosiped','tramvay','vertolyot'],
- kiyim:['koʻylak','shim','palto','kepka','qoʻlqop','paypoq','etik','roʻmol'],
- maktab:['qalam','daftar','kitob','oʻchirgʻich','chizgʻich','portfel','ruchka','boʻr'],
- kasb:['oʻqituvchi','shifokor','haydovchi','oshpaz','quruvchi','sartarosh','tikuvchi','dehqon'],
- mebel:['stol','stul','shkaf','karavot','divan','javon'],
- idish:['piyola','qoshiq','likopcha','choynak','kosa','vilka'],
+ transport:['mashina','avtobus','poyezd','samolyot','kema','velosiped','tramvay','vertolyot','metro','taksi','traktor','mototsikl'],
+ kiyim:['koʻylak','shim','palto','kepka','qoʻlqop','paypoq','etik','roʻmol','kofta','shalvar','yubka','sviter'],
+ maktab:['qalam','daftar','kitob','oʻchirgʻich','chizgʻich','portfel','ruchka','boʻr','pargar','jadval','globus','xarita'],
+ kasb:['oʻqituvchi','shifokor','haydovchi','oshpaz','quruvchi','sartarosh','tikuvchi','dehqon','uchuvchi','muhandis','dasturchi','yozuvchi','rassom'],
+ mebel:['stol','stul','shkaf','karavot','divan','javon','kreslo','tumba'],
+ idish:['piyola','qoshiq','likopcha','choynak','kosa','vilka','stakan','qozon','tovoq'],
  fasl:['bahor','yoz','kuz','qish'],
  hafta:['dushanba','seshanba','chorshanba','payshanba','juma','shanba','yakshanba'],
- suvhayvon:['baliq','delfin','kit','akula','qisqichbaqa','meduza']
+ suvhayvon:['baliq','delfin','kit','akula','qisqichbaqa','meduza'],
+ gul:['atirgul','lola','boychechak','nargiz','binafsha','chinnigul','kungaboqar'],
+ sport:['futbol','basketbol','suzish','kurash','tennis','voleybol'],
+ shahar:['Toshkent','Samarqand','Buxoro','Xiva','Namangan','Andijon','Qarshi'],
+ rang:['qizil','sariq','yashil','koʻk','oq','qora','binafsha'],
+ sayyora:['Merkuriy','Venera','Yer','Mars','Yupiter','Saturn','Neptun'],
+ ichimlik:['suv','sut','choy','sharbat','kompot'],
+ musiqa:['doira','dutor','nay','gitara','pianino','karnay','rubob']
 };
-const CATN={meva:'meva',sabzavot:'sabzavot',hayvon:'yovvoyi hayvon',uyhayvon:'uy hayvoni',qush:'qush',hasharot:'hasharot',transport:'transport',kiyim:'kiyim',maktab:'maktab buyumi',kasb:'kasb',mebel:'mebel',idish:'idish',fasl:'fasl nomi',hafta:'hafta kuni',suvhayvon:'suv hayvoni'};
+const CATN={gul:'gul',sport:'sport turi',shahar:'shahar',rang:'rang nomi',sayyora:'sayyora',ichimlik:'ichimlik',musiqa:'musiqa asbobi',meva:'meva',sabzavot:'sabzavot',hayvon:'yovvoyi hayvon',uyhayvon:'uy hayvoni',qush:'qush',hasharot:'hasharot',transport:'transport',kiyim:'kiyim',maktab:'maktab buyumi',kasb:'kasb',mebel:'mebel',idish:'idish',fasl:'fasl nomi',hafta:'hafta kuni',suvhayvon:'suv hayvoni'};
 const ODD={
- oson:[['meva','transport'],['qush','kiyim'],['hayvon','maktab'],['kasb','mebel'],['idish','fasl'],['transport','sabzavot'],['kiyim','qush'],['maktab','hayvon'],['mebel','meva'],['sabzavot','kasb'],['meva','kiyim'],['uyhayvon','transport']],
- orta:[['meva','sabzavot'],['sabzavot','meva'],['uyhayvon','hayvon'],['hayvon','uyhayvon'],['qush','hasharot'],['hasharot','qush'],['qush','hayvon'],['hayvon','qush'],['suvhayvon','hayvon'],['kiyim','maktab'],['idish','mebel']],
- qiyin:[['hayvon','qush'],['qush','suvhayvon'],['uyhayvon','qush'],['hasharot','suvhayvon'],['suvhayvon','hasharot'],['qush','uyhayvon'],['fasl','hafta'],['hafta','fasl']]
+ oson:[['meva','transport'],['qush','kiyim'],['hayvon','maktab'],['kasb','mebel'],['idish','fasl'],['transport','sabzavot'],['kiyim','qush'],['maktab','hayvon'],['mebel','meva'],['sabzavot','kasb'],['meva','kiyim'],['uyhayvon','transport'],['gul','transport'],['sport','meva'],['shahar','hayvon'],['rang','mebel'],['ichimlik','kiyim'],['musiqa','sabzavot'],['sayyora','idish']],
+ orta:[['meva','sabzavot'],['sabzavot','meva'],['uyhayvon','hayvon'],['hayvon','uyhayvon'],['qush','hasharot'],['hasharot','qush'],['qush','hayvon'],['hayvon','qush'],['suvhayvon','hayvon'],['kiyim','maktab'],['idish','mebel'],['gul','meva'],['rang','shahar'],['sport','musiqa'],['ichimlik','meva'],['gul','sabzavot']],
+ qiyin:[['hayvon','qush'],['qush','suvhayvon'],['uyhayvon','qush'],['hasharot','suvhayvon'],['suvhayvon','hasharot'],['qush','uyhayvon'],['fasl','hafta'],['hafta','fasl'],['sayyora','shahar'],['shahar','sayyora'],['musiqa','sport']]
 };
 function oddNum(R){const t=ri(R,0,3),g=[];let odd,why;
   if(t===0){while(g.length<3){const v=ri(R,1,24)*2;if(!g.includes(v))g.push(v)}odd=ri(R,1,24)*2+1;why=`${odd} — toq son, qolganlari — juft sonlar.`}
@@ -195,7 +202,7 @@ reg('sudoku',{e:'🔢',n:'Sudoku 4×4 va 6×6',d:'Kichiklar uchun sudoku: raqaml
    4. SHIFR (kodlash)
    ===================================================================== */
 const TOK=['a','b','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','x','y','z','oʻ','gʻ','sh','ch'];
-const SIFR_MSG=['bilim kuch','kitob oʻqing','men maktabga boraman','oʻqish nur','doʻst bilan quvonch','ona yurt muqaddas','mehnat rohat','sinfimiz doʻstona','aqlli bola','har kuni yangi bilim','men mohir shifrchiman','tinch osmon'];
+const SIFR_MSG=['bilim kuch','kitob oʻqing','men maktabga boraman','oʻqish nur','doʻst bilan quvonch','ona yurt muqaddas','mehnat rohat','sinfimiz doʻstona','aqlli bola','har kuni yangi bilim','men mohir shifrchiman','tinch osmon','sinfdoshlarim mening doʻstlarim','bugun dars qiziq boʻldi','matematika fanlar malikasi','quyosh nur sochadi','bahor keldi','kitob oʻqish foydali','toʻgʻri javobni toping','yer bizning uyimiz','tabiatni asrang','oʻzbekiston vatanim','kichik qadam katta yutuq','halol mehnat baxt'];
 function tokenize(t){t=String(t).toLowerCase().replace(/[ʻʼ‘’`']/g,'ʻ');const out=[];for(let i=0;i<t.length;){const two=t.slice(i,i+2);
     if(['oʻ','gʻ','sh','ch'].includes(two)){out.push(two);i+=2}else if(t[i]===' '){out.push(' ');i++}else if(TOK.includes(t[i])){out.push(t[i]);i++}else i++}
   return out}
@@ -274,6 +281,12 @@ const DOTP={
  baliq:{n:'Baliq',v:[[8,52],[22,36],[42,28],[62,34],[76,48],[92,32],[88,52],[92,72],[76,56],[62,68],[42,74],[22,66]]},
  raketa:{n:'Raketa',v:[[50,6],[62,22],[64,56],[78,72],[78,90],[60,78],[56,94],[44,94],[40,78],[22,90],[22,72],[36,56],[38,22]]},
  archa:{n:'Archa',v:[[50,6],[66,30],[58,30],[76,54],[62,54],[86,78],[56,78],[56,94],[44,94],[44,78],[14,78],[38,54],[24,54],[42,30],[34,30]]},
+ kema:{n:'Kema',v:[[50,6],[84,52],[56,52],[56,60],[92,60],[76,90],[24,90],[8,60],[44,60],[44,52],[16,52]]},
+ olmos:{n:'Olmos',v:[[28,22],[72,22],[92,44],[50,92],[8,44]]},
+ qoziqorin:{n:'Qoʻziqorin',v:[[8,50],[18,28],[36,12],[64,12],[82,28],[92,50],[62,50],[66,90],[34,90],[38,50]]},
+ quyosh:{n:'Quyosh',v:(()=>{const a=[];for(let i=0;i<16;i++){const r=i%2?29:40,t=(-90+22.5*i)*Math.PI/180;a.push([50+r*Math.cos(t),50+r*Math.sin(t)])}return a})()},
+ gul:{n:'Gul',v:(()=>{const a=[];for(let i=0;i<16;i++){const r=i%2?19:40,t=(-90+22.5*i)*Math.PI/180;a.push([50+r*Math.cos(t),50+r*Math.sin(t)])}return a})()},
+ mashina:{n:'Mashina',v:[[6,62],[6,48],[22,44],[34,26],[64,26],[76,44],[94,48],[94,62],[82,62],[78,74],[64,74],[60,62],[40,62],[36,74],[22,74],[18,62]]},
  yurak:{n:'Yurak',heart:true,v:[]}
 };
 function dotPts(P,N){if(P.heart){const a=[];for(let i=0;i<N;i++){const t=i/N*2*Math.PI;a.push([50+2.75*16*Math.pow(Math.sin(t),3),46-2.75*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*1.0+8])}return a}
@@ -290,7 +303,7 @@ function genNuqta(o){const P=DOTP[o.rasm]||DOTP.yulduz,N=Math.max(P.heart?8:P.v.
   const sub=`${P.n} · ${N} ta nuqta`,pages=[matHead('Nuqtalarni birlashtir',sub)+`<p class="z-note">Nuqtalarni 1 dan boshlab tartib bilan chiziq bilan birlashtiring. Oxirgi nuqtani 1-nuqta bilan ulang, soʻng rasmni boʻyang.</p>${svg(false)}`+matName(true)];
   if(o.kalit==='1')pages.push(matHead('Nuqtalarni birlashtir — javob',sub)+svg(true));
   return pages}
-reg('nuqta',{e:'✏️',n:'Nuqtalarni birlashtir',d:'Nuqtalarni 1 dan boshlab birlashtirib, yashirin rasmni toping. 6 ta rasm, 10 dan 60 gacha nuqta.',c:'#1098ad'},
+reg('nuqta',{e:'✏️',n:'Nuqtalarni birlashtir',d:'Nuqtalarni 1 dan boshlab birlashtirib, yashirin rasmni toping. 12 ta rasm, 10 dan 60 gacha nuqta.',c:'#1098ad'},
   {rasm:'yulduz',soni:'20',kalit:'1'},genNuqta,
   (o,F)=>F.two(F.sel('rasm','Rasm',Object.entries(DOTP).map(([k,v])=>[k,v.n])),F.num('soni','Nuqtalar soni (8–60)',8,60))+F.chk('kalit','2-betda javob')+F.note('Kichik sinflar uchun 10–20 ta, 3–4-sinflar uchun 30–60 ta nuqta qulay. Nuqta soni rasm burchaklaridan kam boʻlsa, avtomatik oshiriladi.'),
   o=>`Nuqtalarni birlashtir: ${(DOTP[o.rasm]||{}).n||''}`);
