@@ -23,6 +23,8 @@ from urllib.parse import parse_qsl
 
 import aiohttp
 from aiohttp import web
+
+import mcheck
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command, CommandStart
 from aiogram.types import (
@@ -489,6 +491,12 @@ async def got_own(message: Message) -> None:
     name = name or f"Oʻz savollarim ({datetime.date.today():%d.%m})"
     s, dropped = await add_set(uid, name, items, "own")
     note = f"\n⚠️ {', '.join(map(str, bad[:10]))}-qatorlar tushunilmadi va tashlab ketildi." if bad else ""
+    try:
+        warn = mcheck.warnings(items)[:8]
+    except Exception:
+        warn = []
+    if warn:
+        note += "\n\n🧮 Hisob tekshiruvi — koʻrib chiqing:\n" + "\n".join(f"• {i + 1}-savol: {m}" for i, m in warn)
     if dropped:
         note += f"\nℹ️ Eng koʻpi {MAX_SETS} ta toʻplam saqlanadi, eng eskisi oʻchirildi."
     await message.answer("✅ Saqlandi." + note, reply_markup=menu_kb())
@@ -669,7 +677,10 @@ async def got_ai(message: Message) -> None:
     wait = await message.answer("⏳ AI savollarni tayyorlayapti… (10–30 soniya)", reply_markup=menu_kb())
     ai_use(uid)
     try:
-        name, items = await gemini_questions(topic)
+        name, items = await gemini_questions(topic, 15)
+        sm = re.search(r"(\d{1,2})\s*-?\s*sinf", topic, re.I)
+        items, _ = await verify_math(items, sm.group(1) if sm else "")
+        items = items[:12]
     except RuntimeError as e:
         log.warning("gemini: %s", e)
         txt = ("AI hozir band (bepul limit). Bir daqiqadan keyin yana urinib koʻring."
@@ -1531,7 +1542,14 @@ async def api_sets_save(request: web.Request) -> web.Response:
         return jerr("Birorta ham toʻgʻri savol topilmadi.")
     s, dropped = await add_set(u["u"], clip(data.get("name"), 60) or "Oʻz savollarim", items, "own", clip(data.get("fan"), 60),
                                sinf=clip(data.get("sinf"), 10), pub=data.get("pub", True) is not False)
-    return web.json_response({"ok": True, "set": {"id": s["id"], "name": s["name"], "fan": s.get("fan", ""), "items": s["items"]}, "dropped": dropped})
+    warn = []
+    if is_math(clip(data.get("fan"), 60)):
+        try:
+            warn = [[i, m] for i, m in mcheck.warnings(items)][:20]
+        except Exception as e:
+            log.warning("mcheck save: %s", e)
+    return web.json_response({"ok": True, "set": {"id": s["id"], "name": s["name"], "fan": s.get("fan", ""), "items": s["items"]},
+                              "dropped": dropped, "warn": warn})
 
 
 async def api_sets_delete(request: web.Request) -> web.Response:
@@ -1714,14 +1732,16 @@ async def api_me(request: web.Request) -> web.Response:
 
 
 async def gemini_call(contents: list, system: str | None = None, json_out: bool = True,
-                      max_tokens: int = 8192, temperature: float = 0.8) -> str:
+                      max_tokens: int = 8192, temperature: float = 0.8, tools: list | None = None) -> str:
     timeout = aiohttp.ClientTimeout(total=150)
     async with aiohttp.ClientSession(timeout=timeout) as session:
         model = await gemini_model(session)
         cfg = {"temperature": temperature, "maxOutputTokens": max_tokens}
-        if json_out:
+        if json_out and not tools:
             cfg["responseMimeType"] = "application/json"
         body = {"contents": contents, "generationConfig": cfg}
+        if tools:
+            body["tools"] = tools
         if system:
             body["systemInstruction"] = {"parts": [{"text": system}]}
         async with session.post(f"{GEM_API}/{model}:generateContent", json=body,
@@ -1801,6 +1821,160 @@ def clip(v, n: int = 300) -> str:
     return str(v or "").strip()[:n]
 
 
+# ===================== MATEMATIK TEKSHIRUV (mcheck.py + Gemini kod bilan hisoblash) =====================
+CODE_PROMPT = """Quyidagi matematik savollarni yech. Har birini Python kod yozib, KOD BILAN hisobla — taxmin qilma.
+- variantli savolda toʻgʻri variantning tartib raqamini (0 dan) "c" ga yoz;
+- son javobli savolda javobni "v" ga yoz (masalan "18", "3/4", "2.5");
+- savol notoʻgʻri tuzilgan, maʼnosi noaniq, javobi bir nechta yoki variantlarda yoʻq boʻlsa "x": true yoz.
+Oxirida FAQAT shu JSONni yoz: {{"r": [{{"i": 1, "v": "18"}}, {{"i": 2, "c": 0}}]}}
+
+{qs}"""
+
+
+_CODE_OK: bool | None = None   # model «kod bilan hisoblash»ni qoʻllaydimi (birinchi soʻrovda aniqlanadi)
+
+
+def _last_json(text: str):
+    for m in reversed(list(re.finditer(r"\{\s*\"r\"\s*:", text))):
+        depth = 0
+        for k in range(m.start(), len(text)):
+            depth += {"{": 1, "}": -1}.get(text[k], 0)
+            if depth == 0:
+                try:
+                    return json.loads(text[m.start():k + 1])
+                except Exception:
+                    break
+    return parse_json_text(text)
+
+
+async def code_solve(items: list[dict]) -> dict[int, dict]:
+    """3-qavat: matnli masalalarni Gemini kod yozib hisoblaydi. {tartib (1 dan): javob}."""
+    if not items or not GEMINI_KEY:
+        return {}
+    qs = "\n\n".join(f"{k}. {it['q']}" + ("".join(f"\n  {v}) {o}" for v, o in enumerate(it["o"])) if "o" in it else "\n  (son javob)")
+                      for k, it in enumerate(items[:40], 1))
+    contents = [{"role": "user", "parts": [{"text": CODE_PROMPT.format(qs=qs)}]}]
+    global _CODE_OK
+    text = ""
+    if _CODE_OK is not False:
+        try:
+            text = await gemini_call(contents, json_out=False, temperature=0, tools=[{"code_execution": {}}])
+            _CODE_OK = True
+        except RuntimeError as e:
+            if "http 400" not in str(e):
+                raise
+            _CODE_OK = False
+            log.info("code_execution yoʻq, oddiy yechish: %s", str(e)[:160])
+    if not text:
+        text = await gemini_call(contents, temperature=0)
+    obj = _last_json(text)
+    out = {}
+    for r in (obj.get("r") if isinstance(obj, dict) else obj) or []:
+        if isinstance(r, dict):
+            try:
+                out[int(r.get("i"))] = r
+            except (TypeError, ValueError):
+                pass
+    return out
+
+
+def is_math(fan: str) -> bool:
+    return str(fan or "").strip().lower() in MATH_FANS
+
+
+async def verify_math(items: list[dict], sinf: str = "", fast: bool = True) -> tuple[list[dict], dict]:
+    """AI tuzgan matematik savollar: 1–2-qavat dastur bilan, matnli masalalar 3-qavatda. Xatolar tuzatiladi yoki olib tashlanadi."""
+    try:
+        items, rep = mcheck.fix_ai(items, sinf, fast)
+    except Exception as e:
+        log.warning("mcheck: %s", e)
+        return [{k: v for k, v in it.items() if k != "_t"} for it in items if isinstance(it, dict)], {}
+    txt = [i for i, it in enumerate(items) if isinstance(it, dict) and it.get("_t")]
+    rep["code"] = 0
+    if txt:
+        try:
+            res = await code_solve([items[i] for i in txt])
+        except Exception as e:
+            log.warning("code_solve: %s", e)
+            res = {}
+        drop = set()
+        for k, i in enumerate(txt, 1):
+            r, it = res.get(k), items[i]
+            if not r:
+                continue
+            ok = None
+            if r.get("x") in (True, 1, "true"):
+                ok = False
+            elif "o" in it and "c" in r:
+                try:
+                    ok = int(r["c"]) == int(it.get("c", 0))
+                except (TypeError, ValueError):
+                    ok = None
+            elif "a" in it and "v" in r:
+                v = mcheck.parse_val(r.get("v"))
+                ok = None if v is None else v == mcheck.F(it["a"])
+            if ok is False:
+                drop.add(i)
+                rep.setdefault("sabab", []).append(f"«{it['q'][:60]}»: kod bilan hisob boshqa javob berdi")
+            elif ok:
+                rep["code"] += 1
+        rep["drop"] = rep.get("drop", 0) + len(drop)
+        rep["text"] = max(0, rep.get("text", 0) - len(drop) - rep["code"])
+        items = [it for i, it in enumerate(items) if i not in drop]
+    for it in items:
+        if isinstance(it, dict):
+            it.pop("_t", None)
+    if rep.get("sabab"):
+        log.info("mcheck: %s", "; ".join(rep["sabab"][:8]))
+    return items, rep
+
+
+def check_summary(rep: dict) -> dict:
+    return {k: int(rep.get(k, 0)) for k in ("ok", "fixed", "drop", "grade", "code", "text")} if rep else {}
+
+
+async def warn_math(items: list[dict], ai_check: bool = True) -> dict[int, str]:
+    """Tayyor test / oʻqituvchi toʻplami: hech narsa oʻzgartirilmaydi, faqat {savol tartibi: ogohlantirish}."""
+    out = {}
+    try:
+        out = {i: m for i, m in mcheck.warnings(items)}
+    except Exception as e:
+        log.warning("mcheck warn: %s", e)
+    if not ai_check:
+        return out
+    txt = []
+    for i, it in enumerate(items):
+        if i in out or not isinstance(it, dict):
+            continue
+        try:
+            if mcheck.check(it, fix=False).status == "text":
+                txt.append(i)
+        except Exception:
+            pass
+    if txt:
+        try:
+            res = await code_solve([items[i] for i in txt])
+        except Exception as e:
+            log.warning("code_solve warn: %s", e)
+            res = {}
+        for k, i in enumerate(txt, 1):
+            r, it = res.get(k), items[i]
+            if not r:
+                continue
+            if "o" in it and "c" in r:
+                try:
+                    c = int(r["c"])
+                except (TypeError, ValueError):
+                    continue
+                if 0 <= c < len(it["o"]) and c != int(it.get("c", 0)):
+                    out[i] = f"kalit {'ABCD'[int(it.get('c', 0))] if int(it.get('c', 0)) < 4 else ''}, hisob boʻyicha {'ABCD'[c] if c < 4 else c + 1} ({it['o'][c]})"
+            elif "a" in it and "v" in r:
+                v = mcheck.parse_val(r.get("v"))
+                if v is not None and v != mcheck.F(it["a"]):
+                    out[i] = f"javob {it['a']}, hisob boʻyicha {mcheck.fmt(v)}"
+    return out
+
+
 def src_parts(data: dict, p: dict) -> list:
     """Saytdan kelgan manba: rasmlar/PDF (files yoki eski file) va hujjat matni (Word, PowerPoint, Excel, TXT)."""
     fl = data.get("files") if isinstance(data.get("files"), list) else []
@@ -1849,17 +2023,24 @@ async def api_ai(request: web.Request) -> web.Response:
             return web.json_response({"ok": True, "result": {"title": s["name"], "set": s}, "left": ai_left(uid)})
         if tool == "savollar" and (fan.lower() not in MATH_FANS or str(p.get("tur")) == "mc" or src):
             fobj = src or None
-            name, items = await gemini_mc(fan, sinf, mavzu, LANGS.get(str(p.get("til")), LANGS["uz"]), 12, clip(p.get("extra"), 600), fobj)
+            mat = is_math(fan)
+            name, items = await gemini_mc(fan, sinf, mavzu, LANGS.get(str(p.get("til")), LANGS["uz"]), 15 if mat else 12, clip(p.get("extra"), 600), fobj)
+            rep = {}
+            if mat:
+                items, rep = await verify_math(items, sinf)
+                items = items[:12]
             if len(items) < 4:
                 return jerr("AI yetarlicha toʻgʻri savol tuza olmadi. Mavzuni boshqacharoq yozing.")
             s, _ = await add_set(uid, name, items, "ai", fan, sinf=re.sub(r"\D", "", sinf)[:2], mavzu=mavzu[:100])
-            return web.json_response({"ok": True, "result": {"title": s["name"], "set": s}, "left": ai_left(uid)})
+            return web.json_response({"ok": True, "result": {"title": s["name"], "set": s, "tekshiruv": check_summary(rep)}, "left": ai_left(uid)})
         if tool == "savollar":
-            name, items = await gemini_questions(f"{sinf}-sinf, {mavzu}" if sinf else mavzu)
+            name, items = await gemini_questions(f"{sinf}-sinf, {mavzu}" if sinf else mavzu, 15)
+            items, rep = await verify_math(items, sinf)
+            items = items[:12]
             if len(items) < 4:
                 return jerr("AI yetarlicha toʻgʻri savol tuza olmadi. Mavzuni boshqacharoq yozing.")
             s, _ = await add_set(uid, name, items, "ai", fan, sinf=re.sub(r"\D", "", sinf)[:2], mavzu=mavzu[:100])
-            return web.json_response({"ok": True, "result": {"title": s["name"], "set": s}, "left": ai_left(uid)})
+            return web.json_response({"ok": True, "result": {"title": s["name"], "set": s, "tekshiruv": check_summary(rep)}, "left": ai_left(uid)})
         lo, hi, df = TOOL_LIMITS.get(tool, (1, 50, 10))
         try:
             n = max(lo, min(hi, int(p.get("n") or df)))
@@ -1882,6 +2063,27 @@ async def api_ai(request: web.Request) -> web.Response:
         result = parse_json_text(text)
         if not isinstance(result, dict):
             raise ValueError("not object")
+        if tool == "test" and is_math(fan) and isinstance(result.get("items"), list):
+            src_items = [x for x in result["items"] if isinstance(x, dict)]
+            tagged = []
+            for k, x in enumerate(src_items):
+                o = x.get("options") if isinstance(x.get("options"), list) else []
+                try:
+                    c = int(x.get("correct", 0))
+                except (TypeError, ValueError):
+                    c = 0
+                if x.get("q") and len(o) >= 2 and 0 <= c < len(o):
+                    tagged.append({"q": str(x["q"]), "o": [str(v) for v in o], "c": c, "_k": k})
+            checked, rep = await verify_math(tagged, sinf, fast=False)
+            new = []
+            for it in checked:
+                x = dict(src_items[it["_k"]])
+                if it["o"] != x.get("options") or it["c"] != x.get("correct"):
+                    x["options"], x["correct"] = it["o"], it["c"]
+                new.append(x)
+            if len(new) >= 3:
+                result["items"] = new
+            result["tekshiruv"] = check_summary(rep)
         return web.json_response({"ok": True, "result": result, "left": ai_left(uid)})
     except RuntimeError as e:
         log.warning("api_ai %s: %s", tool, e)
@@ -2019,6 +2221,14 @@ async def darslik_test(uid, parts: list, p: dict) -> web.Response:
         return jerr("Faylda 4 variantli test topilmadi. Test aniq koʻrinadigan rasm yoki PDF yuklang.")
     info["shubha"], info["tekshirildi"] = [], False
     idx = info["aiidx"]
+    if is_math(clip(p.get("fan"), 60) or "Matematika"):
+        # Matematika: kalitga tegilmaydi — dastur (va matnli masalalarda kod bilan hisoblash) faqat ogohlantiradi
+        hw = await warn_math(items)
+        info["hisob"] = {str(i): m for i, m in sorted(hw.items())}
+        info["shubha"] = sorted(hw)
+        info["tekshirildi"] = True
+        info["dastur"] = True
+        idx = []
     if idx and ai_left(uid) > 0:
         qs = "\n\n".join(f"{j + 1}. {items[i]['q']}\n" + "\n".join(f"  {v}) {x}" for v, x in enumerate(items[i]["o"])) for j, i in enumerate(idx))
         try:
@@ -2109,9 +2319,12 @@ async def api_darslik(request: web.Request) -> web.Response:
     else:
         items = [it for it in norm_items([{**it, "c": 0} for it in raw if isinstance(it, dict)] if isinstance(raw, list) else [])
                  if len(it.get("o", [])) == 4]
+    rep = {}
+    if tur in ("num", "mc") and is_math(fan):
+        items, rep = await verify_math(items, sinf)
     if len(items) < (2 if tur in ("order", "group") else 3):
         return jerr("Manbadan yetarlicha savol tuzib boʻlmadi. Sahifa aniqroq tushgan rasmni yuklang yoki boshqa savol turini tanlang.")
-    return web.json_response({"ok": True, "left": ai_left(uid), "tur": tur,
+    return web.json_response({"ok": True, "left": ai_left(uid), "tur": tur, "tekshiruv": check_summary(rep),
                               "name": clip(obj.get("name"), 60) or clip(obj.get("mavzu"), 60) or "Darslikdan savollar",
                               "mavzu": clip(obj.get("mavzu"), 120), "izoh": clip(obj.get("izoh"), 300), "items": items[:n],
                               "testga": obj.get("test") in (True, 1, "true")})
