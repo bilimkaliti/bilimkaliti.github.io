@@ -231,6 +231,7 @@ async def start(message: Message) -> None:
         "Darsda guruhlar bilan oʻynaladigan oʻyinlarni ochib beraman.\n\n"
         "Boshlash uchun «📚 Sinflar» tugmasini bosing.\n\n"
         f"🌐 Sayt (kompyuter va doska uchun): {SITE_URL}\n"
+        f"🖨 Chop etiladigan ish varaqlari (husnixat, rang-misol, sudoku, oʻqish matnlari, diplom): {SITE_URL}#/materiallar\n"
         "📢 Yangiliklar: @bilimkaliti_uz",
         reply_markup=menu_kb(),
     )

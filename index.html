@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Kaliti — sinf uchun matematik oʻyinlar</title>
-<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 19 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), fanlar boʻyicha kutubxona va sinf vositalari.">
+<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 19 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 27 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
 <meta name="keywords" content="sinf uchun oʻyinlar, matematik oʻyinlar, elektron doska, interaktiv oʻyin, oʻqituvchi, dars ishlanma, test tuzish, taqdimot, AI, Bilim Kaliti">
 <meta name="theme-color" content="#f5b301">
 <link rel="canonical" href="https://bilimkaliti.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bilim Kaliti">
 <meta property="og:title" content="Bilim Kaliti — darsni oʻyinga aylantiring">
-<meta property="og:description" content="Elektron doskada guruhlar bellashadigan oʻyinlar, Robo raqib, AI yordamchi va kutubxona. Bepul, roʻyxatdan oʻtishsiz.">
+<meta property="og:description" content="Elektron doskada guruhlar bellashadigan oʻyinlar, Robo raqib, AI yordamchi, chop etiladigan ish varaqlari va kutubxona. Bepul, roʻyxatdan oʻtishsiz.">
 <meta property="og:url" content="https://bilimkaliti.github.io/">
 <meta property="og:image" content="https://bilimkaliti.github.io/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -738,12 +738,12 @@ nav.top a{white-space:nowrap}
 .adm-ch{overflow-x:clip}
 @media (max-width:1320px){nav.top a{padding-left:9px!important;padding-right:9px!important;font-size:14.5px}}
 .adm-ch .cross,.adm-ch #admDot{visibility:hidden}.adm-ch.hov .cross,.adm-ch.hov #admDot{visibility:visible}
-.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 0}
+.hstats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0 0}
 .hst{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 12px;text-align:center}
 .hst b{display:block;font-family:'Clash Display',Satoshi,Nunito,sans-serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.05;color:#6d4aff;font-variant-numeric:tabular-nums}
 [data-theme="dark"] .hst b{color:#a993ff}
 .hst span{color:var(--muted);font-weight:700}
-@media (max-width:640px){.hstats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.hstats{grid-template-columns:repeat(2,1fr)}.hstats .hst:last-child{grid-column:1/-1}}
 .fmq{margin:14px 0 0;overflow:hidden;border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .fmq-t{display:flex;gap:10px;width:max-content;animation:fmq 55s linear infinite}
 .fmq:hover .fmq-t{animation-play-state:paused}
@@ -759,8 +759,8 @@ html.nofx .fmq-t{animation:none}@media (prefers-reduced-motion:reduce){.fmq-t{an
 .bento .bt small{font-weight:700;font-size:14px;opacity:.92;max-width:62%;position:relative;z-index:1}
 .bento .bt .i3d{position:absolute;right:10px;bottom:8px;width:86px;height:86px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .bento .bt:hover .i3d{transform:translateY(-6px) rotate(-8deg) scale(1.06)}
-.bento .big{grid-row:span 2}.bento .big b{font-size:32px}.bento .big .i3d{width:150px;height:150px;right:16px;bottom:16px}
-@media (max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.bento .bt{min-height:150px;padding:14px 14px 66px}.bento .big{grid-column:1/-1;grid-row:auto;min-height:130px;padding-bottom:18px}.bento .big small{max-width:60%}.bento .bt small{max-width:100%;font-size:13px}.bento .bt .i3d{width:56px;height:56px;right:8px;bottom:8px}.bento .big .i3d{width:96px;height:96px;bottom:12px}.bento .bt b{font-size:19px}.bento .big b{font-size:26px}}
+.bento .big{grid-row:span 3}.bento .wide{grid-column:span 2}.bento .big b{font-size:32px}.bento .big .i3d{width:150px;height:150px;right:16px;bottom:16px}
+@media (max-width:760px){.bento .wide{grid-column:1/-1}.bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.bento .bt{min-height:150px;padding:14px 14px 66px}.bento .big{grid-column:1/-1;grid-row:auto;min-height:130px;padding-bottom:18px}.bento .big small{max-width:60%}.bento .bt small{max-width:100%;font-size:13px}.bento .bt .i3d{width:56px;height:56px;right:8px;bottom:8px}.bento .big .i3d{width:96px;height:96px;bottom:12px}.bento .bt b{font-size:19px}.bento .big b{font-size:26px}}
 .feat-new{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 22px;border-radius:24px;color:#fff;text-decoration:none;background:linear-gradient(120deg,#0f9d8a,#12a38f 40%,#2f8cff);box-shadow:0 16px 36px rgba(15,157,138,.28);overflow:hidden;isolation:isolate;margin:26px 0 0;transition:transform .3s var(--ease),box-shadow .3s}
 .feat-new:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(15,157,138,.34)}
 .feat-new::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(300px 160px at 90% 0,rgba(255,255,255,.25),transparent 70%)}
@@ -893,7 +893,7 @@ header .bar{gap:12px}
 .about{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 12%,var(--card)),var(--card));border:1.5px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
 .ab-k{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;font-size:30px;background:linear-gradient(135deg,#ffd25c,#f5b301);box-shadow:0 10px 22px rgba(245,179,1,.35);margin-bottom:10px}
 .about h2{margin:0 0 10px}.about p{color:var(--ink2);font-weight:600;line-height:1.6;margin:0 0 12px}
-.ab-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ab-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ab-r .ab-w{grid-column:1/-1}
 .ab-n{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
 .ab-n b{display:block;font-size:28px;font-weight:900;letter-spacing:-.5px}.ab-n span{color:var(--muted);font-weight:800;font-size:13.5px}
 .faq{display:grid;gap:10px;max-width:900px}
@@ -991,6 +991,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .mt-empty{color:#666;font-weight:700}
 .hilite{outline:3px solid var(--gold);outline-offset:3px;animation:hil 1.2s ease 3}@keyframes hil{50%{outline-color:transparent}}
 
+.mgh{margin:26px 0 12px;font-size:1.2rem;display:flex;align-items:center;gap:8px}.mgh small{font-size:.8rem;font-weight:800;color:var(--muted);background:var(--bg2);border-radius:99px;padding:2px 9px}
 .a4 .rp,.a4p .rp{margin:0;font-size:15px;font-weight:700;color:#333}
 .a4 .rl,.a4p .rl{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.a4 .rl div,.a4p .rl div{display:flex;align-items:center;gap:7px}.a4 .rl i,.a4p .rl i{width:22px;height:22px;border-radius:5px;border:1.5px solid #333}.a4 .rl b,.a4p .rl b{font-size:18px;min-width:22px}.a4 .rl span,.a4p .rl span{color:#444;font-weight:700}
 .a4 .rg,.a4p .rg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));border:2px solid #222;width:100%;aspect-ratio:1}.a4 .rc,.a4p .rc{border:1px solid #777;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}.a4 .rg.s .rc,.a4p .rg.s .rc{font-size:10.5px;letter-spacing:-.05em}.a4 .rg.k,.a4p .rg.k{width:70%;margin:0 auto}
@@ -1166,7 +1167,10 @@ var TIPS=['Sinfni 4 guruhga boʻling: har bir oʻquvchi faol boʻladi va hech ki
  'Robo raqib bilan bitta oʻquvchi ham oʻynashi mumkin: individual mashq uchun ajoyib.',
  'Kun jumbogʻini har kuni @bilimkaliti_uz kanalida topasiz.',
  '«Toʻliq ekran» tugmasi elektron doskada oʻyinni butun ekranga yoyadi.',
- 'Tayyor toʻplamlarni kutubxonadan oling yoki oʻzingiznikini hamkasblarga ulashing.'];
+ 'Tayyor toʻplamlarni kutubxonadan oling yoki oʻzingiznikini hamkasblarga ulashing.',
+ 'Materiallar boʻlimida 25 dan ortiq chop etiladigan varaq bor: husnixatdan diplomgacha.',
+ 'Rang-misol: oʻquvchi misolni yechib boʻyaydi — oxirida rasm chiqadi.',
+ '«Yangi variant» tugmasi har safar boshqa varaq beradi — koʻchirib yozishning iloji yoʻq.'];
 var TIPI=Math.floor(Math.random()*TIPS.length);
 function fmtN(n,suf){return (n>=1000?Math.floor(n).toLocaleString('ru-RU').replace(/\u00a0/g,' '):Math.floor(n))+(suf||'')}
 function fC(v,t,dt){
@@ -1359,13 +1363,14 @@ const PAGES={
     </div>
     ${heroBoardHtml()}
    </div>
-   <a class="feat-new" href="#/ai/darslik"><span class="nw">YANGI</span><span class="fi">📸</span><span><b>Darslikdan oʻyin</b><small>Darslik sahifasi rasmi, PDF yoki Word hujjat — AI savollar tuzadi, bir daqiqada sinf bilan oʻynaysiz.</small></span><span class="go">Sinab koʻrish →</span></a>
+   <a class="feat-new" href="#/materiallar"><span class="nw">YANGI</span><span class="fi">🖨️</span><span><b>Tayyor materiallar — ${matCount()} xil ish varagʻi</b><small>Husnixat, misollar, rang-misol, sudoku, shifr, oʻqish matnlari, ingliz va rus tili soʻzlari, diplom. Har safar yangi variant, javoblari bilan — sozlang va chop eting.</small></span><span class="go">Koʻrish →</span></a>
    <div id="dailyBox"></div>
    <div class="hstats">
     <div class="hst"><b data-count="7700" data-suf="+">7 700+</b><span>tayyor savol</span></div>
     <div class="hst"><b data-count="${GAMES.length}">${GAMES.length}</b><span>guruh oʻyini</span></div>
     <div class="hst"><b data-count="${FANLAR.length}">${FANLAR.length}</b><span>fan</span></div>
     <div class="hst"><b data-count="${AI_TOOLS.length}">${AI_TOOLS.length}</b><span>AI vosita</span></div>
+    <div class="hst"><b data-count="${matCount()}">${matCount()}</b><span>xil ish varagʻi</span></div>
    </div>
    <div class="fmq" aria-label="Fanlar"><div class="fmq-t">${[0,1].map(k=>FANLAR.map(f=>`<a href="#/fan/${fanSlug(f)}"${k?' tabindex="-1" aria-hidden="true"':''}>${FAN_IC[f]||'📘'} ${esc(f)}</a>`).join('')).join('')}</div></div>
    <div class="bento">
@@ -1374,6 +1379,7 @@ const PAGES={
     <a class="bt dk" href="#/vositalar" style="--a:#f5b301;--b:#ffcf4d"><b>🧰 Vositalar</b><small>Taymer, gʻildirak, labirint</small>${i3('clock','')}</a>
     <a class="bt" href="#/kutubxona" style="--a:#ef476f;--b:#ff7a95"><b>📚 Kutubxona</b><small>Tayyor toʻplamlar</small>${i3('notebook','')}</a>
     <a class="bt" href="#/uy" style="--a:#1c7ed6;--b:#4dabf7"><b>📝 Uy vazifasi</b><small>Havola — oʻquvchi uyda yechadi</small>${i3('file-text','')}</a>
+    <a class="bt wide" href="#/materiallar" style="--a:#ff6b4a;--b:#ff9f43"><b>🖨️ Materiallar</b><small>${matCount()} xil chop etiladigan varaq: husnixat, rang-misol, sudoku, oʻqish matni, diplom</small>${i3('paint-kit','')}</a>
    </div>
   </div>
   <section><div class="wrap">
@@ -1401,7 +1407,7 @@ const PAGES={
    </div>
    <div class="about">
     <div class="ab-l"><span class="ab-k">🔑</span><h2>Biz haqimizda</h2>
-     <p><b>Bilim Kaliti</b> — Oʻzbekistondagi maktab oʻqituvchisi tomonidan yaratilgan bepul taʼlim loyihasi. Maqsadimiz — har bir sinfda darsni qiziqarli, faol va samarali qilish: oʻquvchi bilimni oʻyin orqali mustahkamlasin, oʻqituvchi esa tayyorgarlikka kam vaqt sarflasin.</p>
+     <p><b>Bilim Kaliti</b> — Oʻzbekistondagi maktab oʻqituvchisi tomonidan yaratilgan bepul taʼlim loyihasi. Maqsadimiz — har bir sinfda darsni qiziqarli, faol va samarali qilish: oʻquvchi bilimni oʻyin orqali mustahkamlasin, oʻqituvchi esa tayyorgarlikka kam vaqt sarflasin. Saytda doska uchun guruh oʻyinlari, AI yordamchi, sinf vositalari va chop etishga tayyor ish varaqlari bir joyda.</p>
      <p>Loyiha oʻqituvchilarning taklif va fikrlari asosida doimiy rivojlanmoqda. Har bir yangi oʻyin va vosita avval real darsda sinab koʻriladi.</p>
      <div class="mrow"><a class="btn gold" href="${BOT}" target="_blank" rel="noopener">✈️ Taklif yuborish</a><a class="btn ghost" href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener">📢 Yangiliklar kanali</a></div></div>
     <div class="ab-r">
@@ -1410,7 +1416,8 @@ const PAGES={
      <div class="ab-n"><b>${AI_TOOLS.length}</b><span>AI vosita</span></div>
      <div class="ab-n"><b>${TOOLS.length}</b><span>sinf vositasi</span></div>
      <div class="ab-n"><b>40+</b><span>tayyor toʻplam</span></div>
-     <div class="ab-n"><b>0 soʻm</b><span>hammasi bepul</span></div>
+     <div class="ab-n"><b>${matCount()}</b><span>xil ish varagʻi</span></div>
+     <div class="ab-n ab-w"><b>0 soʻm</b><span>hammasi bepul</span></div>
     </div>
    </div>
   </div></section>
@@ -1421,6 +1428,7 @@ const PAGES={
     <details><summary>Roʻyxatdan oʻtish kerakmi?</summary><p>Oʻyinlar uchun — yoʻq. AI yordamchi, savollarni saqlash va kutubxonaga ulashish uchun Telegram orqali bir bosishda kirasiz: parol kerak emas.</p></details>
     <details><summary>Qaysi qurilmalarda ishlaydi?</summary><p>Kompyuter + elektron doska yoki proyektor — asosiy usul. Telefon va planshetda ham ishlaydi, @bilimkaliti_bot orqali Telegram ichida ham ochiladi.</p></details>
     <details><summary>Oʻz savollarimni qoʻsha olamanmi?</summary><p>Ha, uch xil yoʻl bilan: qoʻlda yozish, AI bilan mavzu boʻyicha yaratish yoki darslik sahifasini suratga olib (PDF, Word ham boʻladi) savollarga aylantirish. Tayyor toʻplamni kutubxonaga ulashib, hamkasblaringizga ham berasiz.</p></details>
+    <details><summary>Chop etiladigan ish varaqlari bormi?</summary><p>Ha — «Materiallar» boʻlimida ${matCount()} xil varaq: husnixat (yozma va bosma harflar), misollar, karra jadvali, rang-misol, matematik diktant, sudoku, shifr, farqni top, nuqtalarni birlashtir, soat, oʻqish matnlari, topishmoqlar, ingliz va rus tili soʻzlari, diplom va ragʻbat varaqlari. Har birida «Variant №» bor: yangi variant bir bosishda chiqadi, javoblar kaliti alohida betda. Oʻzingiz tayyorlagan varaqni galereyaga ulashib, hamkasblaringizga berishingiz mumkin.</p></details>
     <details><summary>Matematikadan boshqa fanlar ham bormi?</summary><p>Ha — ${FANLAR.length} ta fan: ona tili, ingliz va rus tili, tarix, biologiya, kimyo, fizika, geografiya va boshqalar. «Toʻgʻri yoki notoʻgʻri», «Juftlash», «Tartibga sol», «Guruhlarga ajrat» oʻyinlari aynan shu fanlar uchun.</p></details>
     <details><summary>Oʻquvchilarning maʼlumotlari soʻraladimi?</summary><p>Yoʻq. Oʻyinlarda faqat guruh nomlari yoziladi, oʻquvchilarning shaxsiy maʼlumotlari soʻralmaydi va saqlanmaydi.</p></details>
    </div>
@@ -2205,15 +2213,24 @@ const MATS=[
  {id:'misollar',i:'notebook',e:'📝',n:'Misollar varagʻi',d:'Sinf va mavzu boʻyicha 10–60 ta misol, javoblar kaliti bilan. Javoblar dastur bilan tekshirilgan.',c:'#0f9d8a',href:'#/material/misollar'},
  {id:'karra',e:'🔢',n:'Karra jadvali varagʻi',d:'Toʻliq jadval, boʻsh jadval yoki aralash — oʻquvchi boʻsh kataklarni toʻldiradi.',c:'#7048e8',href:'#/material/karra'},
  {e:LABIC,n:'Labirint varagʻi',d:'Misollarni yechib uyga yoʻl topish. Har safar yangi variant, javobi bilan.',c:'#e8a317',href:'#/vosita/labirint/chop'},
- {id:'rang',i:'paint-kit',e:'🎨',n:'Rang-misol',d:'Har katakda misol: yechib, javob rangiga boʻyang — rasm chiqadi. 6 ta rasm, 5 ta daraja.',c:'#ff6b4a',href:'#/material/rang'},
+ {id:'rang',i:'paint-kit',e:'🎨',n:'Rang-misol',d:'Har katakda misol: yechib, javob rangiga boʻyang — rasm chiqadi. 8 ta rasm, 13 xil rang, 5 ta daraja.',c:'#ff6b4a',href:'#/material/rang'},
  {id:'diktant',i:'headphone',e:'🎧',n:'Matematik diktant',d:'Oʻqituvchi savollarni oʻqiydi, oʻquvchi faqat javob yozadi. Oʻqituvchi varagʻi va javob varaqlari.',c:'#3b5bdb',href:'#/material/diktant'},
  {id:'galereya',i:'fav-folder',e:'📚',n:'Tayyor varaqlar galereyasi',d:'Oʻqituvchilar ulashgan varaqlar — bir bosishda chop eting yoki oʻzingizga moslang.',c:'#12a38f',href:'#/material/galereya'},
  {i:'calculator',e:'🧮',n:'Mental arifmetika varagʻi',d:'24 ta misol: amal va daraja tanlanadi, ism va sana qatori bilan.',c:'#0ca678',href:'games/toplam.html?g=mental&chop=1'},
 ];
 const MATS_SOON=[];
-function matHome(){return `<section><div class="wrap fade">
-  <div class="sh"><div><h2>📄 Tayyor materiallar</h2><p class="sub">Chop etishga tayyor ish varaqlari. Sozlang, oldindan koʻring va A4 varaqda chop eting yoki PDF qilib saqlang.</p></div></div>
-  <div class="tools">${MATS.map(soonCard).join('')}</div>
+// varaq turlari soni (galereyadan tashqari); qoʻshimcha fayllar hali yuklanmagan boʻlsa ham pastga tushmaydi
+function matCount(){return Math.max(27,MATS.filter(m=>m.id!=='galereya').length)}
+const MGROUPS=[['🧮 Matematika',['misollar','karra','rang','rangkontur','diktant','sanash','soat','labirint','mental']],
+ ['🧩 Mantiq va diqqat',['qator','ortiqcha','sudoku','shifr','farq','xotira','nuqta','yashirin']],
+ ['📖 Til va oʻqish',['husnixat','bogin','matn','kartochka','rasmkarta','ingliz','rus']],
+ ['🏅 Oʻqituvchi uchun',['hisobot','ragbat','diplom','galereya']]];
+const matKey=m=>m.id||(/labirint/.test(m.href)?'labirint':/mental/.test(m.href)?'mental':m.n);
+function matHome(){const used=new Set(),grp=MGROUPS.map(([t,ids])=>{const it=MATS.filter(m=>ids.includes(matKey(m)));it.forEach(m=>used.add(m));return [t,it]});
+  const rest=MATS.filter(m=>!used.has(m));if(rest.length)grp.push(['✨ Boshqalar',rest]);
+  return `<section><div class="wrap fade">
+  <div class="sh"><div><h2>📄 Tayyor materiallar</h2><p class="sub">${matCount()} xil chop etishga tayyor ish varagʻi. Sozlang, oldindan koʻring va A4 varaqda chop eting yoki PDF qilib saqlang. Har safar yangi variant, javoblar kaliti bilan.</p></div></div>
+  ${grp.filter(g=>g[1].length).map(([t,it])=>`<h3 class="mgh">${t} <small>${it.length}</small></h3><div class="tools">${it.map(soonCard).join('')}</div>`).join('')}
   <p class="small" style="margin-top:22px">💡 Doskada ishlatiladigan vositalar (labirint oʻyini, Pifagor jadvali, taymer) <a href="#/vositalar">Vositalar</a> boʻlimida.</p>
  </div></section>`}
 
