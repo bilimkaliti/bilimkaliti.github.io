@@ -184,18 +184,18 @@ function sdSvg(p,full,N,bw,bh,shapes,ans,S){const W=N*S;let s=`<svg viewBox="0 0
   for(let i=0;i<=N;i++){const th=(i%bh===0)?3.4:0;if(th)s+=`<line x1="0" x2="${W}" y1="${i*S}" y2="${i*S}" stroke="#1d2433" stroke-width="${th}"/>`;
     if(i%bw===0)s+=`<line y1="0" y2="${W}" x1="${i*S}" x2="${i*S}" stroke="#1d2433" stroke-width="3.4"/>`}
   return s+'</g></svg>'}
-function genSudoku(o){const R=matRng(o.seed),N=+o.olcham===6?6:4,bw=N===6?3:2,bh=2,shapes=o.belgi==='shakl',lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',
-    clues=N===4?{oson:10,orta:8,qiyin:6}[lv]:{oson:22,orta:18,qiyin:15}[lv],n=num(o.soni,4,2,8),S=N===4?80:60,puz=[];
+function genSudoku(o){const R=matRng(o.seed),N=+o.olcham===9?9:+o.olcham===6?6:4,bw=N===4?2:3,bh=N===9?3:2,shapes=o.belgi==='shakl'&&N<9,lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',
+    clues=N===4?{oson:10,orta:8,qiyin:6}[lv]:N===6?{oson:22,orta:18,qiyin:15}[lv]:{oson:42,orta:36,qiyin:30}[lv],n=num(o.soni,N===9?2:4,2,8),S=N===4?80:N===6?60:40,puz=[];
   for(let i=0;i<n;i++)puz.push(sdMake(R,N,bw,bh,clues));
   const sub=`${N}×${N} · ${{oson:'Oson',orta:'Oʻrta',qiyin:'Qiyin'}[lv]} · Variant № ${o.seed}`,rule=shapes?`Har bir qator, ustun va qalin chiziqli katakda ${N} xil shakl bir martadan boʻlsin.`:`Har bir qator, ustun va qalin chiziqli katakda 1 dan ${N} gacha sonlar bir martadan boʻlsin.`;
   const legend=shapes?`<div class="z-row" style="justify-content:center;gap:14px">${KINDS.slice(0,N).map((k,i)=>`<svg viewBox="0 0 40 40" width="40" height="40">${shp(k,20,20,13,PAL[i%PAL.length]+'55',0,2)}</svg><b style="width:auto">${i+1}</b>`).join('')}</div>`:'';
-  const pages=[],per=4,box=(x,i,ans)=>`<div style="text-align:center"><b style="font-size:16px">${i+1}-masala</b><br>${sdSvg(x.p,x.full,N,bw,bh,shapes,ans,S)}</div>`;
-  for(let k=0;k<n;k+=per)pages.push((k?matHead('Sudoku',sub):matHead('Sudoku',sub)+`<p class="z-note">${rule}</p>${legend}`)+`<div class="z-grid2" style="justify-items:center">${puz.slice(k,k+per).map((x,j)=>box(x,k+j,false)).join('')}</div>`+(k+per>=n?matName(true):''));
-  if(o.kalit==='1')for(let k=0;k<n;k+=per)pages.push(matHead('Sudoku — javoblar',sub)+`<div class="z-grid2" style="justify-items:center">${puz.slice(k,k+per).map((x,j)=>box(x,k+j,true)).join('')}</div>`);
+  const pages=[],per=N===9?2:4,box=(x,i,ans)=>`<div style="text-align:center"><b style="font-size:16px">${i+1}-masala</b><br>${sdSvg(x.p,x.full,N,bw,bh,shapes,ans,S)}</div>`;
+  for(let k=0;k<n;k+=per)pages.push((k?matHead('Sudoku',sub):matHead('Sudoku',sub)+`<p class="z-note">${rule}</p>${legend}`)+`<div class="z-grid2" style="justify-items:center${N===9?';grid-template-columns:1fr':''}">${puz.slice(k,k+per).map((x,j)=>box(x,k+j,false)).join('')}</div>`+(k+per>=n?matName(true):''));
+  if(o.kalit==='1')for(let k=0;k<n;k+=per)pages.push(matHead('Sudoku — javoblar',sub)+`<div class="z-grid2" style="justify-items:center${N===9?';grid-template-columns:1fr':''}">${puz.slice(k,k+per).map((x,j)=>box(x,k+j,true)).join('')}</div>`);
   return pages}
-reg('sudoku',{e:'🔢',n:'Sudoku 4×4 va 6×6',d:'Kichiklar uchun sudoku: raqamli yoki shaklli. Har bir masalaning bitta toʻgʻri javobi bor.',c:'#1971c2'},
+reg('sudoku',{e:'🔢',n:'Sudoku 4×4, 6×6 va 9×9',d:'Kichiklar uchun sudoku: raqamli yoki shaklli. Har bir masalaning bitta toʻgʻri javobi bor.',c:'#1971c2'},
   {olcham:'4',belgi:'raqam',daraja:'oson',soni:'4',kalit:'1'},genSudoku,
-  (o,F)=>F.two(F.sel('olcham','Oʻlcham',[['4','4×4 (1–2-sinf)'],['6','6×6 (3–4-sinf)']]),F.sel('belgi','Belgilar',[['raqam','Raqamlar'],['shakl','Shakllar (eng kichiklar uchun)']]))+F.two(F.sel('daraja','Daraja',[['oson','Oson'],['orta','Oʻrta'],['qiyin','Qiyin']]),F.num('soni','Masalalar soni',2,8))+F.chk('kalit','Javoblar varagʻi')+F.seed(),
+  (o,F)=>F.two(F.sel('olcham','Oʻlcham',[['4','4×4 (1–2-sinf)'],['6','6×6 (3–4-sinf)'],['9','9×9 (4-sinf va yuqori)']]),F.sel('belgi','Belgilar',[['raqam','Raqamlar'],['shakl','Shakllar (eng kichiklar uchun)']]))+F.two(F.sel('daraja','Daraja',[['oson','Oson'],['orta','Oʻrta'],['qiyin','Qiyin']]),F.num('soni','Masalalar soni',2,8))+F.chk('kalit','Javoblar varagʻi')+F.seed(),
   o=>`Sudoku ${o.olcham}×${o.olcham} (${o.belgi==='shakl'?'shaklli':'raqamli'})`);
 
 /* =====================================================================
