@@ -9,6 +9,8 @@ const CORE = [
   '/img/muallif.webp',
   '/fx.css',
   '/fx.js',
+  '/materiallar2.js',
+  '/materiallar3.js',
   '/fonts.css',
   '/fonts/Satoshi-Variable.woff2',
   '/fonts/ClashDisplay-Variable.woff2',

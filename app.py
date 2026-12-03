@@ -1351,6 +1351,22 @@ MAT_GENS = {
     "misollar": {"sinf": 2, "mavzu": 40, "soni": 4, "kalit": 1, "seed": 6},
     "rang": {"rasm": 12, "daraja": 8, "kalit": 1, "seed": 6},
     "diktant": {"sinf": 2, "mavzu": 40, "soni": 4, "nusxa": 3, "seed": 6},
+    "qator": {"tur": 10, "daraja": 6, "soni": 2, "kalit": 1, "seed": 6},
+    "ortiqcha": {"daraja": 6, "soni": 2, "kalit": 1, "seed": 6},
+    "sudoku": {"olcham": 1, "belgi": 6, "daraja": 6, "soni": 1, "kalit": 1, "seed": 6},
+    "shifr": {"matn": 60, "soni": 1, "kalit": 1, "seed": 6},
+    "farq": {"soni": 2, "rang": 8, "kalit": 1, "seed": 6},
+    "xotira": {"soni": 1, "vaqt": 2, "rang": 8, "kalit": 1, "seed": 6},
+    "sanash": {"daraja": 6, "rang": 8, "kalit": 1, "seed": 6},
+    "nuqta": {"rasm": 8, "soni": 2, "kalit": 1},
+    "soat": {"tur": 5, "daraja": 8, "soni": 1, "kalit": 1, "seed": 6},
+    "rangkontur": {"rasm": 8, "daraja": 5, "kalit": 1, "seed": 6},
+    "bogin": {"tur": 5, "uzun": 8, "soni": 2, "kalit": 1, "seed": 6},
+    "matn": {"id": 8, "tur": 8, "kalit": 1},
+    "kartochka": {"tur": 10, "soni": 2, "kalit": 1, "seed": 6},
+    "hisobot": {"tur": 8},
+    "ragbat": {"tur": 10, "kun": 2, "ism": 40, "sabab": 70},
+    "rasmkarta": {"mavzu": 10, "soz": 1},
 }
 MAT_PER_TEACHER = 100
 
