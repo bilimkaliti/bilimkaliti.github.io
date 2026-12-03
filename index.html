@@ -946,6 +946,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 
 /* Materiallar */
+@font-face{font-family:BKYozma;src:url(fonts/PlaywriteCZ.woff2) format("woff2");font-display:swap}
 .mat{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:22px;align-items:start}
 @media (max-width:860px){.mat{grid-template-columns:1fr}.matf{position:static}}
 .matf{position:sticky;top:84px;padding:22px}.matf h2{margin:0 0 4px}.mform{display:flex;flex-direction:column;gap:14px;margin:16px 0}
@@ -2153,7 +2154,7 @@ function matHome(){return `<section><div class="wrap fade">
 // takrorlanadigan tasodif: bir xil «Variant №» — bir xil varaq
 function matRng(seed){let a=(+seed||1)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const MATST={
- husnixat:{matn:'Oʻzbekiston — mening Vatanim',tur:'punktir',qator:'10',olcham:'orta',ism:'1'},
+ husnixat:{matn:'Oʻzbekiston — mening Vatanim',yozuv:'yozma',tur:'punktir',qator:'10',olcham:'orta',ism:'1'},
  karra:{tur:'aralash',n:'10',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},
  misollar:{sinf:'2',mavzu:'',soni:'20',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},
 };
@@ -2163,17 +2164,22 @@ const matHead=(t,sub)=>`<div class="mh"><div><b>${esc(t)}</b>${sub?`<span>${esc(
 const matName=on=>on?`<div class="mn"><span>Ism: ________________________</span><span>Sana: ____________</span></div>`:'';
 
 function matHusnixat(o){
-  const H={katta:104,orta:84,kichik:66}[o.olcham]||84,n=Math.max(1,Math.min(200,parseInt(o.qator)||10));
+  // Yozma — maktab qoʻl yozuvi (Playwrite CZ shrifti, qiya), bosma — kitobiy harflar
+  const yoz=o.yozuv!=='bosma',H={katta:110,orta:90,kichik:70}[o.olcham]||90,n=Math.max(1,Math.min(200,parseInt(o.qator)||10));
   const fit=Math.max(1,Math.floor((1000-70-(o.ism==='1'?40:0))/H));
-  const txt=String(o.matn||'').trim().slice(0,40)||'Aa',len=[...txt].length;
-  const fs=Math.min(H*.62,700/(len*.56)),base=H*.74,mid=base-fs*.52,top=base-fs*.76;
+  let txt=String(o.matn||'').trim().slice(0,40)||'Aa';if(yoz)txt=txt.replace(/ʻ/g,'‘').replace(/ʼ/g,'’');
+  const len=[...txt].length,fam=yoz?"BKYozma,'Playwrite CZ',cursive":'Nunito,Arial,sans-serif';
+  const fs=yoz?Math.min(H*.5,680/(len*.64)):Math.min(H*.62,700/(len*.56)),base=yoz?H*.66:H*.74;
+  const mid=base-fs*(yoz?.5:.52),top=base-fs*(yoz?.98:.76),bot=base+fs*.48;
   const trace=o.tur==='chiziq'?0:Math.max(1,Math.floor((n-1)/2));
-  const row=k=>{const lines=`<line x1="0" x2="704" y1="${top.toFixed(1)}" y2="${top.toFixed(1)}" stroke="#c9d1e0" stroke-dasharray="4 4"/><line x1="0" x2="704" y1="${mid.toFixed(1)}" y2="${mid.toFixed(1)}" stroke="#d9dfea" stroke-dasharray="2 5"/><line x1="0" x2="704" y1="${base.toFixed(1)}" y2="${base.toFixed(1)}" stroke="#8d99b3" stroke-width="1.3"/>`;
-    let t='';const at=`x="6" y="${base.toFixed(1)}" font-size="${fs.toFixed(1)}" font-family="Nunito,Arial,sans-serif" font-weight="700"`;
+  const row=k=>{let lines=`<line x1="0" x2="704" y1="${top.toFixed(1)}" y2="${top.toFixed(1)}" stroke="#c9d1e0" stroke-dasharray="4 4"/><line x1="0" x2="704" y1="${mid.toFixed(1)}" y2="${mid.toFixed(1)}" stroke="#b7c0d3" stroke-dasharray="2 4"/><line x1="0" x2="704" y1="${base.toFixed(1)}" y2="${base.toFixed(1)}" stroke="#8d99b3" stroke-width="1.3"/>`;
+    if(yoz){lines+=`<line x1="0" x2="704" y1="${bot.toFixed(1)}" y2="${bot.toFixed(1)}" stroke="#dfe4ee" stroke-dasharray="4 4"/>`;
+      const dx=(base-top)*.36;for(let x=24;x<704;x+=44)lines+=`<line x1="${x.toFixed(1)}" y1="${base.toFixed(1)}" x2="${(x+dx).toFixed(1)}" y2="${top.toFixed(1)}" stroke="#e3e7f0" stroke-width="1"/>`}
+    let t='';const at=`x="6" y="${base.toFixed(1)}" font-size="${fs.toFixed(1)}" font-family="${fam}" font-weight="${yoz?400:700}"`;
     if(k===0)t=`<text ${at} fill="#1d2433">${esc(txt)}</text>`;
-    else if(k<=trace)t=o.tur==='kontur'?`<text ${at} fill="none" stroke="#7f8aa3" stroke-width="1.1">${esc(txt)}</text>`:`<text ${at} fill="none" stroke="#8f9ab0" stroke-width="1.3" stroke-dasharray="2.2 2.4">${esc(txt)}</text>`;
+    else if(k<=trace)t=o.tur==='kontur'?`<text ${at} fill="none" stroke="#7f8aa3" stroke-width="${yoz?.9:1.1}">${esc(txt)}</text>`:`<text ${at} fill="none" stroke="#8f9ab0" stroke-width="${yoz?1.2:1.3}" stroke-dasharray="${yoz?'1.6 2.2':'2.2 2.4'}">${esc(txt)}</text>`;
     return `<svg class="hr" viewBox="0 0 704 ${H}" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${lines}${t}</svg>`};
-  const sub={punktir:'Punktir ustidan yozing',kontur:'Kontur ustidan yozing',chiziq:'Namunaga qarab yozing'}[o.tur],pages=[];
+  const sub=(yoz?'Yozma harflar · ':'Bosma harflar · ')+{punktir:'punktir ustidan yozing',kontur:'kontur ustidan yozing',chiziq:'namunaga qarab yozing'}[o.tur],pages=[];
   for(let p=0;p*fit<n;p++){const ks=Array.from({length:Math.min(fit,n-p*fit)},(_,j)=>p*fit+j);
     pages.push(matHead('Husnixat',sub)+`<div class="hx">${ks.map(row).join('')}</div>`+matName(o.ism==='1'))}
   return pages}
@@ -2205,7 +2211,8 @@ const MATGEN={husnixat:matHusnixat,karra:matKarra,misollar:matMisollar};
 function matForm(id,o){const sel=(k,lab,opts)=>`<label class="f"><span>${lab}</span><select data-k="${k}">${opts.map(([v,t])=>`<option value="${v}"${String(o[k])===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`;
   const chk=(k,lab)=>`<label class="mchk"><input type="checkbox" data-k="${k}"${o[k]==='1'?' checked':''}> ${lab}</label>`;
   if(id==='husnixat')return `<label class="f"><span>Nima yozilsin <em>(40 belgigacha)</em></span><input data-k="matn" maxlength="40" value="${esc(o.matn)}"></label>
-    ${sel('tur','Yozuv turi',[['punktir','Punktir ustidan'],['kontur','Kontur ustidan'],['chiziq','Faqat namuna va chiziq']])}
+    ${sel('yozuv','Harflar',[['yozma','Yozma (qoʻl yozuvi)'],['bosma','Bosma (kitobiy)']])}
+    ${sel('tur','Mashq turi',[['punktir','Punktir ustidan'],['kontur','Kontur ustidan'],['chiziq','Faqat namuna va chiziq']])}
     <div class="m2"><label class="f"><span>Qatorlar soni</span><input type="number" inputmode="numeric" min="1" max="200" data-k="qator" value="${esc(o.qator)}"></label>${sel('olcham','Harf oʻlchami',[['katta','Katta (1-sinf)'],['orta','Oʻrta (2-sinf)'],['kichik','Kichik (3–4-sinf)']])}</div>
     ${chk('ism','Pastida ism va sana qatori')}<p class="small">Bir varaqqa: katta harfda 8, oʻrtada 10, kichikda 13 qatorgacha sigʻadi. Koʻproq yozsangiz, keyingi betlarga oʻtadi.</p>`;
   if(id==='karra')return `${sel('tur','Varaq turi',[['toliq','Toʻliq jadval (yodlash uchun)'],['bosh','Boʻsh jadval (toʻldirish)'],['aralash','Aralash (baʼzi kataklar boʻsh)']])}
@@ -2238,6 +2245,7 @@ function bindMat(id){if(!MATGEN[id])return;const o=MATST[id];let pages=[];
     const done=()=>{document.body.classList.remove('matprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);hit('print',{m:id});setTimeout(()=>window.print(),120)};
   addEventListener('resize',fit);CLEANUP=()=>removeEventListener('resize',fit);
   draw();
+  if(id==='husnixat'&&document.fonts&&document.fonts.load)document.fonts.load('40px BKYozma').then(()=>{if($('#matPv'))draw()}).catch(()=>{});
   if(id==='misollar'&&!MATBZ)bazaGet('matematika').then(j=>{MATBZ=j;draw()}).catch(()=>{toast('Mavzular yuklanmadi. Internetni tekshiring.')})}
 
 /* ---------- 🎡 tasodifiy tanlash ---------- */
