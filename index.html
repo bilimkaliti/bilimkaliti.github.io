@@ -971,7 +971,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 
 .rp{margin:0;font-size:15px;font-weight:700;color:#333}
 .rl{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.rl div{display:flex;align-items:center;gap:7px}.rl i{width:22px;height:22px;border-radius:5px;border:1.5px solid #333}.rl b{font-size:18px;min-width:22px}.rl span{color:#444;font-weight:700}
-.rg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border:2px solid #222;width:100%;aspect-ratio:1}.rc{border:1px solid #777;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}.rg.k{width:70%;margin:0 auto}
+.rg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));border:2px solid #222;width:100%;aspect-ratio:1}.rc{border:1px solid #777;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}.rg.s .rc{font-size:10.5px;letter-spacing:-.05em}.rg.k{width:70%;margin:0 auto}
 .dt{border-collapse:collapse;width:100%;font-size:15px}.dt th,.dt td{border:1px solid #999;padding:5px 8px;text-align:left}.dt th{background:#f1ecdf}.dt td:first-child{width:34px;text-align:center;font-weight:800}.dt td:last-child{width:80px;text-align:center}
 .dh{display:flex;flex-direction:column;gap:10px;height:480px;box-sizing:border-box}.db{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px}.db div{display:flex;align-items:center;gap:6px;font-weight:800}.db span{flex:1;height:30px;border:1.5px solid #333;border-radius:4px}
 .dcut{border-top:2px dashed #999;margin:4px -20px;position:relative;height:0}.dcut::before{content:"✂";position:absolute;left:0;top:-13px;background:#fff;font-size:18px;color:#777}
@@ -2218,35 +2218,40 @@ function matMisollar(o){const tp=matTopics(o.sinf),t=tp.find(x=>x.id===o.mavzu)|
   if(o.kalit==='1')pages.push(matHead('Javoblar kaliti: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+`<ol class="mk">${qs.map(x=>`<li>${esc(x.a)}</li>`).join('')}</ol>`);
   return pages}
 
-// Rang-misol: 12×12 mozaika, har katakda misol; javob qaysi rangga mosligi jadvalda
+// Rang-misol: 14×14 mozaika, har katakda misol; javob qaysi rangga mosligi jadvalda
 const MPIX={
- yurak:{n:'Yurak',g:["............","..RRR..RRR..",".RPPRRRRRRR.","RRPRRRRRRRRR","RRRRRRRRRRRR","RRRRRRRRRRRR",".RRRRRRRRRR.","..RRRRRRRR..","...RRRRRR...","....RRRR....",".....RR.....","............"]},
- olma:{n:'Olma',g:[".....N......",".....N.GG...","....NGGGG...","..RRRNRRR...",".RRRRRRRRR..","RRPRRRRRRRR.","RRPRRRRRRRR.","RRRRRRRRRRR.","RRRRRRRRRRR.",".RRRRRRRRR..","..RRRRRRR...","...RR..RR..."]},
- baliq:{n:'Baliq',g:["............",".....YYY....","...OOOOOO...",".OOOOOOOOO..","OOOOOOOKOOO.","OOYOOOOOOOOO","OOYOOOOOOOOO","OOOOOOOOOOO.",".OOOOOOOOO..","...OOOOOO...",".....YYY....","............"]},
- yulduz:{n:'Yulduz',g:[".....YY.....",".....YY.....","....YYYY....","YYYYYYYYYYYY",".YYYYYYYYYY.","..YYYYYYYY..","...YYYYYY...","..YYYYYYYY..","..YYY..YYY..",".YYY....YYY.",".YY......YY.","............"]},
- uy:{n:'Uy',g:[".....RR.....","....RRRR....","...RRRRRR.N.","..RRRRRRRRN.",".RRRRRRRRRR.","RRRRRRRRRRRR",".YYYYYYYYYY.",".YBBYYYYNNY.",".YBBYYYYNNY.",".YYYYYYYNNY.","GGGGGGGGGGGG","GGGGGGGGGGGG"]},
- gul:{n:'Gul',g:["............","....PPPP....","...PPPPPP...","..PPPYYPPP..","..PPYYYYPP..","..PPPYYPPP..","...PPPPPP...","....PPPP....",".GG..G......","..GGGG......",".....G..GG..",".....GGGG..."]},
+ yurak:{n:'Yurak',g:[".V..........O.","...KKK..KKK...","..KRRRKKRRRK..",".KRWWRRRRRRRK.",".KRWPRRRRRRRK.",".KRPRKRRRKRRK.",".KRRPRRRRRPRK.","..KRRRKKKRRK..","...KRRRRRRK...","Y...KRRRRK...Y",".....KRRK.....","......KK......","..O.......V...",".............."]},
+ olma:{n:'Olma',g:["......N.......","......N.EGG...","......NEGGGE..","...KKKNKKEE...","..KRRRNRRRK...",".KRWRRRRRRRK..",".KRWRRRRRRRK..",".KRPRRRRRRRK..",".KRRRRRRRRRK..",".KRRRRRRRRRK..","..KRRRRRRRK...","...KRRKRRK....","GGGGKKGKKGGGGG","GGGGGGGGGGGGGG"]},
+ baliq:{n:'Baliq',g:["..........W...","...........W..",".....RRR..W...","....KOOOK.....","R..KOYOYOK....","RRKOOYOYOWK...","RROOOYOYOKOK..","RROOOYOYOOOK..","RRKOOYOYOOK...","R..KOYOYOK....","....KOOOK.....",".E...RRR...E..",".EE.......EE.E","YYYYYYYYYYYYYY"]},
+ yulduz:{n:'Yulduz',g:["BWBBBBKKBBBBWB","BBBBBKYYKBBBBB","BBBBKYYYYKBBWB","KKKKYYYYYYKKKK","KYYYYYYYYYYYYK","BKYYKYYYYKYYKB","BBKYKYYYYKYKBB","BBKYPYKKYPYKBB","BBKOYYYYYYOKBB","BKOYYYKKYYYOKB","BKOYYKBBKYYOKB","KOOKBBWBBBKOOK","KKKBBBBBBBWBKK","BWBBBBBBBBBBBB"]},
+ uy:{n:'Uy',g:["YY.......SS...","YY.....RRSS...",".....RRRRRR...","....RRRRRRRR..","...RRRRRRRRRR.","..RRRRRRRRRRRR","...OOOOOOOOOO.","...OBBOOOOOO..","...OBBOONNOO..","...OOOOONNOO..","...OOOOONNOO..","GGGGGGGGNNGGGG","GEGGYGGGGGGYGE","GGGGGGGGGGGGGG"]},
+ gul:{n:'Gul',g:["..........YY..","....VV..VV.YY.","...VPPVVPPV...","...VPPOOPPV...","..VPPOYYOPPV..","..VPPOYYOPPV..","...VPPOOPPV...","...VPPVVPPV...","....VV.EVV.GG.","..GG...E..GGG.","..GGG..E.GG...","....GG.E......","...NNNNNNNN...","....NNNNNN...."]},
+ kapalak:{n:'Kapalak',g:["..............","...K......K...","....K....K....",".VVV.K..K.VVV.","VPPVV.KK.VVPPV","VPYPVVKKVVPYPV","VPPPVVKKVVPPPV",".VVVVVKKVVVVV.","..VBBVKKVBBV..",".VBYBVKKVBYBV.",".VBBBV.KVBBBV.","..VVV.....VVV.","G.....G.....G.","GGEGGGGGGGEGGG"]},
+ mashina:{n:'Mashina',g:["YY............","YY............","..............","....RRRRRR....","...RWWRWWWR...","..RRWWRWWWRR..",".RRRRRRRRRRRR.","YRRRRRRRRRRRRO","RRRRRRRRRRRRRR",".RRKKRRRRKKRR.","..KWWK..KWWK..","...KK....KK...","SSSSSSSSSSSSSS","SYYSSYYSSYYSSS"]},
 };
-const MCOL={'.':['Havorang','#a5d8ff'],R:['Qizil','#e03131'],P:['Pushti','#f783ac'],O:['Toʻq sariq','#fd7e14'],Y:['Sariq','#fcc419'],G:['Yashil','#37b24d'],B:['Koʻk','#1c7ed6'],N:['Jigarrang','#8b5a2b'],K:['Qora','#212529']};
+const MCOL={'.':['Havorang','#a5d8ff'],B:['Koʻk','#1c7ed6'],R:['Qizil','#e03131'],P:['Pushti','#f783ac'],O:['Toʻq sariq','#fd7e14'],Y:['Sariq','#fcc419'],G:['Yashil','#69db7c'],E:['Toʻq yashil','#2b8a3e'],V:['Binafsha','#9c36b5'],N:['Jigarrang','#8b5a2b'],S:['Kulrang','#adb5bd'],K:['Qora','#212529'],W:['Oq (boʻyalmaydi)','#ffffff']};
 const MLEV={q10:'10 ichida + va −',q20:'20 ichida + va −',q100:'100 ichida + va −',kop:'Karra jadvali ×',bol:'Boʻlish :'};
-function matRangQ(v,lv,R){const r=n=>Math.floor(R()*n);
-  if(lv==='kop'){const f=[];for(let a=2;a<=9;a++)if(v%a===0&&v/a>=2&&v/a<=9)f.push(a);const a=f[r(f.length)];return `${a} · ${v/a}`}
-  if(lv==='bol'){const b=2+r(8);return `${v*b} : ${b}`}
+function matRangForms(v,lv){const f=[];
+  if(lv==='kop'){for(let a=2;a<=9;a++)if(v%a===0&&v/a>=2&&v/a<=9)f.push(`${a} · ${v/a}`);return f}
+  if(lv==='bol'){for(let b=2;b<=9;b++)f.push(`${v*b} : ${b}`);return f}
   const M=lv==='q10'?10:lv==='q20'?20:99,lo=lv==='q100'?10:1;
-  // nol qatnashmaydi: a + b (a,b ≥ 1) yoki s − b (b ≥ 1, s ≤ chegara)
-  const canAdd=v-lo>=lo,canSub=M-v>=1;
-  if(canSub&&(M-v>=lo)&&(!canAdd||R()<.5)){const b=lo+r(M-v-lo+1),sv=v+b;return `${sv} − ${b}`}
-  if(canAdd){const a=lo+r(v-2*lo+1);return `${a} + ${v-a}`}
-  return `${v}`}
-function matRangVals(codes,lv,R){const pool=[];
+  // nol qatnashmaydi: a + b (a,b ≥ lo) yoki s − b (b ≥ lo, s ≤ chegara)
+  for(let a=lo;v-a>=lo;a++)f.push(`${a} + ${v-a}`);
+  for(let b=lo;v+b<=M;b++)f.push(`${v+b} − ${b}`);
+  return f.length?f:[`${v}`]}
+function matRangQ(v,lv,R){const f=matRangForms(v,lv);return f[Math.floor(R()*f.length)]}
+function matRangVals(codes,lv,R,cnt){const pool=[];
   if(lv==='kop'){const s=new Set();for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)s.add(a*b);pool.push(...s)}
   else if(lv==='bol')for(let v=2;v<=10;v++)pool.push(v);
   else{const M=lv==='q10'?10:lv==='q20'?20:99;for(let v=lv==='q100'?21:lv==='q20'?5:2;v<=(lv==='q100'?90:M);v++)pool.push(v)}
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-  const m={};codes.forEach((c,i)=>m[c]=pool[i]);return m}
+  // koʻp katakli rangga misol turlari koʻp boʻlgan son tushadi — bir xil misol takrorlanmasin
+  const pick=pool.slice(0,codes.length).sort((x,y)=>matRangForms(y,lv).length-matRangForms(x,lv).length);
+  const byCnt=[...codes].sort((x,y)=>(cnt[y]||0)-(cnt[x]||0));
+  const m={};byCnt.forEach((c,i)=>m[c]=pick[i]);return m}
 function matRang(o){const P=MPIX[o.rasm]||MPIX.yurak,lv=MLEV[o.daraja]?o.daraja:'q10',R=matRng(o.seed);
-  const codes=[...new Set(P.g.join('').split(''))].sort((a,b)=>a==='.'?-1:b==='.'?1:0),val=matRangVals(codes,lv,R),C=58;
-  let grid=`<div class="rg">`;P.g.forEach(row=>[...row].forEach(ch=>{grid+=`<div class="rc">${esc(matRangQ(val[ch],lv,R))}</div>`}));grid+='</div>';
+  const codes=[...new Set(P.g.join('').split(''))].sort((a,b)=>a==='.'?-1:b==='.'?1:0),cnt={};P.g.join('').split('').forEach(c=>cnt[c]=(cnt[c]||0)+1);const val=matRangVals(codes,lv,R,cnt),C=58;
+  let grid=`<div class="rg${lv==='q100'||lv==='bol'?' s':''}">`;P.g.forEach(row=>[...row].forEach(ch=>{grid+=`<div class="rc">${esc(matRangQ(val[ch],lv,R))}</div>`}));grid+='</div>';
   const leg=`<div class="rl">${codes.map(c=>`<div><i style="background:${MCOL[c][1]}"></i><b>${val[c]}</b><span>${MCOL[c][0]}</span></div>`).join('')}</div>`;
   const pages=[matHead('Rang-misol: '+P.n,`${MLEV[lv]} · Variant № ${o.seed}`)+`<p class="rp">Har bir katakdagi misolni yeching va javobiga mos rang bilan boʻyang.</p>`+leg+grid+matName(true)];
   if(o.kalit==='1')pages.push(matHead('Rang-misol: '+P.n+' — javob',`Variant № ${o.seed}`)+`<div class="rg k">${P.g.join('').split('').map(ch=>`<div class="rc" style="background:${MCOL[ch][1]}"></div>`).join('')}</div>`+leg);
