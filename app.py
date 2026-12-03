@@ -1310,6 +1310,8 @@ async def cmd_mod(message: Message) -> None:
                          "Yoqish: /moderatsiya on\nOʻchirish: /moderatsiya off")
     for m in wait[:10]:
         await mod_notify(m, "⏳ Tekshiruv kutmoqda")
+    for m in [x for x in lib.get("mats", []) if not lib_visible(x)][:10]:
+        await mat_notify(m, "⏳ Galereya varagʻi tekshiruv kutmoqda")
 
 
 async def api_lib_report(request: web.Request) -> web.Response:
@@ -1339,6 +1341,181 @@ async def api_lib_report(request: web.Request) -> web.Response:
     await mod_notify(m, f"⚠️ Shikoyat ({m['rep']}-chi)" + (" — toʻplam vaqtincha yashirildi" if hidden else ""),
                      (f"Sabab: {why}\n" if why else "") + (f"Kimdan: {u.get('n')}" if u else "Kimdan: mehmon"), approve=False)
     return web.json_response({"ok": True})
+
+
+# ===================== MATERIALLAR GALEREYASI =====================
+# Varaqning oʻzi emas, uning sozlamalari saqlanadi (generator + variant raqami) — sayt varaqni aynan qayta yaratadi.
+MAT_GENS = {
+    "husnixat": {"matn": 40, "yozuv": 8, "tur": 10, "qator": 4, "olcham": 8, "ism": 1},
+    "karra": {"tur": 10, "n": 3, "kalit": 1, "seed": 6},
+    "misollar": {"sinf": 2, "mavzu": 40, "soni": 4, "kalit": 1, "seed": 6},
+    "rang": {"rasm": 12, "daraja": 8, "kalit": 1, "seed": 6},
+    "diktant": {"sinf": 2, "mavzu": 40, "soni": 4, "nusxa": 3, "seed": 6},
+}
+MAT_PER_TEACHER = 100
+
+
+def mat_meta(m: dict) -> dict:
+    return {k: m.get(k) for k in ("id", "gen", "opts", "title", "sinf", "author", "t", "prints")}
+
+
+def mat_kb(mid: str, approve: bool = True) -> InlineKeyboardMarkup:
+    row = [InlineKeyboardButton(text="✅ Tasdiqlash" if approve else "✅ Qoldirish", callback_data=f"mm:ok:{mid}"),
+           InlineKeyboardButton(text="🗑 Oʻchirish", callback_data=f"mm:del:{mid}")]
+    return InlineKeyboardMarkup(inline_keyboard=[row, [InlineKeyboardButton(text="👁 Koʻrish", url=f"{SITE_URL}#/material/galereya/{mid}")]])
+
+
+async def mat_notify(m: dict, title: str, extra: str = "", approve: bool = True) -> None:
+    if not ADMIN_ID:
+        return
+    txt = (f"{title}\n\n📄 {m.get('title')}\n{m.get('gen')}{' · ' + str(m.get('sinf')) + '-sinf' if m.get('sinf') else ''}\n"
+           f"✍️ {m.get('author')} (id {m.get('uid')})" + (f"\n\n{extra}" if extra else ""))
+    try:
+        await bot.send_message(ADMIN_ID, txt[:4000], reply_markup=mat_kb(m["id"], approve), disable_web_page_preview=True)
+    except Exception as e:
+        log.warning("mat notify: %s", e)
+
+
+async def api_mat_share(request: web.Request) -> web.Response:
+    global LIB_DIRTY
+    data = await read_json(request)
+    u = site_user(data)
+    if not u:
+        return jerr("auth", 401)
+    if not LIB_CHAT:
+        return jerr("Galereya hali ulanmagan (administrator LIBRARY_CHAT_ID ni qoʻshishi kerak).", 503)
+    gen = clip(data.get("gen"), 20)
+    spec = MAT_GENS.get(gen)
+    raw = data.get("opts") if isinstance(data.get("opts"), dict) else {}
+    if not spec or not raw:
+        return jerr("Notoʻgʻri varaq")
+    opts = {k: clip(re.sub(r"<[^>]*>", "", str(raw.get(k) or "")), n) for k, n in spec.items() if raw.get(k) not in (None, "")}
+    title = clip(re.sub(r"<[^>]*>", "", str(data.get("title") or "")), 80)
+    if len(title) < 3:
+        return jerr("Varaq nomini yozing (kamida 3 harf).")
+    lib = await lib_load()
+    mats = lib.setdefault("mats", [])
+    uid = u["u"]
+    if sum(1 for m in mats if m.get("uid") == uid) >= MAT_PER_TEACHER:
+        return jerr(f"Bitta oʻqituvchi koʻpi bilan {MAT_PER_TEACHER} ta varaq ulasha oladi.")
+    sig = hashlib.md5(json.dumps([gen, opts], sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+    if any(m.get("sig") == sig for m in mats):
+        return jerr("Aynan shu varaq galereyada allaqachon bor.")
+    mid = secrets.token_hex(4)
+    m = {"id": mid, "gen": gen, "opts": opts, "title": title, "sinf": clip(data.get("sinf"), 4), "author": u["n"], "uid": uid,
+         "t": int(time.time()), "prints": 0, "sig": sig, "ok": not lib_mod_on(lib) or uid == ADMIN_ID}
+    async with LIB_LOCK:
+        mats.insert(0, m)
+        try:
+            await lib_save_index()
+        except Exception as e:
+            mats.remove(m)
+            log.warning("mat share: %s", e)
+            return jerr("Saqlab boʻlmadi. Birozdan keyin urinib koʻring.", 502)
+    stat_inc("matpub")
+    if not m["ok"]:
+        await mat_notify(m, "🆕 Galereyaga yangi varaq — tekshirib tasdiqlang")
+    return web.json_response({"ok": True, "id": mid, "wait": not m["ok"]})
+
+
+async def api_mat_list(request: web.Request) -> web.Response:
+    data = await read_json(request)
+    lib = await lib_load()
+    u = site_user(data) if data.get("token") else None
+    one = clip(data.get("id"), 20)
+    res = []
+    for m in lib.get("mats", []):
+        own = bool(u and (u["u"] == m.get("uid") or u["u"] == ADMIN_ID))
+        if not lib_visible(m) and not own and m.get("id") != one:
+            continue
+        x = mat_meta(m)
+        x["mine"] = own
+        if not lib_visible(m):
+            x["wait"] = True
+        res.append(x)
+    return web.json_response({"ok": True, "on": bool(LIB_CHAT), "mats": res[:400]})
+
+
+async def api_mat_print(request: web.Request) -> web.Response:
+    global LIB_DIRTY
+    mid = clip((await read_json(request)).get("id"), 20)
+    lib = await lib_load()
+    m = next((x for x in lib.get("mats", []) if x.get("id") == mid), None)
+    if m:
+        m["prints"] = int(m.get("prints") or 0) + 1
+        LIB_DIRTY = True
+    return web.json_response({"ok": True})
+
+
+async def api_mat_delete(request: web.Request) -> web.Response:
+    data = await read_json(request)
+    u = site_user(data)
+    if not u:
+        return jerr("auth", 401)
+    mid = clip(data.get("id"), 20)
+    lib = await lib_load()
+    m = next((x for x in lib.get("mats", []) if x.get("id") == mid), None)
+    if not m:
+        return jerr("Topilmadi", 404)
+    if m.get("uid") != u["u"] and u["u"] != ADMIN_ID:
+        return jerr("Faqat oʻzingiz ulashgan varaqni oʻchira olasiz.", 403)
+    async with LIB_LOCK:
+        lib["mats"] = [x for x in lib["mats"] if x.get("id") != mid]
+        await lib_save_index()
+    return web.json_response({"ok": True})
+
+
+async def api_mat_report(request: web.Request) -> web.Response:
+    data = await read_json(request)
+    mid, why = clip(data.get("id"), 20), clip(re.sub(r"<[^>]+>", "", str(data.get("why") or "")), 300)
+    ip = request.headers.get("X-Forwarded-For", request.remote or "").split(",")[0].strip()
+    now = time.time()
+    key = f"mat:{mid}:{ip}"
+    if now - LIB_REPORTS.get(key, 0) < 86400:
+        return web.json_response({"ok": True, "dup": True})
+    if sum(1 for k, t in LIB_REPORTS.items() if k.endswith(":" + ip) and now - t < 3600) >= 10:
+        return jerr("Juda koʻp shikoyat. Keyinroq urinib koʻring.", 429)
+    LIB_REPORTS[key] = now
+    lib = await lib_load()
+    m = next((x for x in lib.get("mats", []) if x.get("id") == mid), None)
+    if not m:
+        return jerr("Topilmadi", 404)
+    async with LIB_LOCK:
+        m["rep"] = int(m.get("rep") or 0) + 1
+        hidden = m["rep"] >= 3 and m.get("ok", True) is not False and m.get("uid") != ADMIN_ID
+        if hidden:
+            m["ok"] = False
+        await lib_save_index()
+    await mat_notify(m, f"⚠️ Shikoyat ({m['rep']}-chi)" + (" — varaq vaqtincha yashirildi" if hidden else ""),
+                     f"Sabab: {why}" if why else "", approve=False)
+    return web.json_response({"ok": True})
+
+
+@dp.callback_query(F.data.startswith("mm:"))
+async def on_mat_mod(call: CallbackQuery) -> None:
+    if not ADMIN_ID or call.from_user.id != ADMIN_ID:
+        await call.answer("Ruxsat yoʻq", show_alert=True)
+        return
+    _, act, mid = (call.data.split(":", 2) + ["", ""])[:3]
+    lib = await lib_load()
+    m = next((x for x in lib.get("mats", []) if x.get("id") == mid), None)
+    if not m:
+        await call.answer("Varaq allaqachon oʻchirilgan")
+        return
+    async with LIB_LOCK:
+        if act == "ok":
+            m["ok"] = True
+            m.pop("rep", None)
+            note = "✅ Tasdiqlandi — galereyada koʻrinadi"
+        else:
+            lib["mats"] = [x for x in lib["mats"] if x.get("id") != mid]
+            note = "🗑 Oʻchirildi"
+        await lib_save_index()
+    await call.answer(note)
+    try:
+        await call.message.edit_text((call.message.text or "")[:3800] + f"\n\n{note}")
+    except Exception:
+        pass
 
 
 def lib_meta(m: dict) -> dict:
@@ -3083,6 +3260,8 @@ def build_app() -> web.Application:
                      ("/api/me", api_me), ("/api/ai", api_ai), ("/api/chat", api_chat), ("/api/send", api_send),
                      ("/api/lib/list", api_lib_list), ("/api/lib/get", api_lib_get), ("/api/lib/play", api_lib_play),
                      ("/api/lib/publish", api_lib_publish), ("/api/lib/delete", api_lib_delete), ("/api/lib/report", api_lib_report),
+                     ("/api/mat/share", api_mat_share), ("/api/mat/list", api_mat_list), ("/api/mat/print", api_mat_print),
+                     ("/api/mat/delete", api_mat_delete), ("/api/mat/report", api_mat_report),
                      ("/api/sets/save", api_sets_save), ("/api/sets/delete", api_sets_delete),
                      ("/api/hit", api_hit), ("/api/admin/stats", api_admin_stats), ("/api/darslik", api_darslik),
                      ("/api/daily", api_daily), ("/api/hw/create", api_hw_create), ("/api/hw/get", api_hw_get),
