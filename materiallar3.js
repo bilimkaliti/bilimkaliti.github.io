@@ -4,6 +4,7 @@
 'use strict';
 if(typeof MATS==='undefined'||!window.MAT2)return;
 const {reg,mkF}=window.MAT2;
+const ri=(R,a,b)=>a+Math.floor(R()*(b-a+1));
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const pick=(R,a)=>a[Math.floor(R()*a.length)];
 const shuf=(R,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -88,7 +89,33 @@ const TX=[
  {id:'ormon',t:'Oʻrmon — yer oʻpkasi',g:'3–4',x:'Oʻrmon — tabiatning boyligi. Daraxtlar havoni kislorod bilan toʻldiradi. Oʻrmonda koʻplab hayvonlar va qushlar yashaydi. Daraxt ildizlari tuproqni mustahkam ushlab turadi. Shuning uchun oʻrmonni asrash kerak. Biz har bahorda koʻchat ekishimiz mumkin.',
   q:[['Daraxtlar havoni nima bilan toʻldiradi?','Kislorod bilan.'],['Oʻrmonda kimlar yashaydi?','Hayvonlar va qushlar.'],['Daraxt ildizlari nima qiladi?','Tuproqni mustahkam ushlab turadi.'],['Nima uchun oʻrmonni asrash kerak?','U tabiatning boyligi, havoni tozalaydi.'],['Biz har bahorda nima ekishimiz mumkin?','Koʻchat.']]}
 ];
-function genMatn(o){const T=TX.find(t=>t.id===o.id)||TX[0],sub=`${T.g}-sinflar · Variant: ${T.t}`;
+
+/* Tasodifiy hikoyalar: ism, joy, hayvon, son va boshqalar har safar oʻzgaradi */
+const RN=['Ali','Vali','Laylo','Madina','Sardor','Dilnoza','Jasur','Zilola','Bobur','Nigora','Aziz','Malika','Otabek','Sevara','Hasan','Husan','Kamola','Rustam','Gulnora','Sherzod'];
+const RL=['bogʻda','hovlida','daryo boʻyida','oʻrmonda','tepalikda','maydonda','dalada','bogʻchada'];
+const RA=[['mushuk','sut'],['it','suyak'],['quyon','sabzi'],['qushcha','don'],['toshbaqa','barg'],['qoʻzichoq','oʻt']];
+const RC=['oq','qora','sariq','kulrang','jigarrang','xoldor'];
+const RF=['olma','nok','anor','behi','shaftoli','gilos','uzum','qovun'];
+const RT=['olma','nok','oʻrik','gilos','tut','shaftoli'];
+const RACT=['kitob oʻqidi','rasm chizdi','doʻstlari bilan oʻynadi','uy vazifasini bajardi','oyisiga yordam berdi'];
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+function rndStory(R){const N=pick(R,RN),k=Math.floor(R()*5);
+  if(k===0){const L=pick(R,RL),[an,fd]=pick(R,RA),c=pick(R,RC);
+    return{t:'Uchrashuv',g:'1–2',x:`Bir kuni ${N} ${L} sayr qilayotgan edi. U yoʻlda ${c} ${an} koʻrdi. ${cap(an)} juda chiroyli edi. ${N} unga ${fd} berdi. ${cap(an)} xursand boʻldi. ${N} ham quvonib uyiga qaytdi.`,
+      q:[['Kim sayr qilayotgan edi?',N+'.'],['Sayr qayerda boʻldi?',cap(L)+'.'],['U qanday hayvonni koʻrdi?',`${cap(c)} ${an}ni.`],[`${N} hayvonga nima berdi?`,cap(fd)+'.'],['Oxirida kim xursand boʻldi?',cap(an)+' va '+N+'.']]}}
+  if(k===1){const a=ri(R,2,9),b=ri(R,2,9),f=shuf(R,RF);
+    return{t:'Bozorda',g:'1–2',x:`${N} oyisi bilan bozorga bordi. Ular ${a} ta ${f[0]} va ${b} ta ${f[1]} sotib oldi. Hammasi boʻlib ${a+b} ta meva boʻldi. ${N} xaridlarni savatga soldi va uyga olib keldi.`,
+      q:[['Kim bozorga bordi?',`${N} va oyisi.`],[`Necha ta ${f[0]} sotib olishdi?`,a+' ta.'],[`Necha ta ${f[1]} sotib olishdi?`,b+' ta.'],['Hammasi boʻlib nechta meva boʻldi?',(a+b)+' ta.'],['Xaridlarni nimaga soldi?','Savatga.']]}}
+  if(k===2){const sn=ri(R,1,4),n=ri(R,20,30),a=ri(R,9,n-8);
+    return{t:'Mening sinfim',g:'1–2',x:`${N} ${sn}-sinfda oʻqiydi. Uning sinfida ${n} ta oʻquvchi bor. Ulardan ${a} tasi oʻgʻil bola, ${n-a} tasi qiz bola. Hamma doʻstona va inoq. Ular birga oʻqiydi va birga oʻynaydi.`,
+      q:[[`${N} nechanchi sinfda oʻqiydi?`,sn+'-sinfda.'],['Sinfda nechta oʻquvchi bor?',n+' ta.'],['Nechtasi oʻgʻil bola?',a+' ta.'],['Nechtasi qiz bola?',(n-a)+' ta.'],['Sinfdagilar qanday?','Doʻstona va inoq.']]}}
+  if(k===3){const h=ri(R,6,7),h2=ri(R,9,10),ac=pick(R,RACT);
+    return{t:'Mening kunim',g:'1–2',x:`${N} ertalab soat ${h} da turdi. Yuz-qoʻlini yuvdi va nonushta qildi. Soat ${h+1} da maktabga yoʻl oldi. Darsdan keyin ${ac}. Kechqurun soat ${h2} da uxlashga yotdi.`,
+      q:[[`${N} soat nechada turdi?`,h+' da.'],['Turgach nima qildi?','Yuz-qoʻlini yuvdi va nonushta qildi.'],['Maktabga soat nechada chiqdi?',(h+1)+' da.'],['Darsdan keyin nima qildi?',cap(ac)+'.'],['Soat nechada uxladi?',h2+' da.']]}}
+  const L=pick(R,RL),a=ri(R,2,9),tr=pick(R,RT);
+  return{t:'Koʻchat',g:'1–2',x:`${N} ${L} ${a} ta ${tr} koʻchati ekdi. Har kuni unga suv quydi. Bir oy oʻtgach koʻchatlar oʻsdi va yashil barg chiqardi. ${N} juda xursand boʻldi.`,
+    q:[['Kim koʻchat ekdi?',N+'.'],['Koʻchatlar qayerda ekildi?',cap(L)+'.'],['Nechta koʻchat ekildi?',a+' ta.'],['Koʻchatlarga har kuni nima qildi?','Suv quydi.'],['Bir oydan keyin nima boʻldi?','Koʻchatlar oʻsdi, yashil barg chiqardi.']]}}
+function genMatn(o){const T=o.id==='tasodif'?rndStory(matRng(o.seed||1)):(TX.find(t=>t.id===o.id)||TX[0]),sub=`${T.g}-sinflar · Variant: ${T.t}`;
   if(o.tur==='diktant'){const words=T.x.split(/\s+/).length;
     const teach=matHead('Diktant — oʻqituvchi uchun',`${T.t} · ${words} ta soʻz`)+`<p class="z-note">Matnni 3 marta oʻqing: birinchi marta — butun matn, ikkinchi marta — gaplab, uchinchi marta — tekshirish uchun.</p><p class="y-txt" style="font-size:24px">${E(T.x)}</p>`;
     const stu=matHead('Diktant',T.t)+`<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700"><span>Ism: ________________________</span><span>Sana: ____________</span><span>Baho: ______</span></div>${lines(22,40)}`;
@@ -96,10 +123,10 @@ function genMatn(o){const T=TX.find(t=>t.id===o.id)||TX[0],sub=`${T.g}-sinflar �
   const pages=[matHead('Oʻqish va tushunish',T.t+' · '+T.g+'-sinf')+`<p class="y-txt">${E(T.x)}</p><div style="height:6px"></div>${T.q.map((q,i)=>`<p class="y-q">${i+1}. ${E(q[0])}</p>${lines(2,32)}`).join('')}`+matName(true)];
   if(o.kalit==='1')pages.push(matHead('Javoblar',T.t)+`<ol class="z-ans" style="columns:1">${T.q.map(q=>`<li>${E(q[0])}<br><b>${E(q[1])}</b></li>`).join('')}</ol>`);
   return pages}
-reg('matn',{e:'📖',n:'Oʻqish matni va diktant',d:'Qisqa matn + 5 ta savol (matnni tushunish) yoki diktant: oʻqituvchi varagʻi va yozish uchun chiziqli varaq. 16 ta matn.',c:'#d6336c'},
-  {id:'bahor',tur:'oqish',kalit:'1'},genMatn,
-  (o,F)=>F.sel('id','Matn',TX.map(t=>[t.id,`${t.t} (${t.g}-sinf)`]))+F.sel('tur','Varaq turi',[['oqish','Oʻqish va savollar'],['diktant','Diktant']])+(o.tur==='diktant'?'':F.chk('kalit','2-betda javoblar'))+F.note('Matnlar sodda, 1–4-sinflar uchun yozilgan. Ishlatishdan oldin oʻzingiz oʻqib chiqing.'),
-  o=>`${o.tur==='diktant'?'Diktant':'Oʻqish matni'}: ${(TX.find(t=>t.id===o.id)||TX[0]).t}`);
+reg('matn',{e:'📖',n:'Oʻqish matni va diktant',d:'Qisqa matn + 5 ta savol (matnni tushunish) yoki diktant: oʻqituvchi varagʻi va yozish uchun chiziqli varaq. 16 ta tayyor matn va cheksiz tasodifiy hikoyalar.',c:'#d6336c'},
+  {id:'bahor',tur:'oqish',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},genMatn,
+  (o,F)=>F.sel('id','Matn',[['tasodif','🎲 Tasodifiy hikoya (har safar yangi)'],...TX.map(t=>[t.id,`${t.t} (${t.g}-sinf)`])])+(o.id==='tasodif'?F.seed():'')+F.sel('tur','Varaq turi',[['oqish','Oʻqish va savollar'],['diktant','Diktant']])+(o.tur==='diktant'?'':F.chk('kalit','2-betda javoblar'))+F.note('Matnlar sodda, 1–4-sinflar uchun yozilgan. Ishlatishdan oldin oʻzingiz oʻqib chiqing.'),
+  o=>`${o.tur==='diktant'?'Diktant':'Oʻqish matni'}: ${o.id==='tasodif'?'tasodifiy hikoya':(TX.find(t=>t.id===o.id)||TX[0]).t}`);
 
 /* =====================================================================
    3. TOPISHMOQ, MAQOL VA HA/YOʻQ KARTOCHKALARI
@@ -182,12 +209,12 @@ const KT={
  musiqa:['Musiqa asboblari',[['🎸','gitara'],['🎹','pianino'],['🥁','nogʻora'],['🎻','skripka'],['🎺','truba'],['🎤','mikrofon'],['🎧','quloqchin'],['🎷','saksofon']]],
  ovqat:['Taomlar va ichimliklar',[['🍞','non'],['🧀','pishloq'],['🥛','sut'],['🥚','tuxum'],['🍚','guruch'],['🍯','asal'],['🍪','pechenye'],['🍰','tort']]]
 };
-function genRasmKarta(o){const T=KT[o.mavzu]||KT.hayvon,items=T[1],show=o.soz!=='0',per=8,pages=[],f="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+function genRasmKarta(o){const R=matRng(o.seed||1),T0=o.mavzu==='aralash'?['Aralash kartochkalar',Object.values(KT).flatMap(v=>v[1])]:(KT[o.mavzu]||KT.hayvon),T=[T0[0],shuf(R,T0[1]).slice(0,o.mavzu==='aralash'?16:99)],items=T[1],show=o.soz!=='0',per=8,pages=[],f="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
   for(let k=0;k<items.length;k+=per){const part=items.slice(k,k+per);
     pages.push(matHead('Kartochkalar: '+T[0],'Kesib oling')+`<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:226px;gap:0;border:2px dashed #999">${part.map(x=>`<div style="border:1px dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div style="font-size:112px;line-height:1.1;font-family:${f}">${x[0]}</div>${show?`<div style="font-size:34px;font-weight:900">${E(x[1])}</div>`:''}</div>`).join('')}</div>`)}
   return pages}
 reg('rasmkarta',{e:'🃏',n:'Rasmli kartochkalar',d:'Hayvonlar, mevalar, sabzavotlar, transport, fasllar va boshqa mavzular boʻyicha rasmli soʻz kartochkalari.',c:'#0b7285'},
-  {mavzu:'hayvon',soz:'1'},genRasmKarta,
-  (o,F)=>F.sel('mavzu','Mavzu',Object.entries(KT).map(([k,v])=>[k,v[0]]))+F.chk('soz','Rasm tagida soʻz ham yozilsin')+F.note('Rasmlar qurilmangizdagi emoji shriftidan olinadi. Soʻzsiz variantda kartochkalar «rasmni soʻz bilan ula» oʻyini uchun ishlatiladi.'),
-  o=>`Kartochkalar: ${(KT[o.mavzu]||KT.hayvon)[0]}`);
+  {mavzu:'hayvon',soz:'1',seed:String(1+Math.floor(Math.random()*999))},genRasmKarta,
+  (o,F)=>F.sel('mavzu','Mavzu',[['aralash','🎲 Aralash (hamma mavzudan)'],...Object.entries(KT).map(([k,v])=>[k,v[0]])])+F.chk('soz','Rasm tagida soʻz ham yozilsin')+F.seed()+F.note('Rasmlar qurilmangizdagi emoji shriftidan olinadi. Soʻzsiz variantda kartochkalar «rasmni soʻz bilan ula» oʻyini uchun ishlatiladi.'),
+  o=>`Kartochkalar: ${o.mavzu==='aralash'?'aralash':(KT[o.mavzu]||KT.hayvon)[0]}`);
 })();
