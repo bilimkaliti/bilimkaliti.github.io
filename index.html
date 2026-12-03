@@ -451,7 +451,7 @@ nav.top a:hover::after,nav.top a.on::after{transform:scaleX(1)}
 .tabs button:not(.on):hover{color:var(--ink);background:color-mix(in srgb,var(--card) 60%,transparent)}
 .mnav a{transition:background-color .2s,color .2s,transform .2s var(--ease)}.mnav a:active{transform:scale(.92)}
 /* kartalar sahifa ochilganda birin-ketin chiqadi */
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:perspective(900px) translateY(22px) rotateX(-16deg)}to{opacity:1;transform:none}}
 .hero>.hcopy>*{animation:rise .6s var(--ease) both}.hero>.hcopy>*:nth-child(2){animation-delay:.06s}.hero>.hcopy>*:nth-child(3){animation-delay:.12s}.hero>.hcopy>*:nth-child(4){animation-delay:.18s}.hero>.hcopy>*:nth-child(5){animation-delay:.24s}
 .hero .board{animation:rise .7s .15s var(--ease) both}
 html:not(.ready) .hero>.hcopy>*,html:not(.ready) .hero .board{animation-play-state:paused}
@@ -621,6 +621,27 @@ html:not(.vt-theme) header{view-transition-name:hdr}html:not(.vt-theme) .mnav{vi
 @keyframes vtIn{from{opacity:0;transform:translateY(14px)}}
 html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.vt-theme::view-transition-old(root){z-index:1}html.vt-theme::view-transition-new(root){z-index:2}
+/* yengil 3D oʻtish: eski sahifa chuqurlikka buriladi, yangisi menyu yoʻnalishidan chiqadi */
+html.vt3d::view-transition-old(root),html.vt3d::view-transition-new(root){transform-origin:50% 35%}
+html.vt3d::view-transition-old(hdr),html.vt3d::view-transition-old(mnav){animation:none;opacity:0}html.vt3d::view-transition-new(hdr),html.vt3d::view-transition-new(mnav){animation:none;opacity:1}
+html.vt3d.vr::view-transition-old(root){animation:v3OutR .16s cubic-bezier(.5,0,.75,0) both}
+html.vt3d.vl::view-transition-old(root){animation:v3OutL .16s cubic-bezier(.5,0,.75,0) both}
+html.vt3d.vr::view-transition-new(root){animation:v3InR .34s cubic-bezier(.16,1,.3,1) .09s both}
+html.vt3d.vl::view-transition-new(root){animation:v3InL .34s cubic-bezier(.16,1,.3,1) .09s both}
+@keyframes v3OutR{60%{opacity:.2}to{opacity:0;transform:perspective(1600px) translateX(-40px) translateZ(-120px) rotateY(9deg);filter:blur(3px)}}
+@keyframes v3OutL{60%{opacity:.2}to{opacity:0;transform:perspective(1600px) translateX(40px) translateZ(-120px) rotateY(-9deg);filter:blur(3px)}}
+@keyframes v3InR{from{opacity:0;transform:perspective(1600px) translateX(60px) translateZ(-140px) rotateY(-10deg)}to{opacity:1;transform:none}}
+@keyframes v3InL{from{opacity:0;transform:perspective(1600px) translateX(-60px) translateZ(-140px) rotateY(10deg)}to{opacity:1;transform:none}}
+/* sarlavha harflari 3D aylanib chiqadi */
+.v3w{display:inline-block;white-space:nowrap;perspective:300px}.v3l{display:inline-block;transform-origin:50% 100%}
+/* menyu: prujinali indikator */
+nav.top.ind{position:relative}
+nav.top.ind a{z-index:1;background:transparent!important}
+nav.top.ind a:not(.on):hover{color:var(--ink)}
+nav.top.ind a::after{display:none}
+nav.top .npill{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:12px;pointer-events:none;background:var(--bg2);box-shadow:inset 0 0 0 1.5px rgba(245,179,1,.32),0 6px 16px -6px rgba(245,159,0,.35);opacity:0;transition:opacity .2s}
+nav.top .nbar{position:absolute;z-index:2;bottom:3px;left:0;width:0;height:3px;border-radius:3px;pointer-events:none;background:linear-gradient(90deg,#ffd25c,#ffb703 50%,#ff9a3c);box-shadow:0 0 8px rgba(255,170,30,.6);opacity:0;transition:opacity .2s}
+nav.top.has .npill,nav.top.has .nbar{opacity:1}
 /* ===== Darslikdan oʻyin ===== */
 .dl-steps{display:flex;gap:6px;align-items:center;margin:4px 0 18px;flex-wrap:wrap}
 .dl-steps span{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--muted);padding:7px 14px 7px 8px;border-radius:99px;background:var(--bg2);transition:background-color .3s,color .3s}
@@ -1475,10 +1496,45 @@ function bindGames(){
   t.onclick=e=>{const b=e.target.closest('button');if(!b)return;t.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
     const f=b.dataset.f;$('#ggrid').innerHTML=GAMES.filter(g=>f==='all'||(f==='top'?g.f==='toplam':f==='fan'?g.f==='bilim':g.f!=='toplam'&&g.f!=='bilim')).map(g=>gameCard(g)).join('')};
 }
+const NAVORD=['','oyinlar','ai','kutubxona','vositalar','materiallar','admin'];
+const navKey=()=>{const p=location.hash.replace(/^#\/?/,'').split('/'),r=p[0]||'';return {sinf:'sinflar',sinflar:'',doc:'ai',fayllar:'ai',vosita:'vositalar',material:'materiallar',fan:'kutubxona',toplamlar:'kutubxona',uy:'kutubxona'}[r]||r};
+const noFx=()=>REDUCED||document.documentElement.classList.contains('nofx');
 function route(){
-  if(!document.startViewTransition||REDUCED||!route.booted){route.booted=true;doRoute();return}
-  try{document.startViewTransition(doRoute)}catch(e){doRoute()}
+  const k=navKey(),pk=route.key;route.key=k;
+  if(!document.startViewTransition||noFx()||!route.booted){route.booted=true;doRoute();navInd();return}
+  const a=NAVORD.indexOf(k),b=NAVORD.indexOf(pk),dir=(a<0||b<0||a===b)?1:(a>b?1:-1);
+  const h=document.documentElement;h.classList.add('vt3d');h.classList.toggle('vr',dir>0);h.classList.toggle('vl',dir<0);
+  let t;try{t=document.startViewTransition(()=>{doRoute();navInd();v3Title()})}catch(e){doRoute();navInd();return}
+  t.finished.finally(()=>h.classList.remove('vt3d','vr','vl'));
 }
+/* sarlavha harflari: faqat oddiy matnli sarlavhada */
+function v3Title(){const h=document.querySelector('#app h1, #app h2');if(!h||h.children.length||!h.animate)return;
+  const txt=h.textContent.trim();if(!txt||txt.length>48)return;h.setAttribute('aria-label',txt);
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter():null;if(!seg&&/[\u200d\ufe0f]/.test(txt))return;const gr=w=>seg?[...seg.segment(w)].map(x=>x.segment):[...w];
+  h.innerHTML=txt.split(/\s+/).map(w=>`<span class="v3w" aria-hidden="true">${gr(w).map(c=>`<span class="v3l">${esc(c)}</span>`).join('')}</span>`).join(' ');
+  h.querySelectorAll('.v3l').forEach((l,i)=>l.animate([{transform:'translateY(40%) rotateX(-85deg)',opacity:0},{transform:'none',opacity:1}],{duration:340,delay:150+i*14,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'backwards'}))}
+/* menyu indikatori: chap va oʻng qirralar alohida prujina — oldingi qirra tezroq, chiziq tabiiy choʻziladi */
+const NI={pl:0,pr:0,vl:0,vr:0,tl:0,tr:0,raf:0,last:0,dir:1,on:false};
+function navInd(instant){const nav=document.querySelector('nav.top');if(!nav)return;
+  let p=nav.querySelector('.npill'),bar=nav.querySelector('.nbar');
+  if(!p){nav.insertAdjacentHTML('afterbegin','<i class="npill"></i><i class="nbar"></i>');p=nav.querySelector('.npill');bar=nav.querySelector('.nbar');nav.classList.add('ind')}
+  const a=nav.querySelector('a.on');
+  if(!a||!nav.offsetWidth){nav.classList.remove('has');NI.on=false;return}
+  const l=a.offsetLeft,r=l+a.offsetWidth,first=!NI.on;NI.on=true;nav.classList.add('has');
+  NI.dir=l>=NI.tl?1:-1;NI.tl=l;NI.tr=r;
+  const draw=()=>{p.style.transform=`translateX(${NI.pl}px)`;p.style.width=(NI.pr-NI.pl)+'px';
+    const w=NI.tr-NI.tl,st=Math.max(0,(NI.pr-NI.pl)-w),bw=Math.min(w-16,w*.5+st*.9),bc=(NI.pl+NI.pr)/2;
+    bar.style.transform=`translateX(${bc-bw/2}px)`;bar.style.width=Math.max(0,bw)+'px'};
+  if(instant||first||noFx()){NI.pl=l;NI.pr=r;NI.vl=NI.vr=0;cancelAnimationFrame(NI.raf);NI.raf=0;draw();return}
+  try{a.animate([{transform:'scale(1)'},{transform:'scale(.93)',offset:.25},{transform:'scale(1.05)',offset:.6},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}catch(e){}
+  const step=now=>{const dt=Math.min(32,now-(NI.last||now))/1000;NI.last=now;
+    const kl=NI.dir<0?860:380,kr=NI.dir>0?860:380,cl=2*Math.sqrt(kl)*(NI.dir<0?.78:.82),cr=2*Math.sqrt(kr)*(NI.dir>0?.78:.82);
+    for(let n=0;n<4;n++){const h=dt/4;NI.vl+=(kl*(NI.tl-NI.pl)-cl*NI.vl)*h;NI.pl+=NI.vl*h;NI.vr+=(kr*(NI.tr-NI.pr)-cr*NI.vr)*h;NI.pr+=NI.vr*h}
+    draw();
+    if(Math.abs(NI.tl-NI.pl)+Math.abs(NI.tr-NI.pr)+Math.abs(NI.vl)+Math.abs(NI.vr)>.3)NI.raf=requestAnimationFrame(step);else{NI.pl=NI.tl;NI.pr=NI.tr;draw();NI.raf=0}};
+  if(!NI.raf){NI.last=0;NI.raf=requestAnimationFrame(step)}}
+addEventListener('resize',()=>navInd(true));
+try{document.fonts&&document.fonts.ready.then(()=>navInd(true))}catch(e){}
 function doRoute(){
   heroStop();
   const parts=location.hash.replace(/^#\/?/,'').split('/');let r=parts[0]||'';
@@ -3227,7 +3283,7 @@ function adminNav(){
   const on=isAdmin();
   document.querySelectorAll('.admlink').forEach(a=>a.remove());
   if(!on)return;
-  const top=document.querySelector('nav.top');if(top)top.insertAdjacentHTML('beforeend','<a href="#/admin" data-r="admin" class="admlink" title="Statistika" aria-label="Statistika">📊</a>');
+  const top=document.querySelector('nav.top');if(top)top.insertAdjacentHTML('beforeend','<a href="#/admin" data-r="admin" class="admlink" title="Statistika" aria-label="Statistika">📊</a>');setTimeout(()=>{try{navInd(true)}catch(e){}},0);
   const ma=document.querySelector('.ms-adm');if(ma)ma.classList.toggle('hidden',!on);
   const r=location.hash.replace(/^#\/?/,'').split('/')[0];document.querySelectorAll('.admlink').forEach(a=>a.classList.toggle('on',r==='admin'))}
 function checkAdmin(){if(!AUTH.tok){store.set('admin',false);adminNav();return}
