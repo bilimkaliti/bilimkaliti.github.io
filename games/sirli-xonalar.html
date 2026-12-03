@@ -303,7 +303,8 @@ html.bk .slots.good .slot:nth-child(2){animation-delay:.06s}html.bk .slots.good 
 html.bk .pad button{border-radius:14px;background:var(--panel);border:1.5px solid var(--line);box-shadow:0 4px 0 var(--line);font-weight:900;font-family:Nunito,system-ui,sans-serif!important;transition:transform .08s,box-shadow .08s,background-color .2s}
 html.bk .pad button:hover:not(:disabled){background:color-mix(in srgb,var(--tc) 7%,var(--panel))}
 html.bk .pad button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-html.bk .pad .ok{background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 80%,#fff),var(--tc));border-color:transparent;color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 55%,#000)}
+html.bk .pad .ok{background:var(--tc);;border-color:transparent;color:#fff}
+@supports (background:color-mix(in srgb,red 50%,blue)){html.bk .pad .ok{background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 80%,#fff),var(--tc));box-shadow:0 4px 0 color-mix(in srgb,var(--tc) 55%,#000)}}
 html.bk .pad .ok:active:not(:disabled){box-shadow:0 1px 0 color-mix(in srgb,var(--tc) 55%,#000)}
 html.bk :is(.fb,.feedback).good{font-weight:900}
 html.bk .progress span{transition:transform .3s var(--bk-ease)}html.bk .progress span.cur{transform:translateY(-2px)}
