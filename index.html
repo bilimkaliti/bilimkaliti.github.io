@@ -2232,10 +2232,10 @@ const MATS=[
 ];
 const MATS_SOON=[];
 // varaq turlari soni (galereyadan tashqari); qoʻshimcha fayllar hali yuklanmagan boʻlsa ham pastga tushmaydi
-function matCount(){return Math.max(36,MATS.filter(m=>m.id!=='galereya').length)}
+function matCount(){return Math.max(37,MATS.filter(m=>m.id!=='galereya').length)}
 const MGROUPS=[['🧮 Matematika',['misollar','tezkor','karra','butun','krossmat','summa','yolak','rang','rangkontur','diktant','sanash','soat','labirint','mental']],
  ['🧩 Mantiq va diqqat',['qochish','mantiq','qator','ortiqcha','sudoku','shifr','farq','xotira','nuqta','yashirin']],
- ['📖 Til va oʻqish',['husnixat','qidiruv','sozkross','bogin','matn','kartochka','rasmkarta','ingliz','rus']],
+ ['📖 Til va oʻqish',['fanlar','husnixat','qidiruv','sozkross','bogin','matn','kartochka','rasmkarta','ingliz','rus']],
  ['🏅 Oʻqituvchi uchun',['hisobot','ragbat','diplom','galereya']]];
 const matKey=m=>m.id||(/labirint/.test(m.href)?'labirint':/mental/.test(m.href)?'mental':m.n);
 // kartalar bir xil oʻlchamda; oxirgi toʻliq boʻlmagan qator oʻrtada turadi
@@ -3612,5 +3612,6 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 <script src="materiallar5.js?v=2"></script>
 <script src="materiallar6.js?v=1"></script>
 <script src="materiallar7.js?v=1"></script>
+<script src="materiallar8.js?v=1"></script>
 </body>
 </html>

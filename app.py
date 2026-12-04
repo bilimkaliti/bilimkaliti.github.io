@@ -1381,6 +1381,7 @@ MAT_GENS = {
     "yolak": {"daraja": 6, "kalit": 1, "seed": 6},
     "mantiq": {"daraja": 6, "kalit": 1, "seed": 6},
     "sozkross": {"til": 2, "mavzu": 12, "daraja": 6, "kalit": 1, "seed": 6},
+    "fanlar": {"fan": 12, "mavzu": 12, "tur": 8, "soni": 2, "kalit": 1, "seed": 6},
 }
 MAT_PER_TEACHER = 100
 
