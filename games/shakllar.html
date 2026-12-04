@@ -82,6 +82,28 @@ input[type=range]{accent-color:var(--accent)}
 .vw.off svg{opacity:.06;filter:blur(3px)}
 #cnt{margin:0;font-weight:800;font-size:18px}
 .nogl{padding:30px;text-align:center;font-weight:800}
+.seg{display:flex;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:12px;padding:8px 4px;font-weight:800;font-size:15px}
+.seg button.on{background:linear-gradient(180deg,var(--accent),var(--accent2));color:#fff}
+#sec{display:flex;flex-direction:column;gap:10px}
+.fcard{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:9px 12px}
+.fcard small{display:block;font-weight:800;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.fcard .fx{font-size:20px;font-weight:700;font-family:"Fredoka","Nunito",sans-serif;display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:2px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.05}
+.fr i{font-style:normal;padding:0 4px}
+.fr i:first-child{border-bottom:2px solid currentColor}
+.fx sub,.fx sup{font-size:.62em}
+.tx{margin:0;font-size:16px}
+.tx b{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:3px 11px;font-weight:700;font-size:14px}
+.prm{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.prm label{font-weight:800;font-size:15px}
+.prm output{font-family:"Fredoka",sans-serif;font-weight:700;color:var(--accent);font-size:18px}
+.prm input{grid-column:1/-1;width:100%}
+.res{display:grid;grid-template-columns:1fr;gap:6px}
+.res .fcard .sb{font-size:14px;color:var(--muted);font-weight:700}
+.res .fcard .rs{font-family:"Fredoka",sans-serif;font-size:22px;font-weight:700;color:var(--good)}
 </style>
 </head>
 <body>
@@ -112,7 +134,12 @@ input[type=range]{accent-color:var(--accent)}
     <div id="baseBox"><h3>Asosi</h3><div class="chips" id="baseChips"></div></div>
     <div id="netBox"><h3>Kubning 11 ta yoyilmasi</h3><div class="nets" id="netChips"></div></div>
     <div class="stats" id="stats"></div>
-    <p class="info" id="info"></p>
+    <div class="seg" id="seg">
+      <button class="on" data-t="info">📚 Maʼlumot</button>
+      <button data-t="form">📐 Formulalar</button>
+      <button data-t="calc">🧮 Hisoblash</button>
+    </div>
+    <div id="sec"></div>
   </aside>
 </div>
 
@@ -363,7 +390,69 @@ function numTexture(k){if(numTex[k])return numTex[k];const c=document.createElem
   g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.arc(64,64,56,0,TAU);g.fill();g.lineWidth=5;g.strokeStyle='rgba(27,32,64,.55)';g.stroke();
   g.fillStyle='#1b2040';g.font='700 78px Fredoka,Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(k),64,70);
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return numTex[k]=t}
-const net={v:null,sel:{solid:'kub',base:4,net:0},nodes:null,t:0,anim:null,spinAuto:true,showNum:false,badgeTimer:0,wait:0,last:0,popAt:0,res:null};
+
+/* ============ Maʼlumot, formulalar, hisoblagich ============ */
+const FR=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const fm=x=>String(Math.round(x*100)/100).replace('.',',');
+const PI_=3.14;
+const polyArea=(n,a)=>n*a*a/(4*Math.tan(Math.PI/n));
+const KNAME={3:'uchburchak',4:'toʻrtburchak (kvadrat)',5:'beshburchak',6:'oltiburchak'};
+const DOC={
+  kub:{what:'Kub — barcha 6 ta yogʻi bir xil kvadratdan iborat jism. Uning 12 ta qirrasi ham teng.',ex:['O‘yin kubigi','Qand boʻlagi','Rubik kubi'],fun:'Kubning qarama-qarshi yoqlari parallel va teng. Shuning uchun yoyilmada ular hech qachon yonma-yon kelmaydi.',
+    forms:()=>[['Hajmi','V = a³'],['Toʻla sirt yuzi','S = 6a²'],['Yon sirt yuzi (4 ta yoq)','S<sub>yon</sub> = 4a²'],['Yoq diagonali','d<sub>yoq</sub> = a√2'],['Kub diagonali','d = a√3'],['Qirralar yigʻindisi','L = 12a']],
+    par:[['a','a — qirra uzunligi',1,15,4]],
+    calc:p=>{const a=p.a;return[['Hajmi',`V = ${a}³`,fm(a**3)+' sm³'],['Toʻla sirt yuzi',`S = 6 · ${a}²`,fm(6*a*a)+' sm²'],['Kub diagonali',`d = ${a} · √3`,fm(a*Math.sqrt(3))+' sm']]}},
+  par:{what:'Toʻgʻri burchakli parallelepiped — 6 ta toʻgʻri toʻrtburchak yogʻi bor. Uchta oʻlchami: uzunlik a, kenglik b, balandlik c.',ex:['Gʻisht','Sut qutisi','Kitob'],fun:'Qarama-qarshi yoqlari teng. Kub — barcha oʻlchamlari teng boʻlgan parallelepipeddir.',
+    forms:()=>[['Hajmi','V = a · b · c'],['Toʻla sirt yuzi','S = 2(ab + bc + ac)'],['Yon sirt yuzi','S<sub>yon</sub> = 2(a + b) · c'],['Asosining yuzi','S<sub>asos</sub> = a · b'],['Diagonali','d = √(a² + b² + c²)'],['Qirralar yigʻindisi','L = 4(a + b + c)']],
+    par:[['a','a — uzunlik',1,15,6],['b','b — kenglik',1,15,4],['c','c — balandlik',1,15,3]],
+    calc:p=>{const{a,b,c}=p;return[['Hajmi',`V = ${a} · ${b} · ${c}`,fm(a*b*c)+' sm³'],['Toʻla sirt yuzi',`S = 2(${a}·${b} + ${b}·${c} + ${a}·${c})`,fm(2*(a*b+b*c+a*c))+' sm²'],['Diagonali',`d = √(${a}² + ${b}² + ${c}²)`,fm(Math.sqrt(a*a+b*b+c*c))+' sm']]}},
+  prizma:{what:n=>`${n}-burchakli prizma — ikkita bir xil parallel asosi (${KNAME[n]}) va ${n} ta yon yogʻi (toʻgʻri toʻrtburchak) bor.`,ex:['Shisha prizma','Chodir shakli','Shokolad qutisi (uchburchak)'],fun:'Yon yoqlar soni asosdagi tomonlar soniga teng. Asos tomonlari soni oshgan sari prizma silindrga oʻxshab boradi.',
+    forms:n=>[['Asosining yuzi',n===4?'S<sub>asos</sub> = a²':'S<sub>asos</sub> = '+FR('n · a²','4 · tg(180°/n)')],['Asos perimetri','P = n · a'],['Yon sirt yuzi','S<sub>yon</sub> = P · h'],['Toʻla sirt yuzi','S = S<sub>yon</sub> + 2S<sub>asos</sub>'],['Hajmi','V = S<sub>asos</sub> · h']],
+    par:[['a','a — asos tomoni',1,12,3],['h','h — balandlik',1,15,6]],
+    calc:(p,n)=>{const{a,h}=p,sa=polyArea(n,a),P=n*a,sy=P*h;return[['Asos yuzi',`n = ${n}, a = ${a}`,fm(sa)+' sm²'],['Yon sirt yuzi',`${n}·${a}·${h}`,fm(sy)+' sm²'],['Toʻla sirt yuzi',`${fm(sy)} + 2·${fm(sa)}`,fm(sy+2*sa)+' sm²'],['Hajmi',`${fm(sa)} · ${h}`,fm(sa*h)+' sm³']]}},
+  piramida:{what:n=>`${n}-burchakli muntazam piramida — asosi ${KNAME[n]}, ${n} ta yon yogʻi teng yonli uchburchak va ular bitta choʻqqida uchrashadi.`,ex:['Misr ehromlari','Baʼzi tomlar','Dengiz belgi minoralari'],fun:'Balandligi — choʻqqidan asosga tushirilgan perpendikulyar. Apofema — yon yoqning choʻqqidan asos tomoniga tushirilgan balandligi.',
+    forms:n=>[['Asosining yuzi',n===4?'S<sub>asos</sub> = a²':'S<sub>asos</sub> = '+FR('n · a²','4 · tg(180°/n)')],['Apofema','l = √(h² + r²),  r — asosga ichki chizilgan aylana radiusi'],['Yon sirt yuzi','S<sub>yon</sub> = '+FR('1','2')+' · P · l'],['Toʻla sirt yuzi','S = S<sub>yon</sub> + S<sub>asos</sub>'],['Hajmi','V = '+FR('1','3')+' · S<sub>asos</sub> · h']],
+    par:[['a','a — asos tomoni',1,12,4],['h','h — balandlik',1,15,6]],
+    calc:(p,n)=>{const{a,h}=p,sa=polyArea(n,a),r=a/(2*Math.tan(Math.PI/n)),l=Math.sqrt(h*h+r*r),sy=n*a*l/2;return[['Asos yuzi',`n = ${n}, a = ${a}`,fm(sa)+' sm²'],['Apofema',`l = √(${h}² + ${fm(r)}²)`,fm(l)+' sm'],['Yon sirt yuzi',`½ · ${n*a} · ${fm(l)}`,fm(sy)+' sm²'],['Toʻla sirt yuzi',`${fm(sy)} + ${fm(sa)}`,fm(sy+sa)+' sm²'],['Hajmi',`⅓ · ${fm(sa)} · ${h}`,fm(sa*h/3)+' sm³']]}},
+  silindr:{what:'Silindr — ikkita bir xil parallel doira (asos) va ularni oʻrab turgan egri yon sirtdan iborat jism.',ex:['Banka','Quvur','Baraban'],fun:'Silindrni toʻgʻri toʻrtburchakni bir tomoni atrofida aylantirib hosil qilish mumkin. Yon sirti yoyilganda toʻgʻri toʻrtburchak boʻladi: eni = 2πr, boʻyi = h.',
+    forms:()=>[['Asosining yuzi','S<sub>asos</sub> = πr²'],['Yon sirt yuzi','S<sub>yon</sub> = 2πr · h'],['Toʻla sirt yuzi','S = 2πr(r + h)'],['Hajmi','V = πr² · h'],['Aylana uzunligi','C = 2πr']],
+    par:[['r','r — asos radiusi',1,10,3],['h','h — balandlik',1,15,6]],
+    calc:p=>{const{r,h}=p;return[['Asos yuzi',`3,14 · ${r}²`,fm(PI_*r*r)+' sm²'],['Yon sirt yuzi',`2 · 3,14 · ${r} · ${h}`,fm(2*PI_*r*h)+' sm²'],['Toʻla sirt yuzi',`2 · 3,14 · ${r} · (${r} + ${h})`,fm(2*PI_*r*(r+h))+' sm²'],['Hajmi',`3,14 · ${r}² · ${h}`,fm(PI_*r*r*h)+' sm³']]}},
+  konus:{what:'Konus — bitta doira (asos) va choʻqqiga qarab torayib boruvchi egri yon sirtdan iborat jism.',ex:['Muzqaymoq stakani','Yoʻl konusi','Tepa (yula)'],fun:'Konusni toʻgʻri burchakli uchburchakni katetlaridan biri atrofida aylantirib hosil qilish mumkin. Yon sirti yoyilganda doiraviy sektor boʻladi.',
+    forms:()=>[['Yasovchi','l = √(r² + h²)'],['Asosining yuzi','S<sub>asos</sub> = πr²'],['Yon sirt yuzi','S<sub>yon</sub> = πr · l'],['Toʻla sirt yuzi','S = πr(r + l)'],['Hajmi','V = '+FR('1','3')+' · πr² · h'],['Yoyilmadagi sektor burchagi','φ = 360° · '+FR('r','l')]],
+    par:[['r','r — asos radiusi',1,10,3],['h','h — balandlik',1,15,4]],
+    calc:p=>{const{r,h}=p,l=Math.sqrt(r*r+h*h);return[['Yasovchi',`l = √(${r}² + ${h}²)`,fm(l)+' sm'],['Yon sirt yuzi',`3,14 · ${r} · ${fm(l)}`,fm(PI_*r*l)+' sm²'],['Toʻla sirt yuzi',`3,14 · ${r} · (${r} + ${fm(l)})`,fm(PI_*r*(r+l))+' sm²'],['Hajmi',`⅓ · 3,14 · ${r}² · ${h}`,fm(PI_*r*r*h/3)+' sm³'],['Sektor burchagi',`360° · ${r} : ${fm(l)}`,fm(360*r/l)+'°']]}},
+  shar:{what:'Shar — fazoda berilgan nuqtadan (markazdan) bir xil uzoqlikdagi barcha nuqtalardan iborat jism. Unda yoq ham, qirra ham, uch ham yoʻq.',ex:['Koptok','Globus','Sovun pufagi'],fun:'Bir xil sirt yuziga ega jismlar ichida eng katta hajmni shar egallaydi. Shuning uchun sovun pufagi shar shaklini oladi.',
+    forms:()=>[['Sirt yuzi','S = 4πr²'],['Hajmi','V = '+FR('4','3')+' · πr³'],['Katta doira yuzi','S<sub>doira</sub> = πr²'],['Diametri','d = 2r'],['Katta aylana uzunligi','C = 2πr']],
+    par:[['r','r — shar radiusi',1,12,4]],
+    calc:p=>{const r=p.r;return[['Sirt yuzi',`4 · 3,14 · ${r}²`,fm(4*PI_*r*r)+' sm²'],['Hajmi',`4/3 · 3,14 · ${r}³`,fm(4*PI_*r**3/3)+' sm³'],['Katta aylana',`2 · 3,14 · ${r}`,fm(2*PI_*r)+' sm']]}}
+};
+const pv={};
+function curDoc(){const k=net.sel.solid,d=DOC[k],n=net.sel.base;return{k,d,n}}
+function secRender(){
+  const{k,d,n}=curDoc(),box=$('#sec'),tab=net.tab||'info';
+  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  if(tab==='info'){
+    const what=typeof d.what==='function'?d.what(n):d.what,r=net.res;
+    box.innerHTML=`<p class="tx"><b>${SOLIDS[k].name}.</b> ${what}</p>
+      <div class="tags">${d.ex.map(e=>`<span>${e}</span>`).join('')}</div>
+      <p class="tx">💡 ${d.fun}</p>`+(r&&r.euler?`<div class="fcard"><small>Eyler formulasi</small><div class="fx">Y + U − Q = 2</div><p class="tx">${r.stats[0]} + ${r.stats[2]} − ${r.stats[1]} = 2</p></div>`:'')+
+      `<p class="tx" style="color:var(--muted)">${net.res?net.res.info:''}</p>`;
+  }else if(tab==='form'){
+    box.innerHTML=d.forms(n).map(([t,f])=>`<div class="fcard"><small>${t}</small><div class="fx">${f}</div></div>`).join('')+
+      `<p class="tx" style="color:var(--muted)">a, b, c — oʻlchamlar; h — balandlik; r — radius; S — sirt yuzi; V — hajm; π ≈ 3,14</p>`;
+  }else{
+    const store=pv[k]||(pv[k]={});d.par.forEach(([id,,,,def])=>{if(store[id]===undefined)store[id]=def});
+    box.innerHTML=`<div class="fcard">${d.par.map(([id,lab,mn,mx])=>`<div class="prm"><label for="pr-${id}">${lab}</label><output id="o-${id}">${store[id]} sm</output><input type="range" id="pr-${id}" min="${mn}" max="${mx}" step="0.5" value="${store[id]}"></div>`).join('')}</div><div class="res" id="res"></div>
+      <p class="tx" style="color:var(--muted)">Raqamlar hisoblagich uchun: 3D model oʻlchamga qarab oʻzgarmaydi.</p>`;
+    const upd=()=>{d.par.forEach(([id])=>{$('#o-'+id).textContent=store[id]+' sm'});
+      $('#res').innerHTML=d.calc(store,n).map(([t,sb,rs])=>`<div class="fcard"><small>${t}</small><div class="sb">${sb}</div><div class="rs">${rs}</div></div>`).join('')};
+    d.par.forEach(([id])=>{$('#pr-'+id).oninput=e=>{store[id]=+e.target.value;upd()}});upd();
+  }
+}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{net.tab=b.dataset.t;secRender()});
+
+const net={tab:'info',v:null,sel:{solid:'kub',base:4,net:0},nodes:null,t:0,anim:null,spinAuto:true,showNum:false,badgeTimer:0,wait:0,last:0,popAt:0,res:null};
 function netInit(){
   net.v=makeViewer($('#cvNet'),{platform:true});net.v.lift=.16;net.v.size();
   const sc=$('#solidChips');ORDER.forEach(k=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.innerHTML=`${SOLIDS[k].emoji} ${SOLIDS[k].name}`;b.onclick=()=>{net.sel.solid=k;netSync();netBuild(true)};sc.appendChild(b)});
@@ -410,7 +499,7 @@ function netBuild(auto){
   v.setCenterZ(zmax/2);v.fit();
   if(!v.manual){v.yaw=0}
   v.pitch=-1.3;v.zoom=1.18;v.spin.scale.setScalar(.55);v.tween({pitch:-.95,zoom:1,sc:1},900);
-  netStats(res);$('#info').textContent=res.info+(res.euler?` Eyler formulasi: yoq + uch − qirra = ${res.stats[0]} + ${res.stats[2]} − ${res.stats[1]} = 2.`:'');
+  netStats(res);secRender();
   hideBadge();net.anim=null;netSet(0);
   if(auto){net.wait=performance.now()+1100}
 }
