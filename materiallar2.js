@@ -96,7 +96,7 @@ function qRow(R,t,lv,ans,idx,H){
       else if(t==='rang'){const c=q[i];s+=`<circle cx="${x}" cy="${H/2}" r="${Math.min(cw/2-9,H/2-9)}" fill="${c[2]}" stroke="#1d2433" stroke-width="2.4"/><text x="${x}" y="${H/2+1}" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="${c[3]}">${c[0]}</text>`}
       else{if(blank&&ans)s+=`<rect x="${x-cw/2+8}" y="8" width="${cw-16}" height="${H-16}" rx="12" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>`;s+=shp(q[i],x,H/2,Math.min(cw/2-12,H/2-12),'#fff')}}}
   return s+'</svg>'}
-function genQator(o){const R=matRng(o.seed),n=num(o.soni,8,4,9),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',H=92,rows=[];
+function genQator(o){const R=matRng(o.seed),n=num(o.soni,8,4,9),lv=["oson","orta","qiyin"].includes(o.daraja)?o.daraja:"oson",H=n>8?80:92,rows=[];
   for(let i=0;i<n;i++)rows.push(o.tur==='aralash'?pick(R,['son','shakl','rang']):o.tur);
   // bir xil qatorni ikki marta chizish uchun tasodifni qayta tiklaymiz
   const seeds=rows.map((_,i)=>+o.seed*131+i*7),draw=ans=>rows.map((t,i)=>`<div class="z-row"><b>${i+1}</b>${qRow(matRng(seeds[i]),t,lv,ans,i,H)}</div>`).join('');
@@ -213,9 +213,12 @@ function genShifr(o){const R=matRng(o.seed),codes=shuf(R,Array.from({length:TOK.
   const key=`<table class="z-t" style="table-layout:fixed">${kr(TOK.slice(0,14))}${kr(TOK.slice(14))}</table>`;
   const line=(m,ans)=>{const tk=tokenize(m),words=[];let cur=[];tk.forEach(t=>{if(t===' '){if(cur.length)words.push(cur);cur=[]}else cur.push(t)});if(cur.length)words.push(cur);
     return `<div style="display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px">${words.map(w=>`<div style="display:flex;gap:4px">${w.map(t=>`<div style="text-align:center;width:38px"><div style="font-weight:900;font-size:19px;border:1.5px solid #333;border-radius:6px;padding:2px 0">${map[t]}</div><div style="border-bottom:1.5px solid #333;height:30px;font-size:21px;font-weight:900;line-height:30px;color:#1971c2">${ans?E(t):''}</div></div>`).join('')}</div>`).join('')}</div>`};
-  const sub='Variant № '+o.seed,hOf=m=>{const tk=tokenize(m),ws=[];let cur=0;tk.forEach(t=>{if(t===' '){if(cur)ws.push(cur);cur=0}else cur++});if(cur)ws.push(cur);let lines=1,w=0;ws.forEach(n=>{const ww=n*42;if(w&&w+ww+22>570){lines++;w=ww}else w+=(w?22:0)+ww});return lines*60+18},
-    groups=[[]],lim=[560,790];let used=0;msgs.forEach((m,i)=>{const h=hOf(m),g=groups.length-1;if(used+h>lim[g?1:0]&&groups[g].length){groups.push([]);used=0}groups[groups.length-1].push(i);used+=h});
-  const blk=i=>`<div style="display:flex;gap:10px"><b style="font-size:20px">${i+1}.</b><div style="flex:1">${line(msgs[i],false)}</div></div>`,pages=groups.map((g,k)=>(k?matHead('Shifr: xabarni yeching',sub+' · davomi'):matHead('Shifr: xabarni yeching',sub)+`<p class="z-note">Jadvaldan har bir raqamga mos harfni toping va xabarni toʻliq yozing.</p>${key}<div style="height:6px"></div>`)+g.map(blk).join('')+(k===groups.length-1?matName(true):''));
+  // xabar balandligini taxminlab, betlarga taqsimlaymiz (varaqdan chiqib ketmasin)
+  const rowsOf=m=>{const ws=[];let cur=0;tokenize(m).forEach(t=>{if(t===' '){if(cur)ws.push(cur);cur=0}else cur++});if(cur)ws.push(cur);let r=1,x=0;ws.forEach(c=>{const w=c*42-4;if(x&&x+22+w>660){r++;x=w}else x+=(x?22:0)+w});return r};
+  const mh=m=>rowsOf(m)*72+30,blk=(m,i)=>`<div style="display:flex;gap:10px"><b style="font-size:20px">${i+1}.</b><div style="flex:1">${line(m,false)}</div></div>`;
+  const sub="Variant № "+o.seed,groups=[[]];let used=0,cap=660;
+  msgs.forEach((m,i)=>{const h=mh(m);if(groups[groups.length-1].length&&used+h>cap){groups.push([]);used=0;cap=870}groups[groups.length-1].push(i);used+=h});
+  const pages=groups.map((g,k)=>(k?matHead('Shifr: xabarni yeching (davomi)',sub):matHead('Shifr: xabarni yeching',sub)+`<p class="z-note">Jadvaldan har bir raqamga mos harfni toping va xabarni toʻliq yozing.</p>${key}<div style="height:6px"></div>`)+g.map(i=>blk(msgs[i],i)).join('')+(k===groups.length-1?matName(true):''));
   if(o.kalit==='1')pages.push(matHead('Shifr — javoblar',sub)+`<ol class="z-ans" style="columns:1">${msgs.map(m=>`<li>${E(m)}</li>`).join('')}</ol>`);
   return pages}
 reg('shifr',{e:'🕵️',n:'Shifr (kodlash)',d:'Har bir harf oʻrniga raqam: bolalar jadval boʻyicha yashirin xabarni yechadi. Oʻz xabaringizni ham yozish mumkin.',c:'#37b24d'},

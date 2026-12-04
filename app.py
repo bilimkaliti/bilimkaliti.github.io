@@ -1372,6 +1372,10 @@ MAT_GENS = {
     "diplom": {"tur": 8, "rang": 8, "ism": 50, "sabab": 90, "maktab": 50, "yil": 12},
     "ingliz": {"mavzu": 10, "tur": 8, "soni": 2, "kalit": 1, "seed": 6},
     "rus": {"mavzu": 10, "tur": 8, "soni": 2, "kalit": 1, "seed": 6},
+    "qidiruv": {"til": 2, "mavzu": 12, "daraja": 6, "soni": 2, "kalit": 1, "seed": 6},
+    "tezkor": {"amal": 10, "oraliq": 3, "jadval": 8, "soni": 3, "kalit": 1, "seed": 6},
+    "butun": {"amal": 12, "oraliq": 2, "soni": 2, "oqi": 1, "qoida": 1, "kalit": 1, "seed": 6},
+    "qochish": {"sinf": 2, "mavzu": 12, "kalit": 1, "seed": 6},
 }
 MAT_PER_TEACHER = 100
 

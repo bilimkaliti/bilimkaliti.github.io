@@ -14,6 +14,8 @@ const CSS=(sel,body)=>sel.split(',').map(s=>`.a4 ${s.trim()},.a4p ${s.trim()}`).
 const st=document.createElement('style');
 st.textContent=[
  CSS('.y-tile','display:inline-block;border:2px solid #1d2433;border-radius:10px;padding:2px 11px;margin:0 5px 4px 0;font-size:21px;font-weight:900;background:#fff7d6'),
+ CSS('.y-sm .y-tile','font-size:17px;padding:0 8px;margin:0 4px 2px 0'),
+ CSS('.y-sm .z-card','padding:5px 10px'),
  CSS('.y-ln','border-bottom:1.6px solid #555;height:34px'),
  CSS('.y-txt','font-size:21px;line-height:1.75;font-weight:600;margin:0;text-align:justify'),
  CSS('.y-q','font-size:17px;font-weight:800;margin:14px 0 0'),
@@ -44,7 +46,7 @@ function genBogin(o){const R=matRng(o.seed),n=num(o.soni,16,6,20),tur=o.tur==='x
   const card=(x,i)=>tur==='tuz'?`<div class="z-card"><b>${i+1}.</b> ${x.sh.map(s=>`<span class="y-tile">${E(s)}</span>`).join('')}<div style="margin-top:2px;font-size:14px;color:#444">Soʻz: <span class="bl" style="min-width:210px"></span></div></div>`
     :`<div class="z-card"><b>${i+1}.</b> <span style="font-size:23px;font-weight:900;letter-spacing:.5px">${E(x.wrong)}</span><div style="margin-top:4px;font-size:14px;color:#444">Toʻgʻrisi: <span class="bl" style="min-width:190px"></span></div></div>`;
   const sub=(tur==='tuz'?'Boʻgʻinlardan soʻz tuzing':'Xatoni toping')+' · Variant № '+o.seed;
-  const pages=[matHead(tur==='tuz'?'Boʻgʻinlardan soʻz tuz':'Soʻzdagi xatoni top',sub)+`<p class="z-note">${tur==='tuz'?'Boʻgʻinlarni tartib bilan joylab, soʻzni yozing.':'Har bir soʻzda bitta xato bor. Xatoni toping va soʻzni toʻgʻri yozing.'}</p><div class="z-grid2">${items.map(card).join('')}</div>`+matName(true)];
+  const pages=[matHead(tur==='tuz'?'Boʻgʻinlardan soʻz tuz':'Soʻzdagi xatoni top',sub)+`<p class="z-note">${tur==='tuz'?'Boʻgʻinlarni tartib bilan joylab, soʻzni yozing.':'Har bir soʻzda bitta xato bor. Xatoni toping va soʻzni toʻgʻri yozing.'}</p><div class="z-grid2${n>14?' y-sm':''}" style="${n>14?'gap:8px 14px':''}">${items.map(card).join('')}</div>`+matName(true)];
   if(o.kalit==='1')pages.push(matHead((tur==='tuz'?'Boʻgʻinlardan soʻz tuz':'Soʻzdagi xatoni top')+' — javoblar',sub)+`<ol class="z-ans">${items.map(x=>`<li><b>${E(tur==='tuz'?x.sy.join(' – '):x.word)}</b>${tur==='tuz'?` → ${E(x.word)}`:` <span style="color:#777">(xato: ${E(x.wrong)})</span>`}</li>`).join('')}</ol>`);
   return pages}
 reg('bogin',{e:'🔤',n:'Boʻgʻinlardan soʻz / xatoni top',d:'Aralash boʻgʻinlardan soʻz tuzish yoki soʻzdagi xatoni topib toʻgʻri yozish. 1–4-sinflar uchun.',c:'#2f9e44'},
@@ -179,7 +181,7 @@ function genKarta(o){const R=matRng(o.seed),MQ=shuf(matRng(o.seed+7),MAQ).slice(
     for(let k=0;k<n;k+=per)pages.push(matHead('Topishmoqlar',sub)+`<div class="z-grid2" style="gap:12px">${it.slice(k,k+per).map((x,i)=>`<div class="y-cut" style="padding:14px 16px;min-height:200px"><b style="font-size:19px">${k+i+1}-topishmoq</b><p style="font-size:19px;font-weight:700;line-height:1.5;margin:8px 0">${E(x[0])}</p><div style="font-size:15px;color:#444">Javob: <span class="bl" style="min-width:150px"></span></div></div>`).join('')}</div>`);
     if(o.kalit==='1')pages.push(matHead('Topishmoqlar — javoblar',sub)+`<ol class="z-ans">${it.map(x=>`<li><b>${E(x[1])}</b></li>`).join('')}</ol>`);
     return pages}
-  if(tur==='maqol'){const it=MQ;return[matHead('Maqolni tugat',sub)+`<p class="z-note">Maqolning davomini eslab yozing.</p>${it.map((x,i)=>`<div class="y-cut" style="padding:12px 16px;margin:0 0 10px"><b style="font-size:19px">${i+1}.</b> <span style="font-size:20px;font-weight:800">${E(x[0])}</span><div class="y-ln" style="height:36px"></div></div>`).join('')}`+matName(true),
+  if(tur==='maqol'){const it=MQ;return[matHead('Maqolni tugat',sub)+`<p class="z-note">Maqolning davomini eslab yozing.</p>${it.map((x,i)=>`<div class="y-cut" style="padding:8px 16px;margin:0 0 8px"><b style="font-size:18px">${i+1}.</b> <span style="font-size:19px;font-weight:800">${E(x[0])}</span><div class="y-ln" style="height:${it.length>8?28:32}px"></div></div>`).join('')}`+matName(true),
      ...(o.kalit==='1'?[matHead('Maqollar — javoblar',sub)+`<ol class="z-ans" style="columns:1">${it.map(x=>`<li>${E(x[0])} <b>${E(x[1])}</b></li>`).join('')}</ol>`]:[])]}
   const n=num(o.soni,12,6,16),it=shuf(R,HY).slice(0,n);
   return[matHead('Ha yoki yoʻq?',sub)+`<p class="z-note">Gapni oʻqing. Toʻgʻri boʻlsa «HA», notoʻgʻri boʻlsa «YOʻQ» ni aylantiring.</p>${it.map((x,i)=>`<div style="display:flex;align-items:center;gap:14px;border-bottom:1.5px solid #cfd5e3;padding:12px 2px"><b style="width:28px;font-size:19px">${i+1}.</b><span style="flex:1;font-size:20px;font-weight:700">${E(x[0])}</span><span style="border:2.4px solid #1d2433;border-radius:20px;padding:2px 16px;font-weight:900;font-size:17px">HA</span><span style="border:2.4px solid #1d2433;border-radius:20px;padding:2px 16px;font-weight:900;font-size:17px">YOʻQ</span></div>`).join('')}`+matName(true),
