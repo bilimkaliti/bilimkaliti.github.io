@@ -45,7 +45,7 @@ function genBogin(o){const R=matRng(o.seed),n=num(o.soni,16,6,20),tur=o.tur==='x
     :`<div class="z-card"><b>${i+1}.</b> <span style="font-size:23px;font-weight:900;letter-spacing:.5px">${E(x.wrong)}</span><div style="margin-top:4px;font-size:14px;color:#444">Toʻgʻrisi: <span class="bl" style="min-width:190px"></span></div></div>`;
   const sub=(tur==='tuz'?'Boʻgʻinlardan soʻz tuzing':'Xatoni toping')+' · Variant № '+o.seed;
   const pages=[matHead(tur==='tuz'?'Boʻgʻinlardan soʻz tuz':'Soʻzdagi xatoni top',sub)+`<p class="z-note">${tur==='tuz'?'Boʻgʻinlarni tartib bilan joylab, soʻzni yozing.':'Har bir soʻzda bitta xato bor. Xatoni toping va soʻzni toʻgʻri yozing.'}</p><div class="z-grid2">${items.map(card).join('')}</div>`+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Javoblar',sub)+`<ol class="z-ans">${items.map(x=>`<li><b>${E(tur==='tuz'?x.sy.join(' – '):x.word)}</b>${tur==='tuz'?` → ${E(x.word)}`:` <span style="color:#777">(xato: ${E(x.wrong)})</span>`}</li>`).join('')}</ol>`);
+  if(o.kalit==='1')pages.push(matHead((tur==='tuz'?'Boʻgʻinlardan soʻz tuz':'Soʻzdagi xatoni top')+' — javoblar',sub)+`<ol class="z-ans">${items.map(x=>`<li><b>${E(tur==='tuz'?x.sy.join(' – '):x.word)}</b>${tur==='tuz'?` → ${E(x.word)}`:` <span style="color:#777">(xato: ${E(x.wrong)})</span>`}</li>`).join('')}</ol>`);
   return pages}
 reg('bogin',{e:'🔤',n:'Boʻgʻinlardan soʻz / xatoni top',d:'Aralash boʻgʻinlardan soʻz tuzish yoki soʻzdagi xatoni topib toʻgʻri yozish. 1–4-sinflar uchun.',c:'#2f9e44'},
   {tur:'tuz',uzun:'aralash',soni:'16',kalit:'1'},genBogin,
@@ -161,7 +161,7 @@ function genMatn(o){const T=o.id==='tasodif'?rndStory(matRng(o.seed||1)):(TX.fin
     const stu=matHead('Diktant',T.t)+`<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700"><span>Ism: ________________________</span><span>Sana: ____________</span><span>Baho: ______</span></div>${lines(22,40)}`;
     return[teach,stu]}
   const pages=[matHead('Oʻqish va tushunish',T.t+' · '+T.g+'-sinf')+`<p class="y-txt">${E(T.x)}</p><div style="height:6px"></div>${T.q.map((q,i)=>`<p class="y-q">${i+1}. ${E(q[0])}</p>${lines(2,32)}`).join('')}`+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Javoblar',T.t)+`<ol class="z-ans" style="columns:1">${T.q.map(q=>`<li>${E(q[0])}<br><b>${E(q[1])}</b></li>`).join('')}</ol>`);
+  if(o.kalit==='1')pages.push(matHead('Oʻqish va tushunish — javoblar',T.t+' · '+T.g+'-sinf')+`<ol class="z-ans" style="columns:1">${T.q.map(q=>`<li>${E(q[0])}<br><b>${E(q[1])}</b></li>`).join('')}</ol>`);
   return pages}
 reg('matn',{e:'📖',n:'Oʻqish matni va diktant',d:'Qisqa matn + 5 ta savol (matnni tushunish) yoki diktant: oʻqituvchi varagʻi va yozish uchun chiziqli varaq. 36 ta tayyor matn va cheksiz tasodifiy hikoyalar.',c:'#d6336c'},
   {id:'bahor',tur:'oqish',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},genMatn,
@@ -211,14 +211,18 @@ const STAR='<polygon points="0,-1 .2245,-.309 .951,-.309 .363,.118 .588,.809 0,.
 const starSvg=(x,y,r,fill,sw)=>`<g transform="translate(${x} ${y}) scale(${r})">${STAR}fill="${fill}" stroke="#1d2433" stroke-width="${(sw||2.5)/r}" stroke-linejoin="round"/></g>`;
 const PRAISE=['Aʼlo!','Barakalla!','Zoʻr!','Aqlli!','Faol!','Ajoyib!','Mehnatsevar!','Tartibli!','Odobli!','Doʻstona!','Ijodkor!','Tirishqoq!','Ajoyib ish!','Bilimdon!','Tezkor!','Sabrli!','Gʻolib!','Chaqqon!'];
 function genRagbat(o){const tur=['yulduz','sertifikat','stiker'].includes(o.tur)?o.tur:'yulduz';
-  if(tur==='yulduz'){const N=num(o.kun,30,10,35),cols=7,rows=Math.ceil(N/cols),S=704/cols;let s=`<svg class="z-svg" viewBox="0 0 704 ${rows*S}" aria-hidden="true">`;
-    for(let i=0;i<N;i++){const c=i%cols,r=Math.floor(i/cols),x=c*S+S/2,y=r*S+S/2;s+=starSvg(x,y-4,S*.4,'#fff',3)+`<text x="${x}" y="${y+S*.36}" text-anchor="middle" font-size="16" font-weight="800" font-family="Nunito,Arial,sans-serif" fill="#333">${i+1}</text>`}
+  if(tur==='yulduz'){const N=num(o.kun,30,10,35);
+    // qatorlar toʻliq boʻlsin: 5–7 ustundan oxirgi qatori eng toʻlig'ini tanlaymiz
+    const cols=[6,5,7].map(c=>[c,(c-N%c)%c]).sort((a,b)=>a[1]-b[1])[0][0],rows=Math.ceil(N/cols),S=Math.min(704/cols,760/rows),W=704,H=rows*S,ox=(W-cols*S)/2;
+    let s=`<svg class="z-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+    for(let i=0;i<N;i++){const c=i%cols,r=Math.floor(i/cols),inRow=r===rows-1?N-r*cols:cols,x=ox+(W-ox*2-inRow*S)/2+c*S+S/2,y=r*S+S/2,big=(i+1)%10===0||i===N-1;
+      s+=starSvg(x,y+2,S*.44,big?'#fff3bf':'#fff',big?3.5:2.6)+`<text x="${x}" y="${y+S*.1}" text-anchor="middle" font-size="${Math.round(S*.2)}" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="${big?'#e67700':'#868e96'}">${i+1}</text>`}
     return[matHead('Yulduzcha jadvali',`${N} kunlik`)+`<div style="display:flex;justify-content:space-between;font-size:17px;font-weight:700"><span>Ism: ________________________</span><span>Oy: ____________</span></div><p class="z-note">Maqsadim: ______________________________________________</p><p class="z-note">Har bir yaxshi kun uchun yulduzchani boʻyang. Yulduzchalar koʻpaygan sari mukofot yaqinlashadi!</p>${s}</svg><p class="z-note" style="margin-top:auto">Mukofotim: ______________________________________________</p>`]}
   if(tur==='sertifikat'){const nm=String(o.ism||'').trim().slice(0,40),why=String(o.sabab||'').trim().slice(0,70)||'faolligi va tirishqoqligi uchun';
-    return[`<div style="border:10px double #f5b301;border-radius:18px;padding:34px 36px;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px"><svg viewBox="-60 -60 120 120" width="190" height="190" aria-hidden="true">${starSvg(0,0,52,'#ffe066',4)}<text x="0" y="8" text-anchor="middle" font-size="26" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="#1d2433">#1</text></svg>
-      <div style="font-size:44px;font-weight:900;letter-spacing:1px">HAFTANING YULDUZI</div><div style="font-size:20px;font-weight:700;color:#555">sertifikati bilan taqdirlanadi</div>
-      <div style="font-size:38px;font-weight:900;border-bottom:3px solid #333;min-width:70%;padding:30px 0 4px;margin-top:20px">${nm?E(nm):'&nbsp;'}</div><div style="font-size:15px;color:#666">(oʻquvchining ismi)</div>
-      <div style="font-size:22px;font-weight:700;margin-top:14px;max-width:85%">${E(why)}</div>
+    return[`<div style="box-sizing:border-box;border:10px double #f5b301;border-radius:18px;padding:60px 36px 40px;height:985px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px"><svg viewBox="-60 -60 120 120" width="190" height="190" aria-hidden="true">${starSvg(0,0,52,'#ffe066',4)}<text x="0" y="8" text-anchor="middle" font-size="26" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="#1d2433">#1</text></svg>
+      <div style="font-size:44px;font-weight:900;letter-spacing:1px">HAFTANING YULDUZI</div><div style="font-size:20px;font-weight:700;color:#555;margin-top:10px">Ushbu sertifikat bilan</div>
+      <div style="font-size:38px;font-weight:900;border-bottom:3px solid #333;min-width:70%;padding:22px 0 4px">${nm?E(nm):'&nbsp;'}</div>${nm?'':'<div style="font-size:15px;color:#666">(oʻquvchining ismi)</div>'}
+      <div style="font-size:23px;font-weight:800;margin-top:16px;max-width:85%">${E(why)}</div><div style="font-size:20px;font-weight:700;color:#555">taqdirlanadi.</div>
       <div style="margin-top:auto;display:flex;justify-content:space-between;width:100%;font-size:17px;font-weight:700"><span>Sana: ______________</span><span>Oʻqituvchi: ______________</span></div></div>`]}
   const cells=shuf(matRng(o.seed||1),PRAISE).slice(0,12).map((p,i)=>`<div style="text-align:center"><svg viewBox="-60 -60 120 120" width="100%" style="max-width:200px" aria-hidden="true"><circle r="56" fill="#fff" stroke="#1d2433" stroke-width="3" stroke-dasharray="5 4"/>${starSvg(0,-14,26,'#ffe066',2.4)}<text x="0" y="34" text-anchor="middle" font-size="${p.length>10?13:p.length>7?16:19}" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="#1d2433">${E(p)}</text></svg></div>`).join('');
   return[matHead('Ragʻbat stikerlari','Kesib oling va daftarga yopishtiring')+`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;justify-items:center">${cells}</div>`]}

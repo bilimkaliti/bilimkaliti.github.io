@@ -985,7 +985,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .a4 .hx,.a4p .hx{display:flex;flex-direction:column}.a4 .hr,.a4p .hr{width:100%;height:auto;display:block}
 .a4 .kt,.a4p .kt{border-collapse:collapse;width:100%;table-layout:fixed;font-size:22px;font-weight:800;text-align:center}.a4 .kt th,.a4p .kt th,.a4 .kt td,.a4p .kt td{border:1.5px solid #333;height:calc(660px/var(--n));padding:0}
 .a4 .kt th,.a4p .kt th{background:#f1ecdf}.a4 .kt th.x,.a4p .kt th.x{background:#1d2433;color:#fff}.a4 .kt td.d,.a4p .kt td.d{background:#fbf6e4}
-.a4 .mq,.a4p .mq{margin:6px 0 0;padding-left:30px;columns:2;column-gap:40px;font-size:18px;font-weight:700;line-height:1.3}.a4 .mq.one,.a4p .mq.one{columns:1}.a4 .mq li,.a4p .mq li{break-inside:avoid;margin:0 0 17px;padding-left:4px}
+.a4 .mq,.a4p .mq{margin:6px 0 0;padding-left:30px;columns:2;column-gap:40px;font-size:18px;font-weight:700;line-height:1.3}.a4 .mq.one,.a4p .mq.one{columns:1}.a4 .mq li,.a4p .mq li{break-inside:avoid;margin:0 0 var(--g,17px);padding-left:4px}
 .a4 .bl,.a4p .bl{display:inline-block;min-width:70px;border-bottom:1.5px solid #333;height:1.05em;vertical-align:bottom}.a4 .bl.s,.a4p .bl.s{min-width:44px}
 .a4 .mk,.a4p .mk{columns:5;column-gap:20px;font-size:16px;font-weight:800;padding-left:30px;margin:6px 0 0}.a4 .mk li,.a4p .mk li{margin:0 0 8px}
 .mt-empty{color:#666;font-weight:700}
@@ -996,8 +996,8 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .a4 .rl,.a4p .rl{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.a4 .rl div,.a4p .rl div{display:flex;align-items:center;gap:7px}.a4 .rl i,.a4p .rl i{width:22px;height:22px;border-radius:5px;border:1.5px solid #333}.a4 .rl b,.a4p .rl b{font-size:18px;min-width:22px}.a4 .rl span,.a4p .rl span{color:#444;font-weight:700}
 .a4 .rg,.a4p .rg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));border:2px solid #222;width:100%;aspect-ratio:1}.a4 .rc,.a4p .rc{border:1px solid #777;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}.a4 .rg.s .rc,.a4p .rg.s .rc{font-size:10.5px;letter-spacing:-.05em}.a4 .rg.k,.a4p .rg.k{width:70%;margin:0 auto}
 .a4 .mdt,.a4p .mdt{border-collapse:collapse;width:100%;font-size:15px}.a4 .mdt th,.a4p .mdt th,.a4 .mdt td,.a4p .mdt td{border:1px solid #999;padding:5px 8px;text-align:left}.a4 .mdt th,.a4p .mdt th{background:#f1ecdf}.a4 .mdt td:first-child,.a4p .mdt td:first-child{width:34px;text-align:center;font-weight:800}.a4 .mdt td:last-child,.a4p .mdt td:last-child{width:80px;text-align:center}
-.a4 .mdh,.a4p .mdh{display:flex;flex-direction:column;gap:10px;height:480px;box-sizing:border-box}.a4 .mdb,.a4p .mdb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px}.a4 .mdb div,.a4p .mdb div{display:flex;align-items:center;gap:6px;font-weight:800}.a4 .mdb span,.a4p .mdb span{flex:1;height:30px;border:1.5px solid #333;border-radius:4px}
-.a4 .mdcut,.a4p .mdcut{border-top:2px dashed #999;margin:4px -20px;position:relative;height:0}.a4 .mdcut::before,.a4p .mdcut::before{content:"✂";position:absolute;left:0;top:-13px;background:#fff;font-size:18px;color:#777}
+.a4 .mdh,.a4p .mdh{display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-top:4px}.a4 .mdhh,.a4p .mdhh{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #1d2433;padding-bottom:6px}.a4 .mdhh b,.a4p .mdhh b{font-size:20px;font-weight:900}.a4 .mdhh span,.a4p .mdhh span{font-size:13px;font-weight:700;color:#555}.a4 .mdhh i,.a4p .mdhh i{margin-left:auto;font-style:normal;font-size:11px;color:#888;font-weight:700}.a4 .mdb,.a4p .mdb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px}.a4 .mdb div,.a4p .mdb div{display:flex;align-items:center;gap:6px;font-weight:800}.a4 .mdb span,.a4p .mdb span{flex:1;height:34px;border:1.5px solid #333;border-radius:4px}
+.a4 .mdcut,.a4p .mdcut{border-top:2px dashed #999;margin:12px -20px;position:relative;height:0}.a4 .mdcut::before,.a4p .mdcut::before{content:"✂";position:absolute;left:0;top:-13px;background:#fff;font-size:18px;color:#777}
 .mgf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 18px}.mgf select,.mgf input{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}.mgf input{flex:1 1 200px}
 .mgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.mgc{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .mth{height:236px;background:var(--bg2);position:relative;overflow:hidden}.mth .a4{position:absolute;left:50%;top:14px;width:794px;height:1123px;transform:translateX(-50%) scale(.2);transform-origin:50% 0;box-shadow:0 10px 30px rgba(0,0,0,.25);border-radius:6px}
@@ -2242,7 +2242,7 @@ function matHome(){const used=new Set(),grp=MGROUPS.map(([t,ids])=>{const it=MAT
 // takrorlanadigan tasodif: bir xil «Variant №» — bir xil varaq
 function matRng(seed){let a=(+seed||1)>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const MATST={
- husnixat:{matn:'Oʻzbekiston — mening Vatanim',yozuv:'yozma',tur:'punktir',qator:'10',olcham:'orta',ism:'1'},
+ husnixat:{matn:'Oʻzbekiston — mening Vatanim',yozuv:'yozma',tur:'punktir',qator:'9',olcham:'orta',ism:'1'},
  karra:{tur:'aralash',n:'10',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},
  misollar:{sinf:'2',mavzu:'',soni:'20',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},
  rang:{rasm:'yurak',daraja:'q10',kalit:'1',seed:String(1+Math.floor(Math.random()*999))},
@@ -2291,9 +2291,10 @@ function matBlank(q){const e=esc(String(q).trim());if(/=\s*\?\s*$/.test(e))retur
 function matMisollar(o){const tp=matTopics(o.sinf),t=tp.find(x=>x.id===o.mavzu)||tp[0];
   if(!t)return[matHead('Misollar','')+'<p class="mt-empty">Mavzular yuklanmoqda…</p>'];
   const R=matRng(o.seed),it=t.items.slice();for(let i=it.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[it[i],it[j]]=[it[j],it[i]]}
-  const n=Math.max(1,Math.min(it.length,parseInt(o.soni)||20)),qs=it.slice(0,n),long=qs.some(x=>x.q.length>34),per=long?16:30,pages=[];
+  const n=Math.max(1,Math.min(it.length,parseInt(o.soni)||20)),qs=it.slice(0,n),long=qs.some(x=>x.q.length>34),vlong=qs.some(x=>x.q.length>60),per=long?(vlong?16:20):30,pages=[];
   for(let p=0;p*per<n;p++){const part=qs.slice(p*per,p*per+per);
-    pages.push((p?'':matHead('Misollar: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+matName(true).replace('mn"','mn top"'))+`<ol class="mq${long?' one':''}" start="${p*per+1}">${part.map(x=>`<li>${matBlank(x.q)}</li>`).join('')}</ol>`)}
+    const rc=long?part.length:Math.ceil(part.length/2),gap=Math.max(vlong?17:12,Math.min(58,Math.floor((p?900:800)/rc)-24));
+    pages.push((p?'':matHead('Misollar: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+matName(true).replace('mn"','mn top"'))+`<ol class="mq${long?' one':''}" style="--g:${gap}px;font-size:${gap>34?21:18}px" start="${p*per+1}">${part.map(x=>`<li>${matBlank(x.q)}</li>`).join('')}</ol>`)}
   if(o.kalit==='1')pages.push(matHead('Javoblar kaliti: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+`<ol class="mk">${qs.map(x=>`<li>${esc(x.a)}</li>`).join('')}</ol>`);
   return pages}
 
@@ -2343,8 +2344,9 @@ function matDiktant(o){const tp=matTopics(o.sinf),t=tp.find(x=>x.id===o.mavzu)||
   const n=Math.max(1,Math.min(it.length,30,parseInt(o.soni)||10)),qs=it.slice(0,n),cp=Math.max(1,Math.min(60,parseInt(o.nusxa)||2));
   const teach=matHead('Matematik diktant — oʻqituvchi uchun',`${t.name} · ${o.sinf}-sinf · Variant № ${o.seed}`)+
     `<p class="rp">Har bir savolni ikki marta oʻqing, oʻquvchilar faqat javobni yozadi.</p><table class="mdt"><tr><th>№</th><th>Savol (oʻqiladi)</th><th>Javob</th></tr>${qs.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.q)}</td><td><b>${esc(x.a)}</b></td></tr>`).join('')}</table>`;
-  const half=`<div class="mdh">${matHead('Matematik diktant',t.name+' · Variant № '+o.seed)}<div class="mn top"><span>Ism: ________________________</span><span>Baho: ______</span></div><div class="mdb">${qs.map((x,i)=>`<div><b>${i+1}</b><span></span></div>`).join('')}</div></div>`;
-  const pages=[teach];for(let k=0;k<cp;k+=2)pages.push(half+(k+1<cp?'<div class="mdcut">✂</div>'+half:''));
+  const rows=Math.ceil(n/5),need=58+40+rows*44,per=Math.max(1,Math.min(4,Math.floor((1010+26)/(need+26)))),sh=Math.floor((1010-(per-1)*26)/per);
+  const slip=`<div class="mdh" style="height:${sh}px"><div class="mdhh"><b>Matematik diktant</b><span>${esc(t.name)} · ${o.sinf}-sinf · Variant № ${o.seed}</span><i>bilimkaliti.github.io</i></div><div class="mn top"><span>Ism: ________________________</span><span>Sinf: ______</span><span>Baho: ______</span></div><div class="mdb">${qs.map((x,i)=>`<div><b>${i+1}</b><span></span></div>`).join('')}</div></div>`;
+  const pages=[teach];for(let k=0;k<cp;k+=per){const m=Math.min(per,cp-k);pages.push(Array.from({length:m},()=>slip).join('<div class="mdcut"></div>'))}
   return pages}
 
 const MATGEN={husnixat:matHusnixat,karra:matKarra,misollar:matMisollar,rang:matRang,diktant:matDiktant};
@@ -2354,7 +2356,7 @@ function matForm(id,o){const sel=(k,lab,opts)=>`<label class="f"><span>${lab}</s
     ${sel('yozuv','Harflar',[['yozma','Yozma (qoʻl yozuvi)'],['bosma','Bosma (kitobiy)']])}
     ${sel('tur','Mashq turi',[['punktir','Punktir ustidan'],['kontur','Kontur ustidan'],['chiziq','Faqat namuna va chiziq']])}
     <div class="m2"><label class="f"><span>Qatorlar soni</span><input type="number" inputmode="numeric" min="1" max="200" data-k="qator" value="${esc(o.qator)}"></label>${sel('olcham','Harf oʻlchami',[['katta','Katta (1-sinf)'],['orta','Oʻrta (2-sinf)'],['kichik','Kichik (3–4-sinf)']])}</div>
-    ${chk('ism','Pastida ism va sana qatori')}<p class="small">Bir varaqqa: katta harfda 8, oʻrtada 10, kichikda 13 qatorgacha sigʻadi. Koʻproq yozsangiz, keyingi betlarga oʻtadi.</p>`;
+    ${chk('ism','Pastida ism va sana qatori')}<p class="small">Bir varaqqa: katta harfda 8, oʻrtada 9, kichikda 12 qator sigʻadi (ism qatorisiz 8, 10, 13). Koʻproq yozsangiz, keyingi betlarga oʻtadi.</p>`;
   if(id==='karra')return `${sel('tur','Varaq turi',[['toliq','Toʻliq jadval (yodlash uchun)'],['bosh','Boʻsh jadval (toʻldirish)'],['aralash','Aralash (baʼzi kataklar boʻsh)']])}
     ${sel('n','Jadval oʻlchami',[['9','1 dan 9 gacha'],['10','1 dan 10 gacha']])}
     ${chk('kalit','2-betda javoblar (toʻliq jadval)')}

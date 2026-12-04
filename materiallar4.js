@@ -94,7 +94,7 @@ function genSahna(o){const R=matRng(o.seed),T=THM[o.mavzu]||THM.dengiz,lv=['oson
   while(pos.length<n&&g++<4000){const x=ri(R,24,W-24),y=ri(R,24,H-24);if(pos.every(q=>Math.hypot(q[0]-x,q[1]-y)>58))pos.push([x,y,ri(R,-40,40)])}
   const sz=lv==='oson'?36:lv==='orta'?30:25,ic=pos.map((q,i)=>icoSvg(ks[i],q[0],q[1],sz,q[2])).join('');
   const svg=ans=>`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" aria-hidden="true"><defs><clipPath id="yq"><rect x="3" y="3" width="${W-6}" height="${H-6}" rx="14"/></clipPath></defs><rect x="1.5" y="1.5" width="${W-3}" height="${H-3}" rx="15" fill="#fff" stroke="${INK}" stroke-width="3"/><g clip-path="url(#yq)">${body}${ic}</g>${ans?pos.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${sz*.85}" fill="none" stroke="#e03131" stroke-width="3.5"/>`).join(''):''}</svg>`;
-  const strip=`<div style="width:132px;border:2.5px solid ${INK};border-radius:14px;padding:8px 8px;display:flex;flex-direction:column;justify-content:space-between;background:#fff"><div style="font-weight:900;font-size:15px;text-align:center;border-bottom:2px solid ${INK};padding-bottom:4px">Topilsin!</div>${ks.map(k=>`<div style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800"><span style="width:14px;height:14px;border:2px solid ${INK};border-radius:3px;flex:none"></span><svg viewBox="-13 -13 26 26" width="26" height="26" aria-hidden="true"><g fill="#fff" stroke="${INK}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">${ICO[k][0]}</g></svg>${E(ICO[k][1])}</div>`).join('')}</div>`;
+  const strip=`<div style="width:146px;border:2.5px solid ${INK};border-radius:14px;padding:8px 8px;display:flex;flex-direction:column;justify-content:space-between;background:#fff"><div style="font-weight:900;font-size:15px;text-align:center;border-bottom:2px solid ${INK};padding-bottom:4px">Topilsin!</div>${ks.map(k=>`<div style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800"><span style="width:14px;height:14px;border:2px solid ${INK};border-radius:3px;flex:none"></span><svg viewBox="-13 -13 26 26" width="26" height="26" aria-hidden="true"><g fill="#fff" stroke="${INK}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">${ICO[k][0]}</g></svg>${E(ICO[k][1])}</div>`).join('')}</div>`;
   const sub=`${T.n} · ${{oson:'Oson',orta:'Oʻrta',qiyin:'Qiyin'}[lv]} · Variant № ${o.seed}`,wrap=(a,b)=>`<div style="display:flex;gap:10px;align-items:stretch">${a}${b}</div>`;
   const pages=[matHead('Yashirin buyumlarni top',sub)+`<div style="display:flex;gap:10px;align-items:stretch;margin-top:6px"><div style="flex:1">${svg(false)}</div>${strip}</div>`+matName(true)];
   if(o.kalit==='1')pages.push(matHead('Yashirin buyumlar — javob',sub)+`<div style="display:flex;gap:10px;align-items:stretch;margin-top:6px"><div style="flex:1">${svg(true)}</div>${strip}</div>`);
@@ -106,23 +106,41 @@ reg('yashirin',{e:'🕵️',n:'Yashirin buyumlarni top',d:'Chiziqli sahna (dengi
   o=>`Yashirin buyumlarni top (${{oson:'oson',orta:'oʻrta',qiyin:'qiyin'}[o.daraja]||''})`);
 
 /* ===================== 2. DIPLOM ===================== */
-const DIP={diplom:['DIPLOM','bilan taqdirlanadi'],minnat:['MINNATDORCHILIK XATI','ga minnatdorchilik bildiriladi'],yorliq:['FAXRIY YORLIQ','bilan taqdirlanadi']};
-const DCOL={oltin:['#d4a017','#fff8e1'],kok:['#1c7ed6','#e7f5ff'],yashil:['#2f9e44','#ebfbee'],qizil:['#c92a2a','#fff5f5']};
-function genDiplom(o){const T=DIP[o.tur]||DIP.diplom,[c,bg]=DCOL[o.rang]||DCOL.oltin,nm=(o.ism||'').trim(),why=(o.sabab||'').trim()||'a’lo oʻqishi va faolligi uchun',sch=(o.maktab||'').trim(),yr=(o.yil||'').trim();
-  const star=`<svg viewBox="-60 -60 120 120" width="150" height="150" aria-hidden="true"><circle r="52" fill="${c}"/><circle r="44" fill="none" stroke="#fff" stroke-width="3"/><polygon points="0,-34 8,-11 32,-11 13,4 20,28 0,14 -20,28 -13,4 -32,-11 -8,-11" fill="#fff"/></svg>`;
-  return[`<div style="box-sizing:border-box;height:985px;border:10px double ${c};background:${bg};padding:44px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-    ${sch?`<div style="font-size:20px;font-weight:800;color:#555">${E(sch)}</div>`:'<div style="height:24px"></div>'}
-    ${star}
-    <div style="font-size:${T[0].length>10?36:56}px;font-weight:900;color:${c};letter-spacing:2px;line-height:1.1;margin-top:8px">${T[0]}</div>
-    <div style="font-size:20px;font-weight:700;color:#555;margin-top:10px">${o.tur==='minnat'?'Hurmatli':'Ushbu hujjat'}</div>
-    <div style="font-size:42px;font-weight:900;border-bottom:3px solid #333;min-width:78%;padding:26px 0 4px;margin-top:6px">${nm?E(nm):'&nbsp;'}</div>
-    <div style="font-size:15px;color:#666">(ism va familiya)</div>
-    <div style="font-size:22px;font-weight:700;color:#555;margin-top:18px">${T[1]}</div>
-    <div style="font-size:26px;font-weight:800;max-width:84%;margin-top:6px">${E(why)}</div>
-    <div style="margin-top:auto;display:flex;justify-content:space-between;width:100%;font-size:18px;font-weight:700"><span>Sana: ______________</span><span>${yr?E(yr)+' oʻquv yili':''}</span><span>Oʻqituvchi: ______________</span></div></div>`]}
+const DIP={diplom:['DIPLOM','Ushbu diplom bilan','taqdirlanadi.'],minnat:['MINNATDORCHILIK XATI','Hurmatli',''],yorliq:['FAXRIY YORLIQ','Ushbu faxriy yorliq bilan','taqdirlanadi.']};
+const DIPWHY={diplom:'aʼlo oʻqishi va faolligi uchun',minnat:'faol ishtirokingiz va beminnat yordamingiz uchun',yorliq:'oʻqishdagi yuqori natijalari va namunali xulqi uchun'};
+const DCOL={oltin:['#b8860b','#fffaeb','#e8c766'],kok:['#1864ab','#f1f8ff','#74c0fc'],yashil:['#2b8a3e','#f2fcf4','#8ce99a'],qizil:['#a61e1e','#fff6f6','#ffa8a8']};
+function genDiplom(o){const tur=DIP[o.tur]?o.tur:'diplom',T=DIP[tur],[c,bg,lt]=DCOL[o.rang]||DCOL.oltin,nm=(o.ism||'').trim(),sch=(o.maktab||'').trim(),yr=(o.yil||'').trim();
+  const why=((o.sabab||'').trim()||DIPWHY[tur]).replace(/[’'`]/g,'ʼ');
+  // burchak naqshi
+  const corner=(tr)=>`<svg viewBox="0 0 100 100" width="92" height="92" style="position:absolute;${tr}" aria-hidden="true"><path d="M6 94 V30 Q6 6 30 6 H94" fill="none" stroke="${c}" stroke-width="3"/><path d="M16 94 V36 Q16 16 36 16 H94" fill="none" stroke="${lt}" stroke-width="2"/><circle cx="30" cy="30" r="7" fill="${c}"/><path d="M30 18 L33 27 L42 30 L33 33 L30 42 L27 33 L18 30 L27 27Z" fill="${bg}"/></svg>`;
+  const medal=`<svg viewBox="-70 -70 140 170" width="128" height="155" aria-hidden="true">
+    <path d="M-30 30 L-48 96 L-26 84 L-14 104 L4 40Z" fill="${c}" opacity=".85"/><path d="M30 30 L48 96 L26 84 L14 104 L-4 40Z" fill="${c}"/>
+    ${Array.from({length:24},(_,i)=>{const t=i*Math.PI/12;return `<circle cx="${(58*Math.cos(t)).toFixed(1)}" cy="${(58*Math.sin(t)).toFixed(1)}" r="9" fill="${c}"/>`}).join('')}
+    <circle r="56" fill="${c}"/><circle r="47" fill="none" stroke="${bg}" stroke-width="3"/><circle r="41" fill="none" stroke="${lt}" stroke-width="1.5"/>
+    <polygon points="0,-30 7,-9 29,-9 11,4 18,26 0,13 -18,26 -11,4 -29,-9 -7,-9" fill="${bg}"/></svg>`;
+  const nameLine=`<div style="font-size:${nm.length>28?34:42}px;font-weight:900;color:#1d2433;border-bottom:2.5px solid #1d2433;min-width:80%;padding:18px 0 4px;line-height:1.15">${nm?E(nm)+(tur==='minnat'?'!':''):'&nbsp;'}</div>${nm?'':'<div style="font-size:14px;color:#777;margin-top:4px">(ism va familiya)</div>'}`;
+  const body=tur==='minnat'
+    ?`<div style="font-size:21px;font-weight:600;color:#444;line-height:1.55;max-width:86%;margin-top:22px">Sizga <b style="color:#1d2433">${E(why)}</b><br>samimiy minnatdorchilik bildiramiz.</div>`
+    :`<div style="font-size:25px;font-weight:800;color:#1d2433;line-height:1.4;max-width:86%;margin-top:22px">${E(why)}</div><div style="font-size:21px;font-weight:700;color:#555;margin-top:8px">${T[2]}</div>`;
+  return[`<div style="position:relative;box-sizing:border-box;height:985px;border:3px solid ${c};outline:1.5px solid ${c};outline-offset:-12px;background:${bg};padding:56px 56px 44px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden">
+    ${corner('left:14px;top:14px')}${corner('right:14px;top:14px;transform:scaleX(-1)')}${corner('left:14px;bottom:14px;transform:scaleY(-1)')}${corner('right:14px;bottom:14px;transform:scale(-1,-1)')}
+    <svg viewBox="-50 -50 100 100" width="520" height="520" style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);opacity:.05" aria-hidden="true"><polygon points="0,-46 11,-15 44,-14 18,6 27,38 0,19 -27,38 -18,6 -44,-14 -11,-15" fill="${c}"/></svg>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%">
+    <div style="font-size:18px;font-weight:800;color:#555;letter-spacing:.5px;min-height:24px">${E(sch)}</div>
+    <div style="margin-top:10px">${medal}</div>
+    <div style="font-size:${T[0].length>10?40:64}px;font-weight:900;color:${c};letter-spacing:${T[0].length>10?2:6}px;line-height:1.05;margin-top:6px">${T[0]}</div>
+    <div style="width:180px;height:3px;background:linear-gradient(90deg,transparent,${c},transparent);margin:14px 0 4px"></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-bottom:30px">
+    <div style="font-size:22px;font-weight:700;color:#555">${T[1]}</div>
+    ${nameLine}${body}</div>
+    <div style="width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;font-size:16px;font-weight:700;color:#333">
+      <div style="text-align:left;line-height:2.1">Sana: ______________<br>${yr?E(yr)+' oʻquv yili':''}</div>
+      <div style="width:84px;height:84px;border:2px dashed #999;border-radius:50%;display:grid;place-items:center;color:#999;font-size:14px">M.Oʻ.</div>
+      <div style="text-align:right;line-height:2.1">Sinf rahbari: ______________<br>Direktor: ______________</div>
+    </div></div></div>`]}
 reg('diplom',{e:'🏆',n:'Diplom va minnatdorchilik',d:'Chop etishga tayyor diplom, minnatdorchilik xati va faxriy yorliq. Ism, sabab, maktab va rangni oʻzingiz kiritasiz.',c:'#e67700'},
   {tur:'diplom',rang:'oltin',ism:'',sabab:'',maktab:'',yil:''},genDiplom,
-  (o,F)=>F.two(F.sel('tur','Hujjat',[['diplom','Diplom'],['minnat','Minnatdorchilik xati'],['yorliq','Faxriy yorliq']]),F.sel('rang','Rang',[['oltin','Oltin'],['kok','Koʻk'],['yashil','Yashil'],['qizil','Qizil']]))+F.txt('ism','Ism va familiya <em>(boʻsh qolsa — qoʻlda yoziladi)</em>',50)+F.txt('sabab','Nima uchun',90)+F.two(F.txt('maktab','Maktab',50),F.txt('yil','Oʻquv yili',12)),
+  (o,F)=>F.two(F.sel('tur','Hujjat',[['diplom','Diplom'],['minnat','Minnatdorchilik xati'],['yorliq','Faxriy yorliq']]),F.sel('rang','Rang',[['oltin','Oltin'],['kok','Koʻk'],['yashil','Yashil'],['qizil','Qizil']]))+F.txt('ism','Ism va familiya <em>(boʻsh qolsa — qoʻlda yoziladi)</em>',50)+F.txt('sabab','Nima uchun <em>(boʻsh qolsa — tayyor matn)</em>',90)+F.two(F.txt('maktab','Maktab',50),F.txt('yil','Oʻquv yili',12)),
   o=>`${(DIP[o.tur]||DIP.diplom)[0].charAt(0)+(DIP[o.tur]||DIP.diplom)[0].slice(1).toLowerCase()}${o.ism?': '+o.ism:''}`);
 
 /* ===================== 3. INGLIZ VA RUS TILI SOʻZLARI ===================== */
@@ -143,11 +161,11 @@ function genLang(lang){const li=lang==='en'?2:3,LN=lang==='en'?'Ingliz tili':'Ru
   return function(o){const R=matRng(o.seed),all=Object.values(TH).flatMap(v=>v[1]),th=o.mavzu==='aralash'?['Aralash',all]:(TH[o.mavzu]||TH.hayvon),
     n=num(o.soni,8,4,12),it=shuf(R,th[1]).slice(0,n),tur=['moslash','yoz','tarjima'].includes(o.tur)?o.tur:'moslash',sub=`${th[0]} · Variant № ${o.seed}`,L='ABCDEFGHIJKL',big=x=>/^\d+$/.test(x)?`<b style="font-size:34px;line-height:1">${x}</b>`:`<span style="font-size:36px;line-height:1;font-family:${EMO}">${x}</span>`;
     const order=shuf(R,it.map((_,i)=>i)),pages=[];
-    if(tur==='moslash'){
-      const left=it.map((x,i)=>`<div style="display:flex;align-items:center;gap:12px;height:62px;border-bottom:1.5px dashed #bbb"><b style="width:26px;font-size:19px">${i+1}.</b>${big(x[0])}<span style="margin-left:auto;font-size:19px;font-weight:800;color:#777">harf: _____</span></div>`).join(''),
-        right=order.map((j,k)=>`<div style="display:flex;align-items:center;gap:10px;height:62px;border-bottom:1.5px dashed #bbb;font-size:25px;font-weight:800"><b style="width:30px;color:#1971c2">${L[k]}</b>${E(it[j][li])}</div>`).join('');
+    if(tur==='moslash'){const rh=Math.min(92,Math.floor(760/n)),bg=x=>/^\d+$/.test(x)?big(x):`<span style="font-size:${Math.round(rh*.62)}px;line-height:1;font-family:${EMO}">${x}</span>`;
+      const left=it.map((x,i)=>`<div style="display:flex;align-items:center;gap:12px;height:${rh}px;border-bottom:1.5px dashed #bbb"><b style="width:26px;font-size:19px">${i+1}.</b>${bg(x[0])}<span style="margin-left:auto;font-size:19px;font-weight:800;color:#777">harf: _____</span></div>`).join(''),
+        right=order.map((j,k)=>`<div style="display:flex;align-items:center;gap:10px;height:${rh}px;border-bottom:1.5px dashed #bbb;font-size:26px;font-weight:800"><b style="width:30px;color:#1971c2">${L[k]}</b>${E(it[j][li])}</div>`).join('');
       pages.push(matHead(LN+': rasmni soʻz bilan ula',sub)+`<p class="z-note">Har bir rasmga mos ${LB} soʻzni toping va uning harfini yozing.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">${'<div>'+left+'</div><div>'+right+'</div>'}</div>`+matName(true));
-      if(o.kalit==='1')pages.push(matHead(LN+' — javoblar',sub)+`<ol class="z-ans" style="columns:2">${it.map((x,i)=>`<li>${i+1} — <b>${L[order.indexOf(i)]}</b>: ${E(x[li])} (${E(x[1])})</li>`).join('')}</ol>`)}
+      if(o.kalit==='1')pages.push(matHead(LN+' — javoblar',sub)+`<ol class="z-ans" style="columns:2">${it.map((x,i)=>`<li><b>${L[order.indexOf(i)]}</b> — ${E(x[li])} (${E(x[1])})</li>`).join('')}</ol>`)}
     else if(tur==='yoz'){
       const cell=(x,ans)=>{const w=x[li],boxes=[...w].map((ch,k)=>ch===' '?'<span style="width:12px"></span>':`<span style="display:inline-block;width:30px;height:38px;border-bottom:3px solid #333;margin-right:4px;text-align:center;font-size:26px;font-weight:900;line-height:38px;color:${ans?'#1971c2':'#111'}">${(k===0||ans)?E(ch):''}</span>`).join('');return `<div style="border:2px solid #1d2433;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:14px;break-inside:avoid">${big(x[0])}<div style="flex:1;overflow:hidden">${boxes}</div></div>`};
       pages.push(matHead(LN+': rasm tagiga soʻzni yoz',sub)+`<p class="z-note">Rasmga mos ${LB} soʻzni yozing. Birinchi harf berilgan.</p><div style="display:grid;gap:10px">${it.map(x=>cell(x,false)).join('')}</div>`+matName(true));

@@ -94,7 +94,7 @@ function qRow(R,t,lv,ans,idx,H){
   else{const q=seqPat(R,lv,t);for(let i=0;i<8;i++){const x=i*cw+cw/2,blank=i>=6;
       if(blank&&!ans)s+=`<rect x="${x-cw/2+8}" y="8" width="${cw-16}" height="${H-16}" rx="12" fill="#fff" stroke="#1d2433" stroke-width="2.4" stroke-dasharray="6 5"/>`;
       else if(t==='rang'){const c=q[i];s+=`<circle cx="${x}" cy="${H/2}" r="${Math.min(cw/2-9,H/2-9)}" fill="${c[2]}" stroke="#1d2433" stroke-width="2.4"/><text x="${x}" y="${H/2+1}" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="${c[3]}">${c[0]}</text>`}
-      else s+=shp(q[i],x,H/2,Math.min(cw/2-12,H/2-12),ans?PAL[i%PAL.length]:'#fff')}}
+      else{if(blank&&ans)s+=`<rect x="${x-cw/2+8}" y="8" width="${cw-16}" height="${H-16}" rx="12" fill="#d3f9d8" stroke="#2f9e44" stroke-width="2"/>`;s+=shp(q[i],x,H/2,Math.min(cw/2-12,H/2-12),'#fff')}}}
   return s+'</svg>'}
 function genQator(o){const R=matRng(o.seed),n=num(o.soni,8,4,9),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',H=92,rows=[];
   for(let i=0;i<n;i++)rows.push(o.tur==='aralash'?pick(R,['son','shakl','rang']):o.tur);
@@ -324,10 +324,10 @@ function genSoat(o){const R=matRng(o.seed),lv=o.daraja,n=num(o.soni,6,2,6),mode=
   const mins={soat:[0],yarim:[30],chorak:[15,45],besh:[0,5,10,15,20,25,30,35,40,45,50,55],aralash:[0,15,30,45,5,10,20,25,35,40,50,55,0,30,15,45]}[lv]||[0];
   while(times.length<n){const t=[ri(R,1,12),pick(R,mins)];if(!times.some(x=>x[0]===t[0]&&x[1]===t[1]))times.push(t)}
   const fmt=t=>`${t[0]}:${String(t[1]).padStart(2,'0')}`,pad=['0','',''];
-  const cell=(t,i,ans)=>`<div style="text-align:center"><b style="font-size:16px">${i+1}</b>${clockSvg(t[0],t[1],mode==='oqi'||ans)}<div style="font-size:24px;font-weight:900;height:30px;line-height:30px">${mode==='chiz'?(`Vaqt: ${fmt(t)}`):(ans?`<span style="color:#1971c2">${fmt(t)}</span>`:'___ : ___')}</div></div>`;
+  const cell=(t,i,ans)=>`<div style="text-align:center;position:relative"><b style="position:absolute;left:0;top:4px;width:30px;height:30px;line-height:30px;border-radius:50%;background:#1d2433;color:#fff;font-size:16px">${i+1}</b>${clockSvg(t[0],t[1],mode==='oqi'||ans)}<div style="font-size:24px;font-weight:900;height:30px;line-height:30px">${mode==='chiz'?(`Vaqt: ${fmt(t)}`):(ans?`<span style="color:#1971c2">${fmt(t)}</span>`:'___ : ___')}</div></div>`;
   const sub=`${{soat:'Butun soat',yarim:'Yarim soat',chorak:'Chorak soat',besh:'5 daqiqa aniqligida',aralash:'Aralash'}[lv]||''} · Variant № ${o.seed}`;
   const pages=[matHead(mode==='chiz'?'Soat: strelkalarni chiz':'Soat: vaqtni yoz',sub)+`<p class="z-note">${mode==='chiz'?'Yozilgan vaqtga qarab soat va daqiqa strelkalarini chizing (qisqa — soat, uzun — daqiqa).':'Soat nechchi ekanini koʻrib, vaqtni yozing (qisqa strelka — soat, uzun — daqiqa).'}</p><div class="z-grid2" style="justify-items:center;row-gap:0">${times.map((t,i)=>cell(t,i,false)).join('')}</div>`+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Soat — javoblar',sub)+`<div class="z-grid2" style="justify-items:center;row-gap:10px">${times.map((t,i)=>cell(t,i,true)).join('')}</div>`);
+  if(o.kalit==='1')pages.push(matHead('Soat — javoblar',sub)+`<p class="z-note"><span style="color:#e03131">■</span> Qizil qisqa strelka — soat, <span style="color:#1971c2">■</span> koʻk uzun strelka — daqiqa.</p><div class="z-grid2" style="justify-items:center;row-gap:10px">${times.map((t,i)=>cell(t,i,true)).join('')}</div>`);
   return pages}
 reg('soat',{e:'🕒',n:'Soat va vaqt',d:'Soat yuzalari: vaqtga qarab strelka chizish yoki strelkaga qarab vaqtni yozish. Butun soatdan 5 daqiqagacha.',c:'#0c8599'},
   {tur:'chiz',daraja:'aralash',soni:'6',kalit:'1'},genSoat,
