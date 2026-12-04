@@ -991,6 +991,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .mt-empty{color:#666;font-weight:700}
 .hilite{outline:3px solid var(--gold);outline-offset:3px;animation:hil 1.2s ease 3}@keyframes hil{50%{outline-color:transparent}}
 
+.mtools{grid-auto-flow:row dense}.mtools>.w2{grid-column:span 2}
 .mgh{margin:26px 0 12px;font-size:1.2rem;display:flex;align-items:center;gap:8px}.mgh small{font-size:.8rem;font-weight:800;color:var(--muted);background:var(--bg2);border-radius:99px;padding:2px 9px}
 .a4 .rp,.a4p .rp{margin:0;font-size:15px;font-weight:700;color:#333}
 .a4 .rl,.a4p .rl{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.a4 .rl div,.a4p .rl div{display:flex;align-items:center;gap:7px}.a4 .rl i,.a4p .rl i{width:22px;height:22px;border-radius:5px;border:1.5px solid #333}.a4 .rl b,.a4p .rl b{font-size:18px;min-width:22px}.a4 .rl span,.a4p .rl span{color:#444;font-weight:700}
@@ -1563,6 +1564,7 @@ function doRoute(){
   if(r==='kutubxona')bindLib('');if(r==='fan')bindLib(decodeURIComponent(parts[1]||''));if(r==='toplamlar')bindMySets();
   if(r==='vosita'&&TOOLDEFS[parts[1]])bindTool(parts[1]);
   if(r==='material')bindMat(parts[1],parts[2]);
+  if(r==='materiallar')matFill();
   if(r==='vosita'&&parts[2]==='chop')setTimeout(()=>{const b=$('#labPrint');if(!b)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.add('hilite');toast('Amal va qiyinlikni tanlang, soʻng «🖨 Chop etish»ni bosing')},450);
   if(r==='oyinlar')bindGames();
   if(r==='admin')bindAdmin();
@@ -2226,11 +2228,17 @@ const MGROUPS=[['🧮 Matematika',['misollar','karra','rang','rangkontur','dikta
  ['📖 Til va oʻqish',['husnixat','bogin','matn','kartochka','rasmkarta','ingliz','rus']],
  ['🏅 Oʻqituvchi uchun',['hisobot','ragbat','diplom','galereya']]];
 const matKey=m=>m.id||(/labirint/.test(m.href)?'labirint':/mental/.test(m.href)?'mental':m.n);
+// oxirgi qatorda boʻsh joy qolmasin: kerakli sonda kartani 2 ustun kengligida chiqaramiz
+function matFill(){document.querySelectorAll('.mtools').forEach(g=>{const cs=[...g.children];cs.forEach(c=>c.classList.remove('w2'));
+  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length;if(cols<2)return;
+  const r=cs.length%cols;if(!r)return;let k=cols-r;
+  for(let i=0;i<cs.length&&k>0;i++){cs[i].classList.add('w2');k--}})}
+addEventListener('resize',()=>{clearTimeout(matFill.t);matFill.t=setTimeout(matFill,120)});
 function matHome(){const used=new Set(),grp=MGROUPS.map(([t,ids])=>{const it=MATS.filter(m=>ids.includes(matKey(m)));it.forEach(m=>used.add(m));return [t,it]});
   const rest=MATS.filter(m=>!used.has(m));if(rest.length)grp.push(['✨ Boshqalar',rest]);
   return `<section><div class="wrap fade">
   <div class="sh"><div><h2>📄 Tayyor materiallar</h2><p class="sub">${matCount()} xil chop etishga tayyor ish varagʻi. Sozlang, oldindan koʻring va A4 varaqda chop eting yoki PDF qilib saqlang. Har safar yangi variant, javoblar kaliti bilan.</p></div></div>
-  ${grp.filter(g=>g[1].length).map(([t,it])=>`<h3 class="mgh">${t} <small>${it.length}</small></h3><div class="tools">${it.map(soonCard).join('')}</div>`).join('')}
+  ${grp.filter(g=>g[1].length).map(([t,it])=>`<h3 class="mgh">${t} <small>${it.length}</small></h3><div class="tools mtools">${it.map(soonCard).join('')}</div>`).join('')}
   <p class="small" style="margin-top:22px">💡 Doskada ishlatiladigan vositalar (labirint oʻyini, Pifagor jadvali, taymer) <a href="#/vositalar">Vositalar</a> boʻlimida.</p>
  </div></section>`}
 
