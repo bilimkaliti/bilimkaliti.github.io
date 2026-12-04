@@ -1376,6 +1376,11 @@ MAT_GENS = {
     "tezkor": {"amal": 10, "oraliq": 3, "jadval": 8, "soni": 3, "kalit": 1, "seed": 6},
     "butun": {"amal": 12, "oraliq": 2, "soni": 2, "oqi": 1, "qoida": 1, "kalit": 1, "seed": 6},
     "qochish": {"sinf": 2, "mavzu": 12, "kalit": 1, "seed": 6},
+    "krossmat": {"daraja": 6, "bank": 1, "kalit": 1, "seed": 6},
+    "summa": {"daraja": 6, "soni": 1, "kalit": 1, "seed": 6},
+    "yolak": {"daraja": 6, "kalit": 1, "seed": 6},
+    "mantiq": {"daraja": 6, "kalit": 1, "seed": 6},
+    "sozkross": {"til": 2, "mavzu": 12, "daraja": 6, "kalit": 1, "seed": 6},
 }
 MAT_PER_TEACHER = 100
 

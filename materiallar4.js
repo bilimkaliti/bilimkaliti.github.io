@@ -157,6 +157,7 @@ const TH={
  uy:['Uy va buyumlar',[['🏠','uy','house','дом'],['🪑','stul','chair','стул'],['🛏️','karavot','bed','кровать'],['🚪','eshik','door','дверь'],['🪟','deraza','window','окно'],['🍽️','likopcha','plate','тарелка']]],
  son:['Sonlar 1–10',[['1','bir','one','один'],['2','ikki','two','два'],['3','uch','three','три'],['4','toʻrt','four','четыре'],['5','besh','five','пять'],['6','olti','six','шесть'],['7','yetti','seven','семь'],['8','sakkiz','eight','восемь'],['9','toʻqqiz','nine','девять'],['10','oʻn','ten','десять']]]
 };
+MAT2.TH=TH;MAT2.EMO=EMO;
 function genLang(lang){const li=lang==='en'?2:3,LN=lang==='en'?'Ingliz tili':'Rus tili',LB=lang==='en'?'inglizcha':'ruscha';
   return function(o){const R=matRng(o.seed),all=Object.values(TH).flatMap(v=>v[1]),th=o.mavzu==='aralash'?['Aralash',all]:(TH[o.mavzu]||TH.hayvon),
     n=num(o.soni,8,4,12),it=shuf(R,th[1]).slice(0,n),tur=['moslash','yoz','tarjima'].includes(o.tur)?o.tur:'moslash',sub=`${th[0]} · Variant № ${o.seed}`,L='ABCDEFGHIJKL',big=x=>/^\d+$/.test(x)?`<b style="font-size:34px;line-height:1">${x}</b>`:`<span style="font-size:36px;line-height:1;font-family:${EMO}">${x}</span>`;
