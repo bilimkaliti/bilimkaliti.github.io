@@ -30,6 +30,7 @@ const CORE = [
   '/games/sirli-xonalar.html',
   '/games/toplam.html','/games/jumboq.html',
   '/games/shakllar.html',
+  '/games/tarozi.html',
   '/vendor/three.min.js',
   '/games/diplom.js'
 ];

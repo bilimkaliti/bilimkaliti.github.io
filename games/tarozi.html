@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarozi — raqamli tarozi | Bilim Kaliti</title>
+<link rel="stylesheet" href="../fonts.css">
+<script>try{var _t=JSON.parse(localStorage.getItem('bk_theme'));if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
+<style>
+:root{
+  --bg:#e9effb; --bg2:#d9e3f7; --surface:#ffffff; --ink:#1b2040; --muted:#5a6384; --line:#c9d4ec;
+  --accent:#4263eb; --accent2:#7048e8; --good:#1f9d57; --warn:#e8590c;
+  --beam:#6b7bb5; --pivot:#8e9bd0; --ground:#c9d4ec;
+  color-scheme:light; box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141833; --bg2:#1c2145; --surface:#232950; --ink:#eef0fa; --muted:#a6acce; --line:#394075;
+    --accent:#7c97ff; --accent2:#a58bff; --good:#4fcb83; --warn:#ffa24a;
+    --beam:#9aa8e6; --pivot:#6d79b8; --ground:#394075; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141833; --bg2:#1c2145; --surface:#232950; --ink:#eef0fa; --muted:#a6acce; --line:#394075;
+  --accent:#7c97ff; --accent2:#a58bff; --good:#4fcb83; --warn:#ffa24a;
+  --beam:#9aa8e6; --pivot:#6d79b8; --ground:#394075; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:"Satoshi","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.4;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
+h1{font-family:"Clash Display","Satoshi",system-ui,sans-serif;font-weight:700;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.back{color:var(--ink);text-decoration:none;font-weight:800;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:8px 14px}
+.top h1{font-size:28px;flex:1;min-width:140px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:10px 16px;font-weight:800;font-size:18px;transition:transform .12s,background .15s,box-shadow .15s}
+.btn:active{transform:translateY(2px)}
+.btn.on{background:linear-gradient(180deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.wrap{flex:1;display:flex;flex-direction:column;gap:10px;padding:0 16px 12px;min-height:0}
+.stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 30%,var(--surface) 0%,var(--bg2) 100%);border:2px solid var(--line);border-radius:24px;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#beamG{transform-origin:500px 400px;transition:transform .85s cubic-bezier(.34,1.45,.5,1)}
+.blk{cursor:grab}
+.blk rect{stroke:rgba(0,0,0,.28);stroke-width:2}
+.blk text{font-family:"Clash Display","Satoshi",system-ui,sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.blk.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:translateY(-30px);opacity:.2}60%{transform:translateY(4px)}100%{transform:none;opacity:1}}
+.sum{font-family:"Clash Display","Satoshi",system-ui,sans-serif;font-weight:700;font-size:54px;text-anchor:middle;fill:var(--ink)}
+.sum.q{fill:var(--muted)}
+.eq{position:absolute;left:50%;top:14px;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;background:linear-gradient(180deg,#2fbf71,#1f9d57);color:#fff;font-family:"Clash Display","Satoshi",sans-serif;font-weight:700;font-size:40px;padding:6px 30px;border-radius:999px;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.34,1.7,.5,1),opacity .25s}
+.eq.show{opacity:1;transform:translateX(-50%) scale(1)}
+.hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:var(--muted);font-weight:700;font-size:15px;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.bar{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;justify-content:center}
+.pal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;flex:1 1 560px}
+.tile{width:56px;height:56px;border-radius:12px;border:2px solid rgba(0,0,0,.28);font-family:"Clash Display","Satoshi",system-ui,sans-serif;font-weight:700;font-size:26px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18);touch-action:none;cursor:grab}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.ghost{position:fixed;z-index:50;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:12px;border:2px solid rgba(0,0,0,.35);font-family:"Clash Display","Satoshi",sans-serif;font-weight:700;font-size:30px;display:grid;place-items:center;pointer-events:none;box-shadow:0 10px 18px rgba(0,0,0,.25);transform:scale(1.08)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+@media (max-width:640px){.tile{width:44px;height:44px;font-size:21px}.top h1{font-size:23px}.btn{font-size:16px;padding:9px 12px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="../#/vositalar">← Vositalar</a>
+  <h1>⚖️ Tarozi</h1>
+</div>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" aria-label="Tarozi">
+      <rect x="0" y="500" width="1000" height="60" fill="var(--ground)" opacity=".55"/>
+      <path d="M500 400 L440 500 L560 500 Z" fill="var(--pivot)" stroke="rgba(0,0,0,.25)" stroke-width="2" stroke-linejoin="round"/>
+      <g id="beamG">
+        <rect x="100" y="400" width="800" height="16" rx="6" fill="var(--beam)" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+        <circle cx="500" cy="408" r="9" fill="var(--surface)" stroke="rgba(0,0,0,.3)" stroke-width="2"/>
+        <g id="gL"></g>
+        <g id="gR"></g>
+      </g>
+      <text id="sL" class="sum q" x="190" y="540"></text>
+      <text id="sR" class="sum q" x="810" y="540"></text>
+    </svg>
+    <div class="eq" id="eq">Teng!</div>
+    <div class="toast" id="toast"></div>
+    <div class="hint">Raqamni sudrab pallaga qoʻying. Bosib olib tashlash mumkin.</div>
+  </div>
+  <div class="bar">
+    <div class="pal" id="pal"></div>
+    <div class="ctl">
+      <button class="btn" id="bShow">👁 Yigʻindini koʻrsatish</button>
+      <button class="btn" id="bRand">🎲 Tasodifiy</button>
+      <button class="btn" id="bClr">🧹 Tozalash</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var COL={1:['#ffffff','#1b2040'],2:['#4cd964','#10331a'],3:['#2ec4f1','#06303d'],4:['#ff6fb5','#4a0b2a'],5:['#ffe14d','#4a3b00'],6:['#ff9f1c','#4a2a00'],7:['#4d7cff','#ffffff'],8:['#ff4d4d','#ffffff'],9:['#b24df0','#ffffff'],10:['#2b4a9b','#ffffff']};
+  var MAXN=6, BS=64, LX=190, RX=810, BEAMY=400;
+  var side={L:[],R:[]}, showSum=false, NS='http://www.w3.org/2000/svg';
+  var $=function(s){return document.querySelector(s)};
+  var svg=$('#svg'), beamG=$('#beamG'), g={L:$('#gL'),R:$('#gR')};
+  var sumEl={L:$('#sL'),R:$('#sR')}, eq=$('#eq'), toast=$('#toast');
+  var tmr;
+
+  function say(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tmr);tmr=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function total(a){return a.reduce(function(x,y){return x+y},0)}
+
+  /* palitra */
+  var pal=$('#pal');
+  for(var n=1;n<=10;n++){(function(n){
+    var b=document.createElement('button');b.className='tile';b.textContent=n;
+    b.style.background=COL[n][0];b.style.color=COL[n][1];b.setAttribute('aria-label',n+' raqamli blok');
+    b.addEventListener('pointerdown',function(e){startDrag(e,n,null,b)});
+    pal.appendChild(b);
+  })(n)}
+
+  /* chizish */
+  function render(popSide){
+    ['L','R'].forEach(function(k){
+      var gg=g[k];while(gg.firstChild)gg.removeChild(gg.firstChild);
+      var cx=k==='L'?LX:RX, arr=side[k];
+      arr.forEach(function(v,i){
+        var y=BEAMY-BS*(i+1);
+        var b=document.createElementNS(NS,'g');b.setAttribute('class','blk'+(popSide===k&&i===arr.length-1?' pop':''));
+        var r=document.createElementNS(NS,'rect');
+        r.setAttribute('x',cx-BS/2);r.setAttribute('y',y);r.setAttribute('width',BS);r.setAttribute('height',BS);r.setAttribute('rx',10);r.setAttribute('fill',COL[v][0]);
+        var t=document.createElementNS(NS,'text');t.setAttribute('x',cx);t.setAttribute('y',y+BS/2+2);t.setAttribute('font-size',34);t.setAttribute('fill',COL[v][1]);t.textContent=v;
+        b.appendChild(r);b.appendChild(t);
+        b.addEventListener('pointerdown',function(e){startDrag(e,v,{k:k,i:i},null)});
+        gg.appendChild(b);
+      });
+    });
+    var l=total(side.L), r=total(side.R), d=r-l, ang=0;
+    if(d!==0){ang=Math.max(7,Math.min(20,Math.abs(d)*2.5));if(d<0)ang=-ang}
+    beamG.style.transform='rotate('+ang+'deg)';
+    ['L','R'].forEach(function(k){
+      var e=sumEl[k],a=side[k];
+      if(showSum){e.textContent=a.length?total(a):'0';e.classList.remove('q')}
+      else{e.textContent=a.length?'?':'';e.classList.add('q')}
+    });
+    var same=l===r&&l>0;
+    eq.classList.toggle('show',same);
+    $('#bShow').classList.toggle('on',showSum);
+    $('#bShow').textContent=showSum?'🙈 Yigʻindini yashirish':'👁 Yigʻindini koʻrsatish';
+  }
+
+  /* sudrash */
+  var ghost=null;
+  function startDrag(e,v,from,tile){
+    e.preventDefault();
+    var sx=e.clientX, sy=e.clientY, moved=false, id=e.pointerId;
+    var removed=false;
+    function mk(){
+      ghost=document.createElement('div');ghost.className='ghost';ghost.textContent=v;
+      ghost.style.background=COL[v][0];ghost.style.color=COL[v][1];document.body.appendChild(ghost);
+    }
+    function mv(ev){
+      if(ev.pointerId!==id)return;
+      if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8){
+        moved=true;mk();
+        if(from){side[from.k].splice(from.i,1);removed=true;render()}
+      }
+      if(moved){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px'}
+    }
+    function up(ev){
+      if(ev.pointerId!==id)return;
+      window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
+      if(ghost){ghost.remove();ghost=null}
+      if(!moved){
+        if(from){side[from.k].splice(from.i,1);render()}      /* bosish: olib tashlash */
+        else{                                                 /* paletkadan bosish: yengil tomonga */
+          var k=total(side.L)<=total(side.R)?'L':'R';add(k,v);
+        }
+        return;
+      }
+      var rc=svg.getBoundingClientRect(), inside=ev.clientX>=rc.left&&ev.clientX<=rc.right&&ev.clientY>=rc.top&&ev.clientY<=rc.bottom;
+      if(inside){add(ev.clientX<rc.left+rc.width/2?'L':'R',v)}
+      else if(removed){render()}
+    }
+    window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  }
+  function add(k,v){
+    if(side[k].length>=MAXN){say('Bir pallaga koʻpi bilan '+MAXN+' ta blok sigʻadi');render();return}
+    side[k].push(v);render(k);
+  }
+
+  $('#bShow').addEventListener('click',function(){showSum=!showSum;render()});
+  $('#bClr').addEventListener('click',function(){side.L=[];side.R=[];render()});
+  $('#bRand').addEventListener('click',function(){
+    function pick(){var n=1+Math.floor(Math.random()*3),a=[];for(var i=0;i<n;i++)a.push(1+Math.floor(Math.random()*10));return a}
+    side.L=pick();side.R=pick();render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
