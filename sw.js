@@ -2,7 +2,7 @@
    Sahifalar va oʻyinlar: avval internetdan (har doim yangi versiya), internet boʻlmasa — saqlangan nusxa.
    Rasmlar va shriftlar: saqlangan nusxa darhol, orqada yangilanadi.
    Saytni yangilaganda shu yerdagi VERSION raqamini oshirish shart emas — sahifalar baribir internetdan olinadi. */
-const VERSION = 'bk-v106';
+const VERSION = 'bk-v107';
 const CORE = [
   '/',
   '/index.html',
@@ -28,7 +28,7 @@ const CORE = [
   '/games/bilim.html',
   '/games/eshik-kodi.html',
   '/games/sirli-xonalar.html',
-  '/games/toplam.html',
+  '/games/toplam.html','/games/jumboq.html',
   '/games/shakllar.html',
   '/vendor/three.min.js',
   '/games/diplom.js'

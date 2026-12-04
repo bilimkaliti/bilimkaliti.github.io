@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Kaliti — sinf uchun matematik oʻyinlar</title>
-<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 19 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 27 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
+<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 27 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
 <meta name="keywords" content="sinf uchun oʻyinlar, matematik oʻyinlar, elektron doska, interaktiv oʻyin, oʻqituvchi, dars ishlanma, test tuzish, taqdimot, AI, Bilim Kaliti">
 <meta name="theme-color" content="#f5b301">
 <link rel="canonical" href="https://bilimkaliti.github.io/">
@@ -642,6 +642,7 @@ nav.top.ind a::after{display:none}
 nav.top .npill{position:absolute;z-index:0;top:0;bottom:0;left:0;width:0;border-radius:12px;pointer-events:none;background:var(--bg2);box-shadow:inset 0 0 0 1.5px rgba(245,179,1,.32),0 6px 16px -6px rgba(245,159,0,.35);opacity:0;transition:opacity .2s}
 nav.top .nbar{position:absolute;z-index:2;bottom:3px;left:0;width:0;height:3px;border-radius:3px;pointer-events:none;background:linear-gradient(90deg,#ffd25c,#ffb703 50%,#ff9a3c);box-shadow:0 0 8px rgba(255,170,30,.6);opacity:0;transition:opacity .2s}
 nav.top.has .npill,nav.top.has .nbar{opacity:1}
+.gcur{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}.gcur svg{position:absolute;left:0;top:100%;width:100%;height:220%}.gcur b{position:absolute;left:50%;top:50%;font-size:64px;opacity:0;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 20px rgba(0,0,0,.2))}
 /* ===== Darslikdan oʻyin ===== */
 .dl-steps{display:flex;gap:6px;align-items:center;margin:4px 0 18px;flex-wrap:wrap}
 .dl-steps span{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--muted);padding:7px 14px 7px 8px;border-radius:99px;background:var(--bg2);transition:background-color .3s,color .3s}
@@ -1321,6 +1322,8 @@ const GAMES=[
  {id:'harf',f:'bilim',g:'harf',e:'🔤',n:'Anagram',d:'Harflar aralashib ketgan — soʻzni toping. Ingliz, rus va ona tili soʻzlari uchun.',c:['#e8590c','#ffa94d'],t:['Tillar','Yangi']},
  {id:'sirli',f:'sirli-xonalar',g:'',e:'🗝️',n:'Sirli xonalar',d:'Qulflangan xonalardan chiqish: har bir xona — yangi jumboq.',c:['#5f3dc4','#9775fa'],t:['Escape-room','Mantiq']},
  {id:'eshik',f:'eshik-kodi',g:'',e:'🏰',n:'Eshik kodi',d:'Besh eshikli qasr: misollarni yechib, har bir eshik kodini toping.',c:['#8d5b2d','#c98e55'],t:['Kod topish']},
+ {id:'sozqidir',f:'jumboq',g:'qidiruv',e:'🔎',n:'Soʻz qidirish poygasi',d:'Har guruhning oʻz harflar jadvali: soʻzlarni birinchi va oxirgi harfini bosib toping. Oʻzbek, ingliz, rus tilida.',c:['#0b7285','#3bc9db'],t:['Tillar','Yangi']},
+ {id:'yolak',f:'jumboq',g:'yolak',e:'🧭',n:'Misol yoʻlagi',d:'STARTdan MARRAgacha: misolni yeching va javobi yozilgan doirachani bosing. Xato — 2 soniya toʻxtash.',c:['#1971c2','#74c0fc'],t:['Poyga','Yangi']},
 ];
 const TOPICAL=new Set(['toplam']);
 const SOON=[
@@ -3529,7 +3532,15 @@ function tourMaybe(){if(store.get('tour',0)||location.hash.replace(/^#\/?/,''))r
     store.set('tour',1);md.querySelector('#tGo').onclick=()=>wizard();md.querySelector('#tLater').onclick=closeModal},900)}
 
 document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.game');if(!g||e.pointerType!=='mouse')return;const r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
-document.addEventListener('click',e=>{const w=e.target.closest('[data-wiz]');if(w){e.preventDefault();wizard(w.dataset.wiz||'')}});
+// «Boshlash»: kirishdagi oltin toʻlqinli parda (0,65 s), parda ortidan tanlash oynasi ochiladi
+function goldCurtain(cb){if(noFx()||!document.body.animate){cb();return}
+  const d=document.createElement('div');d.className='gcur';d.setAttribute('aria-hidden','true');
+  d.innerHTML='<svg viewBox="0 0 100 220" preserveAspectRatio="none"><defs><linearGradient id="gcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#ffc93a"/><stop offset="1" stop-color="#ffa76b"/></linearGradient></defs><path d="M0 12 C 12 2 30 22 50 12 S 86 2 100 12 V 208 C 86 218 66 198 50 208 S 14 218 0 208 Z" fill="url(#gcg)"/><path d="M0 22 C 14 14 32 30 50 22 S 86 14 100 22 V 198 C 86 206 66 190 50 198 S 14 206 0 198 Z" fill="#fff" fill-opacity=".18"/></svg><b>🔑</b>';
+  document.body.appendChild(d);const sv=d.firstChild,k=d.lastChild,D=650;let done=false;const go=()=>{if(done)return;done=true;try{cb()}catch(e){console.error(e)}};
+  const a=sv.animate([{transform:'translateY(0)'},{transform:'translateY(-72%)',offset:.45},{transform:'translateY(-72%)',offset:.55},{transform:'translateY(-145.45%)'}],{duration:D,easing:'cubic-bezier(.65,0,.35,1)'});
+  k.animate([{opacity:0,transform:'translate(-50%,-30%) scale(.4) rotate(-30deg)'},{opacity:1,transform:'translate(-50%,-50%) scale(1.1) rotate(8deg)',offset:.45},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.55},{opacity:0,transform:'translate(-50%,-90%) scale(.8)'}],{duration:D,easing:'ease-in-out'});
+  setTimeout(go,D*.5);a.onfinish=()=>{go();d.remove()};setTimeout(()=>{go();d.remove()},D+400)}
+document.addEventListener('click',e=>{const w=e.target.closest('[data-wiz]');if(w){e.preventDefault();const f=w.dataset.wiz||'';goldCurtain(()=>wizard(f))}});
 /* mobil «Yana» paneli */
 const msOpen=(o,u)=>{const s=document.getElementById('msheet');if(!s)return;const was=!s.classList.contains('hidden');
   if(o&&!was){try{if(!HS().bks)history.pushState({bks:1},'')}catch(e){}}
