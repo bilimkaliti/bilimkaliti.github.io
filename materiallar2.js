@@ -249,14 +249,17 @@ reg('farq',{e:'🔍',n:'Farqni top',d:'Ikki rasm orasidagi farqlarni toping. Har
   (o,F)=>F.two(F.num('soni','Farqlar soni',3,10),F.sel('rang','Rasm',[['oqqora','Oq-qora (boʻyash mumkin)'],['rangli','Rangli']]))+F.chk('kalit','2-betda javob')+F.seed()+F.note('Oq-qora variantda farqlar shakl, oʻlcham va burilish boʻyicha boʻladi — printerda aniq koʻrinadi.'),
   o=>`Farqni top (${o.soni} ta farq)`);
 
-function genXotira(o){const R=matRng(o.seed),m=num(o.soni,3,1,6),color=o.rang==='rangli',sc=mkScene(R,6,4,14,color,.36),d=sceneDiff(R,sc,m,color),W=704,Hh=470,sub=`Variant № ${o.seed}`;
-  const pages=[matHead('Xotira: eslab qoling',sub)+`<p class="z-note">Rasmga ${num(o.vaqt,20,10,60)} soniya diqqat bilan qarang va nimalar qayerda turganini eslab qoling. Soʻng varaqni oʻgiring.</p>${drawScene(sc,W,Hh+60)}`,
-   matHead('Xotira: nima oʻzgardi?',sub)+`<p class="z-note">Rasm biroz oʻzgardi. ${m} ta oʻzgarishni toping va aylana ichiga oling.</p>${drawScene(d.b,W,Hh+60)}`+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Xotira — javob',sub)+`<p class="z-note">Qizil aylana — oʻzgargan joy.</p>${drawScene(d.b,W,Hh+60,{rings:d.slots})}`);
+function genXotira(o){const R=matRng(o.seed),m=num(o.soni,3,1,6),color=o.rang==='rangli',sc=mkScene(R,6,4,14,color,.36),d=sceneDiff(R,sc,m,color),W=704,Hh=330,sub=`Variant № ${o.seed}`,t=num(o.vaqt,20,10,60);
+  // ikkala rasm bitta varaqda: yuqorisi — eslab qolish, pastki qismi — nima oʻzgardi (oʻrtasidan qirqiladi yoki buklanadi)
+  const cut=`<div style="display:flex;align-items:center;gap:8px;margin:10px 0 8px;color:#868e96;font-size:13px;font-weight:700"><span style="font-size:18px">✂</span><span style="flex:1;border-top:2px dashed #adb5bd"></span><span>shu yerdan qirqing yoki buklang</span><span style="flex:1;border-top:2px dashed #adb5bd"></span></div>`;
+  const pages=[matHead('Xotira: nima oʻzgardi?',sub)+
+   `<p class="z-note" style="margin:4px 0 6px"><b>1. Eslab qoling.</b> Rasmga ${t} soniya diqqat bilan qarang va nimalar qayerda turganini eslab qoling. Soʻng bu qismni berkiting.</p>${drawScene(sc,W,Hh)}`+cut+
+   `<p class="z-note" style="margin:4px 0 6px"><b>2. Nima oʻzgardi?</b> Rasm biroz oʻzgardi. ${m} ta oʻzgarishni toping va aylana ichiga oling.</p>${drawScene(d.b,W,Hh)}`+matName(true)];
+  if(o.kalit==='1')pages.push(matHead('Xotira — javob',sub)+`<p class="z-note">Qizil aylana — oʻzgargan joy.</p>${drawScene(d.b,W,Hh+140,{rings:d.slots})}`);
   return pages}
-reg('xotira',{e:'🧠',n:'Xotira: nima oʻzgardi?',d:'Birinchi betni 20 soniya koʻrsating, keyin ikkinchisini bering: nima oʻzgargan? Diqqat va xotirani oshiradi.',c:'#ae3ec9'},
+reg('xotira',{e:'🧠',n:'Xotira: nima oʻzgardi?',d:'Bitta varaqda ikki rasm: yuqorisini 20 soniya koʻrsating, keyin pastkisini bering — nima oʻzgargan? Diqqat va xotirani oshiradi.',c:'#ae3ec9'},
   {soni:'3',vaqt:'20',rang:'oqqora',kalit:'1'},genXotira,
-  (o,F)=>F.two(F.num('soni','Oʻzgarishlar soni',1,6),F.num('vaqt','Qarash vaqti (soniya)',10,60))+F.sel('rang','Rasm',[['oqqora','Oq-qora'],['rangli','Rangli']])+F.chk('kalit','3-betda javob')+F.seed()+F.note('1-betni doskada koʻrsating yoki oʻquvchilarga bering, 2-betni esa vaqt tugagach tarqating.'),
+  (o,F)=>F.two(F.num('soni','Oʻzgarishlar soni',1,6),F.num('vaqt','Qarash vaqti (soniya)',10,60))+F.sel('rang','Rasm',[['oqqora','Oq-qora'],['rangli','Rangli']])+F.chk('kalit','2-betda javob')+F.seed()+F.note('Ikkala rasm bitta varaqda. Varaqni oʻrtasidagi chiziqdan qirqing yoki buklang: avval yuqori qismini koʻrsating, vaqt tugagach pastki qismini bering.'),
   o=>`Xotira: nima oʻzgardi? (${o.soni} ta)`);
 
 function genSanash(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',nk={oson:3,orta:4,qiyin:5}[lv],mx={oson:6,orta:8,qiyin:9}[lv],color=o.rang==='rangli',pages=[],sub=`Variant № ${o.seed}`;
