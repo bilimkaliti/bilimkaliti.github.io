@@ -6,6 +6,7 @@ Sayt: https://bilimkaliti.github.io
 ## Fayllar
 - `index.html` — bosh sahifa (barcha boʻlimlar shu faylda)
 - `games/` — oʻyinlar: `toplam.html`, `bilim.html`, `sirli-xonalar.html`, `eshik-kodi.html`
+- `games/shakllar.html` — «Shakllar»: jismlar yoyilmasi (buklanish animatsiyasi) va kublardan qurish; 3D uchun `vendor/three.min.js` (three.js r149, MIT)
 - `games/baza/` — fanlar boʻyicha tayyor savollar
 - `materiallar2.js`, `materiallar3.js`, `materiallar4.js` — «Materiallar» boʻlimidagi qoʻshimcha varaqlar (mantiq, sudoku, shifr, oʻqish matnlari, diplom, til soʻzlari va boshqalar)
 - `mcheck.py` — AI tuzgan matematik savollarni dastur bilan tekshirish

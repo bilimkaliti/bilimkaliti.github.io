@@ -29,6 +29,8 @@ const CORE = [
   '/games/eshik-kodi.html',
   '/games/sirli-xonalar.html',
   '/games/toplam.html',
+  '/games/shakllar.html',
+  '/vendor/three.min.js',
   '/games/diplom.js'
 ];
 

@@ -11,7 +11,7 @@ const PAGES = ['', '#/oyinlar', '#/ai', '#/kutubxona', '#/vositalar', '#/uy',
 const GAMES = ['toplam.html?g=minora', 'toplam.html?g=xazina', 'toplam.html?g=raketa', 'toplam.html?g=mozaika',
   'toplam.html?g=bomba', 'toplam.html?g=tez', 'toplam.html?g=nishon', 'toplam.html?g=mental', 'toplam.html?g=juft',
   'toplam.html?g=zanjir', 'bilim.html?g=togri', 'bilim.html?g=jlash', 'bilim.html?g=tartib', 'bilim.html?g=guruh',
-  'bilim.html?g=timsoh', 'bilim.html?g=million', 'bilim.html?g=harf', 'sirli-xonalar.html', 'eshik-kodi.html',
+  'bilim.html?g=timsoh', 'bilim.html?g=million', 'bilim.html?g=harf', 'sirli-xonalar.html', 'eshik-kodi.html', 'shakllar.html',
   // boshqa fan toʻplami bilan (kanal postlaridagi havola turi)
   'toplam.html?g=xazina&set=k-ona5-turkum', 'toplam.html?g=minora&sinf=5&t=45'];
 const DATA = ['games/sets.json', 'games/grades.json', 'games/baza/matematika.json', 'games/baza/ona-tili.json',
