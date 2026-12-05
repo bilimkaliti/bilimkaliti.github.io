@@ -143,7 +143,7 @@ function drillQ(R,amal,lim,tab){const t=amal==='hammasi'?pick(R,['+','−','×',
 function genTezkor(o){const R=matRng(o.seed),amal=o.amal||'qoshayir',lim=num(o.oraliq,20,10,100),tab=o.jadval&&o.jadval!=='aralash'?o.jadval:'',n=[40,60,80,100].includes(+o.soni)?+o.soni:80;
   const cols=4,rows=Math.ceil(n/cols),qs=[];let prev='';
   while(qs.length<n){const q=drillQ(R,amal,lim,tab);if(q[0]===prev)continue;prev=q[0];qs.push(q)}
-  const rh=Math.min(52,Math.floor(760/rows)),fs=rh>=36?20:rh>=30?18:16,bw=fs*2.9,bh=rh-8;
+  const rh=Math.min(52,Math.floor(760/rows)),fs=rh>=36?20:rh>=30?18:16,bw=fs*2.3,bh=rh-8;
   const grid=ans=>`<div class="q-drill" style="grid-template-columns:repeat(${cols},1fr);grid-auto-flow:column;grid-template-rows:repeat(${rows},${rh}px);font-size:${fs}px">${qs.map((q,i)=>`<div><small style="color:#adb5bd;font-size:11px;margin-right:auto">${i+1}</small>${q[0]} = <b style="width:${bw}px;height:${bh}px;line-height:${bh-4}px">${ans?q[1]:''}</b></div>`).join('')}</div>`;
   const nm={qoshish:'Qoʻshish',ayirish:'Ayirish',qoshayir:'Qoʻshish va ayirish',karra:'Karra jadvali',bolish:'Boʻlish',hammasi:'4 amal aralash'}[amal]||'';
   const range=['karra','bolish'].includes(amal)?(tab?`${tab} ga`:'2–9 jadval'):amal==='hammasi'?`${lim} ichida, jadval`:`${lim} ichida`;

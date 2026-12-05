@@ -220,9 +220,9 @@ function genShifr(o){const R=matRng(o.seed),codes=shuf(R,Array.from({length:TOK.
   const rowsOf=(m,d)=>{let r=1,x=0;wordsOf(m).forEach(ws=>{const c=ws.length,w=c*(d.W+d.g)-d.g;if(x&&x+d.G+w>650){r++;x=w}else x+=(x?d.G:0)+w});return r};
   const mh=(m,sc)=>{const d=dim(sc);return rowsOf(m,d)*(d.fs+d.H+9+d.rg)+d.mb+6};
   const tot=sc=>msgs.reduce((a,m)=>a+mh(m,sc),0);
-  for(const c of [1,.92,.85,.78,.72,.66,.6]){SC=c;if(tot(c)<=675)break}
+  for(const c of [1,.92,.85,.78,.72,.66,.6]){SC=c;if(tot(c)<=650)break}
   const blk=(m,i)=>`<div style="display:flex;gap:10px"><b style="font-size:20px">${i+1}.</b><div style="flex:1">${line(m,false)}</div></div>`;
-  const sub="Variant № "+o.seed,groups=[[]];let used=0,cap=675;
+  const sub="Variant № "+o.seed,groups=[[]];let used=0,cap=650;
   msgs.forEach((m,i)=>{const h=mh(m,SC);if(groups[groups.length-1].length&&used+h>cap){groups.push([]);used=0;cap=870}groups[groups.length-1].push(i);used+=h});
   const pages=groups.map((g,k)=>(k?matHead('Shifr: xabarni yeching (davomi)',sub):matHead('Shifr: xabarni yeching',sub)+`<p class="z-note">Jadvaldan har bir raqamga mos harfni toping va xabarni toʻliq yozing.</p>${key}<div style="height:6px"></div>`)+g.map(i=>blk(msgs[i],i)).join('')+(k===groups.length-1?matName(true):''));
   if(o.kalit==='1')pages.push(matHead('Shifr — javoblar',sub)+`<ol class="z-ans" style="columns:1">${msgs.map(m=>`<li>${E(m)}</li>`).join('')}</ol>`);

@@ -255,9 +255,9 @@ const KT={
  musiqa:['Musiqa asboblari',[['🎸','gitara'],['🎹','pianino'],['🥁','nogʻora'],['🎻','skripka'],['🎺','truba'],['🎤','mikrofon'],['🎧','quloqchin'],['🎷','saksofon']]],
  ovqat:['Taomlar va ichimliklar',[['🍞','non'],['🧀','pishloq'],['🥛','sut'],['🥚','tuxum'],['🍚','guruch'],['🍯','asal'],['🍪','pechenye'],['🍰','tort']]]
 };
-function genRasmKarta(o){const R=matRng(o.seed||1),T0=o.mavzu==='aralash'?['Aralash kartochkalar',Object.values(KT).flatMap(v=>v[1])]:(KT[o.mavzu]||KT.hayvon),T=[T0[0],shuf(R,T0[1]).slice(0,o.mavzu==='aralash'?16:99)],items=T[1],show=o.soz!=='0',per=8,pages=[],f="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+function genRasmKarta(o){const R=matRng(o.seed||1),T0=o.mavzu==='aralash'?['Aralash kartochkalar',Object.values(KT).flatMap(v=>v[1])]:(KT[o.mavzu]||KT.hayvon),T=[T0[0],shuf(R,T0[1]).slice(0,o.mavzu==='aralash'?12:99)],items=T[1],show=o.soz!=='0',per=12,pages=[],f="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
   for(let k=0;k<items.length;k+=per){const part=items.slice(k,k+per);
-    pages.push(matHead('Kartochkalar: '+T[0],'Kesib oling')+`<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:226px;gap:0;border:2px dashed #999">${part.map(x=>`<div style="border:1px dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div style="font-size:112px;line-height:1.1;font-family:${f}">${x[0]}</div>${show?`<div style="font-size:34px;font-weight:900">${E(x[1])}</div>`:''}</div>`).join('')}</div>`)}
+    pages.push(matHead('Kartochkalar: '+T[0],'Kesib oling')+`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:226px;gap:0;border:2px dashed #999">${part.map(x=>`<div style="border:1px dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div style="font-size:112px;line-height:1.1;font-family:${f}">${x[0]}</div>${show?`<div style="font-size:34px;font-weight:900">${E(x[1])}</div>`:''}</div>`).join('')}</div>`)}
   return pages}
 reg('rasmkarta',{e:'🃏',n:'Rasmli kartochkalar',d:'Hayvonlar, mevalar, sabzavotlar, transport, fasllar va boshqa mavzular boʻyicha rasmli soʻz kartochkalari.',c:'#0b7285'},
   {mavzu:'hayvon',soz:'1',seed:String(1+Math.floor(Math.random()*999))},genRasmKarta,
