@@ -2,7 +2,7 @@
    Sahifalar va oʻyinlar: avval internetdan (har doim yangi versiya), internet boʻlmasa — saqlangan nusxa.
    Rasmlar va shriftlar: saqlangan nusxa darhol, orqada yangilanadi.
    Saytni yangilaganda shu yerdagi VERSION raqamini oshirish shart emas — sahifalar baribir internetdan olinadi. */
-const VERSION = 'bk-v107';
+const VERSION = 'bk-v108';
 const CORE = [
   '/',
   '/index.html',
@@ -10,7 +10,7 @@ const CORE = [
   '/fx.css',
   '/fx.js',
   '/materiallar2.js',
-  '/materiallar3.js','/materiallar4.js','/materiallar5.js','/materiallar6.js','/materiallar7.js','/materiallar8.js',
+  '/materiallar3.js','/materiallar4.js','/materiallar5.js','/materiallar6.js','/materiallar7.js','/materiallar8.js','/i18n.js',
   '/fonts.css',
   '/fonts/Satoshi-Variable.woff2',
   '/fonts/ClashDisplay-Variable.woff2',
