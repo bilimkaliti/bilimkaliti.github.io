@@ -115,8 +115,10 @@ const dirName=d=>({'0,1':'→','1,0':'↓','1,1':'↘','-1,1':'↗','0,-1':'←'
    1. SOʻZ QIDIRISH
    ===================================================================== */
 function genQidiruv(o){const R=matRng(o.seed),lang=WS[o.til]?o.til:'uz',L=WS[lang],th=L.th[o.mavzu]||L.th.maktab,lv=LV[o.daraja]?o.daraja:'oson';
-  const N={oson:10,orta:12,qiyin:14}[lv],dirs=DIRS[{oson:2,orta:4,qiyin:8}[lv]],want=num(o.soni,{oson:8,orta:10,qiyin:12}[lv],5,16);
-  const {g,placed}=placeWords(R,th[1],N,dirs,lang,want);fillGrid(R,g,L.alpha);
+  let N={oson:10,orta:12,qiyin:14}[lv];const dirs=DIRS[{oson:2,orta:4,qiyin:8}[lv]],want=num(o.soni,{oson:8,orta:10,qiyin:12}[lv],5,16);
+  let best=null;const N0=N;for(let k=0;k<120;k++){if(k&&k%40===0&&N<N0+2)N++;const t=placeWords(R,th[1],N,dirs,lang,want);if(!best||t.placed.length>best.placed.length||(t.placed.length===best.placed.length&&t.g.length<best.g.length))best=t;if(best.placed.length>=want)break}
+  N=best.g.length;
+  const {g,placed}=best;fillGrid(R,g,L.alpha);
   const words=placed.slice().sort((a,b)=>a.w.localeCompare(b.w)),lr=Math.ceil(words.length/4),gs=Math.min(660,1123-90-150-56-(58+lr*33)-56);
   const hint={oson:'Soʻzlar faqat chapdan oʻngga (→) va yuqoridan pastga (↓) yozilgan.',orta:'Soʻzlar →, ↓ va qiya (↘ ↗) yoʻnalishda yozilgan.',qiyin:'Soʻzlar 8 xil yoʻnalishda, teskarisiga ham yozilgan!'}[lv];
   const sub=`${th[0]} · ${LV[lv]} · ${N}×${N} · Variant № ${o.seed}`,list=ans=>`<div class="q-words">${words.map(p=>`<div><i${ans?' style="background:#d3f9d8"':''}></i>${E(p.w.toUpperCase())}${ans?` <small style="color:#868e96">${dirName(p.d)}</small>`:''}</div>`).join('')}</div>`;
@@ -126,7 +128,7 @@ function genQidiruv(o){const R=matRng(o.seed),lang=WS[o.til]?o.til:'uz',L=WS[lan
 const themeOpts=[['maktab','Maktab buyumlari'],['hayvon','Hayvonlar'],['meva','Mevalar'],['rang','Ranglar'],['kasb','Kasblar'],['tabiat','Tabiat'],['transport','Transport'],['tana','Tana aʼzolari'],['matematika','Matematika atamalari']];
 reg('qidiruv',{e:'🔎',n:'Soʻz qidirish',d:'Harflar jadvalidan soʻzlarni toping. Oʻzbek, ingliz va rus tilida, 9 ta mavzu, 3 daraja (10×10 dan 14×14 gacha). Javoblari bilan.',c:'#0b7285'},
   {til:'uz',mavzu:'maktab',daraja:'oson',soni:'',kalit:'1'},genQidiruv,
-  (o,F)=>F.two(F.sel('til','Til',[['uz','Oʻzbekcha'],['en','Inglizcha'],['ru','Ruscha']]),F.sel('mavzu','Mavzu',themeOpts))+F.two(F.sel('daraja','Daraja',[['oson','Oson (10×10, → ↓)'],['orta','Oʻrta (12×12, qiya ham)'],['qiyin','Qiyin (14×14, 8 yoʻnalish)']]),F.num('soni','Soʻzlar soni (boʻsh — avtomatik)',5,16))+F.chk('kalit','2-betda javob')+F.seed(),
+  (o,F)=>F.two(F.sel('til','Til',[['uz','Oʻzbekcha'],['en','Inglizcha'],['ru','Ruscha']]),F.sel('mavzu','Mavzu',themeOpts))+F.two(F.sel('daraja','Daraja',[['oson','Oson (10×10, → ↓)'],['orta','Oʻrta (12×12, qiya ham)'],['qiyin','Qiyin (14×14, 8 yoʻnalish)']]),(()=>{const lang=WS[o.til]?o.til:'uz',th=WS[lang].th[o.mavzu]||WS[lang].th.maktab,N={oson:10,orta:12,qiyin:14}[LV[o.daraja]?o.daraja:'oson'],mx=Math.min(16,th[1].filter(w=>{const c=cells(w,lang).length;return c>=2&&c<=N}).length);return F.num('soni',`Soʻzlar soni (5–${mx}, boʻsh — avtomatik)`,5,mx)})())+F.chk('kalit','2-betda javob')+F.seed(),
   o=>`Soʻz qidirish: ${((WS[o.til]||WS.uz).th[o.mavzu]||WS.uz.th.maktab)[0]}`);
 
 /* =====================================================================

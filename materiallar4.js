@@ -102,7 +102,7 @@ function genSahna(o){const R=matRng(o.seed),T=THM[o.mavzu]||THM.dengiz,lv=['oson
 function genYashirin(o){return o.mavzu==='shakllar'?genYashirinShakl(o):genSahna(o)}
 reg('yashirin',{e:'🕵️',n:'Yashirin buyumlarni top',d:'Chiziqli sahna (dengiz tubi, bogʻ, kosmos) ichiga yashiringan buyumlarni topish. Oq-qora yoki rangli, 3 daraja, javoblar bilan.',c:'#862e9c'},
   {mavzu:'dengiz',rang:'0',daraja:'orta',soni:'12',kalit:'1'},genYashirin,
-  (o,F)=>F.two(F.sel('mavzu','Sahna',[['dengiz','Dengiz tubi'],['bogh','Bogʻda'],['kosmos','Kosmosda'],['shakllar','Rangli shakllar (oddiy)']]),F.sel('daraja','Daraja',[['oson','Oson'],['orta','Oʻrta'],['qiyin','Qiyin']]))+F.two(F.num('soni','Buyumlar soni (6–16)',3,16),F.sel('rang','Rasm',[['0','Oq-qora (boʻyash uchun)'],['1','Rangli']]))+F.chk('kalit','2-betda javob')+F.seed(),
+  (o,F)=>F.two(F.sel('mavzu','Sahna',[['dengiz','Dengiz tubi'],['bogh','Bogʻda'],['kosmos','Kosmosda'],['shakllar','Rangli shakllar (oddiy)']]),F.sel('daraja','Daraja',[['oson','Oson'],['orta','Oʻrta'],['qiyin','Qiyin']]))+F.two((o.mavzu==='shakllar'?F.num('soni','Buyumlar soni (3–10)',3,10):F.num('soni','Buyumlar soni (6–16)',6,16)),F.sel('rang','Rasm',[['0','Oq-qora (boʻyash uchun)'],['1','Rangli']]))+F.chk('kalit','2-betda javob')+F.seed(),
   o=>`Yashirin buyumlarni top (${{oson:'oson',orta:'oʻrta',qiyin:'qiyin'}[o.daraja]||''})`);
 
 /* ===================== 2. DIPLOM ===================== */
@@ -175,7 +175,7 @@ function genLang(lang){const li=lang==='en'?2:3,LN=lang==='en'?'Ingliz tili':'Ru
       pages.push(matHead(LN+': tarjima qil',sub)+`<p class="z-note">Oʻzbekcha soʻzlarni ${LB} yozing.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 26px">${it.map((x,i)=>`<div style="display:flex;align-items:baseline;gap:8px;font-size:22px;font-weight:800;padding:10px 0"><b style="width:28px">${i+1}.</b><span style="min-width:110px">${E(x[1])}</span><span style="flex:1;border-bottom:2px solid #555;height:24px"></span></div>`).join('')}</div>`+matName(true));
       if(o.kalit==='1')pages.push(matHead(LN+' — javoblar',sub)+`<ol class="z-ans" style="columns:2">${it.map(x=>`<li>${E(x[1])} — <b>${E(x[li])}</b></li>`).join('')}</ol>`)}
     return pages}}
-const langForm=(o,F)=>F.two(F.sel('mavzu','Mavzu',[['aralash','🎲 Aralash'],...Object.entries(TH).map(([k,v])=>[k,v[0]])]),F.sel('tur','Topshiriq',[['moslash','Rasmni soʻz bilan ula'],['yoz','Rasm tagiga soʻzni yoz'],['tarjima','Oʻzbekchadan tarjima']]))+F.num('soni','Soʻzlar soni',4,12)+F.chk('kalit','2-betda javoblar')+F.seed();
+const langForm=(o,F)=>F.two(F.sel('mavzu','Mavzu',[['aralash','🎲 Aralash'],...Object.entries(TH).map(([k,v])=>[k,v[0]])]),F.sel('tur','Topshiriq',[['moslash','Rasmni soʻz bilan ula'],['yoz','Rasm tagiga soʻzni yoz'],['tarjima','Oʻzbekchadan tarjima']]))+(()=>{const mx=o.mavzu==='aralash'||!TH[o.mavzu]?12:Math.min(12,TH[o.mavzu][1].length);return F.num('soni',`Soʻzlar soni (4–${mx})`,4,mx)+(mx<12?F.note(`Bu mavzuda ${mx} ta soʻz bor. Koʻproq kerak boʻlsa «Aralash»ni tanlang (12 tagacha).`):'')})()+F.chk('kalit','2-betda javoblar')+F.seed();
 reg('ingliz',{e:'🔤',n:'Ingliz tili: soʻzlar',d:'Rasmli ingliz tili soʻzlari: rasmni soʻz bilan ulash, soʻz yozish, tarjima. 11 ta mavzu, javoblar bilan.',c:'#1864ab'},
   {mavzu:'hayvon',tur:'moslash',soni:'8',kalit:'1'},genLang('en'),langForm,o=>`Ingliz tili: ${(TH[o.mavzu]||['aralash'])[0]}`);
 reg('rus',{e:'🔡',n:'Rus tili: soʻzlar',d:'Rasmli rus tili soʻzlari: rasmni soʻz bilan ulash, soʻz yozish, tarjima. 11 ta mavzu, javoblar bilan.',c:'#c92a2a'},

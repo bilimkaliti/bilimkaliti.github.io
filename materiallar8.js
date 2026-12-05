@@ -100,6 +100,6 @@ function genFan(o){const R=matRng(o.seed),f=fanOf(o),tk=topicOf(o,f),[tn,la,lb,t
 reg('fanlar',{e:'🌍',n:'Fanlar boʻyicha varaq',d:'Geografiya, biologiya, kimyo, fizika, tarix, adabiyot, informatika, musiqa va boshqa fanlar: chiziq bilan ulash, javob yozish yoki test. Javoblari bilan.',c:'#1098ad'},
   {fan:'geografiya',mavzu:'poytaxt',tur:'ulash',soni:'',kalit:'1'},genFan,
   (o,F)=>{const f=fanOf(o),T=FV[f][2];return F.two(F.sel('fan','Fan',Object.entries(FV).map(([k,v])=>[k,v[0]])),F.sel('mavzu','Mavzu',Object.entries(T).map(([k,v])=>[k,`${v[0]} (${v[4].length})`])))+
-    F.two(F.sel('tur','Varaq turi',[['ulash','Chiziq bilan ulash'],['yozish','Javobni yozish'],['test','Test (A, B, C, D)']]),F.num('soni','Savollar soni (boʻsh — avtomatik)',4,12))+F.chk('kalit','2-betda javoblar')+F.seed()+F.note('Har safar «Yangi variant» bosilganda savollar tartibi va tanlovi oʻzgaradi.')},
+    F.two(F.sel('tur','Varaq turi',[['ulash','Chiziq bilan ulash'],['yozish','Javobni yozish'],['test','Test (A, B, C, D)']]),(()=>{const tk=topicOf(o,f),pr=T[tk][4],t=['ulash','yozish','test'].includes(o.tur)?o.tur:'ulash',u=t==='test'?pr.length:pr.filter((p,i,a)=>a.findIndex(x=>x[1]===p[1])===i).length,mx=Math.max(4,Math.min(t==='test'?12:10,u));return F.num('soni',`Savollar soni (4–${mx}, boʻsh — avtomatik)`,4,mx)})())+F.chk('kalit','2-betda javoblar')+F.seed()+F.note('Har safar «Yangi variant» bosilganda savollar tartibi va tanlovi oʻzgaradi.')},
   o=>{const f=fanOf(o);return `${FV[f][0]}: ${FV[f][2][topicOf(o,f)][0]}`});
 })();

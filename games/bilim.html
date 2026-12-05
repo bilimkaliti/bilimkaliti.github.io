@@ -160,6 +160,7 @@ details.adv h3{margin-top:12px}
 .cfl{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}.cfl i{position:absolute;display:block}
 #fsBtn{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:9px 16px;font-weight:900;font-size:15px;background:#16213e;background:color-mix(in srgb,#16213e 88%,transparent);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.lessnote{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99;max-width:min(92vw,640px);background:#fff4e6;color:#7a3c00;border:2px solid #ffa94d;border-radius:14px;padding:10px 16px;font-weight:700;font-size:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);text-align:center;animation:lnIn .35s ease}@keyframes lnIn{from{opacity:0;transform:translate(-50%,-12px)}}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fx.css?v=6"><script defer src="../fx.js?v=7"></script></head>
@@ -494,7 +495,9 @@ function startGame(){
   $('#ttl').innerHTML=`${M.icon} ${esc(M.name)} <span class="badge">${FAN_IC[cfg.fan]||'📘'} ${esc(cfg.fan)}</span>`;$('#sndBtn').textContent=cfg.sound?'🔊':'🔇';
   if(!(history.state&&history.state.bkd))try{history.pushState({bkd:1},'')}catch(e){}$('#setup').classList.add('hidden');$('#play').classList.remove('hidden');$('#end').classList.add('hidden');window.scrollTo(0,0);
   clearInterval(G.clk);G.clk=setInterval(()=>{const s=Math.floor((Date.now()-G.t0)/1000);$('#timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
-  drawScores();I.step()}
+  drawScores();I.step();
+  const want=MK==='timsoh'?Math.min(lenOf(),12):lenOf();if(I.per&&I.per<want){const u=M.len.t.toLowerCase(),d=document.createElement('div');d.className='lessnote';
+    d.textContent=`Tanlangan toʻplamda savol yetmadi: ${cfg.n>1?'har guruhga ':''}${want} ta oʻrniga ${I.per} ta (${u}). Koʻproq kerak boʻlsa, yana toʻplam belgilang.`;document.body.appendChild(d);setTimeout(()=>d.remove(),6500)}}
 function finish(){if(G.over)return;G.over=true;stopTimer();clearInterval(G.clk);
   const r=G.teams.slice().sort((a,b)=>b.score-a.score),top=r[0].score,win=r.filter(t=>t.score===top);
   $('#endT').textContent=G.teams.length===1?`Natija: ${top} ball`:win.length>1?'Durang! 🤝':`🏆 ${win[0].name} gʻolib!`;

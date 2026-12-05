@@ -188,7 +188,7 @@ function genKarta(o){const R=matRng(o.seed),MQ=shuf(matRng(o.seed+7),MAQ).slice(
     ...(o.kalit==='1'?[matHead('Ha yoki yoʻq? — javoblar',sub)+`<ol class="z-ans" style="columns:1">${it.map(x=>`<li>${E(x[0])} — <b>${x[1]?'HA':'YOʻQ'}</b></li>`).join('')}</ol>`]:[])]}
 reg('kartochka',{e:'🎴',n:'Topishmoq, maqol va «Ha/yoʻq»',d:'Topishmoq kartochkalari, maqolni tugatish va «Ha yoki yoʻq?» mantiqiy savollari. Javoblari bilan.',c:'#862e9c'},
   {tur:'topishmoq',soni:'8',kalit:'1'},genKarta,
-  (o,F)=>F.sel('tur','Varaq turi',[['topishmoq','Topishmoq kartochkalari'],['maqol','Maqolni tugat'],['hayyo','Ha yoki yoʻq? (mantiqiy savollar)']])+(o.tur==='maqol'?'':F.num('soni','Soni',4,16))+F.chk('kalit','Javoblar varagʻi')+F.seed()+F.note('Topishmoq va savollar sodda qilib yozilgan. Nashrdan oldin oʻqib chiqing.'),
+  (o,F)=>F.sel('tur','Varaq turi',[['topishmoq','Topishmoq kartochkalari'],['maqol','Maqolni tugat'],['hayyo','Ha yoki yoʻq? (mantiqiy savollar)']])+(o.tur==='maqol'?'':o.tur==='hayyo'?F.num('soni','Savollar soni (6–16)',6,16):F.num('soni','Topishmoqlar soni (4–12)',4,12))+F.chk('kalit','Javoblar varagʻi')+F.seed()+F.note('Topishmoq va savollar sodda qilib yozilgan. Nashrdan oldin oʻqib chiqing.'),
   o=>({topishmoq:'Topishmoq kartochkalari',maqol:'Maqolni tugat',hayyo:'Ha yoki yoʻq?'}[o.tur]||'Kartochkalar'));
 
 /* =====================================================================
