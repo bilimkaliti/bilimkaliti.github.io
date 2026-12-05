@@ -361,7 +361,7 @@ const RKPIC={
      rg('Y','rect','x="215" y="100" width="110" height="400" clip-path="url(#rkb)"',270,300,100),
      rg('B','rect','x="325" y="100" width="130" height="400" clip-path="url(#rkb)"',378,300,90),
      rg('S','circle','cx="70" cy="150" r="36"',70,150,56),
-     rg('S','circle','cx="140" cy="82" r="30"',140,82,48),
+     rg('S','circle','cx="155" cy="74" r="42"',155,74,64),
      rg('S','circle','cx="490" cy="120" r="36"',490,120,56)]},
  gul:{n:'Gul',defs:'',top:'',
   r:[rg('N','path','d="M0 600V525Q150 470 300 515T600 505V600Z"',300,572,280),
@@ -381,8 +381,8 @@ const RKPIC={
      rg('Y','rect','x="150" y="300" width="300" height="235"',300,328,200),
      rg('R','path','d="M120 305L300 150L480 305Z"',300,268,160),
      rg('N','rect','x="255" y="400" width="90" height="135"',300,470,76),
-     rg('S','rect','x="180" y="350" width="64" height="64"',212,382,56),
-     rg('S','rect','x="356" y="350" width="64" height="64"',388,382,56),
+     rg('S','rect','x="168" y="345" width="80" height="70"',208,380,72),
+     rg('S','rect','x="352" y="345" width="80" height="70"',392,380,72),
      rg('G','path','d="M0 600V548Q150 518 300 548T600 542V600Z"',300,580,300)]},
  kapalak:{n:'Kapalak',defs:'',top:'<path d="M292 180Q262 112 238 96M308 180Q338 112 362 96" fill="none" stroke="#1d2433" stroke-width="4" stroke-linecap="round"/>',
   r:[rg('G','path','d="M0 600V540Q150 508 300 545T600 535V600Z"',300,578,290),
@@ -403,45 +403,45 @@ const RKPIC={
      rg('R','rect','x="100" y="340" width="400" height="104" rx="26"',300,392,230),
      rg('O','circle','cx="205" cy="448" r="48"',205,448,66),
      rg('O','circle','cx="395" cy="448" r="48"',395,448,66)]},
- kema:{n:'Kema',defs:'',top:'<path d="M300 130V250" stroke="#1d2433" stroke-width="4"/>',
+ kema:{n:'Kema',defs:'',top:'<path d="M300 120V170" stroke="#1d2433" stroke-width="4"/>',
   r:[rg('Y','circle','cx="510" cy="90" r="52"',510,90,84),
      rg('S','ellipse','cx="95" cy="95" rx="75" ry="36"',95,95,115),
-     rg('R','rect','x="272" y="170" width="56" height="86"',300,213,50),
+     rg('R','rect','x="252" y="170" width="96" height="86"',300,213,80),
      rg('Y','rect','x="215" y="255" width="170" height="85"',300,298,130),
      rg('B','path','d="M0 600V440Q75 410 150 440T300 440T450 440T600 440V600Z"',300,540,320),
      rg('N','path','d="M95 340H505L435 470H165Z"',300,405,250)]},
  raketa:{n:'Raketa',defs:'',top:'',
   r:[rg('V','circle','cx="505" cy="125" r="58"',505,125,90),
-     rg('Y','circle','cx="90" cy="110" r="34"',90,110,52),
-     rg('Y','circle','cx="150" cy="300" r="30"',150,300,46),
-     rg('R','path','d="M222 345L135 470L222 440Z"',185,435,50),
-     rg('R','path','d="M378 345L465 470L378 440Z"',415,435,50),
+     rg('Y','circle','cx="90" cy="110" r="42"',90,110,64),
+     rg('Y','circle','cx="140" cy="290" r="37"',140,290,58),
+     rg('R','path','d="M222 315L84 505L222 450Z"',175,445,80),
+     rg('R','path','d="M378 315L516 505L378 450Z"',425,445,80),
      rg('O','path','d="M248 440Q300 580 352 440Z"',300,485,70),
      rg('S','path','d="M300 85Q385 170 385 345V440H215V345Q215 170 300 85Z"',300,370,130),
      rg('R','path','d="M300 85Q342 125 364 185H236Q258 125 300 85Z"',300,165,80),
      rg('B','circle','cx="300" cy="258" r="40"',300,258,64)]},
  archa:{n:'Archa',defs:'',top:'',
-  r:[rg('S','rect','x="0" y="520" width="600" height="80"',300,562,300),
-     rg('N','rect','x="268" y="470" width="64" height="70"',300,507,50),
+  r:[rg('S','rect','x="0" y="548" width="600" height="52"',300,574,300),
+     rg('N','rect','x="255" y="480" width="90" height="80"',300,525,70),
      rg('E','path','d="M95 500L300 300L505 500Z"',300,452,200),
      rg('G','path','d="M130 385L300 190L470 385Z"',300,342,150),
      rg('E','path','d="M175 270L300 100L425 270Z"',300,228,106),
-     rg('Y','circle','cx="300" cy="82" r="28"',300,82,44),
-     rg('R','circle','cx="215" cy="470" r="26"',215,470,38),
-     rg('B','circle','cx="390" cy="468" r="26"',390,468,38),
-     rg('R','circle','cx="300" cy="380" r="24"',300,380,36),
-     rg('O','circle','cx="300" cy="268" r="22"',300,268,34)]},
+     rg('Y','circle','cx="300" cy="72" r="40"',300,72,62),
+     rg('R','circle','cx="200" cy="466" r="39"',200,466,62),
+     rg('B','circle','cx="400" cy="466" r="39"',400,466,62),
+     rg('R','circle','cx="300" cy="368" r="39"',300,368,62),
+     rg('O','circle','cx="300" cy="252" r="38"',300,252,60)]},
  daraxt:{n:'Olma daraxti',defs:'',top:'',
   r:[rg('G','path','d="M0 600V520Q150 480 300 515T600 505V600Z"',300,568,290),
      rg('Y','circle','cx="520" cy="85" r="50"',520,85,80),
      rg('S','ellipse','cx="90" cy="90" rx="72" ry="34"',90,90,110),
-     rg('N','rect','x="265" y="330" width="70" height="195"',300,440,56),
+     rg('N','rect','x="250" y="330" width="100" height="195"',300,440,84),
      rg('E','circle','cx="200" cy="260" r="98"',150,285,100),
      rg('E','circle','cx="400" cy="260" r="98"',450,285,100),
      rg('G','circle','cx="300" cy="185" r="105"',300,150,120),
-     rg('R','circle','cx="235" cy="335" r="27"',235,335,40),
-     rg('R','circle','cx="365" cy="335" r="27"',365,335,40),
-     rg('R','circle','cx="300" cy="265" r="27"',300,265,40)]},
+     rg('R','circle','cx="222" cy="335" r="39"',222,335,62),
+     rg('R','circle','cx="378" cy="335" r="39"',378,335,62),
+     rg('R','circle','cx="300" cy="255" r="39"',300,255,62)]},
  qoziqorin:{n:'Qoʻziqorin',defs:'',top:'',
   r:[rg('G','path','d="M0 600V515Q150 480 300 510T600 505V600Z"',300,568,290),
      rg('Y','circle','cx="520" cy="85" r="50"',520,85,80),
@@ -450,7 +450,7 @@ const RKPIC={
      rg('R','path','d="M105 335Q115 105 300 100Q485 105 495 335Z"',300,300,230),
      rg('W','circle','cx="195" cy="225" r="38"',195,225,58),
      rg('W','circle','cx="405" cy="225" r="38"',405,225,58),
-     rg('Y','circle','cx="300" cy="170" r="32"',300,170,50)]},
+     rg('Y','circle','cx="300" cy="165" r="39"',300,165,62)]},
  kamalak:{n:'Kamalak',defs:'',top:'',
   r:[rg('G','rect','x="0" y="500" width="600" height="100"',300,560,300),
      rg('Y','circle','cx="520" cy="85" r="48"',520,85,76),
@@ -467,9 +467,37 @@ const RKPIC={
      rg('B','circle','cx="105" cy="100" r="42"',105,100,66),
      rg('B','circle','cx="500" cy="150" r="42"',500,150,66)]}
 };
+// Har bir boʻlakning haqiqatda koʻrinadigan qismini oʻlchaymiz (ustidagi boʻlaklar, chiziqlar va bezaklar chiqarib tashlanadi),
+// keyin misolni chiziqlarga tegmaydigan eng yaqin joyga qoʻyamiz. Natija rasm boʻyicha keshlanadi.
+const RKMASK={},RKST=5,RKN=120;
+function rkMask(P){const key=P.n;if(RKMASK[key])return RKMASK[key];if(typeof document==='undefined'||!document.body)return null;
+  const host=document.createElement('div');host.style.cssText='position:absolute;left:-3000px;top:0;width:600px;height:600px;visibility:hidden;pointer-events:none';
+  host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><defs>${P.defs||''}</defs>${P.r.map(r=>`<${r.tag} ${r.a} fill="#fff" stroke="#000" stroke-width="4"/>`).join('')}<g>${P.top||''}</g></svg>`;
+  document.body.appendChild(host);const svg=host.firstChild,els=[...svg.children].filter(e=>e.tagName!=='defs'&&e.tagName!=='g'),deco=[...svg.querySelector('g').querySelectorAll('*')].filter(e=>e.isPointInFill),pt=svg.createSVGPoint();
+  const clipOf=e=>{const m=(e.getAttribute('clip-path')||'').match(/#([^)]+)\)/);return m?[...svg.querySelectorAll('clipPath')].find(c=>c.id===m[1]).firstElementChild:null},clips=els.map(clipOf);
+  const inClip=i=>!clips[i]||clips[i].isPointInFill(pt),fat=(e,w)=>{const o=e.getAttribute('stroke-width');e.setAttribute('stroke-width',w);const k=e.isPointInStroke(pt);e.setAttribute('stroke-width',o);return k};
+  const own=new Int8Array(RKN*RKN).fill(-1);
+  for(let gy=0;gy<RKN;gy++)for(let gx=0;gx<RKN;gx++){pt.x=gx*RKST+RKST/2;pt.y=gy*RKST+RKST/2;if(pt.x<14||pt.y<14||pt.x>586||pt.y>586)continue;
+    let top=-1;els.forEach((e,i)=>{if(e.isPointInFill(pt)&&inClip(i))top=i});if(top<0)continue;let bad=false;
+    for(let j=top;j<els.length&&!bad;j++)if(fat(els[j],15)&&inClip(j))bad=true;
+    for(const d of deco){if(bad)break;if(d.isPointInFill(pt)&&d.getAttribute('fill')!=='none')bad=true;else if(d.getAttribute('stroke')&&fat(d,(+d.getAttribute('stroke-width')||3)+8))bad=true}
+    if(!bad)own[gy*RKN+gx]=top}
+  host.remove();return RKMASK[key]=own}
+function rkPlace(own,ri,tw,th,hx,hy){const W=Math.ceil(tw/RKST),H=Math.ceil(th/RKST);let best=null;
+  // prefiks-summa bilan toʻrtburchak toʻliq shu boʻlakniki ekanini tez tekshiramiz
+  const sat=new Int32Array((RKN+1)*(RKN+1));
+  for(let y=0;y<RKN;y++)for(let x=0;x<RKN;x++)sat[(y+1)*(RKN+1)+x+1]=(own[y*RKN+x]===ri?1:0)+sat[y*(RKN+1)+x+1]+sat[(y+1)*(RKN+1)+x]-sat[y*(RKN+1)+x];
+  for(let y=0;y+H<=RKN;y++)for(let x=0;x+W<=RKN;x++){const v=sat[(y+H)*(RKN+1)+x+W]-sat[y*(RKN+1)+x+W]-sat[(y+H)*(RKN+1)+x]+sat[y*(RKN+1)+x];if(v!==W*H)continue;
+    const cx=(x+W/2)*RKST,cy=(y+H/2)*RKST,d=(cx-hx)**2+(cy-hy)**2;if(!best||d<best[2])best=[cx,cy,d]}
+  return best}
+const RKPOS={};
+function rkLabel(P,i,r,t){const own=rkMask(P),mx=clamp(r.w/(t.length*.58),13,28);if(!own)return[r.tx,r.ty,mx];const k=P.n+'|'+i+'|'+t.length+'|'+Math.round(mx);if(RKPOS[k])return RKPOS[k];
+  const cx=rkLabel.cx||(rkLabel.cx=document.createElement('canvas').getContext('2d'));
+  for(let fs=Math.round(Math.max(mx,15));fs>=11;fs--){cx.font=`800 ${fs}px Nunito,Arial,sans-serif`;const tw=Math.max(cx.measureText(t).width*1.06,fs*.6*t.length*.8)+6,th=fs*.95+4,b=rkPlace(own,i,tw,th,r.tx,r.ty);if(b)return RKPOS[k]=[Math.round(b[0]),Math.round(b[1]),fs]}
+  return RKPOS[k]=[r.tx,r.ty,mx]}
 function rkSvg(P,val,R,lv,ans){let s=`<svg class="z-svg" viewBox="0 0 600 600" aria-hidden="true"><rect x="2" y="2" width="596" height="596" rx="18" fill="#fff" stroke="#1d2433" stroke-width="3"/>${P.defs?`<defs>${P.defs}</defs>`:''}`;
-  P.r.forEach(r=>{const fill=ans?(RKP[r.c]||RKP.W)[1]:'#fff';s+=`<${r.tag} ${r.a} fill="${fill}" stroke="#1d2433" stroke-width="4" stroke-linejoin="round"/>`;
-    if(!ans&&!r.decor){const t=matRangQ(val[r.c],lv,R),fs=clamp(r.w/(t.length*.58),13,28);s+=`<text x="${r.tx}" y="${r.ty}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}" font-weight="800" font-family="Nunito,Arial,sans-serif" fill="#111">${E(t)}</text>`}});
+  P.r.forEach((r,i)=>{const fill=ans?(RKP[r.c]||RKP.W)[1]:'#fff';s+=`<${r.tag} ${r.a} fill="${fill}" stroke="#1d2433" stroke-width="4" stroke-linejoin="round"/>`;
+    if(!ans&&!r.decor){const t=matRangQ(val[r.c],lv,R),[lx,ly,fs]=rkLabel(P,i,r,t);s+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="central" font-size="${fs.toFixed(1)}" font-weight="800" font-family="Nunito,Arial,sans-serif" fill="#111">${E(t)}</text>`}});
   return s+(P.top||'')+'</svg>'}
 function genRangKontur(o){const P=RKPIC[o.rasm]||RKPIC.baliq,lv=MLEV[o.daraja]?o.daraja:'q10',R=matRng(o.seed),cnt={};
   P.r.forEach(r=>{if(!r.decor)cnt[r.c]=(cnt[r.c]||0)+1});const codes=Object.keys(cnt),val=matRangVals(codes,lv,R,cnt);
