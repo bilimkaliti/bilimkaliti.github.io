@@ -102,4 +102,60 @@ reg('fanlar',{e:'🌍',n:'Fanlar boʻyicha varaq',d:'Geografiya, biologiya, kimy
   (o,F)=>{const f=fanOf(o),T=FV[f][2];return F.two(F.sel('fan','Fan',Object.entries(FV).map(([k,v])=>[k,v[0]])),F.sel('mavzu','Mavzu',Object.entries(T).map(([k,v])=>[k,`${v[0]} (${v[4].length})`])))+
     F.two(F.sel('tur','Varaq turi',[['ulash','Chiziq bilan ulash'],['yozish','Javobni yozish'],['test','Test (A, B, C, D)']]),(()=>{const tk=topicOf(o,f),pr=T[tk][4],t=['ulash','yozish','test'].includes(o.tur)?o.tur:'ulash',u=t==='test'?pr.length:pr.filter((p,i,a)=>a.findIndex(x=>x[1]===p[1])===i).length,mx=Math.max(4,Math.min(t==='test'?12:10,u));return F.num('soni',`Savollar soni (4–${mx}, boʻsh — avtomatik)`,4,mx)})())+F.chk('kalit','2-betda javoblar')+F.seed()+F.note('Har safar «Yangi variant» bosilganda savollar tartibi va tanlovi oʻzgaradi.')},
   o=>{const f=fanOf(o);return `${FV[f][0]}: ${FV[f][2][topicOf(o,f)][0]}`});
+
+/* =====================================================================
+   MENTAL ARIFMETIKA varagʻi (oʻyindagi darajalar bilan bir xil)
+   ===================================================================== */
+const MLV=[[3,1,9,0],[4,1,9,.4],[5,1,9,.45],[7,1,9,.45],[4,10,50,.4],[5,10,99,.45],[7,10,99,.45],[4,100,999,.4],[6,100,999,.45],[8,5,999,.45]];
+const MLVT=['bir xonali, faqat qoʻshish','bir xonali, qoʻshish-ayirish','bir xonali, 5 ta son','bir xonali, tez (7 ta son)','ikki xonali (10–50)','ikki xonali (10–99)','ikki xonali, 7 ta son','uch xonali (100–999)','uch xonali, koʻp son','chempion: aralash, 8 ta son'];
+const MNM={qa:'Qoʻshish-ayirish',kop:'Koʻpaytirish',bol:'Boʻlish',aralash:'Toʻrt amal'};
+const rI=(R,a,b)=>a+Math.floor(R()*(b-a+1));
+function mGen(R,A,lv,depth){
+  const [n0,a,b,neg]=MLV[lv-1],mix=b===999&&a<100,pk=()=>mix?(R()<.5?rI(R,5,99):rI(R,100,999)):rI(R,a,b);
+  if(A==='qa'){let v=pk();const seq=[{o:'',x:v}];
+    for(let i=1;i<n0;i++){let x=pk(),k=0;while((x===seq[i-1].x||(a<10&&x+seq[i-1].x===10&&R()<.5))&&k++<8)x=pk();
+      if(R()<neg&&v-x>=0){seq.push({o:'-',x});v-=x}else{seq.push({o:'+',x});v+=x}}
+    return{seq,sum:v}}
+  const fm=lv<=4?[2,5]:lv<=7?[2,9]:[2,12],cap=lv<=4?100:lv<=7?1000:10000,sm=lv<=4?[1,9]:lv<=7?[2,20]:[5,99];
+  const ops=A==='kop'?['*','*','+','-']:A==='bol'?['/','/','+','-']:['*','/','+','-'],n=Math.max(3,Math.min(n0,lv<=4?4:lv<=7?5:6));
+  let v=rI(R,sm[0],sm[1]);if(A!=='kop')v=rI(R,fm[0],fm[1])*rI(R,2,lv<=4?6:12);
+  const seq=[{o:'',x:v}];let mul=0;
+  for(let i=1;i<n;i++){let st=null;
+    for(let k=0;k<40&&!st;k++){const o=ops[rI(R,0,ops.length-1)];
+      if(o==='*'){const x=rI(R,fm[0],fm[1]);if(v*x<=cap&&v>1)st={o,x}}
+      else if(o==='/'){const ds=[];for(let d=fm[0];d<=fm[1];d++)if(v%d===0&&v/d>=1&&v!==d)ds.push(d);if(ds.length)st={o,x:ds[rI(R,0,ds.length-1)]}}
+      else if(o==='+'){const x=rI(R,sm[0],sm[1]*(lv>7?3:2));if(v+x<=cap)st={o,x}}
+      else{const x=rI(R,sm[0],sm[1]*(lv>7?3:2));if(v-x>=1)st={o,x}}
+      if(st&&(st.o==='*'||st.o==='/')&&mul>=n-1-Math.floor((n-1)/3)&&k<30)st=null}
+    if(!st)st=v>sm[1]?{o:'-',x:rI(R,1,Math.min(v-1,sm[1]))}:{o:'+',x:rI(R,sm[0],sm[1])};
+    if(st.o==='*'||st.o==='/')mul++;
+    v=st.o==='*'?v*st.x:st.o==='/'?v/st.x:st.o==='+'?v+st.x:v-st.x;seq.push(st)}
+  if(!mul&&(depth||0)<30)return mGen(R,A,lv,(depth||0)+1);
+  return{seq,sum:v}}
+const msym=it=>it.o==='*'?'×':it.o==='/'?'÷':it.o==='-'?'−':'+';
+function genMental(o){
+  const R=matRng(o.seed),A=MNM[o.amal]?o.amal:'qa',lv=num(o.daraja,3,1,10),n=[12,18,24,30].includes(+o.soni)?+o.soni:24,key=o.kalit==='1';
+  const qs=[],seen=new Set();let guard=0;
+  while(qs.length<n&&guard++<400){const g=mGen(R,A,lv),k=g.seq.map(x=>x.o+x.x).join(',');if(seen.has(k))continue;seen.add(k);qs.push(g)}
+  const col=A==='qa',sub=`${MNM[A]} · ${lv}-daraja (${MLVT[lv-1]}) · Variant № ${o.seed}`;
+  const cardH=col?(qs[0].seq.length*24+60):62,perRow=col?(lv>=8?5:6):2,rowsPP=Math.max(1,Math.floor(760/(cardH+10))),perPage=rowsPP*perRow;
+  const card=(g,i)=>col
+    ?`<div style="border:2.5px solid #1d2433;border-radius:12px;padding:6px 9px 4px;background:#fff"><b style="font-size:12px;color:#667">${i+1}</b><div style="text-align:right;font-weight:800;font-size:${lv>=8?17:19}px;line-height:24px;font-variant-numeric:tabular-nums">${g.seq.map((it,j)=>`<div>${j?(it.o==='-'?'−':'+'):'&nbsp;'}${it.x}</div>`).join('')}</div><div style="border-top:3px solid #1d2433;height:28px;margin-top:3px"></div></div>`
+    :`<div style="display:flex;align-items:center;gap:8px;border:2.5px solid #1d2433;border-radius:12px;padding:6px 12px;height:${cardH-12}px;font-size:${lv>=7?16:19}px;font-weight:800;background:#fff;overflow:hidden"><em style="font-style:normal;color:#667;font-size:13px;min-width:22px">${i+1}.</em><span style="white-space:nowrap">${g.seq.map((it,j)=>j?` ➝ ${msym(it)}${it.x}`:String(it.x)).join('')}</span><span>=</span><b style="flex:1;border-bottom:3px solid #1d2433;height:26px;min-width:36px"></b></div>`;
+  const gridCss=`display:grid;grid-template-columns:repeat(${perRow},minmax(0,1fr));gap:10px`;
+  const pages=[];
+  for(let s=0;s<qs.length;s+=perPage){
+    const part=qs.slice(s,s+perPage),last=s+perPage>=qs.length,first=s===0;
+    pages.push(matHead(first?'Mental arifmetika':'Mental arifmetika (davomi)',sub)
+      +(first?`<p class="q-note">${col?'Sonlarni ustun boʻylab ketma-ket qoʻshing yoki ayiring, javobni chiziq ostiga yozing. Faqat ongda hisoblang!':'Amallarni chapdan oʻngga ketma-ket bajaring va javobni yozing. Faqat ongda hisoblang!'}</p>`:'')
+      +`<div style="${gridCss}">${part.map((g,i)=>card(g,s+i)).join('')}</div>`+(last?matName(true):''));
+  }
+  if(key)pages.push(matHead('Mental arifmetika — javoblar',sub,'kalit')+`<div class="q-box" style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px 14px;font-size:17px;font-weight:800">${qs.map((g,i)=>`<div><span style="color:#667;font-size:13px">${i+1}.</span> ${g.sum}</div>`).join('')}</div>`);
+  return pages}
+reg('mental',{e:'🧮',n:'Mental arifmetika varagʻi',d:'Ongda hisoblash varagʻi: ustunli qoʻshish-ayirish yoki ketma-ket amallar zanjiri. 10 ta daraja (bir xonalidan uch xonaligacha), javoblar bilan.',c:'#0ca678'},
+  {amal:'qa',daraja:'3',soni:'24',kalit:'1'},genMental,
+  (o,F)=>F.two(F.sel('amal','Amal',[['qa','Qoʻshish-ayirish (ustun)'],['kop','Koʻpaytirish (zanjir)'],['bol','Boʻlish (zanjir)'],['aralash','Toʻrt amal (zanjir)']]),F.sel('daraja','Daraja',MLVT.map((t,i)=>[String(i+1),(i+1)+'-daraja: '+t])))+
+    F.sel('soni','Misollar soni',[['12','12 ta'],['18','18 ta'],['24','24 ta'],['30','30 ta']])+F.chk('kalit','2-betda javoblar')+F.seed()+
+    F.note('Daraja oʻyindagi «Mental arifmetika» darajalari bilan bir xil: sinfda oʻynab boʻlgach, shu varaqni mustaqil ish sifatida bering.'),
+  o=>`Mental arifmetika: ${MNM[o.amal]||''}, ${o.daraja||3}-daraja`);
 })();
