@@ -211,13 +211,19 @@ function genShifr(o){const R=matRng(o.seed),codes=shuf(R,Array.from({length:TOK.
   // kalit: harf — raqam (2 qator × 14)
   const kr=a=>`<tr>${a.map(t=>`<td style="border:1.5px solid #555;padding:3px 0;background:#f1ecdf"><span style="font-size:19px;font-weight:900">${E(t)}</span></td>`).join('')}</tr><tr>${a.map(t=>`<td style="border:1.5px solid #555;padding:5px 0"><b style="font-size:18px">${map[t]}</b></td>`).join('')}</tr>`;
   const key=`<table class="z-t" style="table-layout:fixed">${kr(TOK.slice(0,14))}${kr(TOK.slice(14))}</table>`;
-  const line=(m,ans)=>{const tk=tokenize(m),words=[];let cur=[];tk.forEach(t=>{if(t===' '){if(cur.length)words.push(cur);cur=[]}else cur.push(t)});if(cur.length)words.push(cur);
-    return `<div style="display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px">${words.map(w=>`<div style="display:flex;gap:4px">${w.map(t=>`<div style="text-align:center;width:38px"><div style="font-weight:900;font-size:19px;border:1.5px solid #333;border-radius:6px;padding:2px 0">${map[t]}</div><div style="border-bottom:1.5px solid #333;height:30px;font-size:21px;font-weight:900;line-height:30px;color:#1971c2">${ans?E(t):''}</div></div>`).join('')}</div>`).join('')}</div>`};
-  // xabar balandligini taxminlab, betlarga taqsimlaymiz (varaqdan chiqib ketmasin)
-  const rowsOf=m=>{const ws=[];let cur=0;tokenize(m).forEach(t=>{if(t===' '){if(cur)ws.push(cur);cur=0}else cur++});if(cur)ws.push(cur);let r=1,x=0;ws.forEach(c=>{const w=c*42-4;if(x&&x+22+w>660){r++;x=w}else x+=(x?22:0)+w});return r};
-  const mh=m=>rowsOf(m)*72+30,blk=(m,i)=>`<div style="display:flex;gap:10px"><b style="font-size:20px">${i+1}.</b><div style="flex:1">${line(m,false)}</div></div>`;
-  const sub="Variant № "+o.seed,groups=[[]];let used=0,cap=660;
-  msgs.forEach((m,i)=>{const h=mh(m);if(groups[groups.length-1].length&&used+h>cap){groups.push([]);used=0;cap=870}groups[groups.length-1].push(i);used+=h});
+  const wordsOf=m=>{const tk=tokenize(m),words=[];let cur=[];tk.forEach(t=>{if(t===' '){if(cur.length)words.push(cur);cur=[]}else cur.push(t)});if(cur.length)words.push(cur);return words};
+  const dim=sc=>({W:Math.round(38*sc),fs:Math.round(19*sc),H:Math.round(30*sc),G:Math.round(22*sc),g:Math.max(2,Math.round(4*sc)),rg:Math.round(8*sc),mb:Math.round(16*sc),af:Math.round(21*sc)});
+  let SC=1;
+  const line=(m,ans)=>{const d=dim(SC);
+    return `<div style="display:flex;flex-wrap:wrap;gap:${d.rg}px ${d.G}px;margin:0 0 ${d.mb}px">${wordsOf(m).map(w=>`<div style="display:flex;gap:${d.g}px">${w.map(t=>`<div style="text-align:center;width:${d.W}px"><div style="font-weight:900;font-size:${d.fs}px;border:1.5px solid #333;border-radius:6px;padding:2px 0">${map[t]}</div><div style="border-bottom:1.5px solid #333;height:${d.H}px;font-size:${d.af}px;font-weight:900;line-height:${d.H}px;color:#1971c2">${ans?E(t):''}</div></div>`).join('')}</div>`).join('')}</div>`};
+  // xabar balandligini taxminlab masshtabni tanlaymiz: hammasi bitta varaqqa sigʻsin
+  const rowsOf=(m,d)=>{let r=1,x=0;wordsOf(m).forEach(ws=>{const c=ws.length,w=c*(d.W+d.g)-d.g;if(x&&x+d.G+w>650){r++;x=w}else x+=(x?d.G:0)+w});return r};
+  const mh=(m,sc)=>{const d=dim(sc);return rowsOf(m,d)*(d.fs+d.H+9+d.rg)+d.mb+6};
+  const tot=sc=>msgs.reduce((a,m)=>a+mh(m,sc),0);
+  for(const c of [1,.92,.85,.78,.72,.66,.6]){SC=c;if(tot(c)<=675)break}
+  const blk=(m,i)=>`<div style="display:flex;gap:10px"><b style="font-size:20px">${i+1}.</b><div style="flex:1">${line(m,false)}</div></div>`;
+  const sub="Variant № "+o.seed,groups=[[]];let used=0,cap=675;
+  msgs.forEach((m,i)=>{const h=mh(m,SC);if(groups[groups.length-1].length&&used+h>cap){groups.push([]);used=0;cap=870}groups[groups.length-1].push(i);used+=h});
   const pages=groups.map((g,k)=>(k?matHead('Shifr: xabarni yeching (davomi)',sub):matHead('Shifr: xabarni yeching',sub)+`<p class="z-note">Jadvaldan har bir raqamga mos harfni toping va xabarni toʻliq yozing.</p>${key}<div style="height:6px"></div>`)+g.map(i=>blk(msgs[i],i)).join('')+(k===groups.length-1?matName(true):''));
   if(o.kalit==='1')pages.push(matHead('Shifr — javoblar',sub)+`<ol class="z-ans" style="columns:1">${msgs.map(m=>`<li>${E(m)}</li>`).join('')}</ol>`);
   return pages}
