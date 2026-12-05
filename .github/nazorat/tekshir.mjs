@@ -77,7 +77,7 @@ async function main() {
     for (const g of GAMES) {
       const { ctx, p, errs } = await openPage(browser, SITE + 'games/' + g, opts);
       const r = await p.evaluate(() => {
-        const s = document.getElementById('startBtn');
+        const s = document.getElementById('startBtn') || document.getElementById('playBtn');   // «Shakllar» — oʻyin emas, vosita: tugmasi «Yigʻish»
         if (!s || !s.offsetParent) return { start: false };
         s.scrollIntoView({ block: 'center' });
         const q = s.getBoundingClientRect();
@@ -88,7 +88,7 @@ async function main() {
       if (!r.start) errs.push('«Oʻyinni boshlash» tugmasi topilmadi');
       else {
         if (r.covered.length) errs.push('«Oʻyinni boshlash» tugmasini boshqa element yopib qoʻygan: ' + r.covered.join(', '));
-        try { await p.click('#startBtn', { timeout: 5000, force: true }); await p.waitForTimeout(2000); }
+        try { await p.click('#startBtn, #playBtn', { timeout: 5000, force: true }); await p.waitForTimeout(2000); }
         catch (e) { errs.push('oʻyin boshlanmadi: ' + e.message.split('\n')[0]); }
       }
       if (errs.length) bad(`${label}: oʻyin ${g}`, errs.slice(0, 3).join('; '));
