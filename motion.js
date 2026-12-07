@@ -21,12 +21,14 @@
  var seen=new WeakSet();
  function reveal(){
   if(off())return;
-  var els=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !seen.has(e)&&!e.closest('.a4,.noanim')});
+  var vh=window.innerHeight,els=[].slice.call(document.querySelectorAll(SEL)).filter(function(e){return !seen.has(e)&&!e.closest('.a4,.noanim')});
   if(!els.length)return;els.forEach(function(e){seen.add(e)});
-  ScrollTrigger.batch(els,{start:'top 94%',once:true,onEnter:function(b){
-   gsap.fromTo(b,{y:26,autoAlpha:0},{y:0,autoAlpha:1,duration:.55,ease:'power3.out',stagger:.045,overwrite:true,clearProps:'transform,opacity,visibility'})}});
-  /* birinchi koʻrinadigan kartalar ScrollTrigger tomonidan oʻzi chaqiriladi */
-  ScrollTrigger.refresh()}
+  /* ekranda allaqachon koʻrinib turgan kartalarga tegmaymiz (miltillamasligi uchun); faqat pastdagilar skrollda paydo boʻladi */
+  var below=els.filter(function(e){return e.getBoundingClientRect().top>vh*0.98});
+  if(!below.length)return;
+  gsap.set(below,{y:28,autoAlpha:0});
+  ScrollTrigger.batch(below,{start:'top 97%',once:true,onEnter:function(b){
+   gsap.to(b,{y:0,autoAlpha:1,duration:.5,ease:'power2.out',stagger:.06,overwrite:true,clearProps:'transform,opacity,visibility'})}})}
  var t=0,app=document.getElementById('app');
  function kick(){clearTimeout(t);t=setTimeout(reveal,60)}
  if(app)new MutationObserver(kick).observe(app,{childList:true,subtree:true});
