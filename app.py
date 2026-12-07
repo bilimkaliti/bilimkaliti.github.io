@@ -3300,6 +3300,7 @@ def build_app() -> web.Application:
                      ("/api/hw/submit", api_hw_submit), ("/api/hw/list", api_hw_list), ("/api/hw/delete", api_hw_delete)):
         app.router.add_post(path, fn)
     app.router.add_get("/api/daily", api_daily)
+    app.router.add_get("/api/ping", api_ping)   # UptimeRobot / GitHub uygʻotish GET (va HEAD) bilan keladi
     app.router.add_get("/api/dars", api_dars)
     app.router.add_static("/games/", GAMES_DIR)
     SimpleRequestHandler(dispatcher=dp, bot=bot).register(app, path=WEBHOOK_PATH)
