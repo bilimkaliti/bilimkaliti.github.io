@@ -2,7 +2,7 @@
    Sahifalar va oʻyinlar: avval internetdan (har doim yangi versiya), internet boʻlmasa — saqlangan nusxa.
    Rasmlar va shriftlar: saqlangan nusxa darhol, orqada yangilanadi.
    Saytni yangilaganda shu yerdagi VERSION raqamini oshirish shart emas — sahifalar baribir internetdan olinadi. */
-const VERSION = 'bk-v123';
+const VERSION = 'bk-v124';
 const CORE = [
   '/',
   '/index.html',
@@ -13,7 +13,7 @@ const CORE = [
   '/vendor/gsap.min.js',
   '/vendor/ScrollTrigger.min.js',
   '/vendor/lenis.min.js',
-  '/materiallar2.js',
+  '/sahnalar.js','/materiallar2.js',
   '/materiallar3.js','/materiallar4.js','/materiallar5.js','/materiallar6.js','/materiallar7.js','/materiallar8.js','/i18n.js',
   '/fonts.css',
   '/fonts/Satoshi-Variable.woff2',

@@ -1356,7 +1356,7 @@ MAT_GENS = {
     "ortiqcha": {"daraja": 6, "soni": 2, "kalit": 1, "seed": 6},
     "sudoku": {"olcham": 1, "belgi": 6, "daraja": 6, "soni": 1, "kalit": 1, "seed": 6},
     "shifr": {"matn": 60, "soni": 1, "kalit": 1, "seed": 6},
-    "farq": {"soni": 2, "rang": 8, "kalit": 1, "seed": 6},
+    "farq": {"soni": 2, "rang": 8, "sahna": 8, "rejim": 8, "vaqt": 2, "kalit": 1, "seed": 6},
     "xotira": {"soni": 1, "vaqt": 2, "rang": 8, "kalit": 1, "seed": 6},
     "sanash": {"daraja": 6, "rang": 8, "kalit": 1, "seed": 6},
     "nuqta": {"rasm": 12, "soni": 2, "kalit": 1},
