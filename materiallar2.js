@@ -253,8 +253,8 @@ function sceneDiff(R,sc,k,color){const b={cols:sc.cols,rows:sc.rows,items:sc.ite
   b.items=b.items.filter(x=>!x.gone);return{b,slots:[...new Set(slots)]}}
 function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7,3,max),color=o.rang==='rangli',mem=o.rejim==='xotira',t=num(o.vaqt,20,10,60);
   if(window.SAHNA){
-    const keys=SAHNA.KEYS,key=keys.includes(o.sahna)?o.sahna:keys[Math.floor(R()*keys.length)],sc=SAHNA.build(R,key,color,k),n=sc.rings.length,
-      vb='0 0 704 420',wd=mem?89:0,sub=`${SAHNA.names[key]} · ${n} ta farq · Variant № ${o.seed}`;
+    const keys=SAHNA.KEYS,pool=(color&&SAHNA.imgKeys&&SAHNA.imgKeys.length)?SAHNA.imgKeys:(SAHNA.vecKeys||keys),key=keys.includes(o.sahna)?o.sahna:pool[Math.floor(R()*pool.length)],sc=SAHNA.build(R,key,color,k),n=sc.rings.length,
+      vb='0 0 704 420',wd=sc.img?(mem?80:88):(mem?89:0),sub=`${SAHNA.names[sc.key]} · ${n} ta farq · Variant № ${o.seed}`;
     const cut=`<div style="display:flex;align-items:center;gap:8px;margin:10px 0 8px;color:#868e96;font-size:13px;font-weight:700"><span style="font-size:18px">✂</span><span style="flex:1;border-top:2px dashed #adb5bd"></span><span>shu yerdan qirqing yoki buklang</span><span style="flex:1;border-top:2px dashed #adb5bd"></span></div>`;
     const pages=[mem
       ?matHead('Xotira: nima oʻzgardi?',sub)+`<p class="z-note" style="margin:4px 0 6px"><b>1. Eslab qoling.</b> Rasmga ${t} soniya diqqat bilan qarang va nimalar qayerda turganini eslab qoling. Soʻng bu qismni berkiting.</p>${SAHNA.draw(sc,{vb,w:wd})}`+cut+`<p class="z-note" style="margin:4px 0 6px"><b>2. Nima oʻzgardi?</b> Rasm biroz oʻzgardi. ${n} ta oʻzgarishni toping va aylana ichiga oling.</p>${SAHNA.draw(sc,{vb,second:1,w:wd})}`+matName(true)
@@ -264,11 +264,11 @@ function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7
   /* zaxira: SAHNA yuklanmasa — oddiy shakllar */
   const sc=mkScene(R,7,4,19,color),d=sceneDiff(R,sc,Math.min(k,10),color),W=704,Hh=420,sub=`${k} ta farq · Variant № ${o.seed}`;
   return [matHead('Ikki rasm orasidagi farqni top',sub)+`<p class="z-note">Pastdagi rasm yuqoridagisidan ${k} ta joyi bilan farq qiladi.</p>${drawScene(sc,W,Hh)}${drawScene(d.b,W,Hh)}`+matName(true)]}
-reg('farq',{e:'🔍',n:'Farqni top',d:'Ikki rasm orasidagi farqlarni toping: 10 xil mavzu (bogʻ, dengiz, kosmos, ferma, sinfxona, oʻrmon, qish, shahar, bayram, hayvonot bogʻi). Rangli yoki oq-qora (boʻyash uchun). «Xotira» rejimida rasmni eslab qolib, nima oʻzgarganini topadilar.',c:'#e03131'},
+reg('farq',{e:'🔍',n:'Farqni top',d:'Ikki rasm orasidagi farqlarni toping: jonli, professional rasmlar (piknik, dengiz boʻyi, ferma, sinfxona) va multfilm sahnalar (bogʻ, kosmos, oʻrmon, qish, shahar, bayram, hayvonot bogʻi). Rangli yoki oq-qora (boʻyash uchun). «Xotira» rejimida rasmni eslab qolib, nima oʻzgarganini topadilar.',c:'#e03131'},
   {soni:'7',rang:'rangli',sahna:'',rejim:'oddiy',vaqt:'20',kalit:'1'},genFarq,
   (o,F)=>F.two(F.sel('rejim','Rejim',[['oddiy','Oddiy: ikki rasm yonma-yon'],['xotira','Xotira: yuqorisini eslab qoling, pastkisida topiladi']]),F.sel('sahna','Rasm mavzusi',[['','🎲 Tasodifiy'],...(window.SAHNA?SAHNA.KEYS.map(k=>[k,SAHNA.names[k]]):[])]))
    +F.two(F.num('soni','Farqlar soni',3,15),F.sel('rang','Rasm',[['rangli','Rangli'],['oqqora','Oq-qora (boʻyash uchun)']]))
-   +F.num('vaqt','Xotira rejimida: qarash vaqti (soniya)',10,60)+F.chk('kalit','2-betda javob')+F.seed()+F.note('Oq-qora rasmda rang farqi boʻlmaydi — farqlar shakl, oʻlcham, tafsilot va yoʻnalish boʻyicha boʻladi. Xotira rejimida varaq oʻrtasidan qirqiladi yoki buklanadi.'),
+   +F.num('vaqt','Xotira rejimida: qarash vaqti (soniya)',10,60)+F.chk('kalit','2-betda javob')+F.seed()+F.note('Jonli rasmlar faqat rangli rejimda; oq-qora tanlansa, multfilm sahna olinadi. Oq-qora rasmda rang farqi boʻlmaydi — farqlar shakl, oʻlcham, tafsilot va yoʻnalish boʻyicha boʻladi. Xotira rejimida varaq oʻrtasidan qirqiladi yoki buklanadi.'),
   o=>o.rejim==='xotira'?`Xotira: nima oʻzgardi? (${o.soni} ta)`:`Farqni top (${o.soni} ta farq)`);
 MATGEN.xotira=o=>genFarq(Object.assign({},o,{rejim:'xotira',soni:o.soni||5}));
 

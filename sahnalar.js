@@ -122,13 +122,29 @@ const mk=color=>{
    panda:(c,v)=>`<circle cx="-24" cy="-26" r="11" fill="${K('#343a40')}" ${st}/><circle cx="24" cy="-26" r="11" fill="${K('#343a40')}" ${st}/><ellipse cy="30" rx="28" ry="22" fill="#fff" ${st}/><circle cy="-6" r="28" fill="#fff" ${st}/><ellipse cx="-12" cy="-8" rx="8" ry="10" fill="${K('#343a40')}" transform="rotate(20 -12 -8)"/><ellipse cx="12" cy="-8" rx="8" ry="10" fill="${K('#343a40')}" transform="rotate(-20 12 -8)"/><circle cx="-12" cy="-9" r="2.6" fill="#fff"/><circle cx="12" cy="-9" r="2.6" fill="#fff"/><ellipse cy="4" rx="5" ry="3.4" fill="${INK}"/>${smile(0,8,5)}<ellipse cx="-24" cy="26" rx="8" ry="14" fill="${K('#343a40')}"/><ellipse cx="24" cy="26" rx="8" ry="14" fill="${K('#343a40')}"/>`+(v?`<path d="M30 16V44" stroke="${K('#51cf66')}" stroke-width="6" stroke-linecap="round"/>`:''),
    palm:(c,v)=>`<path d="M0 54Q-8 10 6-26" fill="none" ${st} stroke-width="12"/><path d="M0 54Q-8 10 6-26" fill="none" stroke="${K('#c08a4a')}" stroke-width="8" stroke-linecap="round"/><path d="M6-26Q-20-44-44-26Q-24-34 6-26ZM6-26Q24-48 48-34Q24-38 6-26ZM6-26Q-10-54 4-56Q10-44 6-26ZM6-26Q34-22 44-6Q26-20 6-26ZM6-26Q-30-18-38 0Q-22-14 6-26Z" fill="${K('#37b24d')}" ${st}/>`+(v?`<circle cx="2" cy="-22" r="5" fill="${K('#8d6e63')}" ${st} stroke-width="2"/><circle cx="12" cy="-20" r="5" fill="${K('#8d6e63')}" ${st} stroke-width="2"/>`:''),
    banana:(c)=>`<path d="M-34-20Q-30 26 24 28Q34 28 38 20Q8 22-18-6Q-24-20-28-24Z" fill="${K('#ffe066')}" ${st}/><path d="M-34-20L-30-28L-24-26" fill="${K('#8d6e63')}" ${st} stroke-width="2"/>`,
+   kid:(c,v)=>{const girl=c%2===1,skin=K('#ffcfa6'),hair=K(['#5a3825','#2b2118','#e0a030','#8b4a2b'][c%4]),shirt=K(PAL[(c+4)%7]),pants=K('#4263eb'),sh=K('#f1f3f5');
+     let s=`<ellipse cx="-9" cy="52" rx="11" ry="5.5" fill="${sh}" ${st}/><ellipse cx="9" cy="52" rx="11" ry="5.5" fill="${sh}" ${st}/>`;
+     s+=girl?`<rect x="-11" y="26" width="8" height="26" fill="${skin}" ${st}/><rect x="3" y="26" width="8" height="26" fill="${skin}" ${st}/><path d="M-24 28L-14-6H14L24 28Z" fill="${K(PAL[(c+1)%7])}" ${st}/>`
+          :`<rect x="-13" y="18" width="11" height="34" rx="3" fill="${pants}" ${st}/><rect x="2" y="18" width="11" height="34" rx="3" fill="${pants}" ${st}/>`;
+     s+=`<rect x="-17" y="-10" width="34" height="${girl?24:32}" rx="12" fill="${shirt}" ${st}/>`;
+     s+=v?`<path d="M-15-2Q-34 4-30 22" fill="none" ${st} stroke-width="7"/><path d="M-15-2Q-34 4-30 22" fill="none" stroke="${shirt}" stroke-width="4" stroke-linecap="round"/><circle cx="-30" cy="24" r="5" fill="${skin}" ${st} stroke-width="2"/><path d="M15-4Q36-14 34-36" fill="none" ${st} stroke-width="7"/><path d="M15-4Q36-14 34-36" fill="none" stroke="${shirt}" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="-38" r="5" fill="${skin}" ${st} stroke-width="2"/>`
+         :`<path d="M-15-2Q-34 4-30 22" fill="none" ${st} stroke-width="7"/><path d="M-15-2Q-34 4-30 22" fill="none" stroke="${shirt}" stroke-width="4" stroke-linecap="round"/><circle cx="-30" cy="24" r="5" fill="${skin}" ${st} stroke-width="2"/><path d="M15-2Q34 4 30 22" fill="none" ${st} stroke-width="7"/><path d="M15-2Q34 4 30 22" fill="none" stroke="${shirt}" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="24" r="5" fill="${skin}" ${st} stroke-width="2"/>`;
+     s+=girl?`<circle cx="-20" cy="-30" r="9" fill="${hair}" ${st}/><circle cx="20" cy="-30" r="9" fill="${hair}" ${st}/>`:'';
+     s+=`<circle cy="-32" r="21" fill="${skin}" ${st}/><ellipse cx="-21" cy="-30" rx="3.4" ry="5" fill="${skin}" ${st} stroke-width="2"/><ellipse cx="21" cy="-30" rx="3.4" ry="5" fill="${skin}" ${st} stroke-width="2"/>`;
+     s+=v?`<path d="M-21-36Q-20-56 0-56Q20-56 21-36Q0-40-21-36Z" fill="${K(PAL[(c+2)%7])}" ${st}/><path d="M-21-38H30" ${st} stroke-width="5"/>`:`<path d="M-22-30Q-26-56 0-54Q26-56 22-30Q18-44 0-44Q-18-44-22-30Z" fill="${hair}" ${st}/>`;
+     s+=`<ellipse cx="-8" cy="-30" rx="3.8" ry="4.6" fill="#fff" ${st} stroke-width="1.6"/><ellipse cx="8" cy="-30" rx="3.8" ry="4.6" fill="#fff" ${st} stroke-width="1.6"/><circle cx="-8" cy="-29" r="2.4" fill="${INK}"/><circle cx="8" cy="-29" r="2.4" fill="${INK}"/><circle cx="-12" cy="-22" r="4" fill="${K('#ff8787')}" opacity=".55"/><circle cx="12" cy="-22" r="4" fill="${K('#ff8787')}" opacity=".55"/><path d="M-6-20Q0-14 6-20" fill="${K('#fff')}" ${st} stroke-width="2"/>`;
+     return s},
+   blanket:(c,v)=>{let s=`<path d="M-60 24L-44-18H44L60 24Z" fill="${K(PAL[c%7])}" ${st}/>`;for(let i=-3;i<=3;i++)s+=`<path d="M${i*15-4} -18L${i*17-8} 24" stroke="#fff" stroke-width="7" opacity="${color?.55:0}"/>`;for(let j=0;j<3;j++)s+=`<path d="M${-44+j*-5} ${-6+j*14}H${44+j*5}" stroke="#fff" stroke-width="6" opacity="${color?.55:0}"/>`;return s+`<path d="M-60 24L-44-18H44L60 24Z" fill="none" ${st}/>`+(v?`<path d="M-30 6H30" ${st} stroke-width="1.6" stroke-dasharray="3 5"/>`:'')},
+   basket:(c,v)=>`<path d="M-24-6Q0-50 24-6" fill="none" ${st} stroke-width="5"/><path d="M-30-6H30L24 30H-24Z" fill="${K('#d9a766')}" ${st}/><path d="M-26 6H27M-25 18H26M-12-6V30M0-6V30M12-6V30" ${st} stroke-width="1.6" opacity=".6"/>`+(v?`<circle cx="-8" cy="-12" r="8" fill="${K('#ff6b6b')}" ${st}/><circle cx="10" cy="-12" r="8" fill="${K('#ffd43b')}" ${st}/>`:`<circle cx="-8" cy="-12" r="8" fill="${K('#ff6b6b')}" ${st}/>`),
+   melon:(c,v)=>`<path d="M-36-4H36A36 36 0 0 1-36-4Z" fill="${K('#ff6b6b')}" ${st}/><path d="M-36-4H36A36 36 0 0 1-36-4Z M-31-4H31A31 31 0 0 1-31-4Z" fill="none" ${st} stroke-width="1.6"/><path d="M-31-4A31 31 0 0 0 31-4" fill="none" stroke="${K('#51cf66')}" stroke-width="6"/>`+[[-14,8],[0,16],[14,8],[-4,4],[8,2]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="3.6" fill="${INK}"/>`).slice(0,v?5:4).join(''),
+   juice:(c,v)=>`<rect x="-10" y="-30" width="20" height="60" rx="6" fill="${K(PAL[c%7])}" ${st}/><rect x="-6" y="-42" width="12" height="14" rx="2" fill="${K('#e9ecef')}" ${st}/><rect x="-10" y="-10" width="20" height="20" fill="#fff" ${st} stroke-width="1.8"/>`+(v?`<circle cy="0" r="5" fill="${K('#ffa94d')}"/>`:`<path d="M-4 0H4" ${st} stroke-width="2"/>`),
   };
   return{T,st,K};
 };
 
 /* ---- yoʻnalishi yoʻq buyumlar: aks ettirish farq boʻla olmaydi ---- */
-const ASYM=new Set(['fish','boat','chicken','cow','dog','kite','rabbit','crab','butterfly','fox','hedgehog','bird','car','bus','elephant','giraffe','squirrel','sled','pencil']);
-const VARI=new Set(['board','desk','book','globe','clock','backpack','pencil','plant','ruler','abacus','window','fox','hedgehog','owl','bear','bird','log','squirrel','snowman','sled','beanie','igloo','penguin','snowpine','building','car','bus','lamp','bench','cake','gift','phat','cupcake','lollipop','icecream','elephant','giraffe','lion','monkey','panda','palm','tree','house','flower','mushroom','fish','starfish','planet','rocket','ufo','sunflower','chicken','cow','barn','pumpkin','dog','rabbit','ball','pine']);
+const ASYM=new Set(['kid','basket','fish','boat','chicken','cow','dog','kite','rabbit','crab','butterfly','fox','hedgehog','bird','car','bus','elephant','giraffe','squirrel','sled','pencil']);
+const VARI=new Set(['kid','blanket','basket','melon','juice','board','desk','book','globe','clock','backpack','pencil','plant','ruler','abacus','window','fox','hedgehog','owl','bear','bird','log','squirrel','snowman','sled','beanie','igloo','penguin','snowpine','building','car','bus','lamp','bench','cake','gift','phat','cupcake','lollipop','icecream','elephant','giraffe','lion','monkey','panda','palm','tree','house','flower','mushroom','fish','starfish','planet','rocket','ufo','sunflower','chicken','cow','barn','pumpkin','dog','rabbit','ball','pine']);
 
 /* ---------- sahna taʼriflari: 704×420 ---------- */
 // o: [tur, x, y, masshtab, rang indeksi, variant(0/1)]
@@ -199,7 +215,15 @@ const SCENES={
     +`<path d="M0 255Q180 225 360 252T704 240V420H0Z" fill="${K('#d8f5a2')}" ${s}/><path d="M0 340Q200 315 420 340T704 330V420H0Z" fill="${K('#ffe8a3')}" ${s}/>`},
   o:[['sun',630,55,.8,2,0],['cloud',130,60,1,0,0],['palm',40,222,1.3,0,1],['palm',655,215,1.1,0,0],['elephant',215,305,1,0,1],['giraffe',405,320,1.05,0,1],['lion',560,325,.85,0,1],['panda',62,350,.75,0,1],['monkey',610,150,.55,0,1],['bird',300,100,.55,0,0],['bird',480,90,.5,4,1],['banana',470,385,.55,0,0],['butterfly',250,150,.65,1,0],['flower',130,390,.8,6,1],['flower',300,385,.7,3,0],['mushroom',655,385,.6,0,1]],
   x:[['bird',180,130,.5,3],['banana',590,395,.5,0],['butterfly',560,70,.6,5],['flower',380,400,.6,1]]}
-
+,
+ piknik:{n:'Piknik',
+  bg:(color,K)=>{const s=`stroke="${INK}" stroke-width="${SW}"`;
+   return (color?`<defs><linearGradient id="skp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset=".6" stop-color="#d0ebff"/><stop offset="1" stop-color="#fff9db"/></linearGradient></defs><rect width="704" height="420" fill="url(#skp)"/>`:'')
+    +`<path d="M0 238Q130 170 300 232T704 214V420H0Z" fill="${K('#a9e34b')}" ${s}/><path d="M0 300Q200 262 420 300T704 286V420H0Z" fill="${K('#8ce99a')}" ${s}/>`
+    +`<g ${s} fill="${K('#f8f0e3')}">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${470+i*24}" y="238" width="10" height="40" rx="3"/>`).join('')}<rect x="462" y="248" width="246" height="7"/><rect x="462" y="262" width="246" height="7"/></g>`
+    +(color?[[60,330],[200,392],[480,396],[640,330],[330,300],[560,310]].map(([x,y])=>`<path d="M${x} ${y}l-3-9M${x} ${y}l1-11M${x} ${y}l4-8" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round"/>`).join(''):'')},
+  o:[['sun',70,62,.9,2,0],['cloud',250,58,1.1,0,0],['cloud',520,88,.9,0,0],['house',110,200,1.15,6,1],['tree',330,205,1.25,0,1],['tree',650,212,1.1,0,0],['kite',470,120,.9,4,0],['kid',560,300,1.15,0,1],['kid',170,315,1.1,1,0],['dog',415,300,.85,0,1],['blanket',335,375,1.2,0,1],['basket',290,340,.8,0,1],['melon',385,372,.7,0,1],['juice',445,352,.7,1,1],['balloon',610,170,.8,5,0],['butterfly',250,160,.65,1,0],['butterfly',520,215,.6,5,0],['flower',60,360,.85,0,1],['flower',690,360,.8,1,0],['ball',630,372,.7,0,1],['bird',130,120,.5,4,0]],
+  x:[['flower',200,388,.7,6],['bird',380,50,.5,3],['butterfly',400,190,.6,6],['balloon',60,160,.7,2]]},
 };
 const KEYS=Object.keys(SCENES);
 
@@ -239,10 +263,34 @@ function draw(sc,opt){opt=opt||{};const{T,K}=mk(sc.color),S=SCENES[sc.key],list=
   let s=`<svg class="z-svg" viewBox="${vb}"${opt.w?` style="width:${opt.w}%;margin:0 auto"`:''} aria-hidden="true"><defs><clipPath id="cp${id}"><rect x="2" y="2" width="700" height="416" rx="18"/></clipPath></defs><g clip-path="url(#cp${id})">`;
   s+=S.bg(sc.color,K);
   // chuqurlik: pastdagilar oldinda
-  list.slice().sort((a,b)=>a.y-b.y).forEach(o=>{const fl=o.f?-1:1;
+  const FOOT={tree:54,pine:54,house:48,flower:50,rabbit:48,mushroom:34,kid:58,dog:36,fox:44,hedgehog:22,bear:52,cow:44,chicken:46,snowman:56,penguin:46,elephant:30,giraffe:42,lion:30,panda:50,desk:46,building:54,car:38,bus:40,barn:50,cake:46,gift:36,basket:32,melon:12,juice:32};
+  list.slice().sort((a,b)=>(a.y-(a.t==='blanket'?60:0))-(b.y-(b.t==='blanket'?60:0))).forEach(o=>{const fl=o.f?-1:1;if(sc.color&&FOOT[o.t])s+=`<ellipse cx="${f2(o.x)}" cy="${f2(o.y+FOOT[o.t]*o.s)}" rx="${f2(o.s*(['tree','pine','house','barn','bus','elephant','cake'].includes(o.t)?38:24))}" ry="${f2(o.s*6)}" fill="#000" opacity=".14"/>`;
     s+=`<g transform="translate(${o.x} ${o.y}) scale(${f2(o.s*fl)} ${f2(o.s)})">${T[o.t](o.c,o.v)}</g>`});
   s+=`</g><rect x="2" y="2" width="700" height="416" rx="18" fill="none" stroke="${INK}" stroke-width="2.8"/>`;
   (opt.rings||[]).forEach(r=>{s+=`<circle cx="${r.x}" cy="${r.y}" r="${f2(r.r)}" fill="none" stroke="#e03131" stroke-width="4.5" stroke-dasharray="8 5"/>`});
   return s+'</svg>'}
-window.SAHNA={KEYS,names:Object.fromEntries(KEYS.map(k=>[k,SCENES[k].n])),build,draw,maxDiff:key=>(SCENES[key]||SCENES[KEYS[0]]).o.length};
+/* Rasmli sahnalar (sunʼiy intellekt bilan chizilgan): rasm + farqlar aylanalari (1536×1024 oʻlchamda). Rangli rejimda ishlatiladi. */
+const IMGS={
+ r_piknik:{n:'Piknik (rasm)',d:[[952,175,50,862,82,1043,268],[1080,607,35,1052,582,1108,633],[1220,770,41,1182,747,1258,793],[1332,367,87,1172,297,1493,438],[800,817,70,707,772,893,863]]},
+ r_dengiz:{n:'Dengiz boʻyi (rasm)',d:[[810,147,81,732,112,888,183],[1205,545,75,1137,467,1273,623],[582,802,92,497,707,668,898],[1268,145,188,997,0,1539,293],[1335,917,130,1202,817,1468,1018],[200,342,100,97,307,303,378],[850,492,49,812,462,888,523]]},
+ r_ferma:{n:'Ferma (rasm)',d:[[1290,545,140,1087,437,1493,653],[560,775,95,497,667,623,883],[582,615,82,497,572,668,658],[1395,330,64,1332,282,1458,378],[1488,460,65,1437,372,1539,548],[687,882,62,617,807,758,958],[1002,482,48,957,447,1048,518]]},
+ r_maktab:{n:'Sinfxona (rasm)',d:[[1455,112,57,1407,52,1503,173],[435,242,76,392,167,478,318],[97,810,85,22,722,173,898],[995,360,65,897,297,1093,423],[1027,870,90,912,747,1143,993],[457,435,65,387,347,528,523],[305,620,32,282,602,328,638]]}};
+const IMGKEYS=Object.keys(IMGS),ALLKEYS=IMGKEYS.concat(KEYS);
+function imgPath(k,b){return 'rasmlar/farq/'+k.slice(2)+(b?'_b':'_a')+'.webp'}
+function preload(){IMGKEYS.forEach(k=>[0,1].forEach(b=>{try{const i=new Image();i.src=imgPath(k,b)}catch(e){}}))}
+const _build=build,_draw=draw;
+function build2(R,key,color,k){
+  if(IMGS[key]){
+    if(color){const d=IMGS[key].d,idx=d.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+      const n=Math.max(1,Math.min(k,d.length)),rings=idx.slice(0,n).sort((a,b)=>a-b).map(i=>{let[x,y,r,x0,y0,x1,y1]=d[i];r=Math.min(r,120);x=Math.max(r*.6,Math.min(1536-r*.6,x));y=Math.max(r*.6,Math.min(1024-r*.6,y));return{x,y,r,b:[x0,y0,x1,y1]}});
+      return{key,img:true,color:true,rings}}
+    key=KEYS[Math.floor(R()*KEYS.length)]}   // oq-qora rejimda rasmli sahna yoʻq: vektor sahna olinadi
+  return _build(R,key,color,k)}
+function draw2(sc,opt){
+  if(!sc.img)return _draw(sc,opt);
+  opt=opt||{};preload();const id=Math.random().toString(36).slice(2,6),show=opt.second?1:0;
+  let s=`<svg class="z-svg" viewBox="0 0 1536 1024" style="width:${opt.w||88}%;margin:0 auto;display:block" aria-hidden="true"><defs><clipPath id="ci${id}"><rect x="3" y="3" width="1530" height="1018" rx="34"/></clipPath></defs><g clip-path="url(#ci${id})"><image href="${imgPath(sc.key,0)}" x="0" y="0" width="1536" height="1024" preserveAspectRatio="xMidYMid slice"/>${show?sc.rings.map((r,i)=>`<svg x="${r.b[0]}" y="${r.b[1]}" width="${r.b[2]-r.b[0]}" height="${r.b[3]-r.b[1]}" viewBox="${r.b[0]} ${r.b[1]} ${r.b[2]-r.b[0]} ${r.b[3]-r.b[1]}" overflow="hidden"><image href="${imgPath(sc.key,1)}" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none"/></svg>`).join(''):''}</g><rect x="3" y="3" width="1530" height="1018" rx="34" fill="none" stroke="${INK}" stroke-width="6"/>`;
+  (opt.rings||[]).forEach(r=>{s+=`<circle cx="${r.x}" cy="${r.y}" r="${f2(r.r)}" fill="none" stroke="#e03131" stroke-width="9" stroke-dasharray="18 11"/>`});
+  return s+'</svg>'}
+window.SAHNA={KEYS:ALLKEYS,names:Object.assign(Object.fromEntries(KEYS.map(k=>[k,SCENES[k].n])),Object.fromEntries(IMGKEYS.map(k=>[k,IMGS[k].n]))),build:build2,draw:draw2,isImg:k=>!!IMGS[k],imgKeys:IMGKEYS,vecKeys:KEYS,maxDiff:key=>IMGS[key]?IMGS[key].d.length:(SCENES[key]||SCENES[KEYS[0]]).o.length};
 })();
