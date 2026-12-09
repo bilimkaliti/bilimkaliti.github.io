@@ -1,0 +1,37 @@
+name: Haqiqiy suratlarni yuklash
+# .github/rasm-manifest.tsv dagi har bir surat Wikimedia Commons'dan olinadi,
+# 480 px gacha kichraytirilib img/rasm/<nom>.webp boʻlib saqlanadi.
+on:
+  push:
+    paths: ['.github/rasm-manifest.tsv']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Suratlarni olish
+        run: |
+          mkdir -p img/rasm
+          UA="BilimKalitiBot/1.0 (https://bilimkaliti.github.io; educational worksheets)"
+          while IFS=$'\t' read -r n p; do
+            [ -z "$n" ] && continue
+            [ -f "img/rasm/$n.webp" ] && continue
+            f="${p##*/}"; ok=0
+            for w in 500 330; do
+              if curl -fsSL -A "$UA" "https://upload.wikimedia.org/wikipedia/commons/thumb/$p/${w}px-$f" -o /tmp/r.img; then ok=1; break; fi
+              sleep 1
+            done
+            [ $ok = 1 ] || curl -fsSL -A "$UA" "https://upload.wikimedia.org/wikipedia/commons/$p" -o /tmp/r.img || { echo "XATO $n"; continue; }
+            python3 -c "from PIL import Image;i=Image.open('/tmp/r.img').convert('RGB');i.thumbnail((480,480));i.save('img/rasm/$n.webp','WEBP',quality=80,method=6)" || echo "XATO $n"
+            sleep 0.3
+          done < .github/rasm-manifest.tsv
+          ls img/rasm | wc -l
+      - name: Commit
+        run: |
+          git config user.name "assets-bot"; git config user.email "assets-bot@users.noreply.github.com"
+          git add -A img/rasm
+          git diff --cached --quiet || (git commit -m "Haqiqiy suratlar (Wikimedia Commons, avtomatik yuklandi)" && git push)
