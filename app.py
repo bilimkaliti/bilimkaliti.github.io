@@ -3109,9 +3109,52 @@ def kanal_album(a: int) -> dict | None:
     return {"id": x["id"], "cap": x["cap"], "photos": [f"{SITE_URL}kanal/{i}_{v}.jpg" for i in x["ids"]]}
 
 
+PAPKA_URL = "https://t.me/addlist/e4hPHvQ9sh43NDli"
+
+
+async def kanal_papka() -> None:
+    """Bir marta: kanalga «Foydali kanallar papkasi» + boʻlimlar mundarijasi posti chiqadi va qadaladi."""
+    global LIB_DIRTY
+    if not DAILY_CHANNEL:
+        return
+    lib = await lib_load()
+    if (lib.get("kanal") or {}).get("papka"):
+        return
+    async with MAT_LOCK:
+        st = dict(lib.get("kanal") or {})
+        if st.get("papka"):
+            return
+        txt = ("📚 <b>Boshlangʻich sinf oʻqituvchilari uchun papka</b>\n\n"
+               "Foydali kanallar bitta bosishda: tayyor ish varaqlari, metodik qoʻllanmalar va dars gʻoyalari bir joyda.\n\n"
+               "🗂 <b>Boʻlimlar</b> (bosing — shu mavzudagi hamma postlar chiqadi):\n"
+               "#matematika · #mantiq · #diqqat · #ona_tili · #ingliz_tili · #rus_tili · #ijod · #sinf_uchun\n\n"
+               "🖨 Tayyor varaqlar: bilimkaliti.github.io")
+        kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="📚 Papkani qoʻshish", url=PAPKA_URL)]])
+        try:
+            msg = await bot.send_message(DAILY_CHANNEL, txt, parse_mode="HTML", reply_markup=kb, disable_web_page_preview=True)
+            st["papka"] = msg.message_id
+        except Exception as e:
+            log.warning("kanal papka: %s", e)
+            return
+        try:
+            await bot.pin_chat_message(DAILY_CHANNEL, msg.message_id, disable_notification=True)
+        except Exception as e:
+            log.warning("kanal papka pin: %s", e)
+            st["papka_pin_err"] = str(e)[:150]
+        async with LIB_LOCK:
+            lib["kanal"] = st
+            if LIB_CHAT:
+                try:
+                    await lib_save_index()
+                except Exception as e:
+                    log.warning("kanal papka save: %s", e)
+                    LIB_DIRTY = True
+
+
 async def kanal_post() -> None:
     """Bugun hali joylanmagan boʻlsa va vaqti kelgan boʻlsa — kanalga bitta material joylaydi."""
     global LIB_DIRTY
+    await kanal_papka()
     now = _tash_now()
     allowed = sum(1 for h in MAT_HOURS if h <= now.hour)   # hozirgacha nechta post chiqishi kerak
     if not DAILY_CHANNEL or not allowed:
@@ -3124,7 +3167,7 @@ async def kanal_post() -> None:
     async with MAT_LOCK:
         st = dict(lib.get("kanal") or {})
         if st.get("d") != today:
-            st = {"d": today, "k": int(st.get("k") or 0), "a": int(st.get("a") or 0), "n": 0, "tries": 0}
+            st = {"d": today, "k": int(st.get("k") or 0), "a": int(st.get("a") or 0), "n": 0, "tries": 0, "papka": st.get("papka")}
         if int(st.get("n") or 0) >= allowed or int(st.get("tries") or 0) >= 6:
             return
         # Kunning oxirgi posti — albom (3 ta varaq bir postda), qolganlari — bitta material
@@ -3163,7 +3206,7 @@ async def api_kanal(request: web.Request) -> web.Response:
     await kanal_post()
     st = (await lib_load()).get("kanal") or {}
     return web.json_response({"ok": True, "d": st.get("d"), "posted_today": int(st.get("n") or 0) if st.get("d") == _today() else 0,
-                              "last": st.get("last", ""), "err": st.get("err", "")})
+                              "last": st.get("last", ""), "err": st.get("err", ""), "papka": st.get("papka_pin_err", "") or bool(st.get("papka"))})
 
 
 # ===================== UY VAZIFASI =====================
