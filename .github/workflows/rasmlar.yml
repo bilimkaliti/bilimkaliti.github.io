@@ -21,13 +21,16 @@ jobs:
             [ -z "$n" ] && continue
             [ -f "img/rasm/$n.webp" ] && continue
             f="${p##*/}"; ok=0
-            for w in 500 330; do
-              if curl -fsSL -A "$UA" "https://upload.wikimedia.org/wikipedia/commons/thumb/$p/${w}px-$f" -o /tmp/r.img; then ok=1; break; fi
-              sleep 1
+            for t in 1 2 3 4; do
+              for w in 500 330; do
+                if curl -fsSL -A "$UA" "https://upload.wikimedia.org/wikipedia/commons/thumb/$p/${w}px-$f" -o /tmp/r.img; then ok=1; break 2; fi
+                sleep 2
+              done
+              sleep $((t*15))
             done
             [ $ok = 1 ] || curl -fsSL -A "$UA" "https://upload.wikimedia.org/wikipedia/commons/$p" -o /tmp/r.img || { echo "XATO $n"; continue; }
             python3 -c "from PIL import Image;i=Image.open('/tmp/r.img').convert('RGB');i.thumbnail((480,480));i.save('img/rasm/$n.webp','WEBP',quality=80,method=6)" || echo "XATO $n"
-            sleep 0.3
+            sleep 2
           done < .github/rasm-manifest.tsv
           ls img/rasm | wc -l
       - name: Commit
