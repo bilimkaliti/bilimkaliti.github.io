@@ -34,6 +34,7 @@ from aiogram.types import (
     CallbackQuery,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
+    InputMediaPhoto,
     KeyboardButton,
     Message,
     ReplyKeyboardMarkup,
@@ -3095,6 +3096,19 @@ def kanal_pick(k: int) -> dict | None:
     return {"id": p["id"], "cap": p["cap"], "photo": f"{SITE_URL}kanal/{p['id']}_{v}.jpg", "url": f"{SITE_URL}#/material/{p['id']}"}
 
 
+def kanal_album(a: int) -> dict | None:
+    """Albom post: 3 ta varaq rasmi bitta postda (birinchisi katta). Matn birinchi rasmga yoziladi."""
+    try:
+        al = json.loads((KANAL_DIR / "albomlar.json").read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not al:
+        return None
+    x = al[a % len(al)]
+    v = (a // len(al)) % max(1, int(x.get("v") or 1)) + 1
+    return {"id": x["id"], "cap": x["cap"], "photos": [f"{SITE_URL}kanal/{i}_{v}.jpg" for i in x["ids"]]}
+
+
 async def kanal_post() -> None:
     """Bugun hali joylanmagan boʻlsa va vaqti kelgan boʻlsa — kanalga bitta material joylaydi."""
     global LIB_DIRTY
@@ -3110,16 +3124,24 @@ async def kanal_post() -> None:
     async with MAT_LOCK:
         st = dict(lib.get("kanal") or {})
         if st.get("d") != today:
-            st = {"d": today, "k": int(st.get("k") or 0), "n": 0, "tries": 0}
+            st = {"d": today, "k": int(st.get("k") or 0), "a": int(st.get("a") or 0), "n": 0, "tries": 0}
         if int(st.get("n") or 0) >= allowed or int(st.get("tries") or 0) >= 6:
             return
-        p = kanal_pick(st["k"])
-        if not p:
+        # Kunning oxirgi posti — albom (3 ta varaq bir postda), qolganlari — bitta material
+        alb = kanal_album(int(st.get("a") or 0)) if int(st.get("n") or 0) == len(MAT_HOURS) - 1 and len(MAT_HOURS) > 1 else None
+        p = None if alb else kanal_pick(st["k"])
+        if not p and not alb:
             return
         try:
-            kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="📄 Materialni ochish", url=p["url"])]])
-            msg = await bot.send_photo(DAILY_CHANNEL, p["photo"], caption=p["cap"], parse_mode="HTML", reply_markup=kb)
-            st.update(n=int(st.get("n") or 0) + 1, mid=msg.message_id, k=st["k"] + 1, last=p["id"], tries=0)
+            if alb:
+                media = [InputMediaPhoto(media=u, caption=alb["cap"] if i == 0 else None, parse_mode="HTML" if i == 0 else None)
+                         for i, u in enumerate(alb["photos"])]
+                msgs = await bot.send_media_group(DAILY_CHANNEL, media)
+                st.update(n=int(st.get("n") or 0) + 1, mid=msgs[0].message_id, a=int(st.get("a") or 0) + 1, last="albom:" + alb["id"], tries=0)
+            else:
+                kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="📄 Materialni ochish", url=p["url"])]])
+                msg = await bot.send_photo(DAILY_CHANNEL, p["photo"], caption=p["cap"], parse_mode="HTML", reply_markup=kb)
+                st.update(n=int(st.get("n") or 0) + 1, mid=msg.message_id, k=st["k"] + 1, last=p["id"], tries=0)
             st.pop("err", None)
             stat_inc("kanalmat")
         except Exception as e:
