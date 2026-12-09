@@ -2961,6 +2961,10 @@ async def daily_loop(app: web.Application) -> None:
                 await dars_post()
             except Exception as e:
                 log.warning("dars loop: %s", e)
+            try:
+                await kanal_post()
+            except Exception as e:
+                log.warning("kanal loop: %s", e)
             await asyncio.sleep(900)
     app["daily_task"] = asyncio.create_task(loop())
 
@@ -3063,6 +3067,81 @@ async def api_dars(request: web.Request) -> web.Response:
     st = (await lib_load()).get("dars") or {}
     return web.json_response({"ok": True, "d": st.get("d"), "posted": bool(st.get("mid")) and st.get("d") == _today(),
                               "next": dars_pick(int(st.get("k") or 0)), "err": st.get("err", "")})
+
+
+# ===================== MATERIAL POSTLARI (har kuni kanalga) =====================
+# Kuniga bir necha marta kanalga tayyor material (varaq rasmi + «Materialni ochish» tugmasi) joylanadi.
+# Rasmlar va matnlar kanal/ papkasida (posts.json), navbat bilan; navbat tugagach yangi variant rasm bilan takrorlanadi.
+# Soatlar (Toshkent vaqti): MAT_POST_HOURS="10,13,16". Kam post kerak boʻlsa roʻyxatni qisqartiring; oʻchirish uchun "" (boʻsh) qoʻying.
+MAT_HOURS = sorted({int(x) for x in os.environ.get("MAT_POST_HOURS", "10,13,16").split(",") if x.strip().isdigit()})
+MAT_LOCK = asyncio.Lock()
+KANAL_DIR = Path(__file__).resolve().parent / "kanal"
+
+
+def kanal_posts() -> list[dict]:
+    try:
+        return json.loads((KANAL_DIR / "posts.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        log.warning("kanal posts: %s", e)
+        return []
+
+
+def kanal_pick(k: int) -> dict | None:
+    ps = kanal_posts()
+    if not ps:
+        return None
+    p = ps[k % len(ps)]
+    v = (k // len(ps)) % max(1, int(p.get("v") or 1)) + 1
+    return {"id": p["id"], "cap": p["cap"], "photo": f"{SITE_URL}kanal/{p['id']}_{v}.jpg", "url": f"{SITE_URL}#/material/{p['id']}"}
+
+
+async def kanal_post() -> None:
+    """Bugun hali joylanmagan boʻlsa va vaqti kelgan boʻlsa — kanalga bitta material joylaydi."""
+    global LIB_DIRTY
+    now = _tash_now()
+    allowed = sum(1 for h in MAT_HOURS if h <= now.hour)   # hozirgacha nechta post chiqishi kerak
+    if not DAILY_CHANNEL or not allowed:
+        return
+    lib = await lib_load()
+    today = _today()
+    st = lib.get("kanal") or {}
+    if st.get("d") == today and int(st.get("n") or 0) >= allowed:
+        return
+    async with MAT_LOCK:
+        st = dict(lib.get("kanal") or {})
+        if st.get("d") != today:
+            st = {"d": today, "k": int(st.get("k") or 0), "n": 0, "tries": 0}
+        if int(st.get("n") or 0) >= allowed or int(st.get("tries") or 0) >= 6:
+            return
+        p = kanal_pick(st["k"])
+        if not p:
+            return
+        try:
+            kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="📄 Materialni ochish", url=p["url"])]])
+            msg = await bot.send_photo(DAILY_CHANNEL, p["photo"], caption=p["cap"], parse_mode="HTML", reply_markup=kb)
+            st.update(n=int(st.get("n") or 0) + 1, mid=msg.message_id, k=st["k"] + 1, last=p["id"], tries=0)
+            st.pop("err", None)
+            stat_inc("kanalmat")
+        except Exception as e:
+            log.warning("kanal post: %s", e)
+            st["err"] = str(e)[:200]
+            st["tries"] = int(st.get("tries") or 0) + 1   # 6 marta xato boʻlsa, bugun boshqa urinmaymiz
+        async with LIB_LOCK:
+            lib["kanal"] = st
+            if LIB_CHAT:
+                try:
+                    await lib_save_index()
+                except Exception as e:
+                    log.warning("kanal save: %s", e)
+                    LIB_DIRTY = True
+
+
+async def api_kanal(request: web.Request) -> web.Response:
+    """GitHub Actions shu manzilni chaqirib botni uygʻotadi va kerak boʻlsa materialni joylatadi."""
+    await kanal_post()
+    st = (await lib_load()).get("kanal") or {}
+    return web.json_response({"ok": True, "d": st.get("d"), "posted_today": int(st.get("n") or 0) if st.get("d") == _today() else 0,
+                              "last": st.get("last", ""), "err": st.get("err", "")})
 
 
 # ===================== UY VAZIFASI =====================
@@ -3302,6 +3381,7 @@ def build_app() -> web.Application:
     app.router.add_get("/api/daily", api_daily)
     app.router.add_get("/api/ping", api_ping)   # UptimeRobot / GitHub uygʻotish GET (va HEAD) bilan keladi
     app.router.add_get("/api/dars", api_dars)
+    app.router.add_get("/api/kanal", api_kanal)
     app.router.add_static("/games/", GAMES_DIR)
     SimpleRequestHandler(dispatcher=dp, bot=bot).register(app, path=WEBHOOK_PATH)
     setup_application(app, dp, bot=bot)
