@@ -3420,8 +3420,9 @@ function bindDarslik(){wake();if(DL.res)dlResult();else dlDraw();if(DL_PEND){con
 
 /* ================= TASHRIF HISOBI (anonim) ================= */
 const VID=(()=>{let v=store.get('vid',null);if(!v||!/^[\w-]{6,32}$/.test(v)){v=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,20);store.set('vid',v)}return v})();
+const SRC=(()=>{try{const q=new URLSearchParams(location.search).get('s');if(q){const v=q.replace(/[^\w-]/g,'').slice(0,12);try{sessionStorage.setItem('src',v)}catch(e){}return v}return (sessionStorage.getItem('src')||'')}catch(e){return ''}})();
 function hit(k,extra={}){try{fetch(API+'/api/hit',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
-  body:JSON.stringify({v:VID,k,m:matchMedia('(max-width:760px)').matches?1:0,token:AUTH.tok||undefined,...extra})}).catch(()=>{})}catch(e){}}
+  body:JSON.stringify({v:VID,k,m:matchMedia('(max-width:760px)').matches?1:0,s:SRC||undefined,token:AUTH.tok||undefined,...extra})}).catch(()=>{})}catch(e){}}
 setInterval(()=>{if(document.visibilityState==='visible')hit('beat',{p:location.hash.replace(/^#\/?/,'')||'home'})},60000);
 
 /* ================= ADMIN: STATISTIKA ================= */
@@ -3436,7 +3437,7 @@ function adminNav(){
 function checkAdmin(){if(!AUTH.tok){store.set('admin',false);adminNav();return}
   api('/api/me',{token:AUTH.tok},90000).then(j=>{store.set('admin',!!j.admin);adminNav()}).catch(()=>{})}
 const ADM={tab:'v',q:'',lim:50,data:null,timer:null};
-const ADM_SERIES={v:['Sayt tashrifchilari','#2f8cff'],au:['Faol foydalanuvchilar','#0f9d8a'],g:['Boshlangan oʻyinlar','#f08c00'],ai:['AI soʻrovlar','#7b5cff'],new:['Yangi foydalanuvchilar','#e64980']};
+const ADM_SERIES={v:['Sayt tashrifchilari','#2f8cff'],au:['Faol foydalanuvchilar','#0f9d8a'],g:['Boshlangan oʻyinlar','#f08c00'],ai:['AI soʻrovlar','#7b5cff'],new:['Yangi foydalanuvchilar','#e64980'],fk:['Kanaldan kelganlar','#229ed9'],ch:['Kanal obunachilari','#0f9d8a']};
 const nf=n=>Number(n||0).toLocaleString('ru-RU');
 function ago(t){const s=Math.max(0,Date.now()/1000-t);if(s<120)return 'hozir';if(s<3600)return Math.floor(s/60)+' daqiqa oldin';if(s<86400)return Math.floor(s/3600)+' soat oldin';if(s<86400*30)return Math.floor(s/86400)+' kun oldin';return new Date(t*1000).toLocaleDateString('uz')}
 const dshort=d=>{const x=new Date(d+'T00:00:00');return x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0')};
@@ -3465,6 +3466,8 @@ function admBars(list,col,label){const max=Math.max(1,...list.map(x=>x[1]));
 const GNAME=g=>{const x=GAMES.find(k=>(k.g||k.id)===g||k.id===g||k.f===g);return x?x.e+' '+x.n:g};
 const TNAME=t=>{const x=(typeof TOOLMAP!=='undefined')&&TOOLMAP[t];return x?x.e+' '+x.n:t};
 function goAuthor(){const go=()=>{const a=document.getElementById('muallif');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});return true}};if(!(location.hash===''||location.hash==='#/')||!go()){location.hash='#/';setTimeout(go,450)}}
+const SRCNAME=n=>({kanal:'📢 Telegram kanal',papka:'📚 Papka havolasi',bot:'🤖 Bot',sayt:'🌐 Sayt'}[n]||n);
+const MNAME=id=>{const m=(typeof MATS!=='undefined')&&MATS.find(x=>x.id===id);return m?(m.e||'')+' '+m.n:id};
 const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🧰 Vositalar',vosita:'🧰 Vosita',materiallar:'📄 Materiallar',material:'📄 Material',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
 function admUsers(){const d=ADM.data;if(!d)return'';const q=ADM.q.toLowerCase();
   const l=d.list.filter(u=>!q||`${u.n} ${u.u} ${u.id}`.toLowerCase().includes(q));
@@ -3486,13 +3489,17 @@ function admDraw(){
      ${admKpi('🎮 Boshlangan oʻyinlar',T.games,`bugun: ${nf(td.g)}`)}
      ${admKpi('✨ AI soʻrovlar',T.ai,`chat: ${nf(T.chat)} · darslikdan: ${nf(T.pdf)}`)}
      ${admKpi('📚 Kutubxona',d.library.sets,`${nf(d.library.plays)} marta oʻynalgan`)}
-     ${admKpi('📦 Yaratilgan toʻplamlar',T.sets,`kutubxonaga ulashilgan: ${nf(T.pub)}`)}</div>
+     ${admKpi('📦 Yaratilgan toʻplamlar',T.sets,`kutubxonaga ulashilgan: ${nf(T.pub)}`)}
+     ${admKpi('📢 Kanal obunachilari',(d.channel||{}).subs||0,(d.channel||{}).week>0?`7 kunda: +${nf(d.channel.week)}`:`7 kunda: ${nf((d.channel||{}).week||0)}`,1)}
+     ${admKpi('📣 Kanaldan kelganlar',T.fk,`bugun: ${nf(td.fk)} · kanalga joylangan post: ${nf(T.kpost)}`)}</div>
    <div class="adm-card"><h3>Oxirgi 30 kun</h3><p class="sub">Koʻrsatkichni tanlang. Sichqonchani grafik ustida yurgizing.</p>
      <div class="tabs adm-tabs" id="admTabs">${Object.entries(ADM_SERIES).map(([k,[n]])=>`<button data-k="${k}" class="${k===ADM.tab?'on':''}">${n}</button>`).join('')}</div>
      <div id="admChart"></div></div>
    <div class="adm-2">
      <div class="adm-card"><h3>🏆 Eng koʻp oʻynalgan oʻyinlar</h3><p class="sub">Boshlangan oʻyinlar soni (sayt va bot)</p>${admBars(d.games,'#f08c00',GNAME)}</div>
      <div class="adm-card"><h3>✨ AI vositalari</h3><p class="sub">Qaysi vosita necha marta ishlatilgan</p>${admBars(d.tools,'#7b5cff',TNAME)}</div>
+     <div class="adm-card"><h3>🧭 Qayerdan kelishdi</h3><p class="sub">Noyob tashrifchilar manbai (havolada belgi bor boʻlsa)</p>${admBars(d.src||[],'#229ed9',SRCNAME)}</div>
+     <div class="adm-card"><h3>🖨 Eng koʻp ochilgan materiallar</h3><p class="sub">Material sahifasi necha marta ochilgan</p>${admBars(d.mats||[],'#e64980',MNAME)}</div>
      <div class="adm-card"><h3>📄 Sahifalar</h3><p class="sub">Eng koʻp ochilgan boʻlimlar</p>${admBars(d.pages,'#2f8cff',PNAME)}</div>
      <div class="adm-card"><h3>📱 Qurilmalar va hozir</h3><p class="sub">Noyob tashrifchilar boʻyicha</p>
        <div class="adm-dev"><div>📱 Telefon<b>${dev?Math.round(T.mob/dev*100):0}%</b><small class="small">${nf(T.mob)}</small></div><div>💻 Kompyuter / doska<b>${dev?Math.round(T.desk/dev*100):0}%</b><small class="small">${nf(T.desk)}</small></div></div>

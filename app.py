@@ -1070,6 +1070,16 @@ async def stat_loop(app: web.Application) -> None:
         except Exception as e:
             log.warning("stat init: %s", e)
         while True:
+            try:
+                if DAILY_CHANNEL and STAT is not None:
+                    n = await bot.get_chat_member_count(DAILY_CHANNEL)
+                    day = _day(STAT)
+                    if day.get("ch") != n:
+                        day["ch"] = n
+                        global STAT_DIRTY
+                        STAT_DIRTY = True
+            except Exception as e:
+                log.warning("kanal obunachi: %s", e)
             await asyncio.sleep(600)
             if STAT_DIRTY:
                 try:
@@ -1122,14 +1132,24 @@ async def api_hit(request: web.Request) -> web.Response:
         return web.json_response({"ok": True})
     day = _day(STAT)
     vis = STAT["today"]["vis"]
+    new_vis = False
     if vid not in vis and len(vis) < 20000:
+        new_vis = True
         vis.append(vid)
         dev = "m" if data.get("m") else "d"
         stat_inc("dev_" + dev)
+    src = re.sub(r"[^\w\-]", "", str(data.get("s", "")))[:12]
+    if src and new_vis:
+        stat_inc("sv", sub="src", name=src)
+        if src == "kanal":
+            stat_inc("fk")
     if kind == "game":
         stat_inc("g", sub="games", name=re.sub(r"[^\w\-]", "", str(data.get("g", "")))[:30] or "?")
     elif kind == "view":
         stat_inc("pv", sub="pages", name=page.split("/")[0] or "home")
+        pp = page.split("/")
+        if pp[0] == "material" and len(pp) > 1 and pp[1]:
+            stat_inc("mv", sub="mats", name=pp[1])
     u = read_token(str(data.get("token", ""))) if data.get("token") else None
     if u:
         stat_user(u["u"], u.get("n", ""), "", "site")
@@ -1144,7 +1164,13 @@ def _series(s: dict, n: int = 30) -> list[dict]:
         row = dict(s["days"].get(d, {}))
         if d == s["today"]["d"]:
             row["v"], row["au"] = len(s["today"]["vis"]), len(s["today"]["act"])
-        out.append({"d": d, **{k: row.get(k, 0) for k in ("v", "au", "pv", "g", "new", "ai", "chat", "bot", "lib", "pub", "sets")}})
+        out.append({"d": d, **{k: row.get(k, 0) for k in ("v", "au", "pv", "g", "new", "ai", "chat", "bot", "lib", "pub", "sets", "fk", "kanalmat", "mv")}})
+    last = 0
+    for r in out:   # obunachilar soni: yozilmagan kunlarda oldingi qiymat
+        c = (s["days"].get(r["d"]) or {}).get("ch")
+        if c:
+            last = c
+        r["ch"] = last
     return out
 
 
@@ -1174,9 +1200,12 @@ async def stat_report() -> dict:
         "visitors": {"today": len(s["today"]["vis"]), "week": sum(r["v"] for r in ser[-7:]), "month": sum(r["v"] for r in ser)},
         "totals": {"games": tot("g"), "ai": tot("ai"), "chat": tot("chat"), "pv": tot("pv"), "bot": tot("bot"),
                    "lib": tot("lib"), "pub": tot("pub"), "sets": tot("sets"), "pdf": tot("pdf"),
-                   "mob": tot("dev_m"), "desk": tot("dev_d")},
+                   "mob": tot("dev_m"), "desk": tot("dev_d"), "fk": tot("fk"), "kpost": tot("kanalmat")},
         "library": {"sets": len(lib.get("sets", [])), "plays": sum(int(m.get("plays") or 0) for m in lib.get("sets", []))},
         "series": ser,
+        "channel": {"subs": ser[-1]["ch"], "week": ser[-1]["ch"] - (ser[-8]["ch"] if ser[-8]["ch"] else ser[-1]["ch"])},
+        "src": sorted(s.get("src", {}).items(), key=lambda x: -x[1])[:10],
+        "mats": sorted(s.get("mats", {}).items(), key=lambda x: -x[1])[:15],
         "games": sorted(s.get("games", {}).items(), key=lambda x: -x[1])[:20],
         "tools": sorted(s.get("tools", {}).items(), key=lambda x: -x[1])[:20],
         "pages": sorted(s.get("pages", {}).items(), key=lambda x: -x[1])[:15],
@@ -3093,7 +3122,7 @@ def kanal_pick(k: int) -> dict | None:
         return None
     p = ps[k % len(ps)]
     v = (k // len(ps)) % max(1, int(p.get("v") or 1)) + 1
-    return {"id": p["id"], "cap": p["cap"], "photo": f"{SITE_URL}kanal/{p['id']}_{v}.jpg", "url": f"{SITE_URL}#/material/{p['id']}"}
+    return {"id": p["id"], "cap": p["cap"], "photo": f"{SITE_URL}kanal/{p['id']}_{v}.jpg", "url": f"{SITE_URL}?s=kanal#/material/{p['id']}"}
 
 
 def kanal_album(a: int) -> dict | None:
@@ -3128,7 +3157,7 @@ async def kanal_papka() -> None:
                "Foydali kanallar bitta bosishda: tayyor ish varaqlari, metodik qoʻllanmalar va dars gʻoyalari bir joyda.\n\n"
                "🗂 <b>Boʻlimlar</b> (bosing — shu mavzudagi hamma postlar chiqadi):\n"
                "#matematika · #mantiq · #diqqat · #ona_tili · #ingliz_tili · #rus_tili · #ijod · #sinf_uchun\n\n"
-               "🖨 Tayyor varaqlar: bilimkaliti.github.io")
+               "🖨 Tayyor varaqlar: <a href=\"https://bilimkaliti.github.io/?s=kanal\">bilimkaliti.github.io</a>")
         kb = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="📚 Papkani qoʻshish", url=PAPKA_URL)]])
         try:
             msg = await bot.send_message(DAILY_CHANNEL, txt, parse_mode="HTML", reply_markup=kb, disable_web_page_preview=True)
