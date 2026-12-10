@@ -95,6 +95,27 @@ BTN_AI = "✨ AI bilan savollar"
 BTN_OWN = "✍️ Oʻz savollarim"
 BTN_SETS = "📦 Toʻplamlarim"
 BTN_LIB = "📚 Kutubxona"
+BTN_MAT = "🖨 Ish varaqlari"
+MENU_TEXTS = {BTN_CLASSES, BTN_GAMES, BTN_GAMES_OLD, BTN_KEY, BTN_HELP, BTN_FEEDBACK, BTN_HOME, BTN_BACK, BTN_OTHER,
+              BTN_AI, BTN_OWN, BTN_SETS, BTN_LIB, BTN_MAT}
+# Saytdagi «Materiallar» boʻlimi: (guruh, [(yoʻl, tugma nomi), ...]). Yoʻl — saytdagi sahifa (?r=...)
+MAT_GROUPS = [
+    ("🧮 Matematika", [("material/misollar", "📝 Misollar"), ("material/tezkor", "⚡ Tezkor hisob"),
+        ("material/karra", "🔢 Karra jadvali"), ("material/butun", "➖ Butun sonlar"), ("material/krossmat", "🧮 Matematik krossvord"),
+        ("material/summa", "🔢 Summa qutilari"), ("material/yolak", "🧭 Misol yoʻlagi"), ("material/rang", "🎨 Rang-misol"),
+        ("material/rangkontur", "🖍️ Rang-misol (rasm)"), ("material/diktant", "🎧 Matematik diktant"), ("material/sanash", "🔢 Sanab koʻr"),
+        ("material/soat", "🕒 Soat va vaqt"), ("vosita/labirint/chop", "🌀 Labirint"), ("material/mental", "🧮 Mental arifmetika")]),
+    ("🧩 Mantiq va diqqat", [("material/qochish", "🔐 Qochish xonasi"), ("material/mantiq", "🧩 Mantiqiy jadval"),
+        ("material/qator", "🔗 Mantiqiy qator"), ("material/ortiqcha", "🧩 Ortiqchasini top"), ("material/sudoku", "🔢 Sudoku"),
+        ("material/shifr", "🕵️ Shifr"), ("material/farq", "🔍 Farqni top"), ("material/nuqta", "✏️ Nuqtalarni birlashtir"),
+        ("material/yashirin", "🕵️ Yashirin buyumlar")]),
+    ("📖 Til va fanlar", [("material/fanlar", "🌍 Fanlar boʻyicha varaq"), ("material/husnixat", "✍️ Husnixat"),
+        ("material/qidiruv", "🔎 Soʻz qidirish"), ("material/sozkross", "✏️ Rasmli krossvord"), ("material/bogin", "🔤 Boʻgʻinlar"),
+        ("material/matn", "📖 Oʻqish matni"), ("material/kartochka", "🎴 Topishmoq va maqol"), ("material/rasmkarta", "🃏 Rasmli kartochkalar"),
+        ("material/ingliz", "🇬🇧 Ingliz tili soʻzlari"), ("material/rus", "🇷🇺 Rus tili soʻzlari")]),
+    ("🏅 Oʻqituvchi uchun", [("material/diplom", "🏆 Diplom va minnatdorchilik"), ("material/ragbat", "🏅 Ragʻbat vositalari"),
+        ("material/hisobot", "📒 Mening hisobotim"), ("material/galereya", "📚 Tayyor varaqlar galereyasi")]),
+]
 SITE_URL = os.environ.get("SITE_URL", "https://bilimkaliti.github.io/").rstrip("/") + "/"
 LIB_CHAT = int(os.environ.get("LIBRARY_CHAT_ID", "0") or 0)
 MATH_FANS = {"matematika", "algebra", "geometriya", "boshlangʻich taʼlim", ""}
@@ -128,7 +149,7 @@ def kb(rows: list[list[str]]) -> ReplyKeyboardMarkup:
 
 
 def menu_kb() -> ReplyKeyboardMarkup:
-    return kb([[BTN_CLASSES], [BTN_AI, BTN_OWN], [BTN_SETS, BTN_KEY], [BTN_GAMES, BTN_LIB], [BTN_FEEDBACK, BTN_HELP]])
+    return kb([[BTN_CLASSES, BTN_MAT], [BTN_AI, BTN_OWN], [BTN_SETS, BTN_KEY], [BTN_GAMES, BTN_LIB], [BTN_FEEDBACK, BTN_HELP]])
 
 
 def classes_kb() -> ReplyKeyboardMarkup:
@@ -206,7 +227,7 @@ HELP_TEXT = (
     "5. Oʻyin davomida hozirgi javoblar uchun «🔑 Javoblar» tugmasini bosing.\n\n"
     "«✨ AI bilan savollar» — mavzuni yozasiz, AI qisqa savollar tuzadi.\n"
     "«✍️ Oʻz savollarim» — oʻzingiz «savol | javob» koʻrinishida yozasiz.\n"
-    "«📦 Toʻplamlarim» — saqlangan savollar. Ular oʻyin sozlamalarida ham chiqadi.\n"
+    "«📦 Toʻplamlarim» — saqlangan savollar. Ular oʻyin sozlamalarida ham chiqadi.\n"    "«🖨 Ish varaqlari» — chop etishga tayyor varaqlar: tanlang, sozlang, «Chop etish / PDF».\n"
     "Oʻyin tugagach, natija va qaysi mavzuni takrorlash kerakligi shu chatga keladi."
 )
 
@@ -232,7 +253,7 @@ async def start(message: Message) -> None:
         "Darsda guruhlar bilan oʻynaladigan oʻyinlarni ochib beraman.\n\n"
         "Boshlash uchun «📚 Sinflar» tugmasini bosing.\n\n"
         f"🌐 Sayt (kompyuter va doska uchun): {SITE_URL}\n"
-        f"🖨 Chop etiladigan ish varaqlari (husnixat, rang-misol, sudoku, oʻqish matnlari, diplom): {SITE_URL}#/materiallar\n"
+        "🖨 «Ish varaqlari» — 37 xil chop etiladigan varaq: misollar, rang-misol, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
         "📢 Yangiliklar: @bilimkaliti_uz",
         reply_markup=menu_kb(),
     )
@@ -321,7 +342,7 @@ async def ask_feedback(message: Message) -> None:
                          reply_markup=kb([[BTN_HOME]]))
 
 
-@dp.message(F.text, lambda m: m.from_user.id in WAIT_FEEDBACK)
+@dp.message(F.text, lambda m: m.from_user.id in WAIT_FEEDBACK and m.text not in MENU_TEXTS)
 async def got_feedback(message: Message) -> None:
     clear_wait(message.from_user.id)
     u = message.from_user
@@ -482,7 +503,7 @@ async def ask_own(message: Message) -> None:
     )
 
 
-@dp.message(F.text, lambda m: m.from_user.id in WAIT_OWN)
+@dp.message(F.text, lambda m: m.from_user.id in WAIT_OWN and m.text not in MENU_TEXTS)
 async def got_own(message: Message) -> None:
     uid = message.from_user.id
     name, items, bad = parse_own(message.text or "")
@@ -665,7 +686,7 @@ async def ask_ai(message: Message) -> None:
     )
 
 
-@dp.message(F.text, lambda m: m.from_user.id in WAIT_AI)
+@dp.message(F.text, lambda m: m.from_user.id in WAIT_AI and m.text not in MENU_TEXTS)
 async def got_ai(message: Message) -> None:
     uid = message.from_user.id
     topic = (message.text or "").strip()[:200]
@@ -740,6 +761,44 @@ async def site_cmd(message: Message) -> None:
                                                 [InlineKeyboardButton(text="📢 Yangiliklar kanali", url="https://t.me/bilimkaliti_uz")]])
     await message.answer(f"🌐 Bilim Kaliti sayti: {SITE_URL}\n\nKompyuter yoki elektron doskada shu manzilni oching — "
                          "oʻyinlar, AI yordamchi, kutubxona va sinf vositalari.", reply_markup=kbd)
+
+
+def mat_url(path: str, tg: bool = True) -> str:
+    return f"{SITE_URL}?{'tg=1&' if tg else ''}r={path}"
+
+
+def mat_groups_kb() -> InlineKeyboardMarkup:
+    rows = [[InlineKeyboardButton(text=f"{t} ({len(items)})", callback_data=f"mg:{i}")] for i, (t, items) in enumerate(MAT_GROUPS)]
+    rows.append([InlineKeyboardButton(text="🌐 Hammasi saytda (chop etish uchun)", url=SITE_URL + "#/materiallar")])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+MAT_TEXT = ("🖨 Ish varaqlari — chop etishga tayyor A4 varaqlar, javoblari bilan.\n\n"
+            "Boʻlimni, keyin varaqni tanlang: u shu yerda ochiladi. Sinf, mavzu va sonini sozlab, "
+            "«Chop etish / PDF» ni bossangiz, varaq brauzerda ochiladi — u yerdan chop etasiz yoki PDF saqlaysiz.\n\n"
+            "💡 Kompyuterda va doskada saytdan ishlash qulayroq.")
+
+
+@dp.message(F.text == BTN_MAT)
+@dp.message(Command("varaqlar"))
+async def show_materials(message: Message) -> None:
+    clear_wait(message.from_user.id)
+    await message.answer(MAT_TEXT, reply_markup=mat_groups_kb())
+
+
+@dp.callback_query(F.data.startswith("mg:"))
+async def mat_group(call: CallbackQuery) -> None:
+    key = call.data.split(":")[1]
+    if key == "x" or not key.isdigit() or int(key) >= len(MAT_GROUPS):
+        await call.message.edit_text(MAT_TEXT, reply_markup=mat_groups_kb())
+        await call.answer()
+        return
+    title, items = MAT_GROUPS[int(key)]
+    buttons = [InlineKeyboardButton(text=name, web_app=WebAppInfo(url=mat_url(path))) for path, name in items]
+    rows = [buttons[i:i + 2] for i in range(0, len(buttons), 2)]
+    rows.append([InlineKeyboardButton(text="⬅️ Boʻlimlar", callback_data="mg:x")])
+    await call.message.edit_text(f"{title}\nVaraqni tanlang — u shu yerda ochiladi:", reply_markup=InlineKeyboardMarkup(inline_keyboard=rows))
+    await call.answer()
 
 
 @dp.message(F.text == BTN_LIB)
@@ -2703,6 +2762,8 @@ async def bot_profile() -> None:
     for call in (lambda: bot.set_my_short_description(short_description=BOT_SHORT[:120]),
                  lambda: bot.set_my_description(description=BOT_DESC[:512]),
                  lambda: bot.set_my_commands([BotCommand(command="start", description="Bosh menyu"),
+                                              BotCommand(command="varaqlar", description="Ish varaqlari (chop etish)"),
+                                              BotCommand(command="oyinlar", description="Barcha oʻyinlar"),
                                               BotCommand(command="sayt", description="Saytni ochish"),
                                               BotCommand(command="id", description="Telegram ID raqamim")]),
                  lambda: bot.set_chat_menu_button(menu_button=MenuButtonWebApp(text="🌐 Sayt", web_app=WebAppInfo(url=SITE_URL)))):

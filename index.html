@@ -2251,7 +2251,11 @@ function matFill(){document.querySelectorAll('.mtools').forEach(g=>{const W=g.cl
   g.style.setProperty('--c',Math.max(1,Math.floor((W+14)/(250+14))))})}
 addEventListener('resize',()=>{clearTimeout(matFill.t);matFill.t=setTimeout(matFill,120)});
 // chop etishdan oldin sarlavha va yozma shriftlar yuklanishini kutamiz (1,5 soniyagacha)
-function matPrintGo(){const w=()=>setTimeout(()=>window.print(),120);try{Promise.race([Promise.all(['800 20px BKSarlavha','20px BKYozma'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).then(w,w)}catch(e){w()}}
+function matPrintGo(){
+  // Telegram ichida chop etish ishlamaydi: varaq shu sozlamalari bilan oddiy brauzerda ochiladi
+  if(window.__TG&&window.Telegram&&Telegram.WebApp&&Telegram.WebApp.openLink){try{const id=(location.hash.match(/^#\/material\/([a-z0-9]+)/)||[])[1],r=id?'material/'+id:location.hash.replace(/^#\//,''),o=id&&MATST[id]?'&o='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(MATST[id]))))):'';
+    Telegram.WebApp.openLink(location.origin+location.pathname+'?r='+encodeURIComponent(r)+o);toast('🖨 Varaq brauzerda ochildi — u yerda «Chop etish / PDF» ni bosing');return}catch(e){}}
+  const w=()=>setTimeout(()=>window.print(),120);try{Promise.race([Promise.all(['800 20px BKSarlavha','20px BKYozma'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).then(w,w)}catch(e){w()}}
 function matHome(){const used=new Set(),grp=MGROUPS.map(([t,ids])=>{const it=MATS.filter(m=>ids.includes(matKey(m)));it.forEach(m=>used.add(m));return [t,it]});
   const rest=MATS.filter(m=>!used.has(m));if(rest.length)grp.push(['✨ Boshqalar',rest]);
   return `<section><div class="wrap fade">
@@ -3648,6 +3652,15 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){const
   const upd=()=>{const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);$('#themeBtn').textContent=dark?'☀️':'🌙'};
   $('#themeBtn').onclick=e=>{const dark=$('#themeBtn').textContent==='☀️';themeSwitch(()=>{document.documentElement.dataset.theme=dark?'light':'dark';store.set('theme',dark?'light':'dark');upd()},e.currentTarget)};upd()})();
 drawAuth();
+/* Botdan kelgan havola: ?r=material/misollar (&o=sozlamalar) (&tg=1 — Telegram ichida) */
+function bkDeep(){try{const q=new URLSearchParams(location.search),r=q.get('r')||'';
+  if(q.get('tg')==='1'){window.__TG=1;const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=()=>{try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}};document.head.appendChild(s)}
+  const id=(r.match(/^material\/([a-z0-9]+)$/)||[])[1],o=q.get('o');
+  if(o&&id){const v=JSON.parse(decodeURIComponent(escape(atob(o)))),ok={};if(v&&typeof v==='object'){for(const k in v)if(/^[a-z_]{1,20}$/.test(k)&&typeof v[k]==='string'&&v[k].length<400)ok[k]=v[k];
+    // varaq hali yuklanmagan boʻlishi mumkin — saqlangan sozlamalarga yozamiz, reg() ularni oʻzi oladi
+    const sv=store.get('matst',null)||{};sv[id]=Object.assign(sv[id]||{},ok);store.set('matst',sv);if(MATST[id])Object.assign(MATST[id],ok)}}
+  if(/^[a-z0-9/_-]{1,60}$/.test(r))history.replaceState({},'',location.pathname+'#/'+r)}catch(e){}}
+bkDeep();
 fetch('games/grades.json').then(r=>r.json()).then(j=>{GRADES=j}).catch(()=>{}).finally(()=>{window.addEventListener('hashchange',route);adminNav();route();if(AUTH.tok)setTimeout(checkAdmin,1200);
   const go=()=>window.__hideSplash&&window.__hideSplash();(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(go)});
 
