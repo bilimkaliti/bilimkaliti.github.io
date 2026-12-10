@@ -1198,6 +1198,37 @@ async def stat_mw(handler, event, data):
 
 
 _VID = re.compile(r"^[A-Za-z0-9_-]{6,32}$")
+GUESTS_MAX = 5000
+
+
+def ua_label(ua: str) -> str:
+    """Qurilma va brauzer nomi (IP va boshqa shaxsiy maʼlumot saqlanmaydi)."""
+    os_ = ("iPhone" if "iPhone" in ua else "iPad" if "iPad" in ua else "Android" if "Android" in ua else
+           "Windows" if "Windows" in ua else "Mac" if "Mac OS" in ua else "Linux" if "Linux" in ua else "")
+    br = ("Telegram" if "Telegram" in ua else "Yandex" if "YaBrowser" in ua else "Edge" if "Edg/" in ua else
+          "Opera" if ("OPR/" in ua or "Opera" in ua) else "Samsung" if "SamsungBrowser" in ua else
+          "Firefox" if ("Firefox" in ua or "FxiOS" in ua) else "Chrome" if ("Chrome" in ua or "CriOS" in ua) else
+          "Safari" if "Safari" in ua else "")
+    return " · ".join(x for x in (os_, br) if x) or "nomaʼlum"
+
+
+def stat_guest(vid: str, ua: str, mobile: bool, page: str, src: str) -> None:
+    """Kirmasdan (anonim) foydalanayotgan tashrifchi: qurilma belgisi boʻyicha."""
+    global STAT_DIRTY
+    g = STAT.setdefault("guests", {})
+    now = int(time.time())
+    r = g.get(vid)
+    if r is None:
+        if len(g) >= GUESTS_MAX:
+            for k, _ in sorted(g.items(), key=lambda x: x[1].get("l", 0))[:200]:
+                g.pop(k, None)
+        r = g[vid] = {"f": now, "l": now, "a": 0, "m": 1 if mobile else 0, "d": ua_label(ua)[:40], "s": src}
+    r["l"] = now
+    r["a"] = r.get("a", 0) + 1
+    r["p"] = page[:30]
+    if src and not r.get("s"):
+        r["s"] = src
+    STAT_DIRTY = True
 
 
 async def api_hit(request: web.Request) -> web.Response:
@@ -1239,6 +1270,12 @@ async def api_hit(request: web.Request) -> web.Response:
     u = read_token(str(data.get("token", ""))) if data.get("token") else None
     if u:
         stat_user(u["u"], u.get("n", ""), "", "site")
+        STAT.setdefault("guests", {}).pop(vid, None)   # kirgan boʻlsa — mehmonlar roʻyxatida takrorlanmaydi
+    else:
+        try:
+            stat_guest(vid, request.headers.get("User-Agent", ""), bool(data.get("m")), page, src)
+        except Exception as e:
+            log.warning("stat_guest: %s", e)
     return web.json_response({"ok": True})
 
 
@@ -1296,6 +1333,8 @@ async def stat_report() -> dict:
         "tools": sorted(s.get("tools", {}).items(), key=lambda x: -x[1])[:20],
         "pages": sorted(s.get("pages", {}).items(), key=lambda x: -x[1])[:15],
         "list": ul[:500],
+        "guests": [{"id": k[:8], **v} for k, v in sorted((s.get("guests") or {}).items(), key=lambda x: -x[1].get("l", 0))[:2000]],
+        "guestsTotal": len(s.get("guests") or {}),
     }
 
 
@@ -1318,7 +1357,8 @@ async def cmd_stat(message: Message) -> None:
             f"🟢 Hozir saytda: {r['online']}\n\n"
             f"👤 Foydalanuvchilar (bot/sayt orqali kirgan): {U['total']}\n"
             f"   bugun faol: {U['today']} · 7 kun: {U['week']} · 30 kun: {U['month']}\n"
-            f"   botda: {U['bot']} · saytga kirgan: {U['site']}\n\n"
+            f"   botda: {U['bot']} · saytga kirgan: {U['site']}\n"
+            f"👤 Mehmonlar (kirmasdan foydalanayotgan qurilmalar): {r.get('guestsTotal', 0)}\n\n"
             f"🌐 Sayt tashrifchilari: bugun {V['today']} · 7 kun {V['week']} · 30 kun {V['month']}\n"
             f"🎮 Oʻyinlar boshlangan: {T['games']}\n"
             f"✨ AI soʻrovlar: {T['ai']} · chat: {T['chat']}\n"

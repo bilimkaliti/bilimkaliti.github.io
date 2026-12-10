@@ -805,6 +805,7 @@ html.nofx .fmq-t{animation:none}@media (prefers-reduced-motion:reduce){.fmq-t{an
 .adm-bar .v{font-variant-numeric:tabular-nums;color:var(--ink2);min-width:34px;text-align:right}
 .adm-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .adm-tools input{flex:1;min-width:200px;font:inherit;font-weight:700;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);outline:none}
+.adm-uf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.adm-uf button{border:1.5px solid var(--line,#e8e0d0);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;color:inherit}.adm-uf button b{opacity:.65;margin-left:4px}.adm-uf button.on{background:#16213e;color:#fff;border-color:#16213e}.adm-tbl .src.guest{background:#eef1f5;color:#495057}.adm-tbl tr.gst td.u b{font-weight:700;color:#495057}
 .adm-tbl{width:100%;border-collapse:collapse;font-size:14px}
 .adm-tbl th{text-align:left;color:var(--muted);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
 .adm-tbl td{padding:10px 8px;border-bottom:1px solid var(--line);font-weight:700;vertical-align:middle}
@@ -3473,11 +3474,16 @@ function goAuthor(){const go=()=>{const a=document.getElementById('muallif');if(
 const SRCNAME=n=>({kanal:'📢 Telegram kanal',papka:'📚 Papka havolasi',bot:'🤖 Bot',sayt:'🌐 Sayt'}[n]||n);
 const MNAME=id=>{const m=(typeof MATS!=='undefined')&&MATS.find(x=>x.id===id);return m?(m.e||'')+' '+m.n:id};
 const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🧰 Vositalar',vosita:'🧰 Vosita',materiallar:'📄 Materiallar',material:'📄 Material',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
-function admUsers(){const d=ADM.data;if(!d)return'';const q=ADM.q.toLowerCase();
-  const l=d.list.filter(u=>!q||`${u.n} ${u.u} ${u.id}`.toLowerCase().includes(q));
-  return `<div class="adm-scroll"><table class="adm-tbl"><thead><tr><th>Foydalanuvchi</th><th>Qayerdan</th><th>Birinchi kirgan</th><th>Oxirgi faollik</th><th>Harakatlar</th></tr></thead><tbody>
-   ${l.slice(0,ADM.lim).map(u=>`<tr><td class="u"><b>${esc(u.n||'—')}</b>${u.u?`<a href="https://t.me/${esc(u.u)}" target="_blank" rel="noopener">@${esc(u.u)}</a>`:`<small class="small">ID ${u.id}</small>`}</td>
-     <td>${(u.src||[]).map(s=>`<span class="src ${s}">${s==='bot'?'🤖 bot':s==='site'?'🌐 sayt':esc(s)}</span>`).join('')}</td>
+function admUsers(){const d=ADM.data;if(!d)return'';const q=ADM.q.toLowerCase(),f=ADM.uf||'all';
+  const users=(d.list||[]).map(u=>({...u,k:'u'})),guests=(d.guests||[]).map(g=>({...g,k:'g',n:'Mehmon #'+g.id.slice(0,6),src:['mehmon'].concat(g.s?[g.s]:[])}));
+  const all=(f==='u'?users:f==='g'?guests:users.concat(guests)).sort((a,b)=>(b.l||0)-(a.l||0));
+  const l=all.filter(u=>!q||`${u.n} ${u.u||''} ${u.id} ${u.d||''}`.toLowerCase().includes(q));
+  const chip=s=>`<span class="src ${s==='mehmon'?'guest':s}">${s==='bot'?'🤖 bot':s==='site'?'🌐 sayt':s==='mehmon'?'👤 mehmon':s==='kanal'?'📢 kanal':esc(s)}</span>`;
+  const tab=(k,t,n)=>`<button type="button" data-uf="${k}" class="${f===k?'on':''}">${t} <b>${nf(n)}</b></button>`;
+  return `<div class="adm-uf">${tab('all','Hammasi',users.length+guests.length)}${tab('u','Kirganlar',users.length)}${tab('g','Mehmonlar',guests.length)}</div>
+   <div class="adm-scroll"><table class="adm-tbl"><thead><tr><th>Foydalanuvchi</th><th>Qayerdan</th><th>Birinchi kirgan</th><th>Oxirgi faollik</th><th>Harakatlar</th></tr></thead><tbody>
+   ${l.slice(0,ADM.lim).map(u=>`<tr class="${u.k==='g'?'gst':''}"><td class="u"><b>${esc(u.n||'—')}</b>${u.k==='g'?`<small class="small">${u.m?'📱':'💻'} ${esc(u.d||'')}${u.p?' · '+esc(u.p):''}</small>`:u.u?`<a href="https://t.me/${esc(u.u)}" target="_blank" rel="noopener">@${esc(u.u)}</a>`:`<small class="small">ID ${u.id}</small>`}</td>
+     <td>${(u.src||[]).map(chip).join('')}</td>
      <td>${new Date(u.f*1000).toLocaleDateString('uz')}</td><td class="${Date.now()/1000-u.l<300?'on':''}">${ago(u.l)}</td><td>${nf(u.a)}</td></tr>`).join('')||'<tr><td colspan="5">Topilmadi</td></tr>'}
    </tbody></table></div>${l.length>ADM.lim?`<button class="btn ghost sm adm-more" id="admMore">Yana koʻrsatish (${l.length-ADM.lim})</button>`:''}`}
 function admDraw(){
@@ -3509,12 +3515,12 @@ function admDraw(){
        <div class="adm-dev"><div>📱 Telefon<b>${dev?Math.round(T.mob/dev*100):0}%</b><small class="small">${nf(T.mob)}</small></div><div>💻 Kompyuter / doska<b>${dev?Math.round(T.desk/dev*100):0}%</b><small class="small">${nf(T.desk)}</small></div></div>
        <p class="sub" style="margin:14px 0 8px">Hozir ochiq sahifalar:</p>${admBars(Object.entries(d.pagesNow||{}).sort((a,b)=>b[1]-a[1]),'#0f9d8a',PNAME)}</div>
    </div>
-   <div class="adm-card"><h3>👥 Foydalanuvchilar</h3><p class="sub">Bot yoki sayt orqali kirgan oʻqituvchilar — oxirgi faollik boʻyicha.</p>
+   <div class="adm-card"><h3>👥 Foydalanuvchilar</h3><p class="sub">Saytga kirgan hamma — bot/sayt orqali kirgan oʻqituvchilar va kirmasdan foydalanayotgan mehmonlar (qurilma boʻyicha), oxirgi faollik boʻyicha.</p>
      <div class="adm-tools"><input id="admQ" placeholder="🔍 Ism, @username yoki ID boʻyicha qidirish" value="${esc(ADM.q)}"></div><div id="admUsers">${admUsers()}</div></div>`;
   $('#admChart').innerHTML=admChart(d.series,ADM.tab);
   $('#admTabs').onclick=e=>{const t=e.target.closest('[data-k]');if(!t)return;ADM.tab=t.dataset.k;$('#admTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));$('#admChart').innerHTML=admChart(d.series,ADM.tab);admHover()};
   $('#admQ').oninput=e=>{ADM.q=e.target.value;ADM.lim=50;$('#admUsers').innerHTML=admUsers()};
-  $('#admUsers').onclick=e=>{if(e.target.id==='admMore'){ADM.lim+=50;$('#admUsers').innerHTML=admUsers()}};
+  $('#admUsers').onclick=e=>{const t=e.target.closest('[data-uf]');if(t){ADM.uf=t.dataset.uf;ADM.lim=50;$('#admUsers').innerHTML=admUsers();return}if(e.target.id==='admMore'){ADM.lim+=50;$('#admUsers').innerHTML=admUsers()}};
   admHover()}
 function admHover(){
   const svg=document.querySelector('#admChart svg'),hitR=$('#admHit'),tip=$('#admTip');if(!svg||!hitR)return;
