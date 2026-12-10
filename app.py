@@ -96,8 +96,9 @@ BTN_OWN = "✍️ Oʻz savollarim"
 BTN_SETS = "📦 Toʻplamlarim"
 BTN_LIB = "📚 Kutubxona"
 BTN_MAT = "🖨 Ish varaqlari"
+BTN_Q = "➕ Savollarim"
 MENU_TEXTS = {BTN_CLASSES, BTN_GAMES, BTN_GAMES_OLD, BTN_KEY, BTN_HELP, BTN_FEEDBACK, BTN_HOME, BTN_BACK, BTN_OTHER,
-              BTN_AI, BTN_OWN, BTN_SETS, BTN_LIB, BTN_MAT}
+              BTN_AI, BTN_OWN, BTN_SETS, BTN_LIB, BTN_MAT, BTN_Q}
 # Saytdagi «Materiallar» boʻlimi: (guruh, [(yoʻl, tugma nomi), ...]). Yoʻl — saytdagi sahifa (?r=...)
 MAT_GROUPS = [
     ("🧮 Matematika", [("material/misollar", "📝 Misollar"), ("material/tezkor", "⚡ Tezkor hisob"),
@@ -149,7 +150,8 @@ def kb(rows: list[list[str]]) -> ReplyKeyboardMarkup:
 
 
 def menu_kb() -> ReplyKeyboardMarkup:
-    return kb([[BTN_CLASSES, BTN_MAT], [BTN_AI, BTN_OWN], [BTN_SETS, BTN_KEY], [BTN_GAMES, BTN_LIB], [BTN_FEEDBACK, BTN_HELP]])
+    # Faqat asosiylari: qolganlari «➕ Savollarim» va «ℹ️ Yordam» ichida (eski tugmalar ham ishlayveradi)
+    return kb([[BTN_CLASSES, BTN_MAT], [BTN_GAMES_OLD, BTN_KEY], [BTN_Q, BTN_HELP]])
 
 
 def classes_kb() -> ReplyKeyboardMarkup:
@@ -220,14 +222,11 @@ def set_games_kb(sid: str, mc: bool = False, kind: str = "") -> InlineKeyboardMa
 HELP_TEXT = (
     "Qanday foydalaniladi:\n\n"
     "1. Kompyuterda Telegram Desktop’da shu botni oching va elektron doskaga ulang.\n"
-    "2. «📚 Sinflar» → sinf → «🧮 Matematika» → mavzu → oʻyin.\n"
-    "   Yoki «🎮 Barcha oʻyinlar» orqali istalgan oʻyinni oching.\n"
-    "3. Sozlamalarni tanlab, oʻyinni boshlang. Oʻyin oynasi oʻzi toʻliq ekranga oʻtadi.\n"
-    "4. Javob kodlari shu chatga keladi — telefoningizda koʻrib turing.\n"
-    "5. Oʻyin davomida hozirgi javoblar uchun «🔑 Javoblar» tugmasini bosing.\n\n"
-    "«✨ AI bilan savollar» — mavzuni yozasiz, AI qisqa savollar tuzadi.\n"
-    "«✍️ Oʻz savollarim» — oʻzingiz «savol | javob» koʻrinishida yozasiz.\n"
-    "«📦 Toʻplamlarim» — saqlangan savollar. Ular oʻyin sozlamalarida ham chiqadi.\n"    "«🖨 Ish varaqlari» — chop etishga tayyor varaqlar: tanlang, sozlang, «Chop etish / PDF».\n"
+    "2. «📚 Sinflar» → sinf → «🧮 Matematika» → mavzu → oʻyin. Yoki «🎮 Oʻyinlar» dan istalganini oching.\n"
+    "3. Sozlamalarni tanlab, oʻyinni boshlang — oyna oʻzi toʻliq ekranga oʻtadi.\n"
+    "4. Javob kodlari shu chatga keladi. Oʻyin davomida «🔑 Javoblar» ni bosing.\n\n"
+    "«🖨 Ish varaqlari» — chop etishga tayyor varaqlar: tanlang, sozlang, «Chop etish / PDF».\n"
+    "«➕ Savollarim» — AI bilan yoki oʻzingiz savol tuzish, saqlangan toʻplamlar va kutubxona.\n"
     "Oʻyin tugagach, natija va qaysi mavzuni takrorlash kerakligi shu chatga keladi."
 )
 
@@ -326,7 +325,32 @@ async def show_key(message: Message) -> None:
 @dp.message(F.text == BTN_HELP)
 @dp.message(Command("yordam"))
 async def show_help(message: Message) -> None:
-    await message.answer(HELP_TEXT)
+    clear_wait(message.from_user.id)
+    kbd = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="💬 Savol yoki taklif yozish", callback_data="q:fb")],
+                                                [InlineKeyboardButton(text="🌐 Sayt", url=SITE_URL),
+                                                 InlineKeyboardButton(text="📢 Kanal", url="https://t.me/bilimkaliti_uz")]])
+    await message.answer(HELP_TEXT, reply_markup=kbd)
+
+
+@dp.message(F.text == BTN_Q)
+async def show_questions(message: Message) -> None:
+    clear_wait(message.from_user.id)
+    kbd = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="✨ AI bilan tuzish", callback_data="q:ai"),
+                                                 InlineKeyboardButton(text="✍️ Oʻzim yozaman", callback_data="q:own")],
+                                                [InlineKeyboardButton(text="📦 Toʻplamlarim", callback_data="sl"),
+                                                 InlineKeyboardButton(text="📚 Kutubxona", url=SITE_URL + "#/kutubxona")]])
+    await message.answer("➕ Oʻz savollaringiz bilan oʻynash:\n\n"
+                         "✨ AI bilan tuzish — sinf va mavzuni yozasiz, AI savollar tuzadi.\n"
+                         "✍️ Oʻzim yozaman — «savol | javob» koʻrinishida yozasiz.\n"
+                         "📦 Toʻplamlarim — saqlangan savollaringiz, bir bosishda oʻyin.\n"
+                         "📚 Kutubxona — boshqa oʻqituvchilar ulashgan toʻplamlar.", reply_markup=kbd)
+
+
+@dp.callback_query(F.data.in_({"q:ai", "q:own", "q:fb"}))
+async def cb_questions(call: CallbackQuery) -> None:
+    await call.answer()
+    fn = {"q:ai": ask_ai, "q:own": ask_own, "q:fb": ask_feedback}[call.data]
+    await fn(call.message, uid=call.from_user.id)
 
 
 @dp.message(Command("id"))
@@ -335,9 +359,10 @@ async def show_id(message: Message) -> None:
 
 
 @dp.message(F.text == BTN_FEEDBACK)
-async def ask_feedback(message: Message) -> None:
-    clear_wait(message.from_user.id)
-    WAIT_FEEDBACK.add(message.from_user.id)
+async def ask_feedback(message: Message, uid: int = 0) -> None:
+    uid = uid or message.from_user.id
+    clear_wait(uid)
+    WAIT_FEEDBACK.add(uid)
     await message.answer("Savol yoki taklifingizni yozib yuboring. Bekor qilish uchun «🏠 Bosh menyu» ni bosing.",
                          reply_markup=kb([[BTN_HOME]]))
 
@@ -485,9 +510,10 @@ def parse_own(text: str) -> tuple[str, list[dict], list[int]]:
 
 
 @dp.message(F.text == BTN_OWN)
-async def ask_own(message: Message) -> None:
-    clear_wait(message.from_user.id)
-    WAIT_OWN.add(message.from_user.id)
+async def ask_own(message: Message, uid: int = 0) -> None:
+    uid = uid or message.from_user.id
+    clear_wait(uid)
+    WAIT_OWN.add(uid)
     await message.answer(
         "✍️ Savollaringizni bitta xabarda yozing. Har bir qator: savol | javob\n"
         "Birinchi qatorga (| belgisiz) toʻplam nomini yozsangiz boʻladi.\n\n"
@@ -665,15 +691,16 @@ def ai_use(uid: int, kind: str = "gen") -> None:
 
 
 @dp.message(F.text == BTN_AI)
-async def ask_ai(message: Message) -> None:
-    clear_wait(message.from_user.id)
+async def ask_ai(message: Message, uid: int = 0) -> None:
+    uid = uid or message.from_user.id
+    clear_wait(uid)
     if not GEMINI_KEY:
         await message.answer("✨ AI hali ulanmagan. Administrator Render’da GEMINI_API_KEY ni qoʻshishi kerak.")
         return
-    if ai_left(message.from_user.id) <= 0:
+    if ai_left(uid) <= 0:
         await message.answer("Bugungi AI soʻrovlar soni tugadi. Ertaga yana urinib koʻring 🙂")
         return
-    WAIT_AI.add(message.from_user.id)
+    WAIT_AI.add(uid)
     await message.answer(
         "✨ Sinf va mavzuni yozing, AI 12 ta qisqa savol tuzadi.\n\n"
         "Namunalar:\n"
@@ -741,7 +768,7 @@ def sets_list_kb(sets: list[dict]) -> InlineKeyboardMarkup:
 async def send_sets_list(uid: int, edit: Message | None = None) -> None:
     sets = await load_sets(uid)
     if not sets:
-        text = "Hozircha toʻplam yoʻq.\n«✨ AI bilan savollar» yoki «✍️ Oʻz savollarim» orqali yarating."
+        text = "Hozircha toʻplam yoʻq.\n«➕ Savollarim» → «✨ AI bilan tuzish» yoki «✍️ Oʻzim yozaman» orqali yarating."
         if edit:
             await edit.edit_text(text)
         else:
