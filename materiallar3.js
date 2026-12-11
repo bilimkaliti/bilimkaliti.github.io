@@ -286,12 +286,13 @@ KT.stikerertak=['Ertak qahramonlari (rasmli stikerlar)',[['🧕','Qizilqalpoq'],
 KT.stikertaom=['Milliy taomlar (rasmli stikerlar)',[['🍚','osh'],['🥟','somsa'],['🍜','lagmon'],['🥠','manti'],['🫓','non'],['🍢','shashlik'],['🍲','shoʻrva'],['🎂','tort'],['🫖','choynak'],['🥛','sut'],['🍬','konfet'],['🧈','halva']]];
 KT.stikermusiqa=['Musiqa asboblari (rasmli stikerlar)',[['🪕','dutor'],['🪘','doira'],['🪈','nay'],['📯','karnay'],['🎹','pianino'],['🎸','gitara'],['🎼','skripka'],['🥁','baraban'],['🎺','truba'],['🪗','garmon'],['🎶','fleyta'],['🎵','childirma']]];
 KT.stikersport=['Sport (rasmli stikerlar)',[['⚽','futbol toʻpi'],['🏀','basketbol'],['🏐','voleybol'],['🎾','tennis'],['🥽','koʻzoynak'],['🚴','velosiped'],['🎿','changʻi'],['🥊','boks'],['🏅','medal'],['🏆','kubok'],['👟','krossovka'],['🏓','pingpong']]];
-function genRasmKarta(o){const R=matRng(o.seed||1),T0=o.mavzu==='aralash'?['Aralash kartochkalar',Object.entries(KT).filter(([k])=>!/^stiker/.test(k)).flatMap(([,v])=>v[1])]:(KT[o.mavzu]||KT.hayvon),T=[T0[0],shuf(R,T0[1]).slice(0,o.mavzu==='aralash'?12:99)],items=T[1],show=o.soz!=='0',st=/^stiker/.test(o.mavzu),per=12,pages=[],f="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+const KTS=()=>Object.keys(KT).filter(k=>/^stiker/.test(k)),ktN=k=>String((KT[k]||KT.stiker)[0]).replace(/\s*\(rasmli stikerlar\)/,'');
+function genRasmKarta(o){if(o.mavzu!=='aralash'&&!/^stiker/.test(o.mavzu||''))o=Object.assign({},o,{mavzu:'stiker'});const R=matRng(o.seed||1),T0=o.mavzu==='aralash'?['Aralash kartochkalar',KTS().flatMap(k=>KT[k][1])]:[ktN(o.mavzu),KT[o.mavzu][1]],T=[T0[0],shuf(R,T0[1]).slice(0,o.mavzu==='aralash'?12:99)],items=T[1],show=o.soz!=='0',st=true,per=12,pages=[],f="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
   for(let k=0;k<items.length;k+=per){const part=items.slice(k,k+per);
     pages.push(matHead('Kartochkalar: '+T[0],'Kesib oling')+`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:226px;gap:0;border:2px dashed #999">${part.map(x=>`<div style="border:1px dashed #999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div style="font-size:112px;line-height:1.1;font-family:${f}">${st&&window.skImg?skImg(x[0]):x[0]}</div>${show?`<div style="font-size:34px;font-weight:900">${E(x[1])}</div>`:''}</div>`).join('')}</div>`)}
   return pages}
 reg('rasmkarta',{e:'🃏',n:'Rasmli kartochkalar',d:'Hayvonlar, mevalar, sabzavotlar, transport, fasllar va boshqa mavzular boʻyicha rasmli soʻz kartochkalari.',c:'#0b7285'},
-  {mavzu:'hayvon',soz:'1',seed:String(1+Math.floor(Math.random()*999))},genRasmKarta,
-  (o,F)=>F.sel('mavzu','Mavzu',[['aralash','🎲 Aralash (hamma mavzudan)'],...Object.entries(KT).map(([k,v])=>[k,v[0]])])+F.chk('soz','Rasm tagida soʻz ham yozilsin')+F.seed()+F.note('Rasmlar qurilmangizdagi emoji shriftidan olinadi. Soʻzsiz variantda kartochkalar «rasmni soʻz bilan ula» oʻyini uchun ishlatiladi.'),
-  o=>`Kartochkalar: ${o.mavzu==='aralash'?'aralash':(KT[o.mavzu]||KT.hayvon)[0]}`);
+  {mavzu:'stiker',soz:'1',seed:String(1+Math.floor(Math.random()*999))},genRasmKarta,
+  (o,F)=>F.sel('mavzu','Mavzu',[['aralash','🎲 Aralash (hamma mavzudan)'],...KTS().map(k=>[k,ktN(k)])])+F.chk('soz','Rasm tagida soʻz ham yozilsin')+F.seed()+F.note('Soʻzsiz variantda kartochkalar «rasmni soʻz bilan ula» oʻyini uchun ishlatiladi.'),
+  o=>`Kartochkalar: ${o.mavzu==='aralash'?'aralash':ktN(o.mavzu)}`);
 })();
