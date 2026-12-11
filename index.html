@@ -259,13 +259,20 @@ html.nofx .adv-ship{animation:none}
 .adv-mn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.adv-mn label{display:flex;flex-direction:column;gap:4px}
 /* 🎄 Yangi yil bezagi (1-dekabr – 14-yanvar) */
 html.ny header{border-bottom-color:transparent}
-html.ny header::after{content:"";position:absolute;left:0;right:0;bottom:-24px;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26'%3E%3Cpath d='M0 3 Q40 17 80 3 Q120 17 160 3' fill='none' stroke='%232f6b3a' stroke-width='2'/%3E%3Crect x='17.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='20' cy='17.5' rx='4.6' ry='6.4' fill='%23ff4d4f'/%3E%3Cellipse cx='18.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='57.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='60' cy='17.5' rx='4.6' ry='6.4' fill='%23ffd43b'/%3E%3Cellipse cx='58.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='97.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='100' cy='17.5' rx='4.6' ry='6.4' fill='%2340c057'/%3E%3Cellipse cx='98.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='137.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='140' cy='17.5' rx='4.6' ry='6.4' fill='%23339af0'/%3E%3Cellipse cx='138.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") 0 0/160px 26px repeat-x;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));animation:nyb 2.4s steps(2) infinite}
-@keyframes nyb{50%{filter:drop-shadow(0 2px 3px rgba(0,0,0,.18)) brightness(1.3) saturate(1.25)}}
-html.ny .logo .k{position:relative}html.ny .logo .k::after{content:"🎄";position:absolute;right:-12px;bottom:-4px;font-size:.62em}
+#nyGar{position:absolute;left:0;right:0;bottom:-26px;height:34px;pointer-events:none;z-index:2}
+#nyGar svg{position:absolute;left:0;top:0;overflow:visible}
+#nyGar i{position:absolute;width:11px;height:16px;margin:-1px 0 0 -5.5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:radial-gradient(circle at 35% 30%,#fff 0 2px,var(--c) 3px);
+ box-shadow:0 0 10px 3px color-mix(in srgb,var(--c) 70%,transparent);animation:nyTw 2.2s ease-in-out infinite;transform-origin:50% -4px}
+#nyGar i::before{content:"";position:absolute;left:2px;top:-5px;width:7px;height:6px;border-radius:2px;background:#556}
+@keyframes nyTw{0%,100%{opacity:1;filter:brightness(1.15);transform:rotate(-5deg)}50%{opacity:.35;filter:brightness(.7);box-shadow:none;transform:rotate(5deg)}}
+html:not(.ny) #nyGar{display:none}
+html.nofx #nyGar i{animation:none}
+html.ny .logo .k{position:relative}html.ny .logo .k::after{content:"🎄";position:absolute;right:-12px;bottom:-4px;font-size:.62em;animation:nyHat 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes nyHat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 footer .nylink{background:none;border:0;padding:0;margin-left:10px;font:inherit;font-weight:800;color:var(--teal,#12a38f);cursor:pointer}
 #nySnow{position:fixed;inset:0;pointer-events:none;z-index:19}
-html.nofx header::after,html.ny.nofx header::after{animation:none}
-@media print{#nySnow,html.ny header::after{display:none!important}}
+html.nofx .logo .k::after{animation:none}
+@media print{#nySnow,#nyGar{display:none!important}}
 #brd{position:fixed;inset:0;z-index:9000;background:#2b3040;display:flex;flex-direction:column}
 body.brd-on{overflow:hidden}
 .brd-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#1d2130;color:#fff}
@@ -2661,16 +2668,40 @@ const NY=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return (m===11)|
 function nyToggle(){store.set('nyoff',!store.get('nyoff',false));nyInit()}
 function nyInit(){const on=NY&&!store.get('nyoff',false),h=document.documentElement;h.classList.toggle('ny',NY);
   document.querySelectorAll('.nylink').forEach(b=>{b.classList.toggle('hidden',!NY);b.textContent='❄️ Qor: '+(on?'yoqiq':'oʻchiq')});
+  if(NY)nyGarland();
   let c=document.getElementById('nySnow');
   if(!on||noFx()){if(c){c.remove();cancelAnimationFrame(nyInit.raf)}return}
   if(c)return;c=document.createElement('canvas');c.id='nySnow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
-  const x=c.getContext('2d');let W,H,F=[];const sz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-    const n=Math.round(Math.min(70,W*H/26000));while(F.length<n)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.3+Math.random()*.8,w:Math.random()*6.28});F.length=n};
+  // qor parchalari: 3 xil olti burchakli kristall, oldindan chizib qoʻyiladi (tez ishlaydi)
+  const SPR=[0,1,2].map(k=>{const S=128,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d');g.translate(S/2,S/2);
+    g.lineCap=g.lineJoin='round';const L=58,br=(y,l)=>{g.moveTo(0,-y);g.lineTo(-l*.8,-y-l*.62);g.moveTo(0,-y);g.lineTo(l*.8,-y-l*.62)};
+    const arm=()=>{g.beginPath();g.moveTo(0,-5);g.lineTo(0,-L);
+      if(k===0){br(16,14);br(29,17);br(42,11);br(51,6)}
+      else if(k===1){br(22,20);br(40,13);g.moveTo(-6,-L+4);g.lineTo(0,-L-3);g.lineTo(6,-L+4)}
+      else{br(12,8);br(24,16);br(36,19);br(48,10)}g.stroke()};
+    const hex=r=>{g.beginPath();for(let i=0;i<6;i++){const t=i*Math.PI/3;g.lineTo(Math.sin(t)*r,-Math.cos(t)*r)}g.closePath();g.stroke()};
+    for(const [w,col] of [[6,'rgba(60,115,210,.9)'],[2.6,'#ffffff']]){g.strokeStyle=col;g.lineWidth=w;for(let i=0;i<6;i++){arm();g.rotate(Math.PI/3)}hex(k===1?11:8)}
+    return cv});
+  const x=c.getContext('2d');let W,H,F=[];
+  const mk=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,s:22+z*z*30,v:.35+z*.9,w:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.025,k:Math.floor(Math.random()*3),o:.8+z*.2}};
+  const sz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(45,W*H/34000));while(F.length<n)F.push(mk());F.length=n};
   sz();addEventListener('resize',sz);let last=0;
   const step=t=>{nyInit.raf=requestAnimationFrame(step);if(document.hidden||document.body.classList.contains('brd-on')||document.body.classList.contains('matprint'))return;
-    const dt=Math.min(50,t-(last||t))/16.7;last=t;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';x.shadowColor='rgba(50,90,170,.7)';x.shadowBlur=4;
-    for(const f of F){f.y+=f.v*dt;f.w+=.02*dt;f.x+=Math.sin(f.w)*.4*dt;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}};
+    const dt=Math.min(50,t-(last||t))/16.7;last=t;x.setTransform(Math.min(2,devicePixelRatio||1),0,0,Math.min(2,devicePixelRatio||1),0,0);x.clearRect(0,0,W,H);
+    for(const f of F){f.y+=f.v*dt;f.w+=.018*dt;f.x+=Math.sin(f.w)*.5*dt;f.a+=f.va*dt;if(f.y>H+f.s){Object.assign(f,mk(-f.s))}
+      const d=Math.min(2,devicePixelRatio||1);x.setTransform(d,0,0,d,0,0);x.translate(f.x,f.y);x.rotate(f.a);x.globalAlpha=f.o;x.drawImage(SPR[f.k],-f.s/2,-f.s/2,f.s,f.s)}
+    x.globalAlpha=1};
   nyInit.raf=requestAnimationFrame(step)}
+/* 🎄 gulchambar: osilib turgan sim va navbat bilan yonib-oʻchadigan chiroqlar (har biri oʻz rangida nur sochadi) */
+function nyGarland(){const hd=document.querySelector('header');if(!hd)return;let g=document.getElementById('nyGar');
+  const W=hd.clientWidth;if(g&&+g.dataset.w===W)return;if(!g){g=document.createElement('div');g.id='nyGar';g.setAttribute('aria-hidden','true');hd.appendChild(g);
+    addEventListener('resize',()=>{clearTimeout(nyGarland.t);nyGarland.t=setTimeout(nyGarland,150)})}
+  g.dataset.w=W;const span=W<600?84:120,n=Math.ceil(W/span),C=['#ff3b3b','#ffd43b','#3ddc5a','#3fa9ff','#ff7ad9','#ff9f1c'];
+  let path='',bulbs='';for(let i=0;i<n;i++){const x0=i*span,x1=x0+span;path+=`M${x0} 2 Q${x0+span/2} 26 ${x1} 2 `;
+    for(let j=1;j<=3;j++){const tt=j/4,bx=x0+span*tt,by=2+(1-(2*tt-1)**2)*12;const k=(i*3+j)%C.length;
+      bulbs+=`<i style="left:${bx}px;top:${by}px;--c:${C[k]};animation-delay:${((i*3+j)%5)*-.45}s"></i>`}}
+  g.innerHTML=`<svg width="${W}" height="30" viewBox="0 0 ${W} 30"><path d="${path}" fill="none" stroke="#2f6b3a" stroke-width="2.2"/></svg>${bulbs}`}
 
 /* ---------- 🖥 varaqni doskada koʻrsatish: bet-bet, kattalashtirish, qalam ---------- */
 function matBoard(pages,title){if(!pages||!pages.length)return;let i=0,z=0,pen=false,col='#e03131';
