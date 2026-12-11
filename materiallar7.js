@@ -88,7 +88,7 @@ function buildWords(R,list,N,want){let best=null;
 function genSozKross(o){const R=matRng(o.seed),lv=lvOf(o),lang=['uz','en','ru'].includes(o.til)?o.til:'uz',li={uz:1,en:2,ru:3}[lang],TH=Object.assign({},MAT2.TH||{},MAT2.THS||{});
   const keys=Object.keys(TH).filter(k=>/^stiker/.test(k)),thk=o.mavzu==='aralash'||!TH[o.mavzu]||!/^stiker/.test(o.mavzu)?'aralash':o.mavzu;
   const src=thk==='aralash'?keys.flatMap(k=>TH[k][1]):TH[thk][1];
-  const list=src.filter(x=>x[li]&&!/[\s-]/.test(x[li])&&!/^\d+$/.test(x[0])).map(x=>({e:x[0],w:x[li],c:cells(x[li],lang)})).filter(x=>x.c.length>=3&&x.c.length<=9);
+  const list=src.filter(x=>x[li]&&!/[\s-]/.test(x[li])&&!/^\d+$/.test(x[0])).map(x=>({e:x[0],w:x[li],c:cells(x[li],lang)})).filter(x=>x.c.length>=3&&x.c.length<=9).filter((x,i,A)=>A.findIndex(y=>y.w.toLowerCase()===x.w.toLowerCase())===i);
   const want={oson:6,orta:8,qiyin:10}[lv],N=15,b=buildWords(R,list,N,want);
   let minR=N,maxR=0,minC=N,maxC=0;b.G.forEach((row,r)=>row.forEach((v,c)=>{if(v){minR=Math.min(minR,r);maxR=Math.max(maxR,r);minC=Math.min(minC,c);maxC=Math.max(maxC,c)}}));
   // raqamlash: oʻqish tartibida
