@@ -13,20 +13,6 @@ const EMO="'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
 
 /* ===================== 1. YASHIRIN BUYUMLARNI TOP ===================== */
 const HID=[['🔑','kalit'],['🍎','olma'],['🎈','shar'],['✂️','qaychi'],['🦋','kapalak'],['🔔','qoʻngʻiroq'],['🍄','qoʻziqorin'],['🎁','sovgʻa'],['⚽','toʻp'],['🍪','pechenye'],['📌','knopka'],['🐞','xonqizi'],['🍓','qulupnay'],['🎩','shlyapa'],['🪁','varaq'],['🧲','magnit'],['🥕','sabzi'],['🕯️','sham']];
-function genYashirinShakl(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'orta',n=num(o.soni,6,3,10),
-  cfg={oson:[70,34,40],orta:[120,28,34],qiyin:[190,22,28]}[lv],W=640,H=640,tg=shuf(R,HID).slice(0,n),pos=[];
-  let guard=0;while(pos.length<n&&guard++<2000){const x=ri(R,36,W-36),y=ri(R,36,H-36);if(pos.every(p=>Math.hypot(p[0]-x,p[1]-y)>80))pos.push([x,y,ri(R,-45,45)])}
-  while(pos.length<n)pos.push([ri(R,36,W-36),ri(R,36,H-36),0]);
-  let cl='';for(let i=0;i<cfg[0];i++){const x=ri(R,10,W-10),y=ri(R,10,H-10),r=cfg[1]*(.5+R()*.6);cl+=shp(pick(R,KINDS),x,y,r,PAL[ri(R,0,PAL.length-1)]+'cc',ri(R,0,359),1.5)}
-  const base=ans=>`<svg class="z-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="2" y="2" width="${W-4}" height="${H-4}" rx="16" fill="#fffdf6" stroke="#1d2433" stroke-width="3"/><defs><clipPath id="yc"><rect x="3" y="3" width="${W-6}" height="${H-6}" rx="15"/></clipPath></defs><g clip-path="url(#yc)">${cl}</g>`+
-    tg.map((t,i)=>`<text x="${pos[i][0]}" y="${pos[i][1]}" text-anchor="middle" dominant-baseline="central" font-size="${cfg[2]}" font-family="${EMO}" transform="rotate(${pos[i][2]} ${pos[i][0]} ${pos[i][1]})">${t[0]}</text>`).join('')+
-    (ans?tg.map((t,i)=>`<circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="${cfg[2]*.95}" fill="none" stroke="#e03131" stroke-width="3.5"/>`).join(''):'')+'</svg>';
-  const list=`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px 8px;font-size:17px;font-weight:800;margin:6px 0 8px">${tg.map(t=>`<span>☐ <span style="font-family:${EMO}">${t[0]}</span> ${E(t[1])}</span>`).join('')}</div>`;
-  const sub={oson:'Oson',orta:'Oʻrta',qiyin:'Qiyin'}[lv]+' daraja · Variant № '+o.seed;
-  const pages=[matHead('Yashirin buyumlarni top',sub)+`<p class="z-note">Rasmdagi shakllar orasiga ${n} ta buyum yashiringan. Ularni toping va aylana ichiga oling.</p>${list}${base(false)}`+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Yashirin buyumlar — javob',sub)+base(true));
-  return pages}
-
 /* ===================== 1b. YASHIRIN BUYUMLAR — chiziqli sahna (Pinterest uslubida) ===================== */
 const INK='#1d2433',PASTEL=['#ffd8a8','#a5d8ff','#b2f2bb','#ffc9c9','#eebefa','#fff3bf','#99e9f2','#ffdeeb'];
 const SW=(c)=>`fill="${c}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
