@@ -184,4 +184,14 @@ reg('mental',{e:'🧮',n:'Mental arifmetika varagʻi',d:'Ongda hisoblash varagʻ
     F.sel('soni','Misollar soni',[['12','12 ta'],['18','18 ta'],['24','24 ta'],['30','30 ta']])+F.chk('kalit','2-betda javoblar')+F.seed()+
     F.note('Daraja oʻyindagi «Mental arifmetika» darajalari bilan bir xil: sinfda oʻynab boʻlgach, shu varaqni mustaqil ish sifatida bering.'),
   o=>`Mental arifmetika: ${MNM[o.amal]||''}, ${o.daraja||3}-daraja`);
+
+/* ---- Boʻyash sahifalari: konturli rasm yoki nuqtali chiziqlar boʻyicha chizib boʻyash ---- */
+const BOY={zolushka:'Zolushka va sehrli arava'};
+function genBoyash(o){const k=BOY[o.rasm]?o.rasm:'zolushka',dot=o.shakl==='nuqta',src=`rasmlar/boyash/${k}${dot?'_n':''}.webp`;
+  const note=dot?'Nuqtalarni chiziq bilan ulab rasmni chizing, soʻng chiroyli boʻyang.':'Rasmni xohlagan ranglaringiz bilan chiroyli boʻyang.';
+  return [matHead('Boʻyash: '+BOY[k],dot?'Nuqtali chiziqlar':'Konturli rasm')+`<p class="z-note">${note}</p><img src="${src}" alt="${E(BOY[k])}" style="display:block;margin:4px auto 0;max-width:100%;max-height:880px;width:auto">`+matName(true)]}
+reg('boyashrasm',{e:'🎨',n:'Tayyor boʻyash rasmlari',d:'Chop etishga tayyor konturli rasmlar: oddiy boʻyash yoki nuqtali chiziqlarni ulab chizish. Kichik sinflar uchun.',c:'#d6336c'},
+  {rasm:'zolushka',shakl:'kontur'},genBoyash,
+  (o,F)=>F.two(F.sel('rasm','Rasm',Object.entries(BOY)),F.sel('shakl','Shakl',[['kontur','Konturli rasm (boʻyash)'],['nuqta','Nuqtali chiziqlar (ulab chizish + boʻyash)']])),
+  o=>`Boʻyash: ${BOY[o.rasm]||''}`);
 })();
