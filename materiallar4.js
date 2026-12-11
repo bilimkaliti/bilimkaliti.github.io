@@ -120,6 +120,7 @@ function genSahna(o){const R=matRng(o.seed),T=THM[o.mavzu]||THM.dengiz,lv=['oson
   let ks=shuf(R,T.icons).slice(0,n),pos=[];let g=0;
   while(pos.length<n&&g++<4000){const x=ri(R,24,W-24),y=ri(R,24,H-24);if(pos.every(q=>Math.hypot(q[0]-x,q[1]-y)>58))pos.push([x,y,ri(R,-40,40)])}
   const IM=col?T.img:T.imgBW,FX=col?T.fx:T.fxBW;let NM=null;if(FX){ks=FX.map(a=>a[0]);pos=FX.map(a=>[a[1],a[2],0]);NM=FX.map(a=>a[3]||(ICO[a[0]]?ICO[a[0]][1]:a[0]))}
+  try{const _p=u=>{const i=new Image();i.src=u};if(IM)_p(col&&o.daraja==='qiyin'&&T.imgQ||IM);if(FX&&IM)ks.forEach((_,i)=>_p(IM.replace('.webp','_i/')+i+'.webp'))}catch(e){}
   const sz=lv==='oson'?36:lv==='orta'?30:25,ic=FX?'':pos.map((q,i)=>icoSvg(ks[i],q[0],q[1],sz,q[2])).join('');
   const IMG=IM&&(col||FX)?`<image href="${(col&&o.daraja==='qiyin'&&T.imgQ)||IM}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>`:'';
   const svg=ans=>`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" aria-hidden="true"><defs><clipPath id="yq"><rect x="3" y="3" width="${W-6}" height="${H-6}" rx="14"/></clipPath></defs><rect x="1.5" y="1.5" width="${W-3}" height="${H-3}" rx="15" fill="#fff" stroke="${INK}" stroke-width="3"/><g clip-path="url(#yq)">${IMG||body}${ic}</g>${ans?pos.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${FX?24:sz*.85}" fill="none" stroke="#e03131" stroke-width="3.5"/>`).join(''):''}</svg>`;

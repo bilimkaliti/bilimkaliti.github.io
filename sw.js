@@ -3,6 +3,7 @@
    Rasmlar va shriftlar: saqlangan nusxa darhol, orqada yangilanadi.
    Saytni yangilaganda shu yerdagi VERSION raqamini oshirish shart emas — sahifalar baribir internetdan olinadi. */
 const VERSION = 'bk-v198';
+const IMG_CACHE = 'bk-img'; // rasmlar keshi VERSION bilan oʻchmaydi — sayt yangilansa ham rasmlar qayta yuklanmaydi
 const CORE = [
   '/',
   '/index.html',
@@ -50,7 +51,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== IMG_CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -69,7 +70,7 @@ self.addEventListener('fetch', e => {
   if (same && isPage) {
     e.respondWith(networkFirst(req));
   } else {
-    e.respondWith(staleWhileRevalidate(req));
+    e.respondWith(staleWhileRevalidate(req, same && /\.(webp|png|jpe?g|gif|svg)$/i.test(url.pathname) ? IMG_CACHE : VERSION));
   }
 });
 
@@ -91,8 +92,8 @@ async function networkFirst(req) {
   }
 }
 
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(VERSION);
+async function staleWhileRevalidate(req, name) {
+  const cache = await caches.open(name || VERSION);
   const hit = await cache.match(req);
   const net = fetch(req).then(res => {
     if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
