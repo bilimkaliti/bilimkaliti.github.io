@@ -59,7 +59,7 @@ const DOO={
 const THM={
  dengiz:{n:'Dengiz tubi',img:'rasmlar/yashirin/dengiz.webp',types:['baliq','baliq','baliq','meduza','suvoʻt','suvoʻt','marjon','dengizyulduz','chigʻanoq','pufak','pufak','pufak'],icons:['langar','kalit','etik','shisha','piyola','toj','qalam','yurak','shlyapa','paypoq','qaychi','soyabon','muzqaymoq','varaq','qoʻngʻiroq','olma'],ground:'sand'},
  bogh:{n:'Bogʻda',img:'rasmlar/yashirin/bogh.webp',imgQ:'rasmlar/yashirin/bogh_q.webp',types:['gul','gul','gul','kapalak','qoziqorin','daraxt','oʻt','oʻt','xonqizi','ari','bulut'],icons:['kalit','olma','qoʻngʻiroq','soyabon','qaychi','barg','varaq','yurak','muzqaymoq','etik','shlyapa','piyola','toj','qalam','paypoq','shisha'],ground:'grass'},
- kosmos:{n:'Kosmosda',img:'rasmlar/yashirin/kosmos.webp',types:['yulduz','yulduz','yulduz','sayyora','sayyora','oy','ufo','raketa','kometa','quyosh'],icons:['kalit','olma','qoʻngʻiroq','qaychi','etik','piyola','toj','shisha','yurak','barg','muzqaymoq','soyabon','qalam','shlyapa','paypoq','varaq'],ground:null}
+ kosmos:{n:'Kosmosda',img:'rasmlar/yashirin/kosmos.webp',img:'rasmlar/yashirin/kosmos.webp',types:['yulduz','yulduz','yulduz','sayyora','sayyora','oy','ufo','raketa','kometa','quyosh'],icons:['kalit','olma','qoʻngʻiroq','qaychi','etik','piyola','toj','shisha','yurak','barg','muzqaymoq','soyabon','qalam','shlyapa','paypoq','varaq'],ground:null}
 };
 const ICO={
  kalit:['<circle cx="-5" cy="-5" r="5"/><path d="M-1 -1L10 10M6 6l3 -3M9 9l3 -3"/>','kalit'],
