@@ -186,7 +186,7 @@ reg('mental',{e:'🧮',n:'Mental arifmetika varagʻi',d:'Ongda hisoblash varagʻ
   o=>`Mental arifmetika: ${MNM[o.amal]||''}, ${o.daraja||3}-daraja`);
 
 /* ---- Boʻyash sahifalari: konturli rasm yoki nuqtali chiziqlar boʻyicha chizib boʻyash ---- */
-const BOY={zolushka:'Zolushka va sehrli arava',qalpoqcha:'Qizilqalpoq va bori',kolobok:'Kolobok va oʻrmon hayvonlari',uchtoy:'Uch bolakay choʻchqa va boʻri',sharq:'Sharq ertagi: uchar gilam',afandi:'Afandi va eshagi',buratino:'Buratino ustaxonada',ajdaho:'Ajdaho va malika',parisi:'Suv parisi va dengiz doʻstlari'};
+const BOY={zolushka:'Zolushka va sehrli arava',qalpoqcha:'Qizilqalpoq va bori',kolobok:'Kolobok va oʻrmon hayvonlari',uchtoy:'Uch bolakay choʻchqa va boʻri',sharq:'Sharq ertagi: uchar gilam',afandi:'Afandi va eshagi',buratino:'Buratino ustaxonada',ajdaho:'Ajdaho va malika',parisi:'Suv parisi va dengiz doʻstlari',qasr:'Sehrli qasr va yakkashox ot'};
 function genBoyash(o){const k=BOY[o.rasm]?o.rasm:'zolushka',dot=o.shakl==='nuqta',src=`rasmlar/boyash/${k}${dot?'_n':''}.webp`;
   const note=dot?'Nuqtalarni chiziq bilan ulab rasmni chizing, soʻng chiroyli boʻyang.':'Rasmni xohlagan ranglaringiz bilan chiroyli boʻyang.';
   return [matHead('Boʻyash: '+BOY[k],dot?'Nuqtali chiziqlar':'Konturli rasm')+`<p class="z-note">${note}</p><img src="${src}" alt="${E(BOY[k])}" style="display:block;margin:4px auto 0;max-width:100%;max-height:880px;width:auto">`+matName(true)]}
