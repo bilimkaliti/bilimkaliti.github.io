@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Kaliti — oʻqituvchilar uchun bepul oʻyinlar va chop etiladigan ish varaqlari</title>
-<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 37 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
+<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 38 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
 <meta name="keywords" content="bilimkaliti, bilim kaliti, bilim kaliti oʻyinlar, bilim kaliti ish varaqlari, sinf uchun oʻyinlar, matematik oʻyinlar, elektron doska, interaktiv oʻyin, oʻqituvchi, dars ishlanma, test tuzish, taqdimot, AI, Bilim Kaliti">
 <meta name="theme-color" content="#f5b301">
 <link rel="canonical" href="https://bilimkaliti.github.io/">
@@ -190,6 +190,96 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .small{font-size:13.5px;color:var(--muted);font-weight:700}
 .note{margin-top:22px;color:var(--muted);font-weight:700;font-size:14px}
 .aihead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+/* ⭐ saqlanganlar */
+a.favh{position:relative}
+.favb{position:absolute;top:8px;right:8px;z-index:3;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:#c9a227;font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .15s,transform .15s;padding:0}
+a.favh:hover .favb,a.favh:focus-within .favb,.favb.on{opacity:1}.favb:hover{transform:scale(1.12)}.favb.on{background:#fff3bf;border-color:#f5c518;color:#e8a317}
+@media (hover:none){.favb{opacity:.85}}
+.fav-row{margin-bottom:6px}
+/* 🔍 qidiruv */
+#bkS{position:fixed;inset:0;z-index:9500;display:flex;justify-content:center;align-items:flex-start;padding:10vh 14px 14px}
+#bkS .bks-bg{position:absolute;inset:0;background:rgba(15,20,40,.45);backdrop-filter:blur(3px)}
+#bkS .bks-p{position:relative;width:min(640px,100%);background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
+.bks-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1.5px solid var(--line);font-size:20px}
+.bks-in input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:18px;font-weight:700;color:var(--ink);outline:none}
+#bkS kbd{font:700 12px/1 inherit;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+.bks-l{overflow:auto;padding:6px}.bks-l a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none}
+.bks-l a.on,.bks-l a:hover{background:color-mix(in srgb,var(--gold,#f5b301) 18%,transparent)}.bks-l .e{width:28px;text-align:center;font-size:20px}.bks-l b{flex:1}
+.bks-l small{font-size:12px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.bks-0{padding:18px;text-align:center;color:var(--muted)}.bks-f{display:flex;gap:16px;flex-wrap:wrap;padding:9px 14px;border-top:1.5px solid var(--line);font-size:12px;color:var(--muted)}
+#srchBtn{flex:none;font-size:18px}
+@media (min-width:1000px){header .wrap.bar{max-width:1380px;padding-left:22px;padding-right:22px}}
+@media (max-width:560px){#srchBtn{display:none}.bks-f{display:none}}
+/* 🖍 boʻyash */
+.by-up{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.by-empty{flex:1;border:3px dashed #ced4da;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#495057;padding:30px}
+.by-empty div{font-size:70px}.by-empty b{font-size:20px}.by-empty span{font-size:15px;max-width:440px}
+.by-w{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.by-img{width:100%;height:100%;object-fit:contain;display:block}
+.by-ref{position:absolute;right:0;bottom:0;margin:0;background:#fff;border:2px solid #1d2433;border-radius:12px;padding:5px;width:120px;box-shadow:3px 3px 0 #1d2433}
+.by-ref img{width:100%;display:block;border-radius:7px}.by-ref figcaption{font-size:11px;font-weight:800;text-align:center;margin-top:3px}
+.by-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:10px 0 2px;padding:8px 10px;border:2px solid #1d2433;border-radius:14px;flex:none}
+.by-leg span{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#1d2433}
+.by-leg i{width:22px;height:22px;border-radius:6px;border:1.5px solid #1d2433;flex:none}.by-leg b{font-size:17px;font-weight:900;min-width:18px;text-align:right}
+/* 🧩 studiya */
+.st-ai{border:1.5px dashed color-mix(in srgb,#7b5cff 45%,var(--line));border-radius:16px;padding:12px;margin:6px 0 14px;background:color-mix(in srgb,#7b5cff 6%,transparent)}
+.st-ai .btn{margin-top:4px}
+.stbs{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.stb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--card)}
+.stb .stn{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:12px;font-weight:900;flex:none}
+.stb b{font-size:15px}.stb .sp{flex:1}.stb select{font:inherit;font-weight:700;font-size:13px;border:1.5px solid var(--line);border-radius:9px;padding:4px 6px;background:var(--bg);color:var(--ink);max-width:180px}
+.stb .icon-btn{width:32px;height:32px;font-size:14px;display:inline-grid;place-items:center;text-decoration:none}.stb .icon-btn[disabled]{opacity:.35;pointer-events:none}
+.st-add select{width:100%;font:inherit;font-weight:800;border:1.5px dashed var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.st-tt{font-weight:900;margin:0 0 10px;text-align:center}
+.feat-new.feat-st,.feat-new.feat-adv{margin:0 0 18px}
+/* 🗺 sarguzasht */
+.adv-new{max-width:620px;padding:22px}.adv-new h3{margin:0 0 12px}
+.adv-names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 14px}.adv-names input,.adv-mn input{border:2px solid var(--tc);border-radius:12px;padding:9px 12px;font:inherit;font-weight:800;background:var(--bg);color:var(--ink);min-width:0}
+.adv-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.adv-h h2{margin:0}
+.adv-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start;background:var(--bg)}
+.adv-grid:fullscreen{padding:20px;overflow:auto}
+@media (max-width:900px){.adv-grid{grid-template-columns:1fr}}
+.adv-map{width:100%;height:auto;display:block;border-radius:28px;box-shadow:0 14px 40px rgba(31,74,140,.25)}
+.adv-map .ai-f{opacity:.55}.adv-map .ai-c ellipse:nth-child(2){stroke:#fff;stroke-width:5}
+.adv-ship{animation:advb 2.6s ease-in-out infinite}@keyframes advb{50%{transform:translateY(-6px)}}
+
+html.nofx .adv-ship{animation:none}
+.adv-side{display:flex;flex-direction:column;gap:14px}
+.adv-lb{display:flex;flex-direction:column;gap:8px}
+.adv-t{display:grid;grid-template-columns:34px 1fr 48px;grid-template-areas:"pl n st" "pl bar st";align-items:center;column-gap:10px;border:2px solid color-mix(in srgb,var(--tc) 55%,var(--line));border-radius:16px;padding:9px 12px;background:var(--card)}
+.adv-t .pl{grid-area:pl;font-size:24px;text-align:center}.adv-t b{grid-area:n;font-size:17px}.adv-t .st{grid-area:st;font-weight:900;font-size:18px;text-align:right}
+.adv-t .bar{grid-area:bar;height:8px;border-radius:9px;background:color-mix(in srgb,var(--tc) 15%,transparent);overflow:hidden}.adv-t .bar i{display:block;height:100%;background:var(--tc);border-radius:9px}
+.adv-next,.adv-fin{padding:16px}.adv-next h3,.adv-fin h3{margin:0 0 6px}
+.adv-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.adv-g{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;color:#fff;font-weight:800;font-size:13px;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--b));line-height:1.2}
+.adv-g span{font-size:20px}.adv-g:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.adv-log{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}.adv-log summary{cursor:pointer;font-weight:800}.adv-log ol{margin:8px 0;padding-left:20px;font-size:14px}.adv-log li{margin:0 0 6px}
+.adv-cel{text-align:center}.adv-cel .big{font-size:80px;line-height:1.1}.adv-cel h3{margin:6px 0}.adv-gain{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.adv-gain div{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column}.adv-gain span{font-weight:900;font-size:20px;color:#e8a317}
+.adv-mn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.adv-mn label{display:flex;flex-direction:column;gap:4px}
+/* 🎄 Yangi yil bezagi (1-dekabr – 14-yanvar) */
+html.ny header{border-bottom-color:transparent}
+html.ny header::after{content:"";position:absolute;left:0;right:0;bottom:-24px;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26'%3E%3Cpath d='M0 3 Q40 17 80 3 Q120 17 160 3' fill='none' stroke='%232f6b3a' stroke-width='2'/%3E%3Crect x='17.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='20' cy='17.5' rx='4.6' ry='6.4' fill='%23ff4d4f'/%3E%3Cellipse cx='18.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='57.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='60' cy='17.5' rx='4.6' ry='6.4' fill='%23ffd43b'/%3E%3Cellipse cx='58.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='97.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='100' cy='17.5' rx='4.6' ry='6.4' fill='%2340c057'/%3E%3Cellipse cx='98.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3Crect x='137.5' y='8.5' width='5' height='4' rx='1' fill='%235c5f66'/%3E%3Cellipse cx='140' cy='17.5' rx='4.6' ry='6.4' fill='%23339af0'/%3E%3Cellipse cx='138.4' cy='15.1' rx='1.3' ry='2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") 0 0/160px 26px repeat-x;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));animation:nyb 2.4s steps(2) infinite}
+@keyframes nyb{50%{filter:drop-shadow(0 2px 3px rgba(0,0,0,.18)) brightness(1.3) saturate(1.25)}}
+html.ny .logo .k{position:relative}html.ny .logo .k::after{content:"🎄";position:absolute;right:-12px;bottom:-4px;font-size:.62em}
+footer .nylink{background:none;border:0;padding:0;margin-left:10px;font:inherit;font-weight:800;color:var(--teal,#12a38f);cursor:pointer}
+#nySnow{position:fixed;inset:0;pointer-events:none;z-index:19}
+html.nofx header::after,html.ny.nofx header::after{animation:none}
+@media print{#nySnow,html.ny header::after{display:none!important}}
+#brd{position:fixed;inset:0;z-index:9000;background:#2b3040;display:flex;flex-direction:column}
+body.brd-on{overflow:hidden}
+.brd-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#1d2130;color:#fff}
+.brd-bar b{font-size:16px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+.brd-bar span#brdN{font-weight:800;opacity:.85;min-width:54px;text-align:center}
+.brd-bar button{font:inherit;font-weight:800;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 12px;cursor:pointer}
+.brd-bar button:hover{background:rgba(255,255,255,.2)}.brd-bar button.on{background:#f5b301;color:#1d2130;border-color:#f5b301}
+.brd-cols{display:flex;gap:6px}.brd-cols i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer}.brd-cols i.on{outline:3px solid #fff;outline-offset:1px}
+.brd-st{flex:1;overflow:auto;padding:12px;display:flex;justify-content:center;align-items:flex-start}
+.brd-pg{position:relative;flex:none;background:#fff;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.4);overflow:hidden}
+.brd-pg .a4{position:absolute;left:0;top:0;width:794px;height:1123px;transform-origin:0 0;margin:0;box-shadow:none}
+.brd-pg canvas{position:absolute;inset:0;pointer-events:none;touch-action:none}#brd.pen .brd-pg canvas{pointer-events:auto;cursor:crosshair}
+@media print{#brd{display:none!important}}
+.aigh{margin:22px 0 10px;font-size:18px}
 .aigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
 .aitool{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s,border-color .15s}
 .aitool:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
@@ -747,13 +837,6 @@ nav.top a{white-space:nowrap}
 [data-theme="dark"] .hst b{color:#a993ff}
 .hst span{color:var(--muted);font-weight:700}
 @media (max-width:640px){.hstats{grid-template-columns:repeat(2,1fr)}.hstats .hst:last-child{grid-column:1/-1}}
-.fmq{margin:14px 0 0;overflow:hidden;border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.fmq-t{display:flex;gap:10px;width:max-content;animation:fmq 55s linear infinite}
-.fmq:hover .fmq-t{animation-play-state:paused}
-.fmq a{white-space:nowrap;background:var(--bg);border-radius:30px;padding:8px 16px;font-weight:800;color:var(--ink);text-decoration:none}
-.fmq a:hover{background:color-mix(in srgb,var(--gold,#f5b301) 25%,var(--bg))}
-@keyframes fmq{to{transform:translateX(-50%)}}
-html.nofx .fmq-t{animation:none}@media (prefers-reduced-motion:reduce){.fmq-t{animation:none}}
 .bento{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:150px;gap:14px;margin:18px 0 0}
 .bento .bt{position:relative;overflow:hidden;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 20px color-mix(in srgb,var(--a) 28%,transparent);transition:transform .2s,box-shadow .2s}
 .bento .bt:hover{transform:translateY(-3px);box-shadow:0 14px 28px color-mix(in srgb,var(--a) 38%,transparent)}
@@ -805,6 +888,7 @@ html.nofx .fmq-t{animation:none}@media (prefers-reduced-motion:reduce){.fmq-t{an
 .adm-bar .v{font-variant-numeric:tabular-nums;color:var(--ink2);min-width:34px;text-align:right}
 .adm-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .adm-tools input{flex:1;min-width:200px;font:inherit;font-weight:700;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);outline:none}
+.adm-un{display:flex;flex-wrap:wrap;gap:6px}.adm-un span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card,#fff);border:1.5px solid var(--line,#e8e0d0);color:var(--ink)}
 .adm-uf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.adm-uf button{border:1.5px solid var(--line,#e8e0d0);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;color:inherit}.adm-uf button b{opacity:.65;margin-left:4px}.adm-uf button.on{background:#16213e;color:#fff;border-color:#16213e}.adm-tbl .src.guest{background:#eef1f5;color:#495057}.adm-tbl tr.gst td.u b{font-weight:700;color:#495057}
 .adm-tbl{width:100%;border-collapse:collapse;font-size:14px}
 .adm-tbl th{text-align:left;color:var(--muted);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
@@ -1268,6 +1352,7 @@ function fC(v,t,dt){
     <span class="sp"></span>
     <a class="hav" href="#/" onclick="goAuthor();return false" title="Muallif: Bekhruzbey Mashrapov" aria-label="Muallif haqida"><img src="img/muallif.webp" width="36" height="36" alt="Bekhruzbey Mashrapov" decoding="async"></a>
     <span class="langw"><button class="icon-btn" id="langBtn" aria-label="Til" title="Til / Язык / Language" aria-haspopup="true" aria-expanded="false" data-noi18n><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.7 2.6 4 5.7 4 9.2s-1.3 6.6-4 9.2c-2.7-2.6-4-5.7-4-9.2s1.3-6.6 4-9.2z"/></svg></button><div id="langMenu" role="menu" hidden data-noi18n><button type="button" data-l="en" role="menuitem">English</button><button type="button" data-l="ru" role="menuitem">Русский</button><button type="button" data-l="uz" role="menuitem">Oʻzbek</button></div></span>
+    <button class="icon-btn" id="srchBtn" onclick="bkSearch()" aria-label="Qidirish" title="Qidirish (Ctrl+K)">🔍</button>
     <button class="icon-btn" id="themeBtn" aria-label="Rejimni almashtirish" title="Yorugʻ / qorongʻi">🌙</button>
     <button class="btn gold startbtn" data-wiz="" title="Darsni boshlash">▶<span class="sb-l"> Darsni boshlash</span><span class="sb-s"> Boshlash</span></button>
     <span id="authBox"></span>
@@ -1278,7 +1363,7 @@ function fC(v,t,dt){
 
 <p class="seointro" style="max-width:1100px;margin:0 auto;padding:14px 16px 0;font-size:13px;opacity:.85" data-noi18n><b>Bilim Kaliti</b> (bilim kaliti, bilimkaliti) — oʻqituvchilar uchun bepul sayt: elektron doskada oʻynaladigan sinf oʻyinlari va chop etiladigan ish varaqlari. Muallif: Behruz Mashrapov, matematika oʻqituvchisi.</p>
 <nav class="seolinks" aria-label="Sayt xaritasi" style="max-width:1100px;margin:0 auto;padding:18px 16px;font-size:13px;line-height:2;opacity:.85" data-noi18n><b>Ish varaqlari:</b> <a href="/materiallar/husnixat.html">Husnixat varagʻi</a> · <a href="/materiallar/misollar.html">Misollar varagʻi</a> · <a href="/materiallar/karra.html">Karra jadvali varagʻi</a> · <a href="/materiallar/labirint.html">Labirint varagʻi</a> · <a href="/materiallar/rang.html">Rang-misol</a> · <a href="/materiallar/diktant.html">Matematik diktant</a> · <a href="/materiallar/qator.html">Mantiqiy qator</a> · <a href="/materiallar/ortiqcha.html">Ortiqchasini top</a> · <a href="/materiallar/sudoku.html">Sudoku 4×4, 6×6 va 9×9</a> · <a href="/materiallar/shifr.html">Shifr (kodlash)</a> · <a href="/materiallar/farq.html">Farqni top</a> · <a href="/materiallar/sanash.html">Sanab koʻr</a> · <a href="/materiallar/nuqta.html">Nuqtalarni birlashtir</a> · <a href="/materiallar/soat.html">Soat va vaqt</a> · <a href="/materiallar/rangkontur.html">Rang-misol (konturli rasm)</a> · <a href="/materiallar/bogin.html">Boʻgʻinlardan soʻz / xatoni top</a> · <a href="/materiallar/matn.html">Oʻqish matni va diktant</a> · <a href="/materiallar/kartochka.html">Topishmoq, maqol va «Ha/yoʻq»</a> · <a href="/materiallar/hisobot.html">Mening hisobotim</a> · <a href="/materiallar/ragbat.html">Ragʻbat vositalari</a> · <a href="/materiallar/rasmkarta.html">Rasmli kartochkalar</a> · <a href="/materiallar/yashirin.html">Yashirin buyumlarni top</a> · <a href="/materiallar/diplom.html">Diplom va minnatdorchilik</a> · <a href="/materiallar/ingliz.html">Ingliz tili: soʻzlar</a> · <a href="/materiallar/rus.html">Rus tili: soʻzlar</a> · <a href="/materiallar/qidiruv.html">Soʻz qidirish</a> · <a href="/materiallar/tezkor.html">Tezkor hisob</a> · <a href="/materiallar/butun.html">Butun sonlar</a> · <a href="/materiallar/qochish.html">Qochish xonasi (Escape Room)</a> · <a href="/materiallar/krossmat.html">Matematik krossvord</a> · <a href="/materiallar/summa.html">Summa qutilari</a> · <a href="/materiallar/yolak.html">Misol yoʻlagi</a> · <a href="/materiallar/mantiq.html">Mantiqiy jadval</a> · <a href="/materiallar/sozkross.html">Rasmli krossvord</a> · <a href="/materiallar/fanlar.html">Fanlar boʻyicha varaq</a> · <a href="/materiallar/mental.html">Mental arifmetika varagʻi</a> · <a href="/materiallar/galereya.html">Tayyor varaqlar galereyasi</a><br><b>Oʻyinlar:</b> <a href="/oyinlar/minora.html">Minora qurish</a> · <a href="/oyinlar/xazina.html">Xazina xaritasi</a> · <a href="/oyinlar/raketa.html">Raketa poygasi</a> · <a href="/oyinlar/mozaika.html">Rasm ochish</a> · <a href="/oyinlar/bomba.html">Bombani zararsizlantirish</a> · <a href="/oyinlar/tez.html">Kim tezroq</a> · <a href="/oyinlar/nishon.html">Nishon</a> · <a href="/oyinlar/mental.html">Mental arifmetika</a> · <a href="/oyinlar/juft.html">Juftini top</a> · <a href="/oyinlar/zanjir.html">Son zanjiri</a> · <a href="/oyinlar/togri.html">Toʻgʻri yoki notoʻgʻri</a> · <a href="/oyinlar/jlash.html">Juftlash</a> · <a href="/oyinlar/tartib.html">Tartibga sol</a> · <a href="/oyinlar/guruh.html">Guruhlarga ajrat</a> · <a href="/oyinlar/timsoh.html">Timsohli katakchalar</a> · <a href="/oyinlar/million.html">Million</a> · <a href="/oyinlar/harf.html">Anagram</a> · <a href="/oyinlar/sirli.html">Sirli xonalar</a> · <a href="/oyinlar/eshik.html">Eshik kodi</a> · <a href="/oyinlar/sozqidir.html">Soʻz qidirish poygasi</a> · <a href="/oyinlar/yolak.html">Misol yoʻlagi</a></nav>
-<footer><div class="wrap"><span>© Bilim Kaliti · bepul taʼlimiy oʻyinlar · <a href="#/" onclick="setTimeout(()=>{const a=document.getElementById('about');a&&a.scrollIntoView({behavior:'smooth'})},400)" style="color:var(--teal)">Biz haqimizda</a></span><span>📢 Kanal: <a href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener" style="color:var(--teal)">@bilimkaliti_uz</a> · Taklif va savollar: <a href="https://t.me/bilimkaliti_bot" target="_blank" rel="noopener" style="color:var(--teal)">@bilimkaliti_bot</a> · <button type="button" class="fxlink">✨ Animatsiya: yoqiq</button></span></div></footer>
+<footer><div class="wrap"><span>© Bilim Kaliti · bepul taʼlimiy oʻyinlar · <a href="#/" onclick="setTimeout(()=>{const a=document.getElementById('about');a&&a.scrollIntoView({behavior:'smooth'})},400)" style="color:var(--teal)">Biz haqimizda</a></span><span>📢 Kanal: <a href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener" style="color:var(--teal)">@bilimkaliti_uz</a> · Taklif va savollar: <a href="https://t.me/bilimkaliti_bot" target="_blank" rel="noopener" style="color:var(--teal)">@bilimkaliti_bot</a> · <button type="button" class="fxlink">✨ Animatsiya: yoqiq</button><button type="button" class="nylink hidden" onclick="nyToggle()">❄️ Qor: yoqiq</button></span></div></footer>
 
 <nav class="mnav">
   <a href="#/" data-r=""><span>🏠</span>Asosiy</a>
@@ -1292,6 +1377,10 @@ function fC(v,t,dt){
   <div class="ms-h"><b>Boʻlimlar</b><button class="icon-btn" data-msc aria-label="Yopish">✕</button></div>
   <div class="ms-g">
    <a href="#/materiallar" data-r="materiallar"><span>📄</span>Materiallar</a>
+   <a href="#/saqlangan"><span>⭐</span>Saqlanganlar</a>
+   <a href="#/studiya"><span>🧩</span>Varaq studiyasi</a>
+   <a href="#/sarguzasht"><span>🗺</span>Sinf sarguzashti</a>
+   <a href="#" onclick="msOpen(false);bkSearch();return false"><span>🔍</span>Qidirish</a>
    <a href="#/sinflar"><span>🎒</span>Sinflar</a>
    <a href="#/toplamlar"><span>📦</span>Toʻplamlarim</a>
    <a href="#/uy"><span>📝</span>Uy vazifalari</a>
@@ -1332,12 +1421,6 @@ const GAMES=[
  {id:'yolak',f:'jumboq',g:'yolak',e:'🧭',n:'Misol yoʻlagi',d:'STARTdan MARRAgacha: misolni yeching va javobi yozilgan doirachani bosing. Xato — 2 soniya toʻxtash.',c:['#1971c2','#74c0fc'],t:['Poyga','Yangi']},
 ];
 const TOPICAL=new Set(['toplam']);
-const SOON=[
- {e:'🎡',n:'Tasodifiy tanlash',d:'Gʻildirak doskaga chiqadigan oʻquvchini tanlaydi.',c:'#ff6b4a',href:'#/vosita/tanlash'},
- {i:'clock',e:'⏱️',n:'Taymer',d:'Katta raqamli taymer va sekundomer.',c:'#f5b301',href:'#/vosita/taymer'},
- {i:'pencil',e:'✏️',n:'Chizish doskasi',d:'Shakllar va katakli fon bilan chizish.',c:'#2f8cff',href:'#/vosita/doska'},
- {i:'notebook',e:'📚',n:'Kutubxona',d:'Oʻqituvchilar ulashgan va tayyor toʻplamlar: fan va sinf boʻyicha.',c:'#0b7285',href:'#/kutubxona'},
-];
 const TOOLS=[
  {e:'🎡',n:'Tasodifiy tanlash',d:'Gʻildirak doskaga chiqadigan oʻquvchini tanlaydi, sinfni guruhlarga boʻladi.',c:'#ff6b4a',href:'#/vosita/tanlash'},
  {e:'🤫',n:'Sukunat oʻlchagich',d:'Sinf jim boʻlsa sharlar tinch, shovqin oshsa — yoriladi. Mikrofon orqali.',c:'#12a38f',href:'#/vosita/sukunat'},
@@ -1347,9 +1430,6 @@ const TOOLS=[
  {e:'<svg class="mzic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#fff3bf"/><path d="M6 1.6V18H12V12H18V18H22.6" fill="none" stroke="#20c997" stroke-width="2" stroke-dasharray="2.2 1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3H21V15M21 21H3V3M9 3V15M15 9V21M9 9H15" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="4.2" r="1.9" fill="#f59f00" stroke="#1b1f3b" stroke-width=".8"/></svg>',n:'Labirint',d:'Misollarni yechib uyga yoʻl toping: oʻynash, ikki guruh va chop etish.',c:'#e8a317',href:'#/vosita/labirint'},
  {e:'⚖️',n:'Tarozi',d:'Raqamli bloklar tarozisi: erkin sinash va 3 darajali vazifalar (tarozini tenglashtiring), 2 jamoa hisobi, tovush va toʻliq ekran.',c:'#12a38f',href:'games/tarozi.html'},
  {e:'🧊',n:'Shakllar',d:'Kub, prizma, piramida, silindr, konus, shar: yoyilmasi buklanib yigʻiladi. Kublardan qurish va ustidan/oldidan/yondan koʻrinishlar.',c:'#4263eb',href:'games/shakllar.html'},
- {i:'calculator',e:'🧮',n:'Mental arifmetika',d:'Ongda hisoblash: toʻrt amal, 10 ta daraja. Bitta oʻquvchi yoki 2–4 guruh.',c:'#0ca678',href:'games/toplam.html?g=mental'},
- {i:'magic-trick',e:'✨',n:'AI yordamchi',d:'Test, taqdimot, dars ishlanma, krossvord, fleshkartalar va AI chat.',c:'#7b5cff',href:'#/ai'},
- {i:'chat-bubble',e:'🎮',n:'AI bilan oʻyin savollari',d:'Mavzuni yozing — AI qisqa savollar tuzadi va guruh oʻyinlariga qoʻshadi.',c:'#f5b301',href:'#/ai/savollar'},
 ];
 const SUBJECTS=[['🧮','Matematika',1],['📖','Ona tili va oʻqish'],['🔤','Ingliz tili'],['🗣️','Rus tili'],['🌍','Tabiiy fan'],['🧪','Kimyo'],['⚛️','Fizika'],['🧬','Biologiya'],['🏛️','Tarix'],['🗺️','Geografiya'],['💻','Informatika']];
 let GRADES={};
@@ -1393,7 +1473,6 @@ const PAGES={
     <div class="hst"><b data-count="${AI_TOOLS.length}">${AI_TOOLS.length}</b><span>AI vosita</span></div>
     <div class="hst"><b data-count="${matCount()}">${matCount()}</b><span>xil ish varagʻi</span></div>
    </div>
-   <div class="fmq" aria-label="Fanlar"><div class="fmq-t">${[0,1].map(k=>FANLAR.map(f=>`<a href="#/fan/${fanSlug(f)}"${k?' tabindex="-1" aria-hidden="true"':''}>${FAN_IC[f]||'📘'} ${esc(f)}</a>`).join('')).join('')}</div></div>
    <div class="bento">
     <a class="bt big" href="#/oyinlar" style="--a:#6d4aff;--b:#9b7bff"><b>🎮 Oʻyinlar</b><small>${GAMES.length} ta oʻyin · 1–4 guruh · Robo bilan</small>${i3('puzzle','')}</a>
     <a class="bt" href="#/ai" style="--a:#12a38f;--b:#3cc9b3"><b>✨ AI yordamchi</b><small>Test, taqdimot, dars ishlanma</small>${i3('magic-trick','')}</a>
@@ -1412,10 +1491,6 @@ const PAGES={
   <section><div class="wrap">
    <div class="sh"><div><h2>Mashhur oʻyinlar</h2><p class="sub">Har biri 1–4 guruh uchun, bitta kompyuter va doskada.</p></div><a class="btn ghost" href="#/oyinlar">Hammasi →</a></div>
    <div class="grid">${GAMES.slice(0,8).map(g=>gameCard(g)).join('')}</div>
-  </div></section>
-  <section><div class="wrap">
-   <div class="sh"><div><h2>Sinf vositalari</h2><p class="sub">Darsni jonli va tartibli oʻtkazish uchun.</p></div><a class="btn ghost" href="#/vositalar">Hammasi →</a></div>
-   <div class="tools">${SOON.map(soonCard).join('')}</div>
   </div></section>
 
   <section id="about"><div class="wrap">
@@ -1464,8 +1539,6 @@ const PAGES={
    <div class="sh"><div><h2>Oʻyinlar</h2><p class="sub">Oʻyinni oching, sozlamalarda sinf, mavzu va guruhlar sonini tanlang.</p></div>
     <div class="tabs" id="gtabs"><button class="on" data-f="all">Hammasi</button><button data-f="top">Mavzuli</button><button data-f="fan">🌍 Barcha fanlar uchun</button><button data-f="kod">Kod topish</button></div></div>
    <div class="grid" id="ggrid">${GAMES.map(g=>gameCard(g)).join('')}</div>
-   <div class="sh" style="margin-top:40px"><div><h2>Sinf vositalari</h2></div></div>
-   <div class="tools">${SOON.map(soonCard).join('')}</div>
   </div></section>`,
 
  sinflar:()=>`
@@ -1526,7 +1599,7 @@ function bindGames(){
     const f=b.dataset.f;$('#ggrid').innerHTML=GAMES.filter(g=>f==='all'||(f==='top'?g.f==='toplam':f==='fan'?g.f==='bilim':g.f!=='toplam'&&g.f!=='bilim')).map(g=>gameCard(g)).join('')};
 }
 const NAVORD=['','oyinlar','ai','kutubxona','vositalar','materiallar','admin'];
-const navKey=()=>{const p=location.hash.replace(/^#\/?/,'').split('/'),r=p[0]||'';return {sinf:'sinflar',sinflar:'',doc:'ai',fayllar:'ai',vosita:'vositalar',material:'materiallar',fan:'kutubxona',toplamlar:'kutubxona',uy:'kutubxona'}[r]||r};
+const navKey=()=>{const p=location.hash.replace(/^#\/?/,'').split('/'),r=p[0]||'';return {sinf:'sinflar',sinflar:'',doc:'ai',fayllar:'ai',vosita:'vositalar',material:'materiallar',fan:'kutubxona',toplamlar:'kutubxona',uy:'kutubxona',studiya:'materiallar',sarguzasht:'oyinlar',saqlangan:''}[r]??r};
 const noFx=()=>REDUCED||document.documentElement.classList.contains('nofx');
 function route(){
   const k=navKey(),pk=route.key;route.key=k;
@@ -1572,9 +1645,9 @@ function doRoute(){
   if(CLEANUP){try{CLEANUP()}catch(e){}CLEANUP=null}
   if($('#modal')&&!$('#modal .lg'))closeModal();
   try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
-  const html=r==='kutubxona'?libPage(''):r==='fan'?libPage(decodeURIComponent(parts[1]||'')):r==='toplamlar'?mySetsPage():r==='vosita'?toolPage(parts[1]):r==='materiallar'?matHome():r==='material'?matPage(parts[1],parts[2]):r==='sinf'?PAGES.sinf(parts[1]):r==='ai'?aiPage(parts[1]):r==='doc'?docPage(parts[1]):r==='fayllar'?filesPage():r==='admin'?adminPage():r==='uy'?hwPage():(PAGES[r]||PAGES[''])();
+  const html=r==='kutubxona'?libPage(''):r==='fan'?libPage(decodeURIComponent(parts[1]||'')):r==='toplamlar'?mySetsPage():r==='vosita'?toolPage(parts[1]):r==='materiallar'?matHome():r==='material'?matPage(parts[1],parts[2]):r==='sinf'?PAGES.sinf(parts[1]):r==='ai'?aiPage(parts[1]):r==='doc'?docPage(parts[1]):r==='fayllar'?filesPage():r==='admin'?adminPage():r==='uy'?hwPage():(PAGES[r]||PAGES[''])(parts[1],parts[2]);
   $('#app').innerHTML=html;
-  const nav={sinf:'sinflar',doc:'ai',fayllar:'ai',vosita:'vositalar',material:'materiallar',fan:'kutubxona',toplamlar:'kutubxona',uy:'kutubxona'}[r]||r;
+  const nav={sinf:'sinflar',doc:'ai',fayllar:'ai',vosita:'vositalar',material:'materiallar',fan:'kutubxona',toplamlar:'kutubxona',uy:'kutubxona',studiya:'materiallar',sarguzasht:'oyinlar',saqlangan:''}[r]??r;
   document.querySelectorAll('[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===nav));
   {const mb=document.getElementById('moreBtn');if(mb)mb.classList.toggle('on',!['','oyinlar','ai','vositalar','kutubxona'].includes(nav))}
   if(r==='sinf')bindGrade(parts[1]);
@@ -1590,6 +1663,8 @@ function doRoute(){
   if(r==='admin')bindAdmin();
   if(r==='uy')bindHw();
   if(r==='')bindDaily();
+  if(window.BINDR&&BINDR[r]){try{BINDR[r](parts)}catch(e){console.error(e)}}
+  try{window.afterRoute&&afterRoute(r,parts)}catch(e){console.error(e)}
   restoreScroll();
   if(r!=='ai'||parts[1]!=='darslik')document.removeEventListener('paste',dlPaste);
   hit('view',{p:parts.slice(0,2).join('/')||'home'});
@@ -1708,8 +1783,9 @@ function aiPage(sub){
   return `<section><div class="wrap fade">
     <div class="aihead"><div><span class="pill"><i></i>Gemini AI · bepul, kunlik limit bilan</span>
       <h2 style="margin-top:12px">✨ AI yordamchi</h2><p class="sub">Mavzuni yozing — test, taqdimot, dars ishlanma va boshqalar bir daqiqada tayyor. Natijani doskada koʻrsating, chop eting yoki Word va PowerPoint qilib yuklab oling.</p></div>
-      <a class="btn ghost" href="#/fayllar">📁 Mening fayllarim</a></div>
-    <div class="aigrid">${AI_TOOLS.filter(t=>t.id!=='darslik').map(t=>`<a class="aitool" href="#/ai/${t.id}"><span class="ic" style="background:color-mix(in srgb,${t.c} 15%,transparent)">${t.e}</span><b>${esc(t.n)}</b><small>${esc(t.d)}</small></a>`).join('')}</div>
+      <div class="mrow"><a class="btn ghost" href="#/ai/chat">💬 AI chat</a><a class="btn ghost" href="#/fayllar">📁 Mening fayllarim</a></div></div>
+    ${[['🎲 Darsda ishlatish uchun',['savollar','test','taqdimot','krossvord','fleshkarta']],['📑 Hujjatlar tayyorlash',['dars','tarqatma','ishreja','metodik','glossariy']]].map(([h,ids])=>`<h3 class="aigh">${h}</h3>
+    <div class="aigrid">${ids.map(id=>TOOLMAP[id]).filter(Boolean).map(t=>`<a class="aitool" href="#/ai/${t.id}"><span class="ic" style="background:color-mix(in srgb,${t.c} 15%,transparent)">${t.e}</span><b>${esc(t.n)}</b><small>${esc(t.d)}</small></a>`).join('')}</div>`).join('')}
     <p class="note">ℹ️ AI baʼzan xato qilishi mumkin — darsdan oldin koʻzdan kechiring. Yaratilganlar shu brauzerdagi «Mening fayllarim»da saqlanadi; xohlasangiz Telegram'ga yuborib qoʻyishingiz mumkin.</p>
   </div></section>`}
 
@@ -1879,7 +1955,7 @@ function bindDoc(id){
 }
 async function docAction(a,rec,b){
   const paper=$('#paper');
-  if(a==='print'){document.body.classList.add('printing','pr-'+rec.tool);window.print();setTimeout(()=>document.body.classList.remove('printing','pr-'+rec.tool),500)}
+  if(a==='print'){hit('print',{m:'ai-'+rec.tool});document.body.classList.add('printing','pr-'+rec.tool);window.print();setTimeout(()=>document.body.classList.remove('printing','pr-'+rec.tool),500)}
   if(a==='key')paper.classList.toggle('showkey');
   if(a==='word')download(rec.title+'.doc',wordHtml(rec.title,cleanClone(paper)),'application/msword');
   if(a==='again'){PREFILL={tool:rec.tool,p:rec.p||{}};location.hash='#/ai/'+rec.tool}
@@ -2226,7 +2302,7 @@ function bindLab(){
 function labPrint(){let d=$('#labPrint0');if(!d){d=document.createElement('div');d.id='labPrint0';document.body.appendChild(d)}
   const head=`<h1>Labirint · Variant № ${LAB.seed}</h1><p>Ism: ____________________ &nbsp; Sana: ____________ &nbsp; Misolni yeching, javobi yozilgan tomondan keyingi katakchaga oʻting. 🐝 ➜ 🏠</p>`;
   d.innerHTML=`<section>${head}${labSvg(LAB.M,null,false)}</section><section style="break-before:page"><h1>Javob · Variant № ${LAB.seed}</h1>${labSvg(LAB.M,null,true)}</section>`;
-  document.body.classList.add('labprint');const done=()=>{document.body.classList.remove('labprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print()},150)}
+  hit('print',{m:'labirint'});document.body.classList.add('labprint');const done=()=>{document.body.classList.remove('labprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{window.print()},150)}
 
 /* ---------- 📄 Materiallar: chop etiladigan varaqlar ---------- */
 const LABIC='<svg class="mzic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#fff3bf"/><path d="M6 1.6V18H12V12H18V18H22.6" fill="none" stroke="#20c997" stroke-width="2" stroke-dasharray="2.2 1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3H21V15M21 21H3V3M9 3V15M15 9V21M9 9H15" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="4.2" r="1.9" fill="#f59f00" stroke="#1b1f3b" stroke-width=".8"/></svg>';
@@ -2554,7 +2630,7 @@ function bindGallery(one){const draw=()=>{const L=MATG.list||[],f=MATG.f,qq=f.q.
 function matPage(id,sub){if(id==='xotira'){try{MATST.farq.rejim='xotira'}catch(e){}id='farq'}if(id==='galereya')return matGallery();const m=MATS.find(x=>x.id===id);if(!m||!MATGEN[id])return matHome();
   return `<div class="wrap fade"><div class="crumbs"><a href="#/materiallar">Materiallar</a><span>›</span><span>${m.n}</span></div>
    <div class="mat"><div class="matf card"><h2>${m.e} ${m.n}</h2><p class="sub">${m.d}</p><div id="matForm" class="mform"></div>
-    <div class="mbtn"><button class="btn gold" id="matPrint">🖨️ Chop etish / PDF</button><button class="btn ghost" id="matShare">📤 Galereyaga ulashish</button></div><p class="small">PDF kerak boʻlsa, chop etish oynasida «PDF sifatida saqlash»ni tanlang.</p></div>
+    <div class="mbtn"><button class="btn gold" id="matPrint">🖨️ Chop etish / PDF</button><button class="btn ghost" id="matBoard">🖥 Doskada koʻrsatish</button><button class="btn ghost" id="matShare">📤 Galereyaga ulashish</button></div><p class="small">PDF kerak boʻlsa, chop etish oynasida «PDF sifatida saqlash»ni tanlang.</p></div>
     <div class="matpv"><div class="mpvh"><b>Oldindan koʻrish</b><span id="matPg"></span></div><div class="mpvw" id="matPv"></div></div></div></div>`}
 function bindMat(id,sub){if(id==='galereya')return bindGallery(sub);if(!MATGEN[id])return;const o=MATST[id];let pages=[];
   const fit=()=>{const w=$('#matPv');if(!w)return;const s=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--s',s);w.style.height=(pages.length*(1123*s+14))+'px'};
@@ -2571,10 +2647,62 @@ function bindMat(id,sub){if(id==='galereya')return bindGallery(sub);if(!MATGEN[i
     d.innerHTML=pages.map(p=>`<section class="a4p">${p}</section>`).join('');document.body.classList.add('matprint');
     const done=()=>{document.body.classList.remove('matprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);hit('print',{m:id});matPrintGo()};
   $('#matShare').onclick=()=>matShare(id,o);
+  $('#matBoard').onclick=()=>{hit('board',{m:id});matBoard(pages,(MATS.find(x=>x.id===id)||{}).n||'')};
   addEventListener('resize',fit);CLEANUP=()=>removeEventListener('resize',fit);
   draw();
   if(id==='husnixat'&&document.fonts&&document.fonts.load)document.fonts.load('40px BKYozma').then(()=>{if($('#matPv'))draw()}).catch(()=>{});
   if((id==='misollar'||id==='diktant')&&!MATBZ)bazaGet('matematika').then(j=>{MATBZ=j;draw()}).catch(()=>{toast('Mavzular yuklanmadi. Internetni tekshiring.')})}
+
+/* ---------- 🎄 Yangi yil: gulchambar va yengil qor (bayramda oʻzi yoqiladi, oʻchirsa boʻladi) ---------- */
+const NY=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate();return (m===11)||(m===0&&dd<=14)})();
+function nyToggle(){store.set('nyoff',!store.get('nyoff',false));nyInit()}
+function nyInit(){const on=NY&&!store.get('nyoff',false),h=document.documentElement;h.classList.toggle('ny',NY);
+  document.querySelectorAll('.nylink').forEach(b=>{b.classList.toggle('hidden',!NY);b.textContent='❄️ Qor: '+(on?'yoqiq':'oʻchiq')});
+  let c=document.getElementById('nySnow');
+  if(!on||noFx()){if(c){c.remove();cancelAnimationFrame(nyInit.raf)}return}
+  if(c)return;c=document.createElement('canvas');c.id='nySnow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  const x=c.getContext('2d');let W,H,F=[];const sz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(70,W*H/26000));while(F.length<n)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:.3+Math.random()*.8,w:Math.random()*6.28});F.length=n};
+  sz();addEventListener('resize',sz);let last=0;
+  const step=t=>{nyInit.raf=requestAnimationFrame(step);if(document.hidden||document.body.classList.contains('brd-on')||document.body.classList.contains('matprint'))return;
+    const dt=Math.min(50,t-(last||t))/16.7;last=t;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.9)';x.shadowColor='rgba(50,90,170,.7)';x.shadowBlur=4;
+    for(const f of F){f.y+=f.v*dt;f.w+=.02*dt;f.x+=Math.sin(f.w)*.4*dt;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}};
+  nyInit.raf=requestAnimationFrame(step)}
+
+/* ---------- 🖥 varaqni doskada koʻrsatish: bet-bet, kattalashtirish, qalam ---------- */
+function matBoard(pages,title){if(!pages||!pages.length)return;let i=0,z=0,pen=false,col='#e03131';
+  const el=document.createElement('div');el.id='brd';el.innerHTML=`<div class="brd-bar"><b>${esc(title)}</b><span id="brdN"></span>
+   <button data-b="prev" title="Oldingi bet (←)">◀</button><button data-b="next" title="Keyingi bet (→)">▶</button>
+   <button data-b="zoom" id="brdZ" title="Kattalashtirish">🔍 Butun bet</button><button data-b="pen" id="brdP" title="Doskada yozish">✏️ Qalam</button>
+   <span class="brd-cols" id="brdC">${['#e03131','#1971c2','#2b8a3e','#1d2433'].map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('')}</span>
+   <button data-b="clear" title="Yozuvlarni tozalash">🧽</button><button data-b="fs" title="Toʻliq ekran">⛶</button><button data-b="x" title="Yopish (Esc)">✕</button></div>
+   <div class="brd-st" id="brdS"><div class="brd-pg" id="brdP0"><div class="a4" id="brdA"></div><canvas id="brdCv"></canvas></div></div>`;
+  document.body.appendChild(el);document.body.classList.add('brd-on');
+  const st=el.querySelector('#brdS'),pg=el.querySelector('#brdP0'),a4=el.querySelector('#brdA'),cv=el.querySelector('#brdCv'),cx=cv.getContext('2d');
+  const ink=pages.map(()=>null);
+  const lay=()=>{const W=st.clientWidth-24,H=st.clientHeight-24,k=z?W/794:Math.min(W/794,H/1123);
+    pg.style.width=794*k+'px';pg.style.height=1123*k+'px';a4.style.transform=`scale(${k})`;
+    const d=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.round(794*k*d);cv.height=Math.round(1123*k*d);cv.style.width=794*k+'px';cv.style.height=1123*k+'px';
+    if(ink[i]){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,cv.width,cv.height);im.src=ink[i]}
+    el.querySelector('#brdZ').textContent=z?'🔍 Butun bet':'🔍 Kattalashtirish'};
+  const save=()=>{try{ink[i]=cv.toDataURL()}catch(e){}};
+  const show=n=>{save();i=Math.max(0,Math.min(pages.length-1,n));a4.innerHTML=pages[i];
+    cx.clearRect(0,0,cv.width,cv.height);el.querySelector('#brdN').textContent=pages.length>1?`${i+1} / ${pages.length}`:'';st.scrollTop=0;lay()};
+  let dn=false,lx=0,ly=0;const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.onpointerdown=e=>{if(!pen)return;dn=true;[lx,ly]=pt(e);cv.setPointerCapture(e.pointerId);e.preventDefault()};
+  cv.onpointermove=e=>{if(!dn)return;const [x,y]=pt(e);cx.strokeStyle=col;cx.lineWidth=cv.width/260;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);cx.stroke();lx=x;ly=y};
+  cv.onpointerup=cv.onpointercancel=()=>{if(dn){dn=false;save()}};
+  const setPen=v=>{pen=v;el.classList.toggle('pen',pen);el.querySelector('#brdP').classList.toggle('on',pen)};
+  const close=()=>{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}el.remove();document.body.classList.remove('brd-on');removeEventListener('keydown',key);removeEventListener('resize',lay)};
+  const key=e=>{if(e.key==='Escape'&&!document.fullscreenElement)close();else if(e.key==='ArrowRight'||e.key==='PageDown')show(i+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1)};
+  el.onclick=e=>{const c=e.target.closest('[data-c]');if(c){col=c.dataset.c;el.querySelectorAll('.brd-cols i').forEach(x=>x.classList.toggle('on',x===c));setPen(true);return}
+    const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;
+    if(a==='prev')show(i-1);else if(a==='next')show(i+1);else if(a==='zoom'){z=!z;lay()}else if(a==='pen')setPen(!pen);
+    else if(a==='clear'){cx.clearRect(0,0,cv.width,cv.height);ink[i]=null}else if(a==='x')close();
+    else if(a==='fs'){try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(e){}}};
+  addEventListener('keydown',key);addEventListener('resize',lay);el.querySelector('.brd-cols i').classList.add('on');
+  const prev=CLEANUP;CLEANUP=()=>{close();if(prev)prev()};show(0)}
 
 /* ---------- 🎡 tasodifiy tanlash ---------- */
 function wheelHtml(){return `
@@ -3442,7 +3570,7 @@ function adminNav(){
 function checkAdmin(){if(!AUTH.tok){store.set('admin',false);adminNav();return}
   api('/api/me',{token:AUTH.tok},90000).then(j=>{store.set('admin',!!j.admin);adminNav()}).catch(()=>{})}
 const ADM={tab:'v',q:'',lim:50,data:null,timer:null};
-const ADM_SERIES={v:['Sayt tashrifchilari','#2f8cff'],au:['Faol foydalanuvchilar','#0f9d8a'],g:['Boshlangan oʻyinlar','#f08c00'],ai:['AI soʻrovlar','#7b5cff'],new:['Yangi foydalanuvchilar','#e64980'],fk:['Kanaldan kelganlar','#229ed9'],ch:['Kanal obunachilari','#0f9d8a']};
+const ADM_SERIES={v:['Sayt tashrifchilari','#2f8cff'],au:['Faol foydalanuvchilar','#0f9d8a'],g:['Boshlangan oʻyinlar','#f08c00'],ai:['AI soʻrovlar','#7b5cff'],new:['Yangi foydalanuvchilar','#e64980'],fk:['Kanaldan kelganlar','#229ed9'],ch:['Kanal obunachilari','#0f9d8a'],pr:['Chop etilgan varaqlar','#c2255c']};
 const nf=n=>Number(n||0).toLocaleString('ru-RU');
 function ago(t){const s=Math.max(0,Date.now()/1000-t);if(s<120)return 'hozir';if(s<3600)return Math.floor(s/60)+' daqiqa oldin';if(s<86400)return Math.floor(s/3600)+' soat oldin';if(s<86400*30)return Math.floor(s/86400)+' kun oldin';return new Date(t*1000).toLocaleDateString('uz')}
 const dshort=d=>{const x=new Date(d+'T00:00:00');return x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0')};
@@ -3472,7 +3600,12 @@ const GNAME=g=>{const x=GAMES.find(k=>(k.g||k.id)===g||k.id===g||k.f===g);return
 const TNAME=t=>{const x=(typeof TOOLMAP!=='undefined')&&TOOLMAP[t];return x?x.e+' '+x.n:t};
 function goAuthor(){const go=()=>{const a=document.getElementById('muallif');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});return true}};if(!(location.hash===''||location.hash==='#/')||!go()){location.hash='#/';setTimeout(go,450)}}
 const SRCNAME=n=>({kanal:'📢 Telegram kanal',papka:'📚 Papka havolasi',bot:'🤖 Bot',sayt:'🌐 Sayt'}[n]||n);
-const MNAME=id=>{const m=(typeof MATS!=='undefined')&&MATS.find(x=>x.id===id);return m?(m.e||'')+' '+m.n:id};
+const MNAME=id=>{if(id==='labirint')return '🌀 Labirint varagʻi';if(/^ai-/.test(id))return TNAME(id.slice(3))+' (AI)';const m=(typeof MATS!=='undefined')&&MATS.find(x=>x.id===id);return m?(m.e||'')+' '+m.n:id};
+function admUnused(d){const has=new Set([...(d.games||[]),...(d.mats||[]),...(d.prints||[])].map(x=>x[0]));
+  const g=GAMES.filter(x=>!has.has(x.g||x.id)&&!has.has(x.id)).map(x=>x.e+' '+x.n),
+        m=MATS.filter(x=>matKey(x)!=='galereya'&&!has.has(matKey(x))).map(x=>(x.e&&x.e.length<5?x.e+' ':'')+x.n);
+  const ul=(h,a)=>`<p class="sub" style="margin:10px 0 6px"><b>${h}: ${a.length} ta</b></p>${a.length?`<div class="adm-un">${a.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:'<p class="small">Hammasi ochilgan 👍</p>'}`;
+  return ul('🎮 Oʻyinlar',g)+ul('📄 Varaqlar',m)}
 const PNAME=p=>({home:'🏠 Bosh sahifa',oyinlar:'🎮 Oʻyinlar',sinflar:'📚 Sinflar',sinf:'📚 Sinf sahifasi',ai:'✨ AI yordamchi',doc:'📄 AI hujjat',kutubxona:'📚 Kutubxona',fan:'📘 Fan sahifasi',toplamlar:'📦 Toʻplamlarim',vositalar:'🧰 Vositalar',vosita:'🧰 Vosita',materiallar:'📄 Materiallar',material:'📄 Material',fayllar:'📁 Fayllarim',admin:'📊 Statistika',uy:'📝 Uy vazifalari'}[p]||p);
 function admUsers(){const d=ADM.data;if(!d)return'';const q=ADM.q.toLowerCase(),f=ADM.uf||'all';
   const users=(d.list||[]).map(u=>({...u,k:'u'})),guests=(d.guests||[]).map(g=>({...g,k:'g',n:'Mehmon #'+g.id.slice(0,6),src:['mehmon'].concat(g.s?[g.s]:[])}));
@@ -3510,6 +3643,8 @@ function admDraw(){
      <div class="adm-card"><h3>✨ AI vositalari</h3><p class="sub">Qaysi vosita necha marta ishlatilgan</p>${admBars(d.tools,'#7b5cff',TNAME)}</div>
      <div class="adm-card"><h3>🧭 Qayerdan kelishdi</h3><p class="sub">Noyob tashrifchilar manbai (havolada belgi bor boʻlsa)</p>${admBars(d.src||[],'#229ed9',SRCNAME)}</div>
      <div class="adm-card"><h3>🖨 Eng koʻp ochilgan materiallar</h3><p class="sub">Material sahifasi necha marta ochilgan</p>${admBars(d.mats||[],'#e64980',MNAME)}</div>
+     <div class="adm-card"><h3>🖨 Eng koʻp chop etilgan varaqlar</h3><p class="sub">«Chop etish / PDF» tugmasi necha marta bosilgan</p>${admBars(d.prints||[],'#c2255c',MNAME)}</div>
+     <div class="adm-card"><h3>💤 Hali ochilmaganlar</h3><p class="sub">Hisob boshlangandan beri bir marta ham ochilmagan oʻyin va varaqlar — qaysi biri keraksizligini shunga qarab bilasiz</p>${admUnused(d)}</div>
      <div class="adm-card"><h3>📄 Sahifalar</h3><p class="sub">Eng koʻp ochilgan boʻlimlar</p>${admBars(d.pages,'#2f8cff',PNAME)}</div>
      <div class="adm-card"><h3>📱 Qurilmalar va hozir</h3><p class="sub">Noyob tashrifchilar boʻyicha</p>
        <div class="adm-dev"><div>📱 Telefon<b>${dev?Math.round(T.mob/dev*100):0}%</b><small class="small">${nf(T.mob)}</small></div><div>💻 Kompyuter / doska<b>${dev?Math.round(T.desk/dev*100):0}%</b><small class="small">${nf(T.desk)}</small></div></div>
@@ -3667,7 +3802,7 @@ function bkDeep(){try{const q=new URLSearchParams(location.search),r=q.get('r')|
     const sv=store.get('matst',null)||{};sv[id]=Object.assign(sv[id]||{},ok);store.set('matst',sv);if(MATST[id])Object.assign(MATST[id],ok)}}
   if(/^[a-z0-9/_-]{1,60}$/.test(r))history.replaceState({},'',location.pathname+'#/'+r)}catch(e){}}
 bkDeep();
-fetch('games/grades.json').then(r=>r.json()).then(j=>{GRADES=j}).catch(()=>{}).finally(()=>{window.addEventListener('hashchange',route);adminNav();route();if(AUTH.tok)setTimeout(checkAdmin,1200);
+fetch('games/grades.json').then(r=>r.json()).then(j=>{GRADES=j}).catch(()=>{}).finally(()=>{window.addEventListener('hashchange',route);adminNav();route();try{nyInit();let nf=noFx();new MutationObserver(()=>{if(noFx()!==nf){nf=noFx();nyInit()}}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}if(AUTH.tok)setTimeout(checkAdmin,1200);
   const go=()=>window.__hideSplash&&window.__hideSplash();(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(go)});
 
 /* internet holati */
@@ -3723,11 +3858,12 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 <script src="sahnalar.js?v=6"></script>
 <script src="materiallar2.js?v=10"></script>
 <script src="materiallar3.js?v=7"></script>
-<script src="materiallar4.js?v=8"></script>
+<script src="materiallar4.js?v=9"></script>
 <script src="materiallar5.js?v=4"></script>
 <script src="materiallar6.js?v=1"></script>
 <script src="materiallar7.js?v=1"></script>
 <script src="materiallar8.js?v=6"></script>
+<script src="yangi.js?v=2"></script>
 <script src="i18n.js?v=2"></script>
 </body>
 </html>

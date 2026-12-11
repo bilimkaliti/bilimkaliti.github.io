@@ -114,7 +114,7 @@ MAT_GROUPS = [
         ("material/qidiruv", "🔎 Soʻz qidirish"), ("material/sozkross", "✏️ Rasmli krossvord"), ("material/bogin", "🔤 Boʻgʻinlar"),
         ("material/matn", "📖 Oʻqish matni"), ("material/kartochka", "🎴 Topishmoq va maqol"), ("material/rasmkarta", "🃏 Rasmli kartochkalar"),
         ("material/ingliz", "🇬🇧 Ingliz tili soʻzlari"), ("material/rus", "🇷🇺 Rus tili soʻzlari")]),
-    ("🏅 Oʻqituvchi uchun", [("material/diplom", "🏆 Diplom va minnatdorchilik"), ("material/ragbat", "🏅 Ragʻbat vositalari"),
+    ("🏅 Oʻqituvchi uchun", [("material/boyash", "🖍️ Rasmdan boʻyash"), ("material/diplom", "🏆 Diplom va minnatdorchilik"), ("material/ragbat", "🏅 Ragʻbat vositalari"),
         ("material/hisobot", "📒 Mening hisobotim"), ("material/galereya", "📚 Tayyor varaqlar galereyasi")]),
 ]
 SITE_URL = os.environ.get("SITE_URL", "https://bilimkaliti.github.io/").rstrip("/") + "/"
@@ -252,7 +252,7 @@ async def start(message: Message) -> None:
         "Darsda guruhlar bilan oʻynaladigan oʻyinlarni ochib beraman.\n\n"
         "Boshlash uchun «📚 Sinflar» tugmasini bosing.\n\n"
         f"🌐 Sayt (kompyuter va doska uchun): {SITE_URL}\n"
-        "🖨 «Ish varaqlari» — 37 xil chop etiladigan varaq: misollar, rang-misol, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
+        "🖨 «Ish varaqlari» — 38 xil chop etiladigan varaq: misollar, rang-misol, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
         "📢 Yangiliklar: @bilimkaliti_uz",
         reply_markup=menu_kb(),
     )
@@ -796,6 +796,7 @@ def mat_url(path: str, tg: bool = True) -> str:
 
 def mat_groups_kb() -> InlineKeyboardMarkup:
     rows = [[InlineKeyboardButton(text=f"{t} ({len(items)})", callback_data=f"mg:{i}")] for i, (t, items) in enumerate(MAT_GROUPS)]
+    rows.append([InlineKeyboardButton(text="📅 Har kuni bitta varaq (kunlik)", callback_data="kl:menu")])
     rows.append([InlineKeyboardButton(text="🌐 Hammasi saytda (chop etish uchun)", url=SITE_URL + "#/materiallar")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
@@ -826,6 +827,131 @@ async def mat_group(call: CallbackQuery) -> None:
     rows.append([InlineKeyboardButton(text="⬅️ Boʻlimlar", callback_data="mg:x")])
     await call.message.edit_text(f"{title}\nVaraqni tanlang — u shu yerda ochiladi:", reply_markup=InlineKeyboardMarkup(inline_keyboard=rows))
     await call.answer()
+
+
+# ===================== KUNLIK VARAQ (har kuni ertalab bitta tayyor varaq) =====================
+# Oʻqituvchi sinfini tanlaydi — har kuni ertalab (Toshkent vaqti KUNLIK_HOUR) bot shu sinfga mos,
+# har kuni boshqa varaqni yuboradi. Tugmani bossa, varaq sozlangan holda ochiladi: «Chop etish / PDF».
+KUNLIK_HOUR = int(os.environ.get("KUNLIK_HOUR", "7") or 7)
+KUNLIK_ROT = {
+    "12": [("sanash", {"daraja": "oson"}), ("misollar", {}), ("rang", {"daraja": "q10"}), ("soat", {"daraja": "aralash"}),
+           ("nuqta", {}), ("farq", {}), ("summa", {"daraja": "oson"}), ("qator", {"daraja": "oson"}),
+           ("yashirin", {"daraja": "oson"}), ("ortiqcha", {"daraja": "oson"}), ("sudoku", {"olcham": "4", "daraja": "oson"}),
+           ("tezkor", {"amal": "qoshayir", "oraliq": "20"}), ("qochish", {"sinf": "12"})],
+    "34": [("misollar", {}), ("tezkor", {"amal": "karra", "jadval": "aralash"}), ("krossmat", {"daraja": "orta"}),
+           ("yolak", {"daraja": "orta"}), ("summa", {"daraja": "orta"}), ("qochish", {"sinf": "34"}), ("mantiq", {"daraja": "oson"}),
+           ("sudoku", {"olcham": "6", "daraja": "oson"}), ("shifr", {}), ("rang", {}), ("soat", {"daraja": "aralash"}),
+           ("mental", {}), ("karra", {"tur": "aralash"}), ("qator", {"daraja": "orta"})],
+    "57": [("misollar", {}), ("butun", {"amal": "aralash", "oraliq": "20"}), ("tezkor", {"amal": "hammasi", "oraliq": "100"}),
+           ("krossmat", {"daraja": "qiyin"}), ("yolak", {"daraja": "qiyin"}), ("qochish", {"sinf": "56"}),
+           ("mantiq", {"daraja": "orta"}), ("sudoku", {"olcham": "9", "daraja": "oson"}), ("qator", {"daraja": "qiyin"}),
+           ("summa", {"daraja": "qiyin"}), ("shifr", {}), ("mental", {})],
+}
+MAT_LABEL = {path.split("/")[1]: name for _, items in MAT_GROUPS for path, name in items if path.startswith("material/")}
+
+
+def kunlik_pick(sinf: int, day: str, uid: int = 0) -> tuple[str, str, dict]:
+    """(id, nom, sozlamalar) — sinf va sanaga qarab; bir oʻqituvchiga ketma-ket kunlarda takrorlanmaydi."""
+    grp = "12" if sinf <= 2 else "34" if sinf <= 4 else "57"
+    rot = KUNLIK_ROT[grp]
+    n = datetime.date.fromisoformat(day).toordinal()
+    mid, extra = rot[(n + uid % 7) % len(rot)]
+    o = {k: str(v) for k, v in extra.items()}
+    if mid in ("misollar", "diktant"):
+        o["sinf"], o["mavzu"] = str(sinf), ""
+    o["seed"] = str(n % 9000 + 100)
+    return mid, MAT_LABEL.get(mid, mid), o
+
+
+def kunlik_url(mid: str, o: dict, tg: bool = True) -> str:
+    from urllib.parse import quote
+    b = base64.b64encode(json.dumps(o, ensure_ascii=False).encode()).decode()
+    return f"{SITE_URL}?{'tg=1&' if tg else ''}r=material/{mid}&o={quote(b)}&s=kunlik"
+
+
+def kunlik_kb() -> InlineKeyboardMarkup:
+    rows = [[InlineKeyboardButton(text=f"{n}-sinf", callback_data=f"kl:s:{n}") for n in (1, 2, 3, 4)],
+            [InlineKeyboardButton(text=f"{n}-sinf", callback_data=f"kl:s:{n}") for n in (5, 6, 7)],
+            [InlineKeyboardButton(text="🔕 Oʻchirish", callback_data="kl:off"), InlineKeyboardButton(text="⬅️ Varaqlar", callback_data="mg:x")]]
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def kunlik_text(uid: int) -> str:
+    sub = ((STAT or {}).get("kunlik") or {}).get(str(uid))
+    st = f"✅ Yoqilgan: {sub['s']}-sinf uchun." if sub else "🔕 Hozir oʻchiq."
+    return ("📅 Kunlik varaq\n\nHar kuni ertalab soat " + f"{KUNLIK_HOUR:02d}:00" + " da sinfingizga mos bitta tayyor ish varagʻi keladi — "
+            "har kuni boshqasi (misollar, rang-misol, krossvord, sudoku, qochish xonasi…). Tugmani bosasiz — varaq ochiladi, "
+            "«Chop etish / PDF» qilasiz.\n\n" + st + "\nSinfni tanlang:")
+
+
+async def kunlik_send(uid: int, sinf: int, day: str) -> None:
+    mid, name, o = kunlik_pick(sinf, day, uid)
+    kbd = InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🖨 Varaqni ochish", web_app=WebAppInfo(url=kunlik_url(mid, o)))],
+                                                [InlineKeyboardButton(text="💻 Kompyuterda ochish", url=kunlik_url(mid, o, False))]])
+    await bot.send_message(uid, f"☀️ Xayrli tong, ustoz!\n\n📅 Bugungi varaq ({sinf}-sinf): {name}\n"
+                                "Javoblar kaliti bilan. Ochib, «Chop etish / PDF» ni bosing.", reply_markup=kbd)
+
+
+async def kunlik_post() -> None:
+    """Har 15 daqiqada chaqiriladi: soat KUNLIK_HOUR dan keyin bugun olmaganlarga yuboradi."""
+    global STAT_DIRTY
+    s = await stat_load()
+    subs = s.get("kunlik") or {}
+    now = _tash_now()
+    if not subs or now.hour < KUNLIK_HOUR:
+        return
+    day = _today()
+    for k, v in list(subs.items()):
+        if v.get("l") == day:
+            continue
+        try:
+            await kunlik_send(int(k), int(v.get("s") or 5), day)
+            v["l"] = day
+        except Exception as e:
+            m = str(e).lower()
+            if "blocked" in m or "deactivated" in m or "not found" in m:
+                subs.pop(k, None)
+            else:
+                v["l"] = day   # bugun qayta urinmaymiz
+            log.warning("kunlik %s: %s", k, e)
+        STAT_DIRTY = True
+        await asyncio.sleep(0.05)
+
+
+@dp.message(Command("kunlik"))
+async def kunlik_cmd(message: Message) -> None:
+    clear_wait(message.from_user.id)
+    await stat_load()
+    await message.answer(kunlik_text(message.from_user.id), reply_markup=kunlik_kb())
+
+
+@dp.callback_query(F.data.startswith("kl:"))
+async def kunlik_cb(call: CallbackQuery) -> None:
+    global STAT_DIRTY
+    s = await stat_load()
+    uid, parts = call.from_user.id, call.data.split(":")
+    subs = s.setdefault("kunlik", {})
+    if parts[1] == "s" and len(parts) > 2 and parts[2].isdigit() and 1 <= int(parts[2]) <= 7:
+        first = str(uid) not in subs
+        subs[str(uid)] = {"s": int(parts[2]), "l": (subs.get(str(uid)) or {}).get("l", "")}
+        STAT_DIRTY = True
+        await call.answer(f"✅ {parts[2]}-sinf: har kuni ertalab varaq keladi")
+        if first:   # namuna sifatida bugungisini darhol yuboramiz
+            try:
+                await kunlik_send(uid, int(parts[2]), _today())
+                subs[str(uid)]["l"] = _today()
+            except Exception as e:
+                log.warning("kunlik first: %s", e)
+    elif parts[1] == "off":
+        subs.pop(str(uid), None)
+        STAT_DIRTY = True
+        await call.answer("🔕 Kunlik varaq oʻchirildi")
+    else:
+        await call.answer()
+    try:
+        await call.message.edit_text(kunlik_text(uid), reply_markup=kunlik_kb())
+    except Exception:
+        pass
 
 
 @dp.message(F.text == BTN_LIB)
@@ -1267,6 +1393,8 @@ async def api_hit(request: web.Request) -> web.Response:
         pp = page.split("/")
         if pp[0] == "material" and len(pp) > 1 and pp[1]:
             stat_inc("mv", sub="mats", name=pp[1])
+    elif kind == "print":
+        stat_inc("pr", sub="prints", name=re.sub(r"[^\w\-]", "", str(data.get("m", "")))[:30] or "?")
     u = read_token(str(data.get("token", ""))) if data.get("token") else None
     if u:
         stat_user(u["u"], u.get("n", ""), "", "site")
@@ -1287,7 +1415,7 @@ def _series(s: dict, n: int = 30) -> list[dict]:
         row = dict(s["days"].get(d, {}))
         if d == s["today"]["d"]:
             row["v"], row["au"] = len(s["today"]["vis"]), len(s["today"]["act"])
-        out.append({"d": d, **{k: row.get(k, 0) for k in ("v", "au", "pv", "g", "new", "ai", "chat", "bot", "lib", "pub", "sets", "fk", "kanalmat", "mv")}})
+        out.append({"d": d, **{k: row.get(k, 0) for k in ("v", "au", "pv", "g", "new", "ai", "chat", "bot", "lib", "pub", "sets", "fk", "kanalmat", "mv", "pr")}})
     last = 0
     for r in out:   # obunachilar soni: yozilmagan kunlarda oldingi qiymat
         c = (s["days"].get(r["d"]) or {}).get("ch")
@@ -1323,13 +1451,15 @@ async def stat_report() -> dict:
         "visitors": {"today": len(s["today"]["vis"]), "week": sum(r["v"] for r in ser[-7:]), "month": sum(r["v"] for r in ser)},
         "totals": {"games": tot("g"), "ai": tot("ai"), "chat": tot("chat"), "pv": tot("pv"), "bot": tot("bot"),
                    "lib": tot("lib"), "pub": tot("pub"), "sets": tot("sets"), "pdf": tot("pdf"),
-                   "mob": tot("dev_m"), "desk": tot("dev_d"), "fk": tot("fk"), "kpost": tot("kanalmat")},
+                   "mob": tot("dev_m"), "desk": tot("dev_d"), "fk": tot("fk"), "kpost": tot("kanalmat"),
+                   "print": tot("pr")},
         "library": {"sets": len(lib.get("sets", [])), "plays": sum(int(m.get("plays") or 0) for m in lib.get("sets", []))},
         "series": ser,
         "channel": {"subs": ser[-1]["ch"], "week": ser[-1]["ch"] - (ser[-8]["ch"] if ser[-8]["ch"] else ser[-1]["ch"])},
         "src": sorted(s.get("src", {}).items(), key=lambda x: -x[1])[:10],
-        "mats": sorted(s.get("mats", {}).items(), key=lambda x: -x[1])[:15],
-        "games": sorted(s.get("games", {}).items(), key=lambda x: -x[1])[:20],
+        "mats": sorted(s.get("mats", {}).items(), key=lambda x: -x[1])[:50],
+        "prints": sorted(s.get("prints", {}).items(), key=lambda x: -x[1])[:50],
+        "games": sorted(s.get("games", {}).items(), key=lambda x: -x[1])[:60],
         "tools": sorted(s.get("tools", {}).items(), key=lambda x: -x[1])[:20],
         "pages": sorted(s.get("pages", {}).items(), key=lambda x: -x[1])[:15],
         "list": ul[:500],
@@ -2702,6 +2832,92 @@ CHAT_SYSTEM = ("Sen «Bilim Kaliti» saytidagi oʻqituvchilar yordamchisisan. O�
                "(markdown: sarlavha, roʻyxat, qalin). Bilmagan narsangni toʻqima.")
 
 
+STUDIO_IDS = {"misollar", "tezkor", "karra", "butun", "krossmat", "summa", "yolak", "rang", "rangkontur", "sanash", "soat", "mental",
+              "qochish", "mantiq", "qator", "ortiqcha", "sudoku", "shifr", "farq", "nuqta", "yashirin", "husnixat", "qidiruv",
+              "sozkross", "bogin", "matn", "kartochka", "rasmkarta", "ingliz", "rus", "fanlar"}
+STUDIO_SYSTEM = (
+    "Sen «Bilim Kaliti» saytining varaq yigʻuvchisisan. Oʻqituvchi soʻrovidan chop etiladigan aralash ish varagʻi rejasini tuz. "
+    "Faqat shu roʻyxatdagi varaq turlaridan tanla (id — tavsif): "
+    "misollar — sinf va mavzu boʻyicha misollar (kasrlar, tenglamalar, foizlar va h.k.; mavzu matnini 'mavzu' ga yoz); "
+    "tezkor — tezkor hisob (4 amal); karra — karra jadvali; butun — butun (manfiy) sonlar; krossmat — matematik krossvord; "
+    "summa — summa qutilari; yolak — misol yoʻlagi; rang — rang-misol (yechib boʻyash); rangkontur — rasmli rang-misol; "
+    "sanash — rasmlarni sanash (1-sinf); soat — soat va vaqt; mental — mental arifmetika; qochish — qochish xonasi jumbogʻi; "
+    "mantiq — mantiqiy jadval; qator — mantiqiy qator; ortiqcha — ortiqchasini top; sudoku — sudoku; shifr — shifr; "
+    "farq — farqni top; nuqta — nuqtalarni birlashtir; yashirin — yashirin buyumlar; husnixat — husnixat; qidiruv — soʻz qidirish; "
+    "sozkross — rasmli krossvord; bogin — boʻgʻinlardan soʻz; matn — oʻqish matni; kartochka — topishmoq va maqollar; "
+    "rasmkarta — rasmli kartochkalar; ingliz — ingliz tili soʻzlari; rus — rus tili soʻzlari; fanlar — fanlar boʻyicha varaq. "
+    "Har bir blok taxminan 1 bet. Soʻralgan bet soniga mos 1–6 blok tanla, mavzuga eng mosini birinchi qoʻy, "
+    "matematika soʻralsa asosan matematik bloklar, bitta mantiq bloki qoʻshish mumkin. "
+    "JSON qaytar: {\"title\": \"qisqa sarlavha\", \"sinf\": 1-7 son, \"blocks\": [{\"id\": \"...\", \"daraja\": \"oson|orta|qiyin\", \"mavzu\": \"faqat misollar uchun, boʻlmasa boʻsh\"}]}")
+
+
+async def api_studio(request: web.Request) -> web.Response:
+    data = await read_json(request)
+    u = site_user(data)
+    if not u:
+        return jerr("auth", 401)
+    if not GEMINI_KEY:
+        return jerr("AI hali ulanmagan.", 503)
+    q = clip(data.get("q"), 400)
+    if not q:
+        return jerr("empty")
+    if ai_left(u["u"], "chat") <= 0:
+        return jerr("Bugungi AI limiti tugadi. Ertaga yana urinib koʻring.", 429, limit=True)
+    ai_use(u["u"], "chat")
+    try:
+        text = await gemini_call([{"role": "user", "parts": [{"text": q}]}], system=STUDIO_SYSTEM, json_out=True,
+                                 max_tokens=1024, temperature=0.4)
+        j = parse_json_text(text) or {}
+    except Exception as e:
+        log.warning("studio: %s", e)
+        return jerr("AI javob bermadi. Birozdan keyin urinib koʻring.", 502)
+    blocks = []
+    for b in (j.get("blocks") or [])[:6]:
+        if isinstance(b, dict) and str(b.get("id")) in STUDIO_IDS:
+            blocks.append({"id": str(b["id"]), "daraja": clip(b.get("daraja"), 10), "mavzu": clip(b.get("mavzu"), 80)})
+    try:
+        sinf = max(1, min(7, int(j.get("sinf") or 0)))
+    except (TypeError, ValueError):
+        sinf = 0
+    stat_inc("ai", sub="tools", name="studiya")
+    return web.json_response({"ok": True, "title": clip(j.get("title"), 60), "sinf": sinf, "blocks": blocks})
+
+
+ADV_SENT: dict[int, tuple[str, int]] = {}
+
+
+async def api_adv_report(request: web.Request) -> web.Response:
+    """Sinf sarguzashti: bosqich tugagach natijani oʻqituvchining Telegram'iga yuboradi (kirgan boʻlsa)."""
+    data = await read_json(request)
+    u = site_user(data)
+    if not u:
+        return web.json_response({"ok": False, "auth": False})
+    day = _today()
+    d, n = ADV_SENT.get(u["u"], ("", 0))
+    if d == day and n >= 40:
+        return jerr("limit", 429)
+    ADV_SENT[u["u"]] = (day, (n + 1) if d == day else 1)
+    name = clip(data.get("name"), 40) or "Sinf"
+    try:
+        st, tot = int(data.get("stage") or 0), int(data.get("total") or 0)
+    except (TypeError, ValueError):
+        st, tot = 0, 0
+    teams = [t for t in (data.get("teams") or []) if isinstance(t, dict)][:6]
+    rows = "\n".join(f"{['🥇', '🥈', '🥉'][i] if i < 3 else '▫️'} {clip(t.get('n'), 20)} — {int(t.get('s') or 0)} ⭐"
+                     f"{' (+' + str(int(t.get('d') or 0)) + ')' if t.get('d') else ''}"
+                     for i, t in enumerate(sorted(teams, key=lambda t: -int(t.get('s') or 0))))
+    game = clip(data.get("game"), 40)
+    text = (f"🗺 Sinf sarguzashti · {name}\n{st}/{tot}-orol {'yakunlandi' if st < tot else '— sarguzasht tugadi! 🏆'}"
+            f"{' (' + game + ')' if game else ''}\n\n{rows}")
+    try:
+        await bot.send_message(u["u"], text[:3500])
+    except Exception as e:
+        log.warning("adv report: %s", e)
+        return web.json_response({"ok": False})
+    stat_inc("adv")
+    return web.json_response({"ok": True})
+
+
 async def api_chat(request: web.Request) -> web.Response:
     data = await read_json(request)
     u = site_user(data)
@@ -2830,6 +3046,7 @@ async def bot_profile() -> None:
                  lambda: bot.set_my_description(description=BOT_DESC[:512]),
                  lambda: bot.set_my_commands([BotCommand(command="start", description="Bosh menyu"),
                                               BotCommand(command="varaqlar", description="Ish varaqlari (chop etish)"),
+                                              BotCommand(command="kunlik", description="Har kuni bitta tayyor varaq"),
                                               BotCommand(command="oyinlar", description="Barcha oʻyinlar"),
                                               BotCommand(command="sayt", description="Saytni ochish"),
                                               BotCommand(command="id", description="Telegram ID raqamim")]),
@@ -3123,6 +3340,10 @@ async def daily_loop(app: web.Application) -> None:
                 await kanal_post()
             except Exception as e:
                 log.warning("kanal loop: %s", e)
+            try:
+                await kunlik_post()
+            except Exception as e:
+                log.warning("kunlik loop: %s", e)
             await asyncio.sleep(900)
     app["daily_task"] = asyncio.create_task(loop())
 
@@ -3598,7 +3819,8 @@ def build_app() -> web.Application:
                      ("/api/sets/save", api_sets_save), ("/api/sets/delete", api_sets_delete),
                      ("/api/hit", api_hit), ("/api/admin/stats", api_admin_stats), ("/api/darslik", api_darslik),
                      ("/api/daily", api_daily), ("/api/hw/create", api_hw_create), ("/api/hw/get", api_hw_get),
-                     ("/api/hw/submit", api_hw_submit), ("/api/hw/list", api_hw_list), ("/api/hw/delete", api_hw_delete)):
+                     ("/api/hw/submit", api_hw_submit), ("/api/hw/list", api_hw_list), ("/api/hw/delete", api_hw_delete),
+                     ("/api/studio", api_studio), ("/api/adv/report", api_adv_report)):
         app.router.add_post(path, fn)
     app.router.add_get("/api/daily", api_daily)
     app.router.add_get("/api/ping", api_ping)   # UptimeRobot / GitHub uygʻotish GET (va HEAD) bilan keladi
