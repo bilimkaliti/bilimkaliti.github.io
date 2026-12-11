@@ -9,6 +9,7 @@
 const E=s=>esc(String(s==null?'':s));
 const norm=s=>String(s||'').toLowerCase().replace(/[ʻʼ‘’`'ʹ]/g,'').replace(/[ё]/g,'е').replace(/\s+/g,' ').trim();
 const BINDR=window.BINDR=window.BINDR||{};
+try{if(typeof MAT_HIDDEN!=='undefined')for(let i=MATS.length-1;i>=0;i--)if(MAT_HIDDEN.has(MATS[i].id))MATS.splice(i,1)}catch(e){}
 
 /* ======================= 1. ⭐ SAQLANGANLAR ======================= */
 const FAV={get:()=>{const v=store.get('fav',[]);return Array.isArray(v)?v:[]},set:v=>store.set('fav',v.slice(0,60))};
@@ -184,8 +185,55 @@ function byEx(v,lvl,rnd){const R=(a,b)=>a+Math.floor(rnd()*(b-a+1));
     if(rnd()<.5){const a=R(1,v-1);return a+'+'+(v-a)}const b=R(1,40);return (v+b)+'−'+b}
   const t=rnd();if(t<.3){const ds=[];for(let a=2;a<=10;a++)if(v%a===0&&v/a<=12)ds.push(a);if(ds.length){const a=ds[R(0,ds.length-1)];return a+'·'+(v/a)}}
   if(t<.55){const b=R(2,9);if(v*b<=200)return (v*b)+':'+b}if(t<.8){const a=R(1,v-1);return a+'+'+(v-a)}const b=R(1,99);return (v+b)+'−'+b}
+/* 3b) fotosurat uchun: eskiz chiziqlari (XDoG — ikki xil yumshatilgan rasm farqi) — yuz, koʻz, kiyim burmalari aniq chiqadi */
+function byIsPhoto(img){try{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(img,0,0,64,64);
+  const d=x.getImageData(0,0,64,64).data,S=new Set();for(let i=0;i<d.length;i+=4)S.add((d[i]>>3)<<10|(d[i+1]>>3)<<5|(d[i+2]>>3));if(S.size>400)return true;
+  // asl oʻlchamdagi markaziy boʻlak: chizmada qoʻshni piksellar koʻpincha aynan bir xil, fotosuratda esa deyarli hech qachon
+  const w=Math.min(220,img.naturalWidth),h=Math.min(220,img.naturalHeight),c2=document.createElement('canvas');c2.width=w;c2.height=h;const x2=c2.getContext('2d');
+  x2.drawImage(img,(img.naturalWidth-w)/2,(img.naturalHeight-h)/2,w,h,0,0,w,h);const e=x2.getImageData(0,0,w,h).data;let eq=0,n=0;
+  for(let y=0;y<h;y++)for(let xx=0;xx<w-1;xx++){const i=(y*w+xx)*4;n++;if(e[i]===e[i+4]&&e[i+1]===e[i+5]&&e[i+2]===e[i+6])eq++}return eq/n<.25}catch(e){return false}}
+function byXdog(img,o){const det=o.detal||'orta',key=['x',BY.src.length,BY.src.slice(-40),det,o.qalin,o.fon].join('|');if(BY.cache.xd&&BY.cache.xd.k===key)return BY.cache.xd.v;
+  const MAXW=det==='kop'?1150:det==='kam'?800:1000,sc=Math.min(2.5,MAXW/Math.max(img.naturalWidth,img.naturalHeight));
+  const W=Math.max(8,Math.round(img.naturalWidth*sc)),H=Math.max(8,Math.round(img.naturalHeight*sc)),N=W*H;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,L=new Float32Array(N);for(let i=0;i<N;i++)L[i]=(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])/255;
+  const tmp=new Float32Array(N);
+  const box=(a,b,r)=>{if(r<1)return;for(let y=0;y<H;y++){let s=0;const q=y*W;for(let i=-r;i<=r;i++)s+=a[q+Math.min(W-1,Math.max(0,i))];
+      for(let xx=0;xx<W;xx++){b[q+xx]=s/(2*r+1);s+=a[q+Math.min(W-1,xx+r+1)]-a[q+Math.max(0,xx-r)]}}
+    for(let xx=0;xx<W;xx++){let s=0;for(let i=-r;i<=r;i++)s+=b[Math.min(H-1,Math.max(0,i))*W+xx];
+      for(let y=0;y<H;y++){a[y*W+xx]=s/(2*r+1);s+=b[Math.min(H-1,y+r+1)*W+xx]-b[Math.max(0,y-r)*W+xx]}}};
+  const gauss=(src,sig)=>{const a=Float32Array.from(src),w=Math.sqrt(12*sig*sig/3+1),r=Math.max(1,Math.round((w-1)/2));for(let k=0;k<3;k++)box(a,tmp,r);return a};
+  const k1=W/1000*Math.max(1,Math.sqrt(sc)),sig=(det==='kam'?2.4:det==='kop'?1.2:1.7)*k1;
+  const base=gauss(L,det==='kam'?1.6*k1:det==='kop'?.6*k1:1*k1);// shovqinni kamaytirish
+  const g1=gauss(base,sig),g2=gauss(base,sig*1.6),D=new Float32Array(N);for(let i=0;i<N;i++)D[i]=g1[i]-g2[i];
+  // eng qorongʻi tomondagi chegaralarni olamiz: foizini darajaga qarab
+  const smp=[];for(let i=0;i<N;i+=7)smp.push(D[i]);smp.sort((a,b)=>a-b);
+  // ikki chegara (Canny kabi): kuchli chiziqlardan boshlab, ularga ulangan kuchsizroqlarini ham olamiz → uzuq-uzuq emas, yaxlit chiziq
+  const pc=det==='kam'?.045:det==='kop'?.075:.058,ths=Math.min(-1e-7,smp[Math.floor(smp.length*pc)]),thw=Math.min(-1e-8,smp[Math.floor(smp.length*pc*2.3)]);
+  let m=new Uint8Array(N);{const qq=new Int32Array(N);let t=0,h=0;for(let i=0;i<N;i++)if(D[i]<ths){m[i]=1;qq[t++]=i}
+    while(h<t){const p=qq[h++],py=(p/W)|0,px=p-py*W;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=py+dy,x2=px+dx;if(yy<0||x2<0||yy>=H||x2>=W)continue;const q=yy*W+x2;if(!m[q]&&D[q]<thw){m[q]=1;qq[t++]=q}}}}
+  // kichik uzilishlarni ulash (yopish: kengaytirib, qayta toraytirish)
+  {const R=Math.max(1,Math.round(1.2*k1)),dil=new Uint8Array(N);for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){if(!m[y*W+xx])continue;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const yy=y+dy,x2=xx+dx;if(yy>=0&&x2>=0&&yy<H&&x2<W)dil[yy*W+x2]=1}}
+   const er=new Uint8Array(N);for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){let ok=1;for(let dy=-R;dy<=R&&ok;dy++)for(let dx=-R;dx<=R;dx++){const yy=Math.min(H-1,Math.max(0,y+dy)),x2=Math.min(W-1,Math.max(0,xx+dx));if(!dil[yy*W+x2]){ok=0;break}}er[y*W+xx]=ok}
+   for(let i=0;i<N;i++)m[i]=m[i]|er[i]}
+  if(o.fon==='1'){// chekkadan kirib keladigan juda bir xil fon: chegaradagi chiziqlarni olib tashlash (faqat ramka atrofidagi 3%)
+    const b=Math.round(Math.min(W,H)*.03);for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++)if(xx<b||y<b||xx>=W-b||y>=H-b)m[y*W+xx]=0}
+  // mayda nuqta va chiziqchalarni tashlash
+  const seen=new Uint8Array(N),st=new Int32Array(N),MIN=Math.round((det==='kop'?45:det==='kam'?90:70)*k1*k1);
+  for(let i0=0;i0<N;i0++){if(!m[i0]||seen[i0])continue;let t=0,h=0;st[t++]=i0;seen[i0]=1;
+    while(h<t){const p=st[h++],py=(p/W)|0,px=p-py*W;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=py+dy,x2=px+dx;if(yy<0||x2<0||yy>=H||x2>=W)continue;const q=yy*W+x2;if(m[q]&&!seen[q]){seen[q]=1;st[t++]=q}}}
+    if(t<MIN)for(let j=0;j<t;j++)m[st[j]]=0}
+  // qalinlik va silliq chekka
+  const T=+o.qalin||2,th2=new Float32Array(N),r=Math.max(.6,(T-1)*.8*k1),R=Math.ceil(r);
+  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){if(!m[y*W+xx])continue;for(let dy=-R;dy<=R;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-R;dx<=R;dx++){const x2=xx+dx;if(x2<0||x2>=W)continue;
+    const a=Math.max(0,Math.min(1,r+.5-Math.sqrt(dx*dx+dy*dy)));const k=yy*W+x2;if(a>th2[k])th2[k]=a}}}
+  box(th2,tmp,1);
+  const out=x.createImageData(W,H),q=out.data;for(let i=0;i<N;i++){const a=Math.max(0,Math.min(1,(th2[i]-.12)/.45)),v=Math.round(255-a*226);q[i*4]=q[i*4+1]=q[i*4+2]=v;q[i*4+3]=255}
+  x.putImageData(out,0,0);x.strokeStyle='#1d2433';x.lineWidth=Math.max(2,T);x.strokeRect(x.lineWidth/2,x.lineWidth/2,W-x.lineWidth,H-x.lineWidth);
+  const v={url:c.toDataURL('image/png'),w:W,h:H,legend:[],colored:null,photo:true};BY.cache.xd={k:key,v};return v}
 /* 4) toʻliq varaq rasmi */
-function byRender(o){const S=bySeg(BY.img,o),mode=o.turi||'kontur',lvl=o.sinf||'2';
+function byRender(o){const mode0=o.turi||'kontur';if(mode0==='kontur'&&(o.manba==='foto'||(o.manba!=='chizma'&&(BY.photo??(BY.photo=byIsPhoto(BY.img))))))return byXdog(BY.img,o);
+  const S=bySeg(BY.img,o),mode=o.turi||'kontur',lvl=o.sinf||'2';
   const key=[BY.cache.seg.k,o.qalin,lvl,BY.seed].join('|');if(BY.cache.ren&&BY.cache.ren.k===key)return BY.cache.ren.v;
   const {W,H,regs}=S,c=document.createElement('canvas');c.width=W;c.height=H;byLines(S,o.qalin,c);const x=c.getContext('2d');
   let legend=[],colored=null;
@@ -226,9 +274,10 @@ function genBoyash(o){const mode=o.turi||'kontur',def=mode==='raqam'?'Raqamlar b
   return [p1,matHead('Javoblar: '+title,'Toʻgʻri boʻyalgan rasm')+`<div class="by-w"><img class="by-img" src="${a.colored}" alt=""></div>`+byLegend(a.legend,mode)]}
 if(typeof MAT2!=='undefined'&&MAT2.reg){
   MAT2.reg('boyash',{e:'🖍️',n:'Rasmdan boʻyash sahifasi',d:'Istalgan rasmni yuklang — oddiy boʻyash, raqam bilan boʻyash yoki rang-misol varagʻiga aylanadi. Rasm faqat sizning brauzeringizda ishlanadi, hech qayerga yuborilmaydi.',c:'#f76707'},
-    {turi:'kontur',nom:'',detal:'orta',qalin:'2',sinf:'2',fon:'0',namuna:'1',kalit:'1',ism:'1',vazifa:'1',seed:'1'},genBoyash,
+    {turi:'kontur',manba:'avto',nom:'',detal:'orta',qalin:'2',sinf:'2',fon:'0',namuna:'1',kalit:'1',ism:'1',vazifa:'1',seed:'1'},genBoyash,
     (o,F)=>`<div class="by-up"><label class="btn gold" for="byFile">📷 Rasm tanlash</label><input type="file" id="byFile" accept="image/*" hidden><span class="small" id="byName">${BY.name?E(BY.name):'Rasm tanlanmagan'}</span></div>
       ${F.sel('turi','Varaq turi',[['kontur','✏️ Oddiy boʻyash (kontur)'],['raqam','🔢 Raqam bilan boʻyash'],['misol','➕ Rang-misol (misol yechib boʻyash)']])}
+      ${o.turi==='kontur'?F.sel('manba','Rasm turi',[['avto','Avtomatik aniqlash'],['foto','📷 Fotosurat (odam, hayvon, manzara)'],['chizma','🎨 Chizma yoki multfilm rasm']]):''}
       ${o.turi==='misol'?F.sel('sinf','Misollar darajasi',[['1','1-sinf: 10 ichida'],['2','2-sinf: 20 ichida'],['3','3-sinf: karra va 100 ichida'],['4','4-sinf: toʻrt amal']]):''}
       ${o.turi==='misol'?`<div class="mseed"><span>Variant № <b>${E(o.seed)}</b></span><button class="btn ghost sm" type="button" id="matNew">🔄 Boshqa misollar</button></div>`:''}
       ${F.txt('nom','Sarlavha (ixtiyoriy)',40)}
@@ -244,7 +293,7 @@ const byRedraw=()=>{const s=document.querySelector('#matForm [data-k="detal"]');
 document.addEventListener('change',e=>{if(e.target.id!=='byFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;
   if(!/^image\//.test(f.type)){toast('Bu rasm emas. JPG yoki PNG tanlang.');return}
   if(f.size>25e6){toast('Rasm juda katta (25 MB dan ortiq)');return}
-  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{BY.img=im;BY.src=String(r.result);BY.name=f.name;BY.cache={};
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{BY.img=im;BY.src=String(r.result);BY.name=f.name;BY.cache={};BY.photo=undefined;
       const n=document.getElementById('byName');if(n)n.textContent=f.name;byRedraw();toast('✅ Rasm tayyor — oʻngda koʻring')};
     im.onerror=()=>toast('Rasmni ochib boʻlmadi. Boshqa rasm tanlang.');im.src=String(r.result)};r.readAsDataURL(f)});
 
@@ -311,7 +360,7 @@ function stLocal(q){const s=norm(q),m=s.match(/([1-7])\s*-?\s*sinf/),sinf=m?+m[1
   if(has(/ingliz|english/))add('ingliz');if(has(/rus/))add('rus');if(has(/husnixat|yozuv/))add('husnixat');if(has(/oqish|matn|diktant/))add('matn');
   if(has(/soz|harf|bogin/))add('qidiruv'),add('bogin');if(has(/soat|vaqt/))add('soat');if(has(/sudoku/))add('sudoku',{daraja:dar});
   const wantLogic=has(/mantiq|qiziq|jumboq/);if(has(/krossvord/))add('krossmat',{daraja:dar});if(has(/karra|kopaytir/))add('karra');
-  if(has(/manfiy|butun son/))add('butun');if(has(/sanash|sana/)&&sinf<=1)add('sanash');if(has(/rang|boya/))add('rang');
+  if(has(/manfiy|butun son/))add('butun');
   const math=!out.length||has(/kasr|misol|tenglama|foiz|qoshish|ayirish|bolish|amal|son|matem/);
   if(math){const tp=pickTopic(sinf,q);out.unshift({id:'misollar',o:{sinf:String(sinf),mavzu:tp,seed:String(1+Math.floor(Math.random()*9999))}})}
   const logic=wantLogic?[{id:'qator',o:{daraja:dar}},{id:'mantiq',o:{}}]:[];

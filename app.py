@@ -103,12 +103,12 @@ MENU_TEXTS = {BTN_CLASSES, BTN_GAMES, BTN_GAMES_OLD, BTN_KEY, BTN_HELP, BTN_FEED
 MAT_GROUPS = [
     ("🧮 Matematika", [("material/misollar", "📝 Misollar"), ("material/tezkor", "⚡ Tezkor hisob"),
         ("material/karra", "🔢 Karra jadvali"), ("material/butun", "➖ Butun sonlar"), ("material/krossmat", "🧮 Matematik krossvord"),
-        ("material/summa", "🔢 Summa qutilari"), ("material/yolak", "🧭 Misol yoʻlagi"), ("material/rang", "🎨 Rang-misol"),
-        ("material/rangkontur", "🖍️ Rang-misol (rasm)"), ("material/diktant", "🎧 Matematik diktant"), ("material/sanash", "🔢 Sanab koʻr"),
+        ("material/summa", "🔢 Summa qutilari"), ("material/yolak", "🧭 Misol yoʻlagi"),
+        ("material/diktant", "🎧 Matematik diktant"),
         ("material/soat", "🕒 Soat va vaqt"), ("vosita/labirint/chop", "🌀 Labirint"), ("material/mental", "🧮 Mental arifmetika")]),
     ("🧩 Mantiq va diqqat", [("material/qochish", "🔐 Qochish xonasi"), ("material/mantiq", "🧩 Mantiqiy jadval"),
         ("material/qator", "🔗 Mantiqiy qator"), ("material/ortiqcha", "🧩 Ortiqchasini top"), ("material/sudoku", "🔢 Sudoku"),
-        ("material/shifr", "🕵️ Shifr"), ("material/farq", "🔍 Farqni top"), ("material/nuqta", "✏️ Nuqtalarni birlashtir"),
+        ("material/shifr", "🕵️ Shifr"), ("material/farq", "🔍 Farqni top"),
         ("material/yashirin", "🕵️ Yashirin buyumlar")]),
     ("📖 Til va fanlar", [("material/fanlar", "🌍 Fanlar boʻyicha varaq"), ("material/husnixat", "✍️ Husnixat"),
         ("material/qidiruv", "🔎 Soʻz qidirish"), ("material/sozkross", "✏️ Rasmli krossvord"), ("material/bogin", "🔤 Boʻgʻinlar"),
@@ -252,7 +252,7 @@ async def start(message: Message) -> None:
         "Darsda guruhlar bilan oʻynaladigan oʻyinlarni ochib beraman.\n\n"
         "Boshlash uchun «📚 Sinflar» tugmasini bosing.\n\n"
         f"🌐 Sayt (kompyuter va doska uchun): {SITE_URL}\n"
-        "🖨 «Ish varaqlari» — 38 xil chop etiladigan varaq: misollar, rang-misol, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
+        "🖨 «Ish varaqlari» — 34 xil chop etiladigan varaq: misollar, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
         "📢 Yangiliklar: @bilimkaliti_uz",
         reply_markup=menu_kb(),
     )
@@ -834,13 +834,13 @@ async def mat_group(call: CallbackQuery) -> None:
 # har kuni boshqa varaqni yuboradi. Tugmani bossa, varaq sozlangan holda ochiladi: «Chop etish / PDF».
 KUNLIK_HOUR = int(os.environ.get("KUNLIK_HOUR", "7") or 7)
 KUNLIK_ROT = {
-    "12": [("sanash", {"daraja": "oson"}), ("misollar", {}), ("rang", {"daraja": "q10"}), ("soat", {"daraja": "aralash"}),
-           ("nuqta", {}), ("farq", {}), ("summa", {"daraja": "oson"}), ("qator", {"daraja": "oson"}),
+    "12": [("misollar", {}), ("soat", {"daraja": "aralash"}),
+           ("farq", {}), ("summa", {"daraja": "oson"}), ("qator", {"daraja": "oson"}),
            ("yashirin", {"daraja": "oson"}), ("ortiqcha", {"daraja": "oson"}), ("sudoku", {"olcham": "4", "daraja": "oson"}),
            ("tezkor", {"amal": "qoshayir", "oraliq": "20"}), ("qochish", {"sinf": "12"})],
     "34": [("misollar", {}), ("tezkor", {"amal": "karra", "jadval": "aralash"}), ("krossmat", {"daraja": "orta"}),
            ("yolak", {"daraja": "orta"}), ("summa", {"daraja": "orta"}), ("qochish", {"sinf": "34"}), ("mantiq", {"daraja": "oson"}),
-           ("sudoku", {"olcham": "6", "daraja": "oson"}), ("shifr", {}), ("rang", {}), ("soat", {"daraja": "aralash"}),
+           ("sudoku", {"olcham": "6", "daraja": "oson"}), ("shifr", {}), ("soat", {"daraja": "aralash"}),
            ("mental", {}), ("karra", {"tur": "aralash"}), ("qator", {"daraja": "orta"})],
     "57": [("misollar", {}), ("butun", {"amal": "aralash", "oraliq": "20"}), ("tezkor", {"amal": "hammasi", "oraliq": "100"}),
            ("krossmat", {"daraja": "qiyin"}), ("yolak", {"daraja": "qiyin"}), ("qochish", {"sinf": "56"}),

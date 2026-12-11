@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Kaliti — oʻqituvchilar uchun bepul oʻyinlar va chop etiladigan ish varaqlari</title>
-<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 38 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
+<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 34 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
 <meta name="keywords" content="bilimkaliti, bilim kaliti, bilim kaliti oʻyinlar, bilim kaliti ish varaqlari, sinf uchun oʻyinlar, matematik oʻyinlar, elektron doska, interaktiv oʻyin, oʻqituvchi, dars ishlanma, test tuzish, taqdimot, AI, Bilim Kaliti">
 <meta name="theme-color" content="#f5b301">
 <link rel="canonical" href="https://bilimkaliti.github.io/">
@@ -1479,7 +1479,7 @@ const PAGES={
     <a class="bt dk" href="#/vositalar" style="--a:#f5b301;--b:#ffcf4d"><b>🧰 Vositalar</b><small>Taymer, gʻildirak, labirint</small>${i3('clock','')}</a>
     <a class="bt" href="#/kutubxona" style="--a:#ef476f;--b:#ff7a95"><b>📚 Kutubxona</b><small>Tayyor toʻplamlar</small>${i3('notebook','')}</a>
     <a class="bt" href="#/uy" style="--a:#1c7ed6;--b:#4dabf7"><b>📝 Uy vazifasi</b><small>Havola — oʻquvchi uyda yechadi</small>${i3('file-text','')}</a>
-    <a class="bt wide" href="#/materiallar" style="--a:#ff6b4a;--b:#ff9f43"><b>🖨️ Materiallar</b><small>${matCount()} xil chop etiladigan varaq: husnixat, rang-misol, sudoku, oʻqish matni, diplom</small>${i3('paint-kit','')}</a>
+    <a class="bt wide" href="#/materiallar" style="--a:#ff6b4a;--b:#ff9f43"><b>🖨️ Materiallar</b><small>${matCount()} xil chop etiladigan varaq: husnixat, misollar, sudoku, oʻqish matni, diplom</small>${i3('paint-kit','')}</a>
    </div>
   </div>
   <section><div class="wrap">
@@ -1640,6 +1640,7 @@ try{document.fonts&&document.fonts.ready.then(()=>navInd(true))}catch(e){}
 function doRoute(){
   heroStop();
   const parts=location.hash.replace(/^#\/?/,'').split('/');let r=parts[0]||'';
+  if(r==='material'&&MAT_HIDDEN.has(parts[1])){history.replaceState(null,'','#/materiallar');parts.length=1;parts[0]=r='materiallar'}
   if(r==='sinf'&&!GRADES[parts[1]])r='sinflar';
   if(r==='fan'&&/^(Algebra|Geometriya)$/.test(decodeURIComponent(parts[1]||''))){parts[1]='Matematika';history.replaceState(null,'','#/fan/Matematika')}
   if(CLEANUP){try{CLEANUP()}catch(e){}CLEANUP=null}
@@ -2316,8 +2317,10 @@ const MATS=[
  {id:'galereya',i:'fav-folder',e:'📚',n:'Tayyor varaqlar galereyasi',d:'Oʻqituvchilar ulashgan varaqlar — bir bosishda chop eting yoki oʻzingizga moslang.',c:'#12a38f',href:'#/material/galereya'},
 ];
 const MATS_SOON=[];
+/* Kod bilan chizilgan rasmli varaqlar vaqtincha yashirilgan: ular uchun haqiqiy rasmlar tayyorlanmoqda (rasm kelgach shu roʻyxatdan olinadi) */
+const MAT_HIDDEN=new Set(['rang','nuqta','rangkontur','sanash']);
 // varaq turlari soni (galereyadan tashqari); qoʻshimcha fayllar hali yuklanmagan boʻlsa ham pastga tushmaydi
-function matCount(){return Math.max(37,MATS.filter(m=>m.id!=='galereya').length)}
+function matCount(){return MATS.filter(m=>m.id!=='galereya'&&!MAT_HIDDEN.has(m.id)).length}
 const MGROUPS=[['🧮 Matematika',['misollar','tezkor','karra','butun','krossmat','summa','yolak','rang','rangkontur','diktant','sanash','soat','labirint','mental']],
  ['🧩 Mantiq va diqqat',['qochish','mantiq','qator','ortiqcha','sudoku','shifr','farq','nuqta','yashirin','boyashrasm']],
  ['📖 Til va oʻqish',['fanlar','husnixat','qidiruv','sozkross','bogin','matn','kartochka','rasmkarta','ingliz','rus']],
@@ -3863,7 +3866,7 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 <script src="materiallar6.js?v=1"></script>
 <script src="materiallar7.js?v=3"></script>
 <script src="materiallar8.js?v=17"></script>
-<script src="yangi.js?v=2"></script>
+<script src="yangi.js?v=3"></script>
 <script src="i18n.js?v=2"></script>
 </body>
 </html>
