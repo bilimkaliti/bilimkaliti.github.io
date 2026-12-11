@@ -104,7 +104,7 @@ MAT_GROUPS = [
     ("🧮 Matematika", [("material/misollar", "📝 Misollar"), ("material/tezkor", "⚡ Tezkor hisob"),
         ("material/karra", "🔢 Karra jadvali"), ("material/butun", "➖ Butun sonlar"), ("material/krossmat", "🧮 Matematik krossvord"),
         ("material/summa", "🔢 Summa qutilari"), ("material/yolak", "🧭 Misol yoʻlagi"),
-        ("material/diktant", "🎧 Matematik diktant"),
+        ("material/diktant", "🎧 Matematik diktant"), ("material/sanash", "🔢 Sanab koʻr"),
         ("material/soat", "🕒 Soat va vaqt"), ("vosita/labirint/chop", "🌀 Labirint"), ("material/mental", "🧮 Mental arifmetika")]),
     ("🧩 Mantiq va diqqat", [("material/qochish", "🔐 Qochish xonasi"), ("material/mantiq", "🧩 Mantiqiy jadval"),
         ("material/qator", "🔗 Mantiqiy qator"), ("material/ortiqcha", "🧩 Ortiqchasini top"), ("material/sudoku", "🔢 Sudoku"),
@@ -252,7 +252,7 @@ async def start(message: Message) -> None:
         "Darsda guruhlar bilan oʻynaladigan oʻyinlarni ochib beraman.\n\n"
         "Boshlash uchun «📚 Sinflar» tugmasini bosing.\n\n"
         f"🌐 Sayt (kompyuter va doska uchun): {SITE_URL}\n"
-        "🖨 «Ish varaqlari» — 34 xil chop etiladigan varaq: misollar, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
+        "🖨 «Ish varaqlari» — 35 xil chop etiladigan varaq: misollar, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
         "📢 Yangiliklar: @bilimkaliti_uz",
         reply_markup=menu_kb(),
     )
@@ -834,7 +834,7 @@ async def mat_group(call: CallbackQuery) -> None:
 # har kuni boshqa varaqni yuboradi. Tugmani bossa, varaq sozlangan holda ochiladi: «Chop etish / PDF».
 KUNLIK_HOUR = int(os.environ.get("KUNLIK_HOUR", "7") or 7)
 KUNLIK_ROT = {
-    "12": [("misollar", {}), ("soat", {"daraja": "aralash"}),
+    "12": [("sanash", {"daraja": "oson"}), ("misollar", {}), ("soat", {"daraja": "aralash"}),
            ("farq", {}), ("summa", {"daraja": "oson"}), ("qator", {"daraja": "oson"}),
            ("yashirin", {"daraja": "oson"}), ("ortiqcha", {"daraja": "oson"}), ("sudoku", {"olcham": "4", "daraja": "oson"}),
            ("tezkor", {"amal": "qoshayir", "oraliq": "20"}), ("qochish", {"sinf": "12"})],

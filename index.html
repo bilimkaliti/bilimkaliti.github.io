@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Kaliti — oʻqituvchilar uchun bepul oʻyinlar va chop etiladigan ish varaqlari</title>
-<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 34 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
+<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 35 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
 <meta name="keywords" content="bilimkaliti, bilim kaliti, bilim kaliti oʻyinlar, bilim kaliti ish varaqlari, sinf uchun oʻyinlar, matematik oʻyinlar, elektron doska, interaktiv oʻyin, oʻqituvchi, dars ishlanma, test tuzish, taqdimot, AI, Bilim Kaliti">
 <meta name="theme-color" content="#f5b301">
 <link rel="canonical" href="https://bilimkaliti.github.io/">
@@ -2318,7 +2318,7 @@ const MATS=[
 ];
 const MATS_SOON=[];
 /* Kod bilan chizilgan rasmli varaqlar vaqtincha yashirilgan: ular uchun haqiqiy rasmlar tayyorlanmoqda (rasm kelgach shu roʻyxatdan olinadi) */
-const MAT_HIDDEN=new Set(['rang','nuqta','rangkontur','sanash']);
+const MAT_HIDDEN=new Set(['rang','nuqta','rangkontur']);
 // varaq turlari soni (galereyadan tashqari); qoʻshimcha fayllar hali yuklanmagan boʻlsa ham pastga tushmaydi
 function matCount(){return MATS.filter(m=>m.id!=='galereya'&&!MAT_HIDDEN.has(m.id)).length}
 const MGROUPS=[['🧮 Matematika',['misollar','tezkor','karra','butun','krossmat','summa','yolak','rang','rangkontur','diktant','sanash','soat','labirint','mental']],
@@ -3859,7 +3859,7 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 })();
 </script>
 <script src="sahnalar.js?v=13"></script>
-<script src="materiallar2.js?v=14"></script>
+<script src="materiallar2.js?v=15"></script>
 <script src="materiallar3.js?v=25"></script>
 <script src="materiallar4.js?v=91"></script>
 <script src="materiallar5.js?v=4"></script>

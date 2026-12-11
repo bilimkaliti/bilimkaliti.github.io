@@ -308,7 +308,8 @@ function genSanashRasm(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].incl
   const pages=[matHead('Sanab koʻr',{oson:'Oson',orta:'Oʻrta',qiyin:'Qiyin'}[lv]+' daraja · '+sub)+`<p class="z-note">Rasmdagi har bir narsadan nechtadan borligini sanang va katakka yozing.</p>`+img+tbl(false)+matName(true)];
   if(o.kalit==='1')pages.push(matHead('Sanab koʻr — javoblar',sub)+img+tbl(true));
   return pages}
-function genSanash(o){if(o.tur==='rasm')return genSanashRasm(o);const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',nk={oson:3,orta:4,qiyin:5}[lv],mx={oson:6,orta:8,qiyin:9}[lv],color=o.rang==='rangli',pages=[],sub=`Variant № ${o.seed}`;
+function genSanash(o){return genSanashRasm(o)}
+function genSanashChizma(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',nk={oson:3,orta:4,qiyin:5}[lv],mx={oson:6,orta:8,qiyin:9}[lv],color=o.rang==='rangli',pages=[],sub=`Variant № ${o.seed}`;
   const pool=shuf(R,SNKIND),sets=[];
   for(let s=0;s<2;s++){const kinds=(s?shuf(R,SNKIND):pool).slice(0,nk);let cnt=kinds.map(()=>ri(R,2,mx));while(cnt.reduce((a,b)=>a+b,0)>28){const i=cnt.indexOf(Math.max(...cnt));cnt[i]--}
     const slots=shuf(R,Array.from({length:8*4},(_,i)=>i)),items=[];let p=0;kinds.forEach((k,i)=>{for(let c=0;c<cnt[i];c++)items.push({slot:slots[p++],kind:k})});
@@ -318,8 +319,8 @@ function genSanash(o){if(o.tur==='rasm')return genSanashRasm(o);const R=matRng(o
   if(o.kalit==='1')pages.push(matHead('Sanab koʻr — javoblar',sub)+sets.map((x,i)=>`<p class="z-note"><b>${i+1}-rasm</b></p>`+tbl(x,true)).join(''));
   return pages}
 reg('sanash',{e:'🔢',n:'Sanab koʻr',d:'Rasmda nechta olma, baliq, yulduz yoki gul bor? Sanab, katakka yozing. Jonli rasmlar, uch daraja, javoblari bilan.',c:'#f08c00'},
-  {daraja:'oson',rang:'oqqora',tur:'chizma',kalit:'1'},genSanash,
-  (o,F)=>F.two(F.sel('daraja','Daraja',[['oson','Oson (3 xil shakl)'],['orta','Oʻrta (4 xil)'],['qiyin','Qiyin (5 xil)']]),F.sel('rang','Rasm',[['oqqora','Oq-qora'],['rangli','Rangli']]))+F.sel('tur','Sahna turi',[['chizma','Tasodifiy chizma (har safar yangi)'],['rasm','Jonli rasmli sahna (bogʻ, ferma, tungi qishloq)']])+F.chk('kalit','2-betda javoblar')+F.seed(),
+  {daraja:'oson',tur:'rasm',kalit:'1'},genSanash,
+  (o,F)=>F.sel('daraja','Daraja',[['oson','Oson'],['orta','Oʻrta'],['qiyin','Qiyin']])+F.chk('kalit','2-betda javoblar')+F.seed(),
   o=>`Sanab koʻr (${{oson:'oson',orta:'oʻrta',qiyin:'qiyin'}[o.daraja]||''})`);
 
 /* =====================================================================
