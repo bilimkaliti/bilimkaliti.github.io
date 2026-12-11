@@ -85,8 +85,8 @@ function buildWords(R,list,N,want){let best=null;
       if(opts.length){const mx=Math.max(...opts.map(q=>q[0])),o=pick(R,opts.filter(q=>q[0]===mx));put(it,o[1],o[2],o[3])}}
     if(!runsOk(G,pl))continue;if(!best||pl.length>best.pl.length)best={G,pl};if(pl.length>=want)break}
   return best}
-function genSozKross(o){const R=matRng(o.seed),lv=lvOf(o),lang=['uz','en','ru'].includes(o.til)?o.til:'uz',li={uz:1,en:2,ru:3}[lang],TH=MAT2.TH||{};
-  const keys=Object.keys(TH).filter(k=>!['son','rang'].includes(k)),thk=o.mavzu==='aralash'||!TH[o.mavzu]?'aralash':o.mavzu;
+function genSozKross(o){const R=matRng(o.seed),lv=lvOf(o),lang=['uz','en','ru'].includes(o.til)?o.til:'uz',li={uz:1,en:2,ru:3}[lang],TH=Object.assign({},MAT2.TH||{},MAT2.THS||{});
+  const keys=Object.keys(TH).filter(k=>!['son','rang'].includes(k)&&!/^stiker/.test(k)),thk=o.mavzu==='aralash'||!TH[o.mavzu]?'aralash':o.mavzu;
   const src=thk==='aralash'?keys.flatMap(k=>TH[k][1]):TH[thk][1];
   const list=src.filter(x=>x[li]&&!/[\s-]/.test(x[li])&&!/^\d+$/.test(x[0])).map(x=>({e:x[0],w:x[li],c:cells(x[li],lang)})).filter(x=>x.c.length>=3&&x.c.length<=9);
   const want={oson:6,orta:8,qiyin:10}[lv],N=15,b=buildWords(R,list,N,want);
@@ -101,15 +101,15 @@ function genSozKross(o){const R=matRng(o.seed),lv=lvOf(o),lang=['uz','en','ru'].
       if(no)s+=`<text x="${x+5}" y="${y+14}" font-size="12" font-weight="900" font-family="${FONT}" fill="#1971c2">${no}</text>`;
       if(ans)s+=`<text x="${x+S/2}" y="${y+S/2+3}" text-anchor="middle" dominant-baseline="central" font-size="${(S*(v.length>1?.4:.5)).toFixed(1)}" font-weight="900" font-family="${FONT}" fill="#111">${E(v)}</text>`}));
     return s+'</svg>'};
-  const clue=p=>`<div style="display:flex;align-items:center;gap:8px;break-inside:avoid;margin:0 0 6px"><b style="min-width:22px;color:#1971c2;font-size:16px">${starts[p.r+','+p.c]}.</b><span style="font-size:${lv==='oson'?34:30}px;line-height:1;font-family:${EMO}">${p.it.e}</span><span style="font-size:13px;color:#868e96;font-weight:800">(${p.L} katak)</span></div>`;
+  const skE=e=>/^stiker/.test(thk)&&window.skImg?skImg(e):e,clue=p=>`<div style="display:flex;align-items:center;gap:8px;break-inside:avoid;margin:0 0 6px"><b style="min-width:22px;color:#1971c2;font-size:16px">${starts[p.r+','+p.c]}.</b><span style="font-size:${lv==='oson'?34:30}px;line-height:1;font-family:${EMO}">${skE(p.it.e)}</span><span style="font-size:13px;color:#868e96;font-weight:800">(${p.L} katak)</span></div>`;
   const clues=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="q-box"><span class="q-tag" style="margin-bottom:8px">→ Eniga</span><div style="margin-top:8px;columns:2">${across.map(clue).join('')}</div></div><div class="q-box"><span class="q-tag" style="margin-bottom:8px">↓ Boʻyiga</span><div style="margin-top:8px;columns:2">${down.map(clue).join('')}</div></div></div>`;
   const thName=thk==='aralash'?'Aralash':TH[thk][0],LN={uz:'Oʻzbekcha',en:'Inglizcha',ru:'Ruscha'}[lang];
   const sub=`${LN} · ${thName} · ${LV[lv]} · Variant № ${o.seed}`;
   const pages=[matHead('Rasmli krossvord',sub,'abc')+`<p class="q-note">Har bir rasm nima ekanini ${lang==='uz'?'':lang==='en'?'<b>inglizcha</b> ':'<b>ruscha</b> '}yozing: raqamli katakdan boshlab, → eniga yoki ↓ boʻyiga.</p>${svg(false)}${clues}`+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Rasmli krossvord — javoblar',sub,'kalit')+svg(true)+`<div class="q-box" style="font-size:15px;font-weight:800;line-height:1.7;columns:2">${[...across.map(p=>['→',p]),...down.map(p=>['↓',p])].map(([d,p])=>`${starts[p.r+','+p.c]}${d} <span style="font-family:${EMO}">${p.it.e}</span> ${E(p.it.w)}`).join('<br>')}</div>`);
+  if(o.kalit==='1')pages.push(matHead('Rasmli krossvord — javoblar',sub,'kalit')+svg(true)+`<div class="q-box" style="font-size:15px;font-weight:800;line-height:1.7;columns:2">${[...across.map(p=>['→',p]),...down.map(p=>['↓',p])].map(([d,p])=>`${starts[p.r+','+p.c]}${d} <span style="font-family:${EMO}">${skE(p.it.e)}</span> ${E(p.it.w)}`).join('<br>')}</div>`);
   return pages}
 reg('sozkross',{e:'✏️',n:'Rasmli krossvord',d:'Rasmga qarab soʻzni toping va krossvordga yozing. Oʻzbek, ingliz va rus tilida; hayvonlar, mevalar, maktab, tabiat va boshqa mavzular.',c:'#e64980'},
   {til:'uz',mavzu:'aralash',daraja:'oson',kalit:'1'},genSozKross,
-  (o,F)=>{const TH=MAT2.TH||{};return F.two(F.sel('til','Til',[['uz','Oʻzbekcha'],['en','Inglizcha'],['ru','Ruscha']]),F.sel('mavzu','Mavzu',[['aralash','Aralash'],...Object.keys(TH).filter(k=>!['son','rang'].includes(k)).map(k=>[k,TH[k][0]])]))+F.sel('daraja','Daraja',[['oson','Oson (6 ta soʻz)'],['orta','Oʻrta (8 ta)'],['qiyin','Qiyin (10 ta)']])+F.chk('kalit','2-betda javoblar')+F.seed()},
+  (o,F)=>{const TH=Object.assign({},MAT2.TH||{},MAT2.THS||{});return F.two(F.sel('til','Til',[['uz','Oʻzbekcha'],['en','Inglizcha'],['ru','Ruscha']]),F.sel('mavzu','Mavzu',[['aralash','Aralash'],...Object.keys(TH).filter(k=>!['son','rang'].includes(k)).map(k=>[k,TH[k][0]])]))+F.sel('daraja','Daraja',[['oson','Oson (6 ta soʻz)'],['orta','Oʻrta (8 ta)'],['qiyin','Qiyin (10 ta)']])+F.chk('kalit','2-betda javoblar')+F.seed()},
   o=>`Rasmli krossvord (${({uz:'oʻzbekcha',en:'inglizcha',ru:'ruscha'})[o.til]||''})`);
 })();
