@@ -293,7 +293,20 @@ function snScene(R,items,W,H,color){const cols=8,rows=4,cw=(W-24)/cols,ch=(H-20)
   const g=items.map(it=>{const c=it.slot%cols,rw=Math.floor(it.slot/cols),s=.86+R()*.2;
     return snShape(it.kind,12+cw*(c+.5)+(R()-.5)*cw*.16,10+ch*(rw+.5)+(R()-.5)*ch*.1,rr*s,color,it.kind==='quyosh'||it.kind==='gul'?Math.round((R()-.5)*30):Math.round((R()-.5)*26),it.kind==='baliq'&&R()<.5)}).join('');
   return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;flex:none" role="img" aria-label="Sanash rasmi"><rect x="2" y="2" width="${W-4}" height="${H-4}" rx="22" fill="${color?'#fffaf0':'#fff'}" stroke="#1d2433" stroke-width="3"/>${g}</svg>`}
-function genSanash(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',nk={oson:3,orta:4,qiyin:5}[lv],mx={oson:6,orta:8,qiyin:9}[lv],color=o.rang==='rangli',pages=[],sub=`Variant № ${o.seed}`;
+/* Rasmli sanash sahnalari: tayyor rasm + har bir narsaning aniq soni */
+const SNIMG=[
+ {key:'sehrli',n:'Sehrli bogʻ',kinds:[['kapalak','Kapalak',7],['qush','Qush',5],['pari','Pari',4],['qoziqorin','Qoʻziqorin',6],['kungaboqar','Kungaboqar',10],['yulduz','Yulduz',8],['xonimqongiz','Xonim qoʻngʻizi',6],['shilliqqurt','Shilliqqurt',9],['chelak','Chelak',10]]},
+ {key:'ferma',n:'Ferma hovlisi',kinds:[['olma','Olma',10],['sigir','Sigir',3],['tovuq','Tovuq',6],['qoy','Qoʻy',5],['kungaboqar','Kungaboqar',7],['pichan','Pichan uyumi',4],['chelak','Chelak',3],['ordak','Oʻrdak',8]]},
+ {key:'tun',n:'Tungi qishloq',kinds:[['boyqush','Boyqush',4],['raketa','Raketa',3],['kometa','Kometa',3],['kolon','Ko\u02bbrshapalak',5],['bulut','Bulut',5],['yulduz','Yulduz',8],['varrak','Varrak',3],['uy','Uy',5]]},
+ {key:'dengiz',n:'Dengiz tubi',kinds:[['baliq','Baliq',5],['pufak','Pufak',9],['meduza','Meduza',4],['dengizot','Dengiz oti',3],['qisqichbaqa','Qisqichbaqa',5],['dengizyulduz','Dengiz yulduzi',5],['chiganoq','Chigʻanoq',5],['marjon','Marjon',6]]}];
+function genSanashRasm(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',nk={oson:4,orta:6,qiyin:9}[lv],sc=SNIMG.find(x=>x.key===o.sahna)||SNIMG[Math.floor(R()*SNIMG.length)],ks=shuf(R,sc.kinds).slice(0,nk),sub=`${sc.n} · Variant № ${o.seed}`;
+  const cell=(k,ans)=>`<td style="border:2.5px solid #1d2433;border-radius:16px;padding:6px 4px 8px;text-align:center;background:#fffaf0"><img src="rasmlar/sanash/${sc.key}_i/${k[0]}.webp" width="44" height="44" alt="" style="display:block;margin:0 auto"><div style="font-size:11.5px;font-weight:800;color:#495057;margin:2px 0 4px">${k[1]}</div><div style="border:2.5px solid #1d2433;border-radius:10px;height:30px;line-height:30px;font-size:21px;font-weight:900;color:#1971c2;background:#fff">${ans?k[2]:''}</div></td>`;
+  const tbl=ans=>{const rows=[];for(let i=0;i<ks.length;i+=5)rows.push(ks.slice(i,i+5));return rows.map(r=>`<table class="z-t" style="table-layout:fixed;width:${r.length*20}%;border-collapse:separate;border-spacing:8px 0;margin:4px 0 4px"><tr>${r.map(k=>cell(k,ans)).join('')}</tr></table>`).join('')};
+  const img=`<img src="rasmlar/sanash/${sc.key}.webp" alt="Sanash rasmi" style="display:block;width:100%;height:auto;border:3px solid #1d2433;border-radius:22px;box-sizing:border-box">`;
+  const pages=[matHead('Sanab koʻr',{oson:'Oson',orta:'Oʻrta',qiyin:'Qiyin'}[lv]+' daraja · '+sub)+`<p class="z-note">Rasmdagi har bir narsadan nechtadan borligini sanang va katakka yozing.</p>`+img+tbl(false)+matName(true)];
+  if(o.kalit==='1')pages.push(matHead('Sanab koʻr — javoblar',sub)+img+tbl(true));
+  return pages}
+function genSanash(o){if(o.tur==='rasm')return genSanashRasm(o);const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',nk={oson:3,orta:4,qiyin:5}[lv],mx={oson:6,orta:8,qiyin:9}[lv],color=o.rang==='rangli',pages=[],sub=`Variant № ${o.seed}`;
   const pool=shuf(R,SNKIND),sets=[];
   for(let s=0;s<2;s++){const kinds=(s?shuf(R,SNKIND):pool).slice(0,nk);let cnt=kinds.map(()=>ri(R,2,mx));while(cnt.reduce((a,b)=>a+b,0)>28){const i=cnt.indexOf(Math.max(...cnt));cnt[i]--}
     const slots=shuf(R,Array.from({length:8*4},(_,i)=>i)),items=[];let p=0;kinds.forEach((k,i)=>{for(let c=0;c<cnt[i];c++)items.push({slot:slots[p++],kind:k})});
@@ -303,8 +316,8 @@ function genSanash(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes
   if(o.kalit==='1')pages.push(matHead('Sanab koʻr — javoblar',sub)+sets.map((x,i)=>`<p class="z-note"><b>${i+1}-rasm</b></p>`+tbl(x,true)).join(''));
   return pages}
 reg('sanash',{e:'🔢',n:'Sanab koʻr',d:'Rasmda nechta olma, baliq, yulduz yoki gul bor? Sanab, katakka yozing. Jonli rasmlar, uch daraja, javoblari bilan.',c:'#f08c00'},
-  {daraja:'oson',rang:'oqqora',kalit:'1'},genSanash,
-  (o,F)=>F.two(F.sel('daraja','Daraja',[['oson','Oson (3 xil shakl)'],['orta','Oʻrta (4 xil)'],['qiyin','Qiyin (5 xil)']]),F.sel('rang','Rasm',[['oqqora','Oq-qora'],['rangli','Rangli']]))+F.chk('kalit','2-betda javoblar')+F.seed(),
+  {daraja:'oson',rang:'oqqora',tur:'chizma',kalit:'1'},genSanash,
+  (o,F)=>F.two(F.sel('daraja','Daraja',[['oson','Oson (3 xil shakl)'],['orta','Oʻrta (4 xil)'],['qiyin','Qiyin (5 xil)']]),F.sel('rang','Rasm',[['oqqora','Oq-qora'],['rangli','Rangli']]))+F.sel('tur','Sahna turi',[['chizma','Tasodifiy chizma (har safar yangi)'],['rasm','Jonli rasmli sahna (bogʻ, ferma, tungi qishloq)']])+F.chk('kalit','2-betda javoblar')+F.seed(),
   o=>`Sanab koʻr (${{oson:'oson',orta:'oʻrta',qiyin:'qiyin'}[o.daraja]||''})`);
 
 /* =====================================================================
