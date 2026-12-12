@@ -386,7 +386,7 @@ async function stAI(draw){const q=(document.getElementById('stQ').value||'').tri
 const TC=['#2f8cff','#f03e3e','#12b886','#f59f00'];
 const ADV={get:()=>{const v=store.get('adv',null);return v&&Array.isArray(v.list)?v:{list:[],cur:null}},set:v=>store.set('adv',v)};
 const advCur=()=>{const A=ADV.get();return A.list.find(x=>x.id===A.cur)||null};
-const ISL=['🏝️','🌋','🏔️','🌴','🏰','🗿','🌵','🐚','🌲','🏯','⛰️','🦜','🐋','🌾','🍄','🧭'];
+const ISL=['🏝️','🌋','🏔️','💰','🏰','🗿','🌵','🐚','🌲','🏯','💡','🦜','🐋','🌾','🍄','🧭'];
 const REW=['Siz «Bilimlar ummoni»ni kesib oʻtdingiz!','Vulqon orolida yashirin xarita topildi!','Togʻ choʻqqisidan xazina orolining yoʻli koʻrindi!','Palma orolida eski kemachi maktubi bor ekan!',
   'Qal’a darvozasi ochildi — ichkarida oltin kalit!','Tosh haykallar sirli kodni aytdi!','Choʻlda quduq topildi — kemaga suv yetarli!','Chigʻanoqlar ichida marvarid bor ekan!','Oʻrmonda adashmadingiz — kompas toʻgʻri koʻrsatdi!',
   'Minorada qadimiy kitob saqlanayotgan ekan!','Qoyalar orasidan yashirin yoʻl ochildi!','Toʻtiqush xazina yoʻlini aytib berdi!','Kit kemani keyingi orolga olib bordi!','Bugʻdoyzorda xazinaning bir boʻlagi!',
@@ -401,8 +401,8 @@ function advMap(a){const N=a.stops,done=a.done.length,W=1000,rowN=Math.min(N,N<=
    <clipPath id="advc"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs><rect width="${W}" height="${H}" rx="28" fill="#2bb3d9"/><image href="rasmlar/oyin/xarita.webp" width="${W}" height="${H}" preserveAspectRatio="none" clip-path="url(#advc)"/>`;
   const route=`<path d="${path}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" opacity=".85"/>`;
   const isl=pts.map((p,i)=>{const st=i<done?'d':i===done?'c':'f',[x,y]=p,res=a.done[i];
-    return `<g class="ai-${st}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><ellipse rx="52" ry="26" cy="16" fill="#2b7bc0" opacity=".5"/><ellipse rx="46" ry="28" fill="url(#isl)" stroke="#c9a227" stroke-width="3"/>
-     <text y="-2" text-anchor="middle" font-size="38">${st==='f'?'☁️':ISL[i%ISL.length]}</text><text y="40" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" stroke="#1d3557" stroke-width="4" paint-order="stroke">${i+1}</text>
+    return `<g class="ai-${st}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})">${st==='c'?'<ellipse rx="64" ry="22" cy="20" fill="#fff" opacity=".45"/><ellipse rx="64" ry="22" cy="20" fill="none" stroke="#fff" stroke-width="5"/>':''}<image href="rasmlar/orol/${i%16}.webp" x="-64" y="-86" width="128" height="122" preserveAspectRatio="xMidYMax meet"/>
+     <text y="54" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" stroke="#1d3557" stroke-width="4" paint-order="stroke">${i+1}</text>
      ${st==='d'&&res&&res.w?`<text x="30" y="-22" font-size="22">🚩</text>`:''}</g>`}).join('');
   const ship=done<N?pts[done]:end;
   return `<svg class="adv-map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sarguzasht xaritasi">${sea}${route}${isl}
