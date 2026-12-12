@@ -128,7 +128,7 @@ details.adv h3{margin-top:12px}
 .split{display:grid;gap:12px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .split.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stmt{overflow-wrap:anywhere}.stmt .an.al{font-size:.66em;line-height:1.25}.stmt .an.al2{font-size:.5em}
-.pn{background:#fff;border:3px solid var(--tc);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:260px}
+.pn{background:var(--card);border:3px solid var(--tc);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:260px}
 .pn .ph{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--tc)}
 .fire{color:#e8590c;font-weight:900;margin-left:auto;margin-right:10px}.fire.pop{animation:fpop .5s}@keyframes fpop{0%{transform:scale(.6)}60%{transform:scale(1.4)}100%{transform:scale(1)}}.rp{font-style:normal;font-size:.8em;background:#fff3bf;border-radius:8px;padding:1px 8px;color:#8a6100;margin-left:8px}
 .pn .ph em{font-style:normal;color:#6b7280;font-size:.85em}
@@ -441,7 +441,7 @@ const IMPL={
  },
  million:{
   init(){const q=pool(['mc']),n=cfg.n;this.per=Math.min(lenOf(),Math.floor(q.length/n));this.q=q;this.sp=q.slice(this.per*n);return this.per>=3?'':'Kamida '+3*n+' ta test savoli kerak.'},
-  step(){const per=this.per,n=cfg.n;SP.start(this,i=>this.q.slice(i*per,(i+1)*per));this.P.forEach((p,i)=>{p.sp=this.sp.filter((_,j)=>j%n===i).slice(0,2);p.l5=1;p.lw=1})},
+  step(){const per=this.per,n=cfg.n;SP.start(this,i=>this.q.slice(i*per,(i+1)*per));this.P.forEach((p,i)=>{p.sp=this.sp.filter((_,j)=>j%n===i).slice(0,2);p.l5=1;p.lw=1;this.paint(p)})},
   pts(p){const k=p.k,per=p.q.length;return k<per/3?1:k<2*per/3?2:3},
   draw(p,it){p.it=it;p.gone=[];p.perm=shuffle(it.o.map((_,i)=>i));this.paint(p)},
   paint(p){const it=p.it,c=G.teams[p.i].c;
