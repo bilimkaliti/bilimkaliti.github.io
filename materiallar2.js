@@ -235,25 +235,9 @@ reg('shifr',{e:'🕵️',n:'Shifr (kodlash)',d:'Har bir harf oʻrniga raqam: bol
 /* =====================================================================
    5. DIQQAT: FARQNI TOP, XOTIRA, SANAB KOʻR  (umumiy sahna)
    ===================================================================== */
-function mkScene(R,cols,rows,cnt,color,sizeMul){const cells=shuf(R,Array.from({length:cols*rows},(_,i)=>i)),items=[];
-  for(let i=0;i<cnt;i++){const c=cells[i];items.push({slot:c,kind:pick(R,KINDS),col:color?pick(R,PAL.slice(0,7)):'#fff',s:1,rot:0,jx:(R()-.5)*.22,jy:(R()-.5)*.22})}
-  return{cols,rows,items,free:cells.slice(cnt),sizeMul:sizeMul||.34}}
-function drawScene(sc,W,Hh,opt){opt=opt||{};const cw=W/sc.cols,ch=Hh/sc.rows,r0=Math.min(cw,ch)*sc.sizeMul;
-  let s=`<svg class="z-svg" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><rect x="2" y="2" width="${W-4}" height="${Hh-4}" rx="16" fill="${opt.bg||'#fffdf5'}" stroke="#1d2433" stroke-width="2.6"/>`;
-  sc.items.forEach(it=>{const cx=(it.slot%sc.cols+.5+it.jx)*cw,cy=(Math.floor(it.slot/sc.cols)+.5+it.jy)*ch;s+=shp(it.kind,cx,cy,r0*it.s,it.col,it.rot,2.2)});
-  (opt.rings||[]).forEach(p=>{const cx=(p%sc.cols+.5)*cw,cy=(Math.floor(p/sc.cols)+.5)*ch;s+=`<circle cx="${cx}" cy="${cy}" r="${r0*1.35}" fill="none" stroke="#e03131" stroke-width="4" stroke-dasharray="7 4"/>`});
-  return s+'</svg>'}
-function sceneDiff(R,sc,k,color){const b={cols:sc.cols,rows:sc.rows,items:sc.items.map(x=>({...x})),free:sc.free.slice(),sizeMul:sc.sizeMul},slots=[],idx=shuf(R,b.items.map((_,i)=>i)),types=['yoq','shakl','olcham','burish','qosh'];if(color)types.push('rang','rang');
-  let added=0;for(let n=0,j=0;n<k&&j<idx.length+k;j++){const t=pick(R,types);let ok=false;
-    if(t==='qosh'){if(!b.free.length||added>=2)continue;const slot=b.free.shift();b.items.push({slot,kind:pick(R,KINDS),col:color?pick(R,PAL.slice(0,7)):'#fff',s:1,rot:0,jx:0,jy:0,add:1});slots.push(slot);added++;n++;continue}
-    const i=idx.shift();if(i===undefined)break;const it=b.items[i];if(it.add)continue;slots.push(it.slot);
-    if(t==='yoq')it.gone=1;else if(t==='shakl')it.kind=pick(R,KINDS.filter(x=>x!==it.kind));else if(t==='olcham')it.s=.6;
-    else if(t==='burish'){if(['tri','heart','star'].includes(it.kind))it.rot=180;else it.kind=pick(R,KINDS.filter(x=>x!==it.kind))}
-    else if(t==='rang')it.col=pick(R,PAL.slice(0,7).filter(x=>x!==it.col));n++}
-  b.items=b.items.filter(x=>!x.gone);return{b,slots:[...new Set(slots)]}}
-function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7,3,max),color=o.rang==='rangli',mem=o.rejim==='xotira',t=num(o.vaqt,20,10,60);
+function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7,3,max),color=true,mem=o.rejim==='xotira',t=num(o.vaqt,20,10,60);
   if(window.SAHNA){
-    const keys=SAHNA.KEYS,pool=(color&&SAHNA.imgKeys&&SAHNA.imgKeys.length)?SAHNA.imgKeys:(SAHNA.vecKeys||keys),key=keys.includes(o.sahna)?o.sahna:pool[Math.floor(R()*pool.length)],sc=SAHNA.build(R,key,color,k),n=sc.rings.length,
+    const keys=SAHNA.KEYS,pool=SAHNA.imgKeys,key=keys.includes(o.sahna)?o.sahna:pool[Math.floor(R()*pool.length)],sc=SAHNA.build(R,key,color,k),n=sc.rings.length,
       vb='0 0 704 420',wd=sc.img?(mem?80:88):(mem?89:0),sub=`${SAHNA.names[sc.key]} · ${n} ta farq · Variant № ${o.seed}`;
     const cut=`<div style="display:flex;align-items:center;gap:8px;margin:10px 0 8px;color:#868e96;font-size:13px;font-weight:700"><span style="font-size:18px">✂</span><span style="flex:1;border-top:2px dashed #adb5bd"></span><span>shu yerdan qirqing yoki buklang</span><span style="flex:1;border-top:2px dashed #adb5bd"></span></div>`;
     const pages=[mem
@@ -261,38 +245,15 @@ function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7
       :matHead('Ikki rasm orasidagi farqni top',sub)+`<p class="z-note">Pastdagi rasm yuqoridagisidan ${n} ta joyi bilan farq qiladi. Farqlarni topib, aylana ichiga oling.</p>${SAHNA.draw(sc,{vb})}${SAHNA.draw(sc,{vb,second:1})}`+matName(true)];
     if(o.kalit==='1')pages.push(matHead('Farqni top — javob',sub)+`<p class="z-note">Qizil aylana — farq joyi (${n} ta).</p>${SAHNA.draw(sc,{})}${SAHNA.draw(sc,{second:1,rings:sc.rings})}`);
     return pages}
-  /* zaxira: SAHNA yuklanmasa — oddiy shakllar */
-  const sc=mkScene(R,7,4,19,color),d=sceneDiff(R,sc,Math.min(k,10),color),W=704,Hh=420,sub=`${k} ta farq · Variant № ${o.seed}`;
-  return [matHead('Ikki rasm orasidagi farqni top',sub)+`<p class="z-note">Pastdagi rasm yuqoridagisidan ${k} ta joyi bilan farq qiladi.</p>${drawScene(sc,W,Hh)}${drawScene(d.b,W,Hh)}`+matName(true)]}
-reg('farq',{e:'🔍',n:'Farqni top',d:'Ikki rasm orasidagi farqlarni toping: jonli, professional rasmlar (piknik, dengiz boʻyi, ferma, sinfxona) va multfilm sahnalar (bogʻ, kosmos, oʻrmon, qish, shahar, bayram, hayvonot bogʻi). Rangli yoki oq-qora (boʻyash uchun). «Xotira» rejimida rasmni eslab qolib, nima oʻzgarganini topadilar.',c:'#e03131'},
+  return [matHead('Ikki rasm orasidagi farqni top','')+`<p class="z-note">Rasmlar yuklanmadi. Sahifani yangilab, qayta urinib koʻring.</p>`+matName(true)]}
+reg('farq',{e:'🔍',n:'Farqni top',d:'Ikki rasm orasidagi farqlarni toping: tayyor rangli rasmlar (piknik, dengiz boʻyi, ferma, sinfxona, ertaklar va boshqalar). «Xotira» rejimida rasmni eslab qolib, nima oʻzgarganini topadilar.',c:'#e03131'},
   {soni:'7',rang:'rangli',sahna:'',rejim:'oddiy',vaqt:'20',kalit:'1'},genFarq,
   (o,F)=>F.two(F.sel('rejim','Rejim',[['oddiy','Oddiy: ikki rasm yonma-yon'],['xotira','Xotira: yuqorisini eslab qoling, pastkisida topiladi']]),F.sel('sahna','Rasm mavzusi',[['','🎲 Tasodifiy'],...(window.SAHNA?SAHNA.KEYS.map(k=>[k,SAHNA.names[k]]):[])]))
-   +F.two(F.num('soni','Farqlar soni',3,15),F.sel('rang','Rasm',[['rangli','Rangli'],['oqqora','Oq-qora (boʻyash uchun)']]))
-   +F.num('vaqt','Xotira rejimida: qarash vaqti (soniya)',10,60)+F.chk('kalit','2-betda javob')+F.seed()+F.note('Jonli rasmlar faqat rangli rejimda; oq-qora tanlansa, multfilm sahna olinadi. Oq-qora rasmda rang farqi boʻlmaydi — farqlar shakl, oʻlcham, tafsilot va yoʻnalish boʻyicha boʻladi. Xotira rejimida varaq oʻrtasidan qirqiladi yoki buklanadi.'),
+   +F.num('soni','Farqlar soni',3,15)
+   +F.num('vaqt','Xotira rejimida: qarash vaqti (soniya)',10,60)+F.chk('kalit','2-betda javob')+F.seed()+F.note('Xotira rejimida varaq oʻrtasidan qirqiladi yoki buklanadi.'),
   o=>o.rejim==='xotira'?`Xotira: nima oʻzgardi? (${o.soni} ta)`:`Farqni top (${o.soni} ta farq)`);
 MATGEN.xotira=o=>genFarq(Object.assign({},o,{rejim:'xotira',soni:o.soni||5}));
 
-/* «Sanab koʻr» uchun jonli belgilar: 100×100 birlikda chizilgan, (0,0) markazda. Oq-qorada — boʻyashga qulay qalin chiziq, rangli variantda — yumshoq ranglar. */
-const SNK={yulduz:['#ffd43b','Yulduz'],yurak:['#f783ac','Yurak'],olma:['#ff6b6b','Olma'],baliq:['#4dabf7','Baliq'],gul:['#b197fc','Gul'],quyosh:['#ffa94d','Quyosh'],shar:['#38d9a9','Shar'],qoziqorin:['#ff8787','Qoʻziqorin'],barg:['#8ce99a','Barg']};
-const SNKIND=Object.keys(SNK);
-function snShape(k,cx,cy,r,color,rot,flip){const I='#1d2433',W=5.5,f=c=>color?c:'#fff',col=f(SNK[k][0]),S=`stroke="${I}" stroke-width="${W}" stroke-linejoin="round" stroke-linecap="round"`;
-  const face=(y,sc)=>`<g transform="translate(0 ${y}) scale(${sc||1})"><circle cx="-11" cy="-3" r="4.6" fill="${I}"/><circle cx="11" cy="-3" r="4.6" fill="${I}"/><circle cx="-9.6" cy="-4.6" r="1.5" fill="#fff"/><circle cx="12.4" cy="-4.6" r="1.5" fill="#fff"/><path d="M-9 8 Q0 16 9 8" fill="none" ${S}/>${color?'<circle cx="-21" cy="6" r="5" fill="#ff8fab" opacity=".55"/><circle cx="21" cy="6" r="5" fill="#ff8fab" opacity=".55"/>':''}</g>`;
-  const shine=d=>color?`<path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>`:'';
-  let b='';
-  if(k==='yulduz'){let p='';for(let i=0;i<10;i++){const rr=i%2?21:47,t=(-90+36*i)*Math.PI/180;p+=(i?'L':'M')+(rr*Math.cos(t)).toFixed(1)+' '+(rr*Math.sin(t)+3).toFixed(1)}b=`<path d="${p}Z" fill="${col}" ${S}/>`+face(8,.78)}
-  else if(k==='yurak')b=`<path d="M0 42 C-62 2 -44 -46 0 -18 C44 -46 62 2 0 42Z" fill="${col}" ${S}/>`+shine('M-30 -14 Q-30 -26 -20 -28')+face(0,.8);
-  else if(k==='olma')b=`<path d="M2 -30 Q4 -42 10 -47" fill="none" ${S}/><path d="M5 -38 Q24 -54 32 -38 Q18 -29 5 -38Z" fill="${f('#69db7c')}" ${S}/><path d="M0 -27 C-22 -40 -47 -28 -45 2 C-43 31 -20 47 0 38 C20 47 43 31 45 2 C47 -28 22 -40 0 -27Z" fill="${col}" ${S}/>`+shine('M-31 -6 Q-32 -19 -22 -24');
-  else if(k==='baliq')b=`<path d="M28 0 L48 -19 Q44 0 48 19Z" fill="${col}" ${S}/><path d="M-42 0 C-24 -30 18 -30 30 0 C18 30 -24 30 -42 0Z" fill="${col}" ${S}/><path d="M-2 -18 Q8 0 -2 18" fill="none" ${S}/><circle cx="-22" cy="-5" r="7" fill="#fff" stroke="${I}" stroke-width="4"/><circle cx="-21" cy="-5" r="3.2" fill="${I}"/><path d="M-36 7 Q-32 10 -29 7" fill="none" ${S}/>`;
-  else if(k==='gul'){for(let i=0;i<5;i++){const t=(-90+72*i)*Math.PI/180;b+=`<circle cx="${(25*Math.cos(t)).toFixed(1)}" cy="${(25*Math.sin(t)).toFixed(1)}" r="18" fill="${col}" ${S}/>`}b+=`<circle r="17" fill="${f('#ffe066')}" ${S}/>`+face(2,.55)}
-  else if(k==='quyosh'){for(let i=0;i<8;i++){const t=i*45*Math.PI/180;b+=`<path d="M${(35*Math.cos(t)).toFixed(1)} ${(35*Math.sin(t)).toFixed(1)}L${(47*Math.cos(t)).toFixed(1)} ${(47*Math.sin(t)).toFixed(1)}" ${S}/>`}b+=`<circle r="29" fill="${col}" ${S}/>`+face(1,.82)}
-  else if(k==='shar')b=`<path d="M0 28 Q-9 37 0 44 Q8 50 2 50" fill="none" ${S}/><path d="M-6 31 L6 31 L0 24Z" fill="${col}" ${S}/><ellipse cy="-8" rx="28" ry="34" fill="${col}" ${S}/>`+shine('M-17 -20 Q-16 -32 -7 -35');
-  else if(k==='qoziqorin')b=`<path d="M-15 2 L-13 34 Q0 41 13 34 L15 2Z" fill="${f('#fff4e6')}" ${S}/><path d="M-46 4 C-46 -42 46 -42 46 4Z" fill="${col}" ${S}/><circle cx="-21" cy="-16" r="7" fill="#fff" stroke="${I}" stroke-width="3.5"/><circle cx="7" cy="-25" r="6" fill="#fff" stroke="${I}" stroke-width="3.5"/><circle cx="26" cy="-8" r="5" fill="#fff" stroke="${I}" stroke-width="3.5"/>`;
-  else if(k==='barg')b=`<path d="M-40 34 C-42 -18 -2 -44 42 -40 C38 2 10 40 -40 34Z" fill="${col}" ${S}/><path d="M-40 34 L26 -28 M-14 10 L-18 -6 M2 -6 L0 -22 M-14 10 L2 14 M2 -6 L18 -2" fill="none" ${S} stroke-width="3.6"/>`;
-  return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot||0}) scale(${(flip?-1:1)*r/50} ${r/50})">${b}</g>`}
-function snScene(R,items,W,H,color){const cols=8,rows=4,cw=(W-24)/cols,ch=(H-20)/rows,rr=Math.min(cw,ch)*.49;
-  const g=items.map(it=>{const c=it.slot%cols,rw=Math.floor(it.slot/cols),s=.86+R()*.2;
-    return snShape(it.kind,12+cw*(c+.5)+(R()-.5)*cw*.16,10+ch*(rw+.5)+(R()-.5)*ch*.1,rr*s,color,it.kind==='quyosh'||it.kind==='gul'?Math.round((R()-.5)*30):Math.round((R()-.5)*26),it.kind==='baliq'&&R()<.5)}).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;height:auto;flex:none" role="img" aria-label="Sanash rasmi"><rect x="2" y="2" width="${W-4}" height="${H-4}" rx="22" fill="${color?'#fffaf0':'#fff'}" stroke="#1d2433" stroke-width="3"/>${g}</svg>`}
 /* Rasmli sanash sahnalari: tayyor rasm + har bir narsaning aniq soni */
 const SNIMG=[
  {key:'sehrli',n:'Sehrli bogʻ',kinds:[['kapalak','Kapalak',7],['qush','Qush',5],['pari','Pari',4],['qoziqorin','Qoʻziqorin',6],['kungaboqar','Kungaboqar',10],['yulduz','Yulduz',8],['xonimqongiz','Xonim qoʻngʻizi',6],['shilliqqurt','Shilliqqurt',9],['chelak','Chelak',10]]},
@@ -309,15 +270,6 @@ function genSanashRasm(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].incl
   if(o.kalit==='1')pages.push(matHead('Sanab koʻr — javoblar',sub)+img+tbl(true));
   return pages}
 function genSanash(o){return genSanashRasm(o)}
-function genSanashChizma(o){const R=matRng(o.seed),lv=['oson','orta','qiyin'].includes(o.daraja)?o.daraja:'oson',nk={oson:3,orta:4,qiyin:5}[lv],mx={oson:6,orta:8,qiyin:9}[lv],color=o.rang==='rangli',pages=[],sub=`Variant № ${o.seed}`;
-  const pool=shuf(R,SNKIND),sets=[];
-  for(let s=0;s<2;s++){const kinds=(s?shuf(R,SNKIND):pool).slice(0,nk);let cnt=kinds.map(()=>ri(R,2,mx));while(cnt.reduce((a,b)=>a+b,0)>28){const i=cnt.indexOf(Math.max(...cnt));cnt[i]--}
-    const slots=shuf(R,Array.from({length:8*4},(_,i)=>i)),items=[];let p=0;kinds.forEach((k,i)=>{for(let c=0;c<cnt[i];c++)items.push({slot:slots[p++],kind:k})});
-    sets.push({items,kinds,cnt,svg:snScene(R,items,704,256,color)})}
-  const tbl=(x,ans)=>`<table class="z-t" style="table-layout:fixed;width:100%;border-collapse:separate;border-spacing:8px 0;margin:2px 0 4px"><tr>${x.kinds.map((k,i)=>`<td style="border:2.5px solid #1d2433;border-radius:16px;padding:6px 6px 8px;text-align:center;background:${color?SNK[k][0]+'22':'#fff'}"><svg viewBox="-55 -55 110 110" width="40" height="40" aria-hidden="true">${snShape(k,0,0,48,color,0)}</svg><div style="font-size:12px;font-weight:800;color:#495057;margin:-2px 0 4px">${SNK[k][1]}</div><div style="border:2.5px solid #1d2433;border-radius:10px;height:32px;line-height:32px;font-size:22px;font-weight:900;color:#1971c2;background:#fff">${ans?x.cnt[i]:''}</div></td>`).join('')}</tr></table>`;
-  pages.push(matHead('Sanab koʻr',{oson:'Oson',orta:'Oʻrta',qiyin:'Qiyin'}[lv]+' daraja · '+sub)+`<p class="z-note">Rasmdagi har bir narsadan nechtadan borligini sanang va katakka yozing.${color?'':' Keyin rasmni boʻyashingiz mumkin.'}</p>`+sets.map(x=>x.svg+tbl(x,false)).join('<div style="height:8px"></div>')+matName(true));
-  if(o.kalit==='1')pages.push(matHead('Sanab koʻr — javoblar',sub)+sets.map((x,i)=>`<p class="z-note"><b>${i+1}-rasm</b></p>`+tbl(x,true)).join(''));
-  return pages}
 reg('sanash',{e:'🔢',n:'Sanab koʻr',d:'Rasmda nechta olma, baliq, yulduz yoki gul bor? Sanab, katakka yozing. Jonli rasmlar, uch daraja, javoblari bilan.',c:'#f08c00'},
   {daraja:'oson',tur:'rasm',kalit:'1'},genSanash,
   (o,F)=>F.sel('daraja','Daraja',[['oson','Oson'],['orta','Oʻrta'],['qiyin','Qiyin']])+F.chk('kalit','2-betda javoblar')+F.seed(),
