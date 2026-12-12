@@ -2,7 +2,7 @@
    Sahifalar va oʻyinlar: avval internetdan (har doim yangi versiya), internet boʻlmasa — saqlangan nusxa.
    Rasmlar va shriftlar: saqlangan nusxa darhol, orqada yangilanadi.
    Saytni yangilaganda shu yerdagi VERSION raqamini oshirish shart emas — sahifalar baribir internetdan olinadi. */
-const VERSION = 'bk-v201';
+const VERSION = 'bk-v202';
 const IMG_CACHE = 'bk-img'; // rasmlar keshi VERSION bilan oʻchmaydi — sayt yangilansa ham rasmlar qayta yuklanmaydi
 const CORE = [
   '/',

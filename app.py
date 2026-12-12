@@ -104,11 +104,11 @@ MAT_GROUPS = [
     ("🧮 Matematika", [("material/misollar", "📝 Misollar"), ("material/tezkor", "⚡ Tezkor hisob"),
         ("material/karra", "🔢 Karra jadvali"), ("material/butun", "➖ Butun sonlar"), ("material/krossmat", "🧮 Matematik krossvord"),
         ("material/summa", "🔢 Summa qutilari"), ("material/yolak", "🧭 Misol yoʻlagi"),
-        ("material/diktant", "🎧 Matematik diktant"), ("material/sanash", "🔢 Sanab koʻr"),
+        ("material/diktant", "🎧 Matematik diktant"), ("material/rang", "🎨 Rang-misol"), ("material/rangkontur", "🖍 Rang-misol (rasm)"), ("material/sanash", "🔢 Sanab koʻr"),
         ("material/soat", "🕒 Soat va vaqt"), ("vosita/labirint/chop", "🌀 Labirint"), ("material/mental", "🧮 Mental arifmetika")]),
     ("🧩 Mantiq va diqqat", [("material/qochish", "🔐 Qochish xonasi"), ("material/mantiq", "🧩 Mantiqiy jadval"),
         ("material/qator", "🔗 Mantiqiy qator"), ("material/ortiqcha", "🧩 Ortiqchasini top"), ("material/sudoku", "🔢 Sudoku"),
-        ("material/shifr", "🕵️ Shifr"), ("material/farq", "🔍 Farqni top"),
+        ("material/shifr", "🕵️ Shifr"), ("material/farq", "🔍 Farqni top"), ("material/nuqta", "✏️ Nuqtalarni birlashtir"),
         ("material/yashirin", "🕵️ Yashirin buyumlar")]),
     ("📖 Til va fanlar", [("material/fanlar", "🌍 Fanlar boʻyicha varaq"), ("material/husnixat", "✍️ Husnixat"),
         ("material/qidiruv", "🔎 Soʻz qidirish"), ("material/sozkross", "✏️ Rasmli krossvord"), ("material/bogin", "🔤 Boʻgʻinlar"),
@@ -252,7 +252,7 @@ async def start(message: Message) -> None:
         "Darsda guruhlar bilan oʻynaladigan oʻyinlarni ochib beraman.\n\n"
         "Boshlash uchun «📚 Sinflar» tugmasini bosing.\n\n"
         f"🌐 Sayt (kompyuter va doska uchun): {SITE_URL}\n"
-        "🖨 «Ish varaqlari» — 35 xil chop etiladigan varaq: misollar, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
+        "🖨 «Ish varaqlari» — 38 xil chop etiladigan varaq: misollar, sudoku, husnixat, krossvord, diplom va boshqalar.\n"
         "📢 Yangiliklar: @bilimkaliti_uz",
         reply_markup=menu_kb(),
     )

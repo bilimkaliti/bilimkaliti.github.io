@@ -392,13 +392,13 @@ const REW=['Siz «Bilimlar ummoni»ni kesib oʻtdingiz!','Vulqon orolida yashiri
   'Minorada qadimiy kitob saqlanayotgan ekan!','Qoyalar orasidan yashirin yoʻl ochildi!','Toʻtiqush xazina yoʻlini aytib berdi!','Kit kemani keyingi orolga olib bordi!','Bugʻdoyzorda xazinaning bir boʻlagi!',
   'Qoʻziqorinlar oroli — sehrli, lekin xavfsiz!','Oxirgi oroldan oldin kompas oltin rangga kirdi!'];
 const ADV_GAMES=()=>(typeof GAMES!=='undefined'?GAMES:[]).filter(g=>g.f==='toplam'||g.f==='bilim');
-function advMap(a){const N=a.stops,done=a.done.length,W=1000,rowN=Math.min(N,N<=8?4:N<=12?6:8),rows=Math.ceil(N/rowN),H=140+rows*150,pts=[];
-  for(let i=0;i<N;i++){const r=Math.floor(i/rowN),c=i%rowN,cc=r%2?rowN-1-c:c;pts.push([90+cc*(820/Math.max(1,rowN-1)),120+r*150+((i*37)%3-1)*10])}
-  const end=[Math.max(60,Math.min(W-60,pts[N-1][0]+(Math.floor((N-1)/rowN)%2?-70:70))),pts[N-1][1]+62];
+function advMap(a){const N=a.stops,done=a.done.length,W=1000,rowN=Math.min(N,N<=8?4:N<=12?6:8),rows=Math.ceil(N/rowN),H=180+rows*150,pts=[];
+  for(let i=0;i<N;i++){const r=Math.floor(i/rowN),c=i%rowN,cc=r%2?rowN-1-c:c;pts.push([150+cc*(700/Math.max(1,rowN-1)),150+r*150+((i*37)%3-1)*10])}
+  const end=[Math.max(150,Math.min(W-150,pts[N-1][0]+(Math.floor((N-1)/rowN)%2?-70:70))),pts[N-1][1]+62];
   let path='M'+pts.map(p=>p.map(v=>v.toFixed(0)).join(' ')).join(' L ');path+=` L ${end[0].toFixed(0)} ${end[1].toFixed(0)}`;
   const sea=`<defs><pattern id="wv" width="60" height="22" patternUnits="userSpaceOnUse"><path d="M0 12 q15 -9 30 0 t30 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></pattern>
-   <radialGradient id="isl" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffe8a3"/><stop offset="1" stop-color="#e9c46a"/></radialGradient></defs>
-   <rect width="${W}" height="${H}" rx="28" fill="#3a8fd8"/><rect width="${W}" height="${H}" rx="28" fill="url(#wv)"/>`;
+   <radialGradient id="isl" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffe8a3"/><stop offset="1" stop-color="#e9c46a"/></radialGradient>
+   <clipPath id="advc"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs><rect width="${W}" height="${H}" rx="28" fill="#2bb3d9"/><image href="rasmlar/oyin/xarita.webp" width="${W}" height="${H}" preserveAspectRatio="none" clip-path="url(#advc)"/>`;
   const route=`<path d="${path}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" opacity=".85"/>`;
   const isl=pts.map((p,i)=>{const st=i<done?'d':i===done?'c':'f',[x,y]=p,res=a.done[i];
     return `<g class="ai-${st}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})"><ellipse rx="52" ry="26" cy="16" fill="#2b7bc0" opacity=".5"/><ellipse rx="46" ry="28" fill="url(#isl)" stroke="#c9a227" stroke-width="3"/>

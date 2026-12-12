@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilim Kaliti — oʻqituvchilar uchun bepul oʻyinlar va chop etiladigan ish varaqlari</title>
-<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 35 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
+<meta name="description" content="Bilim Kaliti — oʻqituvchilar uchun bepul: elektron doskada 1–4 guruh bellashadigan 21 ta oʻyin, Robo raqib, AI yordamchi (test, taqdimot, dars ishlanma), 38 xil chop etiladigan ish varaqlari (husnixat, misollar, rang-misol, sudoku, oʻqish matnlari, diplom), fanlar boʻyicha kutubxona va sinf vositalari.">
 <meta name="keywords" content="bilimkaliti, bilim kaliti, bilim kaliti oʻyinlar, bilim kaliti ish varaqlari, sinf uchun oʻyinlar, matematik oʻyinlar, elektron doska, interaktiv oʻyin, oʻqituvchi, dars ishlanma, test tuzish, taqdimot, AI, Bilim Kaliti">
 <meta name="theme-color" content="#f5b301">
 <link rel="canonical" href="https://bilimkaliti.github.io/">
@@ -270,9 +270,9 @@ html.nofx #nyGar i{animation:none}
 html.ny .logo .k{position:relative}html.ny .logo .k::after{content:"🎄";position:absolute;right:-12px;bottom:-4px;font-size:.62em;animation:nyHat 3s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes nyHat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 footer .nylink{background:none;border:0;padding:0;margin-left:10px;font:inherit;font-weight:800;color:var(--teal,#12a38f);cursor:pointer}
-#nySnow{position:fixed;inset:0;pointer-events:none;z-index:19}
+#nySnow,#nySnowB{position:fixed;inset:0;pointer-events:none;z-index:19}#nySnowB{z-index:-1}
 html.nofx .logo .k::after{animation:none}
-@media print{#nySnow,#nyGar{display:none!important}}
+@media print{#nySnow,#nySnowB,#nyGar{display:none!important}}
 #brd{position:fixed;inset:0;z-index:9000;background:#2b3040;display:flex;flex-direction:column}
 body.brd-on{overflow:hidden}
 .brd-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#1d2130;color:#fff}
@@ -1098,7 +1098,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .mtools{--c:4;display:flex;flex-wrap:wrap;justify-content:center}.mtools>*{flex:0 0 calc((100% - (var(--c) - 1)*14px)/var(--c));min-width:0}
 .a4 .rp,.a4p .rp{margin:0;font-size:15px;font-weight:700;color:#333}
 .a4 .rl,.a4p .rl{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.a4 .rl div,.a4p .rl div{display:flex;align-items:center;gap:7px}.a4 .rl i,.a4p .rl i{width:22px;height:22px;border-radius:5px;border:1.5px solid #333}.a4 .rl b,.a4p .rl b{font-size:18px;min-width:22px}.a4 .rl span,.a4p .rl span{color:#444;font-weight:700}
-.a4 .rg,.a4p .rg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));border:2px solid #222;width:100%;aspect-ratio:1}.a4 .rc,.a4p .rc{border:1px solid #777;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}.a4 .rg.s .rc,.a4p .rg.s .rc{font-size:10.5px;letter-spacing:-.05em}.a4 .rg.k,.a4p .rg.k{width:70%;margin:0 auto}
+.a4 .rg,.a4p .rg{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));border:2px solid #222;width:100%;aspect-ratio:1}.a4 .rc,.a4p .rc{border:1px solid #777;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;white-space:nowrap;letter-spacing:-.03em}.a4 .rg.s .rc,.a4p .rg.s .rc{font-size:10.5px;letter-spacing:-.05em}.a4 .rg.k,.a4p .rg.k{width:70%;margin:0 auto}.a4 .rg.n16 .rc,.a4p .rg.n16 .rc{font-size:12.5px;letter-spacing:-.04em}.a4 .rg.n16.s .rc,.a4p .rg.n16.s .rc{font-size:10.5px;letter-spacing:-.06em}
 .a4 .mdt,.a4p .mdt{border-collapse:collapse;width:100%;font-size:15px}.a4 .mdt th,.a4p .mdt th,.a4 .mdt td,.a4p .mdt td{border:1px solid #999;padding:5px 8px;text-align:left}.a4 .mdt th,.a4p .mdt th{background:#f1ecdf}.a4 .mdt td:first-child,.a4p .mdt td:first-child{width:34px;text-align:center;font-weight:800}.a4 .mdt td:last-child,.a4p .mdt td:last-child{width:80px;text-align:center}
 .a4 .mdh,.a4p .mdh{display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-top:4px}.a4 .mdhh,.a4p .mdhh{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #1d2433;padding-bottom:6px}.a4 .mdhh b,.a4p .mdhh b{font-size:20px;font-weight:900}.a4 .mdhh span,.a4p .mdhh span{font-size:13px;font-weight:700;color:#555}.a4 .mdhh i,.a4p .mdhh i{margin-left:auto;font-style:normal;font-size:11px;color:#888;font-weight:700}.a4 .mdb,.a4p .mdb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 12px}.a4 .mdb div,.a4p .mdb div{display:flex;align-items:center;gap:6px;font-weight:800}.a4 .mdb span,.a4p .mdb span{flex:1;height:34px;border:1.5px solid #333;border-radius:4px}
 .a4 .mdcut,.a4p .mdcut{border-top:2px dashed #999;margin:12px -20px;position:relative;height:0}.a4 .mdcut::before,.a4p .mdcut::before{content:"✂";position:absolute;left:0;top:-13px;background:#fff;font-size:18px;color:#777}
@@ -2325,7 +2325,7 @@ const MATS=[
 ];
 const MATS_SOON=[];
 /* Kod bilan chizilgan rasmli varaqlar vaqtincha yashirilgan: ular uchun haqiqiy rasmlar tayyorlanmoqda (rasm kelgach shu roʻyxatdan olinadi) */
-const MAT_HIDDEN=new Set(['rang','nuqta','rangkontur']);
+const MAT_HIDDEN=new Set([]);
 // varaq turlari soni (galereyadan tashqari); qoʻshimcha fayllar hali yuklanmagan boʻlsa ham pastga tushmaydi
 function matCount(){return MATS.filter(m=>m.id!=='galereya'&&!MAT_HIDDEN.has(m.id)).length}
 const MGROUPS=[['🧮 Matematika',['misollar','tezkor','karra','butun','krossmat','summa','yolak','rang','rangkontur','diktant','sanash','soat','labirint','mental']],
@@ -2502,16 +2502,20 @@ function matMisollar(o){const tp=matTopics(o.sinf),t=tp.find(x=>x.id===o.mavzu)|
   if(o.kalit==='1')pages.push(matHead('Javoblar kaliti: '+t.name,`${o.sinf}-sinf · Variant № ${o.seed}`)+`<ol class="mk">${qs.map(x=>`<li>${esc(x.a)}</li>`).join('')}</ol>`);
   return pages}
 
-// Rang-misol: 14×14 mozaika, har katakda misol; javob qaysi rangga mosligi jadvalda
+// Rang-misol: 16×16 mozaika (Bekhruzbey Mashrapov rasmlaridan), har katakda misol; javob qaysi rangga mosligi jadvalda
 const MPIX={
- yurak:{n:'Yurak',g:[".V..........O.","...KKK..KKK...","..KRRRKKRRRK..",".KRWWRRRRRRRK.",".KRWPRRRRRRRK.",".KRPRKRRRKRRK.",".KRRPRRRRRPRK.","..KRRRKKKRRK..","...KRRRRRRK...","Y...KRRRRK...Y",".....KRRK.....","......KK......","..O.......V...",".............."]},
- olma:{n:'Olma',g:["......N.......","......N.EGG...","......NEGGGE..","...KKKNKKEE...","..KRRRNRRRK...",".KRWRRRRRRRK..",".KRWRRRRRRRK..",".KRPRRRRRRRK..",".KRRRRRRRRRK..",".KRRRRRRRRRK..","..KRRRRRRRK...","...KRRKRRK....","GGGGKKGKKGGGGG","GGGGGGGGGGGGGG"]},
- baliq:{n:'Baliq',g:["..........W...","...........W..",".....RRR..W...","....KOOOK.....","R..KOYOYOK....","RRKOOYOYOWK...","RROOOYOYOKOK..","RROOOYOYOOOK..","RRKOOYOYOOK...","R..KOYOYOK....","....KOOOK.....",".E...RRR...E..",".EE.......EE.E","YYYYYYYYYYYYYY"]},
- yulduz:{n:'Yulduz',g:["BWBBBBKKBBBBWB","BBBBBKYYKBBBBB","BBBBKYYYYKBBWB","KKKKYYYYYYKKKK","KYYYYYYYYYYYYK","BKYYKYYYYKYYKB","BBKYKYYYYKYKBB","BBKYPYKKYPYKBB","BBKOYYYYYYOKBB","BKOYYYKKYYYOKB","BKOYYKBBKYYOKB","KOOKBBWBBBKOOK","KKKBBBBBBBWBKK","BWBBBBBBBBBBBB"]},
- uy:{n:'Uy',g:["YY.......SS...","YY.....RRSS...",".....RRRRRR...","....RRRRRRRR..","...RRRRRRRRRR.","..RRRRRRRRRRRR","...OOOOOOOOOO.","...OBBOOOOOO..","...OBBOONNOO..","...OOOOONNOO..","...OOOOONNOO..","GGGGGGGGNNGGGG","GEGGYGGGGGGYGE","GGGGGGGGGGGGGG"]},
- gul:{n:'Gul',g:["..........YY..","....VV..VV.YY.","...VPPVVPPV...","...VPPOOPPV...","..VPPOYYOPPV..","..VPPOYYOPPV..","...VPPOOPPV...","...VPPVVPPV...","....VV.EVV.GG.","..GG...E..GGG.","..GGG..E.GG...","....GG.E......","...NNNNNNNN...","....NNNNNN...."]},
- kapalak:{n:'Kapalak',g:["..............","...K......K...","....K....K....",".VVV.K..K.VVV.","VPPVV.KK.VVPPV","VPYPVVKKVVPYPV","VPPPVVKKVVPPPV",".VVVVVKKVVVVV.","..VBBVKKVBBV..",".VBYBVKKVBYBV.",".VBBBV.KVBBBV.","..VVV.....VVV.","G.....G.....G.","GGEGGGGGGGEGGG"]},
- mashina:{n:'Mashina',g:["YY............","YY............","..............","....RRRRRR....","...RWWRWWWR...","..RRWWRWWWRR..",".RRRRRRRRRRRR.","YRRRRRRRRRRRRO","RRRRRRRRRRRRRR",".RRKKRRRRKKRR.","..KWWK..KWWK..","...KK....KK...","SSSSSSSSSSSSSS","SYYSSYYSSYYSSS"]},
+ yurak:{n:'Yurak',g:["................", "....KK.....KK...", "..KRRRK..KRRRK..", ".KRRRRRKKRRRRRK.", ".RRRRRRRRRRRRRRK", "KRRRRRRRRRRRRRRK", "KRRRRRRRRRRRRRRK", ".KRRRRRRRRRRRRR.", ".KRRRRRRRRRRRRK.", "..KRRRRRRRRRRK..", "...KRRRRRRRRK...", "....KRRRRRRK....", ".....KRRRRK.....", "......KRRK......", "........K.......", "................"]},
+ olma:{n:'Olma',g:["...........KK...", "......KK.KGGGK..", "......KNKGGGG...", ".......NKGGGK...", "...KKKKKKKKKK...", "..KRRRRKKRRRRK..", "..RRRRRRRRRRRRK.", ".KRRRRRRRRRRRRK.", ".KRRRRRRRRRRRRK.", ".KRRRRRRRRRRRRK.", ".KRRRRRRRRRRRRK.", "..RRRRRRRRRRRR..", "..KRRRRRRRRRRK..", "...RRRRRRRRRR...", "...KKRRRRRRKK...", ".....KK..KK....."]},
+ baliq:{n:'Baliq',g:["................", "................", ".......KKK......", "......KYYYK.....", "....KKKKKYK...K.", "..KYYKBBBKK.KYYK", ".KYYYYKBBBBKYYYK", ".YYKKYKBBBBKYYK.", "KYYYYYKBBBBBYYK.", ".KYYYYKBBBBKYYY.", ".KYYYYKKYKK.KYYK", "..KYYKBYYYK..KY.", "....KKKKYYK.....", "........KK......", "................", "................"]},
+ yulduz:{n:'Yulduz',g:["................", ".......KK.......", "......KYYK......", "......KYYK......", ".....KYYYYK.....", ".KKKKYYYYYYKKKK.", "KYYYYYYYYYYYYYYK", ".KYYYYYYYYYYYYK.", "..KYYYYYYYYYYK..", "...KYYYYYYYYK...", "...KYYYYYYYYK...", "...KYYYYYYYYK...", "...YYYYYYYYYK...", "...YYYKKKKYYY...", "...KKK....KKK...", "................"]},
+ uy:{n:'Uy',g:["................", ".......KK.KKK...", "......RRRKKOOK..", "....KRRRRRKOO...", "...KRRKYYKRRK...", "..KRRKYYYYKRRK..", ".KRRKYKKKKYKRRK.", ".KRKYYKBBBYYKRK.", "..KYYYKBKKYYYK..", "...YYYKKKKYYY...", "...YYYYYYYYYY...", "..KKYYKNNKYYKK..", ".KGGKYKNNNYKGGK.", "KGGGGKKNNNKGGGGK", ".KGGKKKKKKKKGGK.", "................"]},
+ gul:{n:'Gul',g:[".......KK.......", "......KPPK......", ".....KPPPPK.....", "...KPKPPPPKPP...", "..KPPPPKKPPPPK..", "..PPPPKYYKPPPP..", "..KPPPYYYYPPPK..", "...KKPKYYKPKK...", "...KPPPKKPPPK...", "...KPPPPPPPPK...", "....KPPKKPPK....", "...KKKKKK.KKK...", "...GGGKKKKGGG...", "...KGGGGKGGGK...", "....KKGKGGGK....", "................"]},
+ kapalak:{n:'Kapalak',g:["................", "................", "......K..K......", ".KVVK......KVVK.", "KVVVVV.KK.KVVVVK", "KVYYYVKKKKVYYYVK", ".VVYYYVNNVYYYVV.", ".KVVYYYKKYYYVVK.", "..KVVVVNNVVVVK..", "...KPPPNNPPPK...", "..KPYYPNNPYYPK..", "..KPPPVKKVPPPK..", "..KVPVK..KVPVK..", "...KK......KK...", "................", "................"]},
+ mashina:{n:'Mashina',g:["................", "................", "....KKRRRRKK....", "...KRWWWWWWRK...", "...KKWWWWWWKR...", ".KKRWWWWWWWWRKK.", "KRKRRRRRRRRRRKRK", ".KRRRRRRRRRRRRK.", ".KRYYRRRRRRYYRK.", ".KRYYRRRRRRYYRK.", ".KKKKKRRRRKKKRK.", ".SSSSSSSSSSSSSS.", "..KKKKSSSSKKKK..", "..KSS......SSK..", "................", "................"]},
+ muzqaymoq:{n:'Muzqaymoq',g:[".......KK.......", "......KPPPK.....", ".....KPPPPPK....", ".....KPPPPKK....", "...KYYYKKBBBK...", "..KYYYYYKBBBBK..", "..KYYYYYYBBBBK..", "..KYYYYYYBBBBK..", "...KYKKKKKKBK...", "....KOOOOOOK....", ".....OOOOOO.....", ".....KOOOOK.....", ".....KOOOO......", "......OOOK......", "......KOK.......", ".......K........"]},
+ quyosh:{n:'Quyosh',g:["................", ".......KK.......", "......KYY..KK...", "..KYYKKKKKOOO...", "...YYKYYYYKYK...", "...KKYYYYYYKK...", ".KKKYYYYYYYYKOYK", "KYYKYKKYYKKYKYY.", ".KKKYYYYYYYYKK..", "..KKYYYKKKYYKK..", ".KYYYYYYYYYYKYK.", ".KYYKYYYYYYKOYK.", "....KYKKKKYK....", ".....YYKKYYK....", ".....KK..KYK....", "................"]},
+ qoziqorin:{n:'Qoʻziqorin',g:[".......KK.......", ".....KRWWRKK....", "...KRRWWWRRRK...", "..KRRRRWWRRRRK..", "..RWWRRRRRRWWR..", ".KRWWRRRRRWWWRK.", ".KRWRRRRRRRRRRK.", ".RRRRRKKKKRRRRR.", ".KRRRKYYYYKRRRK.", "..KKKKYYYYKKKK..", ".....YYYYYY.....", "...KKYYYYYYKK...", "..KGKYKYYYYKGK..", "..GGGKGKKGKGGGK.", "..KGGGGGGGGGGK..", "...KKKKKKKKKK..."]},
+ mushuk:{n:'Mushuk',g:["................", "................", "..KK........KK..", ".KOOOO....OOOOK.", ".KOPPOOOOOOPPOK.", ".KOPOOOOOOOOPOK.", "..OOOOOOOOOOOOK.", "..OOOKOWWOKOOO..", ".KOOKOWWWWOKOOK.", ".KOOOWWWWWWOOOK.", ".KKOWWWKKWWWWKK.", "..KWWWWPPWWWWK..", "...KWWWWWWWWK...", ".....KKKKKK.....", "................", "................"]},
 };
 const MCOL={'.':['Havorang','#a5d8ff'],B:['Koʻk','#1c7ed6'],R:['Qizil','#e03131'],P:['Pushti','#f783ac'],O:['Toʻq sariq','#fd7e14'],Y:['Sariq','#fcc419'],G:['Yashil','#69db7c'],E:['Toʻq yashil','#2b8a3e'],V:['Binafsha','#9c36b5'],N:['Jigarrang','#8b5a2b'],S:['Kulrang','#adb5bd'],K:['Qora','#212529'],W:['Oq (boʻyalmaydi)','#ffffff']};
 const MLEV={q10:'10 ichida + va −',q20:'20 ichida + va −',q100:'100 ichida + va −',kop:'Karra jadvali ×',bol:'Boʻlish :'};
@@ -2525,7 +2529,7 @@ function matRangForms(v,lv){const f=[];
   return f.length?f:[`${v}`]}
 function matRangQ(v,lv,R){const f=matRangForms(v,lv);return f[Math.floor(R()*f.length)]}
 function matRangVals(codes,lv,R,cnt){const pool=[];
-  if(lv==='kop'){const s=new Set();for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)s.add(a*b);pool.push(...s)}
+  if(lv==='kop'){const s=new Set();for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)s.add(a*b);pool.push(...[...s].filter(v=>matRangForms(v,lv).length>=2))}
   else if(lv==='bol')for(let v=2;v<=10;v++)pool.push(v);
   else{const M=lv==='q10'?10:lv==='q20'?20:99;for(let v=lv==='q100'?21:lv==='q20'?5:2;v<=(lv==='q100'?90:M);v++)pool.push(v)}
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
@@ -2535,10 +2539,10 @@ function matRangVals(codes,lv,R,cnt){const pool=[];
   const m={};byCnt.forEach((c,i)=>m[c]=pick[i]);return m}
 function matRang(o){const P=MPIX[o.rasm]||MPIX.yurak,lv=MLEV[o.daraja]?o.daraja:'q10',R=matRng(o.seed);
   const codes=[...new Set(P.g.join('').split(''))].sort((a,b)=>a==='.'?-1:b==='.'?1:0),cnt={};P.g.join('').split('').forEach(c=>cnt[c]=(cnt[c]||0)+1);const val=matRangVals(codes,lv,R,cnt),C=58;
-  let grid=`<div class="rg${lv==='q100'||lv==='bol'?' s':''}">`;P.g.forEach(row=>[...row].forEach(ch=>{grid+=`<div class="rc">${esc(matRangQ(val[ch],lv,R))}</div>`}));grid+='</div>';
+  const N=P.g.length,gc=`grid-template-columns:repeat(${N},minmax(0,1fr))`;let grid=`<div class="rg${lv==='q100'||lv==='bol'?' s':''}${N>14?' n16':''}" style="${gc}">`;P.g.forEach(row=>[...row].forEach(ch=>{grid+=`<div class="rc">${esc(matRangQ(val[ch],lv,R))}</div>`}));grid+='</div>';
   const leg=`<div class="rl">${codes.map(c=>`<div><i style="background:${MCOL[c][1]}"></i><b>${val[c]}</b><span>${MCOL[c][0]}</span></div>`).join('')}</div>`;
   const pages=[matHead('Rang-misol: '+P.n,`${MLEV[lv]} · Variant № ${o.seed}`)+`<p class="rp">Har bir katakdagi misolni yeching va javobiga mos rang bilan boʻyang.</p>`+leg+grid+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Rang-misol: '+P.n+' — javob',`Variant № ${o.seed}`)+`<div class="rg k">${P.g.join('').split('').map(ch=>`<div class="rc" style="background:${MCOL[ch][1]}"></div>`).join('')}</div>`+leg);
+  if(o.kalit==='1')pages.push(matHead('Rang-misol: '+P.n+' — javob',`Variant № ${o.seed}`)+`<div class="rg k" style="${gc}">${P.g.join('').split('').map(ch=>`<div class="rc" style="background:${MCOL[ch][1]}"></div>`).join('')}</div>`+leg);
   return pages}
 
 // Matematik diktant: oʻqituvchi varagʻi (savol + javob) va oʻquvchilar uchun javob varaqlari (bir betda 2 tadan)
@@ -2670,8 +2674,10 @@ function nyInit(){const on=NY&&!store.get('nyoff',false),h=document.documentElem
   document.querySelectorAll('.nylink').forEach(b=>{b.classList.toggle('hidden',!NY);b.textContent='❄️ Qor: '+(on?'yoqiq':'oʻchiq')});
   if(NY)nyGarland();
   let c=document.getElementById('nySnow');
-  if(!on||noFx()){if(c){c.remove();cancelAnimationFrame(nyInit.raf)}return}
+  if(!on||noFx()){if(c){c.remove();document.getElementById('nySnowB')?.remove();cancelAnimationFrame(nyInit.raf)}return}
   if(c)return;c=document.createElement('canvas');c.id='nySnow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+  // orqa qatlam: sahifa matni va kartalari ortida yogʻadi
+  const cb=document.createElement('canvas');cb.id='nySnowB';cb.setAttribute('aria-hidden','true');document.body.prepend(cb);
   // qor parchalari: 3 xil olti burchakli kristall, oldindan chizib qoʻyiladi (tez ishlaydi)
   const SPR=[0,1,2].map(k=>{const S=128,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d');g.translate(S/2,S/2);
     g.lineCap=g.lineJoin='round';const L=58,br=(y,l)=>{g.moveTo(0,-y);g.lineTo(-l*.8,-y-l*.62);g.moveTo(0,-y);g.lineTo(l*.8,-y-l*.62)};
@@ -2680,18 +2686,18 @@ function nyInit(){const on=NY&&!store.get('nyoff',false),h=document.documentElem
       else if(k===1){br(22,20);br(40,13);g.moveTo(-6,-L+4);g.lineTo(0,-L-3);g.lineTo(6,-L+4)}
       else{br(12,8);br(24,16);br(36,19);br(48,10)}g.stroke()};
     const hex=r=>{g.beginPath();for(let i=0;i<6;i++){const t=i*Math.PI/3;g.lineTo(Math.sin(t)*r,-Math.cos(t)*r)}g.closePath();g.stroke()};
-    for(const [w,col] of [[6,'rgba(60,115,210,.9)'],[2.6,'#ffffff']]){g.strokeStyle=col;g.lineWidth=w;for(let i=0;i<6;i++){arm();g.rotate(Math.PI/3)}hex(k===1?11:8)}
+    for(const [w,col] of [[8,'rgba(60,115,210,.9)'],[3.6,'#ffffff']]){g.strokeStyle=col;g.lineWidth=w;for(let i=0;i<6;i++){arm();g.rotate(Math.PI/3)}hex(k===1?11:8)}
     return cv});
-  const x=c.getContext('2d');let W,H,F=[];
-  const mk=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,s:22+z*z*30,v:.35+z*.9,w:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.025,k:Math.floor(Math.random()*3),o:.8+z*.2}};
-  const sz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
-    const n=Math.round(Math.min(45,W*H/34000));while(F.length<n)F.push(mk());F.length=n};
+  const x=c.getContext('2d'),xb=cb.getContext('2d');let W,H,F=[];
+  const mk=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,s:13+z*z*19,v:.35+z*.9,w:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.025,k:Math.floor(Math.random()*3),o:.8+z*.2,b:z<.6}};
+  const sz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=cb.width=W*d;c.height=cb.height=H*d;
+    const n=Math.round(Math.min(150,W*H/9500));while(F.length<n)F.push(mk());F.length=n};
   sz();addEventListener('resize',sz);let last=0;
   const step=t=>{nyInit.raf=requestAnimationFrame(step);if(document.hidden||document.body.classList.contains('brd-on')||document.body.classList.contains('matprint'))return;
-    const dt=Math.min(50,t-(last||t))/16.7;last=t;x.setTransform(Math.min(2,devicePixelRatio||1),0,0,Math.min(2,devicePixelRatio||1),0,0);x.clearRect(0,0,W,H);
+    const dt=Math.min(50,t-(last||t))/16.7,d=Math.min(2,devicePixelRatio||1);last=t;for(const g of [x,xb]){g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H)}
     for(const f of F){f.y+=f.v*dt;f.w+=.018*dt;f.x+=Math.sin(f.w)*.5*dt;f.a+=f.va*dt;if(f.y>H+f.s){Object.assign(f,mk(-f.s))}
-      const d=Math.min(2,devicePixelRatio||1);x.setTransform(d,0,0,d,0,0);x.translate(f.x,f.y);x.rotate(f.a);x.globalAlpha=f.o;x.drawImage(SPR[f.k],-f.s/2,-f.s/2,f.s,f.s)}
-    x.globalAlpha=1};
+      const g=f.b?xb:x;g.setTransform(d,0,0,d,0,0);g.translate(f.x,f.y);g.rotate(f.a);g.globalAlpha=f.o;g.drawImage(SPR[f.k],-f.s/2,-f.s/2,f.s,f.s)}
+    x.globalAlpha=xb.globalAlpha=1};
   nyInit.raf=requestAnimationFrame(step)}
 /* 🎄 gulchambar: osilib turgan sim va navbat bilan yonib-oʻchadigan chiroqlar (har biri oʻz rangida nur sochadi) */
 function nyGarland(){const hd=document.querySelector('header');if(!hd)return;let g=document.getElementById('nyGar');
@@ -3890,14 +3896,14 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 })();
 </script>
 <script src="sahnalar.js?v=13"></script>
-<script src="materiallar2.js?v=15"></script>
+<script src="materiallar2.js?v=16"></script>
 <script src="materiallar3.js?v=26"></script>
-<script src="materiallar4.js?v=92"></script>
+<script src="materiallar4.js?v=102"></script>
 <script src="materiallar5.js?v=4"></script>
 <script src="materiallar6.js?v=1"></script>
 <script src="materiallar7.js?v=4"></script>
 <script src="materiallar8.js?v=17"></script>
-<script src="yangi.js?v=3"></script>
+<script src="yangi.js?v=4"></script>
 <script src="i18n.js?v=2"></script>
 </body>
 </html>
