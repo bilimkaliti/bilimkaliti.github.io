@@ -33,7 +33,7 @@ function favCards(L){return L.map(x=>`<a class="tool tlink" href="${E(x.href)}">
 PAGES.saqlangan=()=>{const L=FAV.get();return `<section><div class="wrap fade">
   <div class="sh"><div><h2>⭐ Saqlanganlar</h2><p class="sub">Tez-tez ishlatadiganlaringiz. Istalgan oʻyin, varaq yoki vosita kartasidagi ☆ belgini bossangiz, shu yerga qoʻshiladi.</p></div>
    <button class="btn ghost" type="button" onclick="bkSearch()">🔍 Qidirish</button></div>
-  ${L.length?`<div class="tools">${favCards(L)}</div>`:`<div class="empty"><div>☆</div><p>Hali hech narsa saqlanmagan. <a href="#/oyinlar">Oʻyinlar</a> yoki <a href="#/materiallar">Materiallar</a> boʻlimida kartaning burchagidagi ☆ ni bosing.</p></div>`}
+  ${L.length?`<div class="tools">${favCards(L)}</div>`:`<div class="empty"><div><img src="rasmlar/maskot/salom.webp" alt="" style="height:130px"></div><p>Hali hech narsa saqlanmagan. <a href="#/oyinlar">Oʻyinlar</a> yoki <a href="#/materiallar">Materiallar</a> boʻlimida kartaning burchagidagi ☆ ni bosing.</p></div>`}
  </div></section>`};
 function favHome(){const box=document.getElementById('favHome');if(!box)return;const L=FAV.get();
   box.innerHTML=L.length?`<div class="sh" style="margin-top:22px"><div><h2>⭐ Saqlanganlarim</h2></div><a class="btn ghost" href="#/saqlangan">Hammasi →</a></div><div class="tools fav-row">${favCards(L.slice(0,6))}</div>`:''}
