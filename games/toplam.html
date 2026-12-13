@@ -120,7 +120,7 @@ h1,h2,h3{margin:0}
 .shake{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .done{position:absolute;inset:0;border-radius:15px;background:color-mix(in srgb,var(--panel) 92%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;z-index:3;padding:12px}
-.done .big{font-size:3rem;line-height:1}
+.done .big{font-size:3rem;line-height:1}.mimg{height:7.5rem;width:auto;display:block;margin:0 auto}
 .done b{font-size:1.5rem;color:var(--tc)}
 .done span{color:var(--muted);font-weight:700}
 .choice{display:grid;gap:8px}
@@ -507,6 +507,7 @@ html.bk body[data-game="katak"]:not([data-scr="menu"]){background:radial-gradien
 </div>
 
 <script>
+const MI=n=>`<img class="mimg" src="../rasmlar/maskot/${n}.webp" alt="" draggable="false">`;
 /* ===== Telegram ===== */
 const TG=(window.Telegram&&window.Telegram.WebApp)||null;
 try{if(TG){TG.ready();TG.expand()}}catch(e){}
@@ -1789,7 +1790,7 @@ IMPL.zanjir={
   },
   finish(t){
     t.finished=true;S.finished++;t.place=S.finished;
-    t.el.insertAdjacentHTML('beforeend',`<div class="done"><span class="big lockfx">${t.place===1?'🏆':'🎖️'}</span><b>${t.place}-boʻlib tugatdi!</b><span>⭐ ${t.stars.reduce((a,b)=>a+b,0)}${t.place===1?' + 2 bonus':''}</span></div>`);
+    t.el.insertAdjacentHTML('beforeend',`<div class="done"><span class="big lockfx">${t.place===1?MI('kubok'):MI('maqtan')}</span><b>${t.place}-boʻlib tugatdi!</b><span>⭐ ${t.stars.reduce((a,b)=>a+b,0)}${t.place===1?' + 2 bonus':''}</span></div>`);
     keyUpd();if(S.finished===S.teams.length)setTimeout(endGame,1200);
   },
   key(){return S.teams.map(t=>t.finished?`${t.name}: tugatdi`:`${t.name}, ${t.ci+1}-zanjir: ${t.ch.start} → ${t.ch.ops.map(o=>o.v).join(' → ')}`).join('\n')},

@@ -356,7 +356,7 @@ button.pmg{border:0;font:inherit;cursor:pointer;text-align:left}.pmg.on{outline:
 .fitem{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 12px}
 .fmain{display:flex;align-items:center;gap:12px;flex:1;min-width:0}.fitem .ic{background:var(--bg2);margin:0;width:44px;height:44px;font-size:22px}
 .fmain b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fmain small{color:var(--muted);font-weight:700}
-.empty{text-align:center;padding:50px 0;color:var(--ink2);font-weight:700}.empty div{font-size:54px}
+.empty{text-align:center;padding:50px 0;color:var(--ink2);font-weight:700}.empty div{font-size:54px}.empty div .emimg{height:130px;width:auto;display:block;margin:0 auto}
 .dbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px;position:sticky;top:76px;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);padding:8px 0;backdrop-filter:blur(6px)}
 .dbar .btn{padding:9px 14px;font-size:14.5px}
 .paper{background:#fff;color:#1d2433;border-radius:18px;padding:40px 46px;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:30px;font-size:16.5px;line-height:1.6}
@@ -574,7 +574,7 @@ html:not(.ready) .hero>.hcopy>*,html:not(.ready) .hero .board{animation-play-sta
 @keyframes tpop{from{transform:translateX(-50%) scale(0) rotate(-30deg)}}
 .board.live .robo{animation:rbob 3.6s ease-in-out infinite}
 @keyframes rbob{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(1deg) translateY(-6px)}}
-.mascot{position:absolute;left:-62px;bottom:-30px;width:108px;z-index:3;cursor:pointer;overflow:visible;filter:drop-shadow(0 10px 14px rgba(22,33,62,.25));animation:mbob 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.mascot{position:absolute;left:-62px;bottom:-30px;width:108px;height:auto;z-index:3;cursor:pointer;overflow:visible;filter:drop-shadow(0 10px 14px rgba(22,33,62,.25));animation:mbob 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
 .mascot .rb{transform-origin:60px 130px;transition:transform .3s var(--ease)}
 .mascot:hover .rb{transform:rotate(-4deg) scale(1.04)}
 @keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -1890,7 +1890,7 @@ function filesPage(){
   return `<section><div class="wrap fade">
    <div class="sh"><div><h2>📁 Mening fayllarim</h2><p class="sub">Shu brauzerda saqlangan, oxirgi 40 ta. Boshqa qurilmada kerak boʻlsa — «Telegram'ga yuborish».</p></div><a class="btn gold" href="#/ai">✨ Yangi yaratish</a></div>
    ${l.length?`<div class="flist">${l.map(d=>{const t=TOOLMAP[d.tool]||{e:'📄',n:''};return `<div class="fitem"><a href="#/doc/${d.id}" class="fmain"><span class="ic">${t.e}</span><span><b>${esc(d.title)}</b><small>${esc(t.n)} · ${new Date(d.t).toLocaleDateString('uz')}</small></span></a><button class="icon-btn" data-del="${d.id}" title="Oʻchirish">🗑</button></div>`}).join('')}</div>`
-   :`<div class="empty"><div>📂</div><p>Hali hech narsa yaratilmagan.</p><a class="btn gold" href="#/ai">✨ AI yordamchini ochish</a></div>`}
+   :`<div class="empty"><div><img class="emimg" src="rasmlar/maskot/varaq.webp" alt=""></div><p>Hali hech narsa yaratilmagan.</p><a class="btn gold" href="#/ai">✨ AI yordamchini ochish</a></div>`}
   </div></section>`}
 function bindFiles(){document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.c){DOCS.del(b.dataset.del);route()}else{b.dataset.c=1;b.textContent='✓?';b.title='Yana bosing — oʻchadi';setTimeout(()=>{b.dataset.c='';b.textContent='🗑'},2500)}})}
 
@@ -1939,7 +1939,7 @@ function chkLine(t,n){if(!t||!n||!(t.ok||t.fixed||t.code||t.drop||t.grade||t.tex
   return `<p class="chk noprint">🧮 <span><b>Javoblar dastur bilan hisoblab tekshirildi:</b> ✅ ${ok} ta savol toʻgʻri${fx?` (${fx} tasida AI xatosi tuzatildi)`:''}${rm?` · 🚫 ${rm} ta xato yoki sinfga mos kelmagan savol olib tashlandi`:''}${un?` · 👀 ${un} ta savolni koʻzdan kechiring`:''}</span></p>`}
 function docPage(id){
   const rec=DOCS.get(id);
-  if(!rec)return `<div class="wrap"><div class="empty"><div>🔍</div><p>Fayl topilmadi (u boshqa brauzerda yaratilgan boʻlishi mumkin).</p><a class="btn gold" href="#/fayllar">📁 Mening fayllarim</a></div></div>`;
+  if(!rec)return `<div class="wrap"><div class="empty"><div><img class="emimg" src="rasmlar/maskot/lupa.webp" alt=""></div><p>Fayl topilmadi (u boshqa brauzerda yaratilgan boʻlishi mumkin).</p><a class="btn gold" href="#/fayllar">📁 Mening fayllarim</a></div></div>`;
   const t=TOOLMAP[rec.tool]||{n:'',e:'📄'};
   const extra={test:`<button class="btn ghost" data-a="key">👁 Javoblar</button><button class="btn ghost" data-a="show">🎬 Test-shou</button>`,
     tarqatma:`<button class="btn ghost" data-a="key">👁 Javoblar</button>`,
@@ -2615,14 +2615,14 @@ function matGallery(){return `<div class="wrap fade"><div class="crumbs"><a href
   <div class="mgf"><div class="tabs" id="mgGen"><button data-g="" class="on">Hammasi</button>${Object.entries(MGNAME).map(([k,v])=>`<button data-g="${k}">${v}</button>`).join('')}</div>
    <select id="mgSinf" aria-label="Sinf"><option value="">Barcha sinflar</option>${[1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n}-sinf</option>`).join('')}</select>
    <input id="mgQ" type="search" placeholder="Qidirish…" aria-label="Qidirish"></div>
-  <div class="mgl" id="mgList"><div class="empty"><div>⏳</div><p>Yuklanmoqda…</p></div></div></div>`}
+  <div class="mgl" id="mgList"><div class="empty"><div><img class="emimg" src="rasmlar/maskot/yuklanish.webp" alt=""></div><p>Yuklanmoqda…</p></div></div></div>`}
 function matThumb(m){try{const pg=MATGEN[m.gen]({...MATST[m.gen],...m.opts})[0];return `<div class="mth"><div class="a4">${pg}</div></div>`}catch(e){return '<div class="mth"></div>'}}
 function bindGallery(one){const draw=()=>{const L=MATG.list||[],f=MATG.f,qq=f.q.toLowerCase();
     const res=L.filter(m=>(!f.gen||m.gen===f.gen)&&(!f.sinf||String(m.sinf)===f.sinf)&&(!qq||`${m.title} ${m.author}`.toLowerCase().includes(qq))&&(!one||m.id===one));
     $('#mgList').innerHTML=res.length?res.map(m=>`<article class="mgc" data-id="${esc(m.id)}">${matThumb(m)}<div class="mgb"><div class="mgt"><span class="tag new">${MGNAME[m.gen]||m.gen}</span>${m.sinf?`<span class="tag">${esc(m.sinf)}-sinf</span>`:''}${m.wait?'<span class="tag soon">Tekshiruvda</span>':''}</div>
       <b>${esc(m.title)}</b><small>✍️ ${esc(m.author||'')}${m.prints?` · 🖨 ${m.prints}`:''}</small>
       <div class="mga"><button class="btn gold sm" data-pr="${esc(m.id)}">🖨 Chop etish</button><button class="btn ghost sm" data-ed="${esc(m.id)}">✏️ Moslash</button>${m.mine?`<button class="btn ghost sm" data-del="${esc(m.id)}" aria-label="Oʻchirish">🗑</button>`:`<button class="btn ghost sm" data-rep="${esc(m.id)}" aria-label="Shikoyat" title="Shikoyat">⚑</button>`}</div></div></article>`).join('')
-      :`<div class="empty"><div>📭</div><p>${L.length?'Bu filtr boʻyicha varaq topilmadi.':'Hozircha galereya boʻsh. Birinchi boʻlib varaq ulashing!'}</p><a class="btn gold" href="#/materiallar">📄 Materiallarga</a></div>`;
+      :`<div class="empty"><div><img class="emimg" src="rasmlar/maskot/varaq.webp" alt=""></div><p>${L.length?'Bu filtr boʻyicha varaq topilmadi.':'Hozircha galereya boʻsh. Birinchi boʻlib varaq ulashing!'}</p><a class="btn gold" href="#/materiallar">📄 Materiallarga</a></div>`;
     if(one&&res.length)$('#mgList').insertAdjacentHTML('beforeend','<p style="grid-column:1/-1"><a class="btn ghost" href="#/material/galereya">← Butun galereya</a></p>')};
   const byId=id=>(MATG.list||[]).find(m=>m.id===id);
   $('#mgGen').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;MATG.f.gen=b.dataset.g;$('#mgGen').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
@@ -2639,7 +2639,7 @@ function bindGallery(one){const draw=()=>{const L=MATG.list||[],f=MATG.f,qq=f.q.
       try{await api('/api/mat/report',{id:b.dataset.rep,why,token:AUTH.tok||''});toast('Rahmat! Administrator tekshiradi.')}catch(er){toast(er.message)}}};
   Promise.all([MATBZ?MATBZ:bazaGet('matematika').then(j=>MATBZ=j).catch(()=>null),api('/api/mat/list',{token:AUTH.tok||'',id:one||''})])
     .then(([,j])=>{MATG.list=j.mats||[];if($('#mgList'))draw()})
-    .catch(e=>{if($('#mgList'))$('#mgList').innerHTML=`<div class="empty"><div>⚠️</div><p>${esc(e.message||'Galereyani yuklab boʻlmadi')}</p></div>`})}
+    .catch(e=>{if($('#mgList'))$('#mgList').innerHTML=`<div class="empty"><div><img class="emimg" src="rasmlar/maskot/xafa.webp" alt=""></div><p>${esc(e.message||'Galereyani yuklab boʻlmadi')}</p></div>`})}
 
 function matPage(id,sub){if(id==='xotira'){try{MATST.farq.rejim='xotira'}catch(e){}id='farq'}if(id==='galereya')return matGallery();const m=MATS.find(x=>x.id===id);if(!m||!MATGEN[id])return matHome();
   return `<div class="wrap fade"><div class="crumbs"><a href="#/materiallar">Materiallar</a><span>›</span><span>${m.n}</span></div>
@@ -3006,7 +3006,7 @@ function bindLib(fan){
     const loc=st.filter(s=>(!f||s.fan===f)&&(!sn||String(s.sinf)===sn)&&(!q||`${s.name} ${s.mavzu} ${s.author}`.toLowerCase().includes(q)));
     let bz=[];for(const [fn,sl] of Object.entries(BAZA_FAN)){if(fn===fan||(f&&f!==fn))continue;try{const B=await bazaGet(sl);bz=bz.concat(B.topics.filter(t=>(!sn||(t.sinf||[]).includes(+sn))&&(!q||`${t.name} ${t.bob} ${t.k||''} ${fn}`.toLowerCase().includes(q))).map(t=>bzSet(t,B)))}catch(e){}}
     all=[...remote,...loc,...bz];all.forEach(s=>by[s.id]=s);
-    $('#lList').innerHTML=all.length?all.map(setCard).join(''):`<div class="empty"><div>📭</div><p>Hozircha bu yerda toʻplam yoʻq.${f?' Birinchi boʻlib siz yarating!':''}</p><a class="btn gold" href="#/ai/savollar">✨ AI bilan yaratish</a></div>`;
+    $('#lList').innerHTML=all.length?all.map(setCard).join(''):`<div class="empty"><div><img class="emimg" src="rasmlar/maskot/varaq.webp" alt=""></div><p>Hozircha bu yerda toʻplam yoʻq.${f?' Birinchi boʻlib siz yarating!':''}</p><a class="btn gold" href="#/ai/savollar">✨ AI bilan yaratish</a></div>`;
   }
   ['#lFan','#lSinf','#lSort'].forEach(s=>$(s).onchange=load);let tm;$('#lQ').oninput=()=>{clearTimeout(tm);tm=setTimeout(load,350)};
   $('#libAi').onclick=()=>{PREFILL={tool:'savollar',p:{fan:$('#lFan').value||'Matematika',sinf:$('#lSinf').value||5}}};
@@ -3039,7 +3039,7 @@ function parseLines(t){const items=[],bad=[];t.split('\n').forEach((l,i)=>{l=l.t
 function bindMySets(){
   const by={};
   async function load(){
-    if(!AUTH.tok){$('#mList').innerHTML=`<div class="empty"><div>🔐</div><p>Toʻplamlaringizni koʻrish uchun kiring.</p><button class="btn gold" id="mIn">Telegram orqali kirish</button></div>`;$('#mIn').onclick=async()=>{if(await login())load()};return}
+    if(!AUTH.tok){$('#mList').innerHTML=`<div class="empty"><div><img class="emimg" src="rasmlar/maskot/eshik.webp" alt=""></div><p>Toʻplamlaringizni koʻrish uchun kiring.</p><button class="btn gold" id="mIn">Telegram orqali kirish</button></div>`;$('#mIn').onclick=async()=>{if(await login())load()};return}
     try{const j=await api('/api/sets',{token:AUTH.tok},90000);const l=(j.sets||[]).slice().reverse();
       l.forEach(s=>{s.n=s.items.length;s.mc=s.items.some(i=>i.o);s.kind=setKind(s.items);s.author='';by[s.id]=s});
       $('#mList').innerHTML=l.length?l.map(s=>`<div class="scard"><div class="sct"><span class="ic">${FAN_IC[s.fan]||(s.mc?'📝':'🔢')}</span><div><b>${esc(s.name)}</b><small>${s.fan?esc(s.fan)+' · ':''}${s.n} ta savol${s.mc?' · test':''}</small></div></div>
@@ -3142,7 +3142,7 @@ function bindHw(){
   let list=[];
   async function load(){
     const box=$('#hwList');if(!box)return;
-    if(!AUTH.tok){box.innerHTML=`<div class="empty"><div>🔐</div><p>Uy vazifalarini koʻrish uchun kiring.</p><button class="btn gold" id="hwIn">Telegram orqali kirish</button></div>`;$('#hwIn').onclick=async()=>{if(await login())load()};return}
+    if(!AUTH.tok){box.innerHTML=`<div class="empty"><div><img class="emimg" src="rasmlar/maskot/eshik.webp" alt=""></div><p>Uy vazifalarini koʻrish uchun kiring.</p><button class="btn gold" id="hwIn">Telegram orqali kirish</button></div>`;$('#hwIn').onclick=async()=>{if(await login())load()};return}
     try{const j=await api('/api/hw/list',{token:AUTH.tok},90000);list=j.hw||[];
       box.innerHTML=list.length?list.map((h,hi)=>{const g=GAMES.find(x=>x.id===h.g)||{e:'🎮',n:h.g};const rs=(h.r||[]).slice().reverse();
         const avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.p,0)/rs.length):0;
@@ -3195,6 +3195,7 @@ function heroBoardHtml(){return `<div class="board live" aria-hidden="true">
   <div class="teams"><div class="team a" id="hbA"><span class="lab">Lochinlar</span><span class="hsc">0</span></div><div class="team b" id="hbB"><span class="lab">Burgutlar</span><span class="hsc">0</span></div></div>
   <div class="robo" id="hbRobo"><span>🤖</span><b>Robo bilan ham oʻynash mumkin!</b></div>
   ${roboSvg()}<div class="rbub" id="rbub">Salom! Bugun qaysi oʻyinni oʻynaymiz? 👋</div></div>`}
+let _tp=0;const tipPose0=()=>['salom','koz','fikr','sekundomer','kitob'][_tp%5];
 function heroStart(){
   heroStop();const A=$('#hbA'),B=$('#hbB'),Q=$('#hbQ');if(!A)return;
   const H={a:0,b:0},S={a:0,b:0};let k=0;
@@ -3205,7 +3206,7 @@ function heroStart(){
     const [q,ans]=HB_Q[k++%HB_Q.length];Q.classList.remove('in');void Q.offsetWidth;Q.textContent=`${q} = ?`;Q.classList.add('in');
     at(()=>{const w=Math.random()<.55?'a':'b',el=w==='a'?A:B;H[w]++;S[w]++;
       const f=document.createElement('div');f.className='floor drop';el.appendChild(f);
-      el.classList.remove('win');void el.offsetWidth;el.classList.add('win');el.querySelector('.hsc').textContent=S[w];{const rb=$('#roboSvg');if(rb){rb.classList.remove('jump');void rb.getBoundingClientRect();rb.classList.add('jump')}}
+      el.classList.remove('win');void el.offsetWidth;el.classList.add('win');el.querySelector('.hsc').textContent=S[w];{const rb=$('#roboSvg');if(rb){rb.classList.remove('jump');void rb.getBoundingClientRect();rb.classList.add('jump');mascotPose(rb,'sakra');at(()=>mascotPose(rb,tipPose0()),1300)}}
       Q.textContent=`${q} = ${ans} ✓`;Q.classList.add('ok');at(()=>Q.classList.remove('ok'),900);
       if(H[w]>=6){at(()=>{el.classList.add('champ');burstAt(el,40)},500);at(()=>{A.classList.remove('champ');B.classList.remove('champ');floors(A,1);floors(B,1);H.a=H.b=1;S.a=S.b=0;A.querySelector('.hsc').textContent=0;B.querySelector('.hsc').textContent=0},2600)}
     },1250);
@@ -3213,31 +3214,18 @@ function heroStart(){
   };
   if(REDUCED)return;at(step,900);
   // Robo maskoti
-  const tips=['Salom! Bugun qaysi oʻyinni oʻynaymiz? 👋','Meni raqib qilib koʻring — men moslashaman 😎','AI bir daqiqada test tuzib beradi ✨','Gʻildirak doskaga kim chiqishini hal qiladi 🎡','Kutubxonada boshqa fanlar ham bor 📚'];
+  const tips=['Salom! Bugun qaysi oʻyinni oʻynaymiz? 👋','Meni raqib qilib koʻring — men moslashaman 😎','AI bir daqiqada test tuzib beradi ✨','Gʻildirak doskaga kim chiqishini hal qiladi 🎡','Kutubxonada boshqa fanlar ham bor 📚'],tipPose=['salom','koz','fikr','sekundomer','kitob'];
+  ['salom','koz','fikr','sekundomer','kitob','sakra','kubok'].forEach(p=>{const i=new Image();i.src='rasmlar/maskot/'+p+'.webp'});
   let ti=0;const bub=$('#rbub'),bot=$('#roboSvg');
-  const say=i=>{bub.classList.remove('show');at(()=>{bub.textContent=tips[i];bub.classList.add('show')},250)};
+  const say=i=>{bub.classList.remove('show');at(()=>{bub.textContent=tips[i];mascotPose(bot,tipPose[i]);bub.classList.add('show')},250)};
   at(()=>{bub.classList.add('show');bot.classList.add('wave');at(()=>bot.classList.remove('wave'),1800)},1600);
-  const cyc=()=>{ti=(ti+1)%tips.length;say(ti);at(cyc,5200)};at(cyc,6800);
-  bot.onclick=()=>{ti=(ti+1)%tips.length;say(ti);bot.classList.remove('jump');void bot.getBoundingClientRect();bot.classList.add('jump');try{beep(880)}catch(e){}};
+  const cyc=()=>{ti=(ti+1)%tips.length;_tp=ti;say(ti);at(cyc,5200)};at(cyc,6800);
+  bot.onclick=()=>{ti=(ti+1)%tips.length;_tp=ti;say(ti);bot.classList.remove('jump');void bot.getBoundingClientRect();bot.classList.add('jump');try{beep(880)}catch(e){}};
 }
 function heroStop(){HERO_T.forEach(clearTimeout);HERO_T=[]}
-function roboSvg(){return `<svg id="roboSvg" class="mascot" viewBox="0 0 120 140" role="img" aria-label="Robo">
- <defs><linearGradient id="rbH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#cfd6e6"/></linearGradient>
- <linearGradient id="rbB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8cff"/><stop offset="1" stop-color="#5a5fd6"/></linearGradient></defs>
- <ellipse cx="60" cy="134" rx="30" ry="4" fill="rgba(0,0,0,.18)" class="shadow"/>
- <g class="rb">
-  <line x1="60" y1="10" x2="60" y2="24" stroke="#9aa3b8" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="60" cy="9" r="5.5" fill="#f5b301"/>
-  <rect x="22" y="22" width="76" height="56" rx="20" fill="url(#rbH)" stroke="#aeb7cc" stroke-width="2"/>
-  <rect x="31" y="33" width="58" height="34" rx="14" fill="#16213e"/>
-  <g class="eyes"><ellipse cx="49" cy="50" rx="6" ry="7" fill="#7df9ff"/><ellipse cx="71" cy="50" rx="6" ry="7" fill="#7df9ff"/></g>
-  <path d="M52 60q8 5 16 0" stroke="#7df9ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <circle cx="22" cy="50" r="5" fill="#cfd6e6"/><circle cx="98" cy="50" r="5" fill="#cfd6e6"/>
-  <rect x="34" y="82" width="52" height="38" rx="14" fill="url(#rbB)"/>
-  <circle cx="60" cy="100" r="7" fill="#f5b301"/><text x="60" y="104" font-size="9" text-anchor="middle">🔑</text>
-  <g class="armL"><rect x="18" y="86" width="12" height="28" rx="6" fill="#6c74e6"/></g>
-  <g class="armR"><rect x="90" y="70" width="12" height="28" rx="6" fill="#6c74e6"/><circle cx="96" cy="68" r="7" fill="#cfd6e6"/></g>
-  <rect x="42" y="120" width="12" height="10" rx="4" fill="#4b50b8"/><rect x="66" y="120" width="12" height="10" rx="4" fill="#4b50b8"/>
- </g></svg>`}
+const MPOSE={salom:'salom',koz:'koz',fikr:'fikr',kubok:'kubok',kitob:'kitob',sakra:'sakra',sekundomer:'sekundomer'};
+function roboSvg(){return `<img id="roboSvg" class="mascot" src="rasmlar/maskot/salom.webp" alt="Maskot" width="108" height="auto" draggable="false">`}
+function mascotPose(el,p){if(!el||el.dataset.pose===p)return;el.dataset.pose=p;el.src='rasmlar/maskot/'+p+'.webp'}
 
 /* --- fondagi suzuvchi matematik belgilar --- */
 function mathBg(){const sy=['+','−','×','÷','π','√','=','%','∑','∞','½','x²','△','7','3'];let s='';
@@ -3706,7 +3694,7 @@ function admHover(){
     tip.innerHTML=`${dshort(ser[i].d)} · <b>${nf(vals[i])}</b>`;tip.style.left=Math.max(60,Math.min(r.width-60,X/vb.width*r.width))+'px';tip.style.top=(Y/vb.height*r.height)+'px';tip.classList.add('on');svg.parentNode.classList.add('hov')};
   hitR.onpointermove=move;hitR.onpointerdown=move;hitR.onpointerleave=()=>{tip.classList.remove('on');svg.parentNode.classList.remove('hov');$('#admX').setAttribute('x1',-9);$('#admX').setAttribute('x2',-9);$('#admDot').setAttribute('cx',-20)}}
 async function admLoad(){try{const j=await api('/api/admin/stats',{token:AUTH.tok},90000);ADM.data=j.stat;admDraw()}
-  catch(e){const b=$('#admBody');if(b&&!ADM.data)b.innerHTML=`<div class="empty"><div>⚠️</div><p>${esc(e.message)}</p></div>`;if(/admin/.test(e.message)){store.set('admin',false);adminNav()}}}
+  catch(e){const b=$('#admBody');if(b&&!ADM.data)b.innerHTML=`<div class="empty"><div><img class="emimg" src="rasmlar/maskot/xafa.webp" alt=""></div><p>${esc(e.message)}</p></div>`;if(/admin/.test(e.message)){store.set('admin',false);adminNav()}}}
 window.addEventListener('resize',()=>{clearTimeout(ADM.rt);ADM.rt=setTimeout(()=>{const c=$('#admChart');if(c&&ADM.data){c.innerHTML=admChart(ADM.data.series,ADM.tab);admHover()}},200)});
 function bindAdmin(){if(!isAdmin())return;wake();if(ADM.data)admDraw();admLoad();$('#admRe').onclick=()=>{admLoad();toast('Yangilandi')};
   clearInterval(ADM.timer);ADM.timer=setInterval(()=>{if(!$('#admBody')){clearInterval(ADM.timer);return}if(document.visibilityState==='visible')admLoad()},30000)}

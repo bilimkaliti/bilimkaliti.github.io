@@ -120,7 +120,7 @@ table.mg td{width:44px;height:44px;border:2px solid var(--ink);text-align:center
 .done{display:grid;gap:6px;justify-items:center;text-align:center;font-weight:800}
 .nextBtn{border:0;background:var(--tc);color:#fff;border-radius:10px;padding:8px 18px;font-weight:800;font-size:1.05rem}
 .donebox{position:absolute;inset:0;border-radius:15px;background:color-mix(in srgb,var(--panel) 94%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;z-index:2}
-.donebox .cup{font-size:3.6rem;line-height:1}
+.donebox .cup{font-size:3.6rem;line-height:1}.donebox .cup .mimg{height:7.5rem;width:auto;display:block;margin:0 auto}
 .donebox .pl{font-size:1.8rem;font-weight:800;color:var(--tc)}
 .donebox p{margin:0;color:var(--muted);font-weight:700}
 
@@ -1448,7 +1448,7 @@ function finishTeam(t){
   t.finished=Date.now()-st.start;t.place=++st.order;renderHead(t);
   const total=t.stars.reduce((a,b)=>a+b,0);
   const box=q(t,'.donebox');box.classList.remove('hidden');
-  box.innerHTML=`<div class="cup">${t.place===1?'🏆':'🎖️'}</div><div class="pl">${t.place}-boʻlib chiqdi!</div><p>⭐ ${total}${t.place===1?' + 2 bonus':''}</p><p>Vaqt: ${fmt(t.finished)}</p>`;
+  box.innerHTML=`<div class="cup"><img class="mimg" src="../rasmlar/maskot/${t.place===1?'kubok':'maqtan'}.webp" alt="" draggable="false"></div><div class="pl">${t.place}-boʻlib chiqdi!</div><p>⭐ ${total}${t.place===1?' + 2 bonus':''}</p><p>Vaqt: ${fmt(t.finished)}</p>`;
   snd(t.place===1?'win':'ok');
   if(st.teams.every(x=>x.finished))setTimeout(showFinal,1500);
 }
