@@ -162,6 +162,13 @@ h1,h2,h3{margin:0}
 .hcount small{display:block;font-size:.45em;opacity:.9}
 .roof{position:absolute;left:-8%;right:-8%;bottom:100%;height:28px;background:linear-gradient(#ffe066,#e0a200);clip-path:polygon(10% 100%,50% 0,90% 100%);filter:drop-shadow(0 0 8px rgba(255,210,60,.9))}
 .roof::after{content:"🏆";position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:1.6rem}
+.city{display:flex;justify-content:space-around;align-items:flex-end;opacity:.95}.city img{height:100%;width:auto;max-width:34%;object-fit:contain;object-position:bottom}
+.fl,.fl.v0,.fl.v1,.fl.v2,.fl.vd{background-color:#cfc5b8;background-image:url(../rasmlar/o/qala0.webp);background-size:auto 100%;background-repeat:repeat-x;background-position:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.fl.v1{background-image:url(../rasmlar/o/qala2.webp)}.fl.v2{background-image:url(../rasmlar/o/qala3.webp)}
+.fl.vd{background-image:url(../rasmlar/o/qala4.webp),url(../rasmlar/o/qala0.webp);background-size:auto 100%,auto 100%;background-repeat:no-repeat,repeat-x;background-position:center,center}
+.fl .win,.fl .door{display:none}.fl::after,.fl.top::before{display:none}
+.roof{left:-10%;right:-10%;height:46px;background:url(../rasmlar/o/qala6.webp) center bottom/contain no-repeat;clip-path:none;filter:drop-shadow(0 0 6px rgba(255,210,60,.7))}
+.roof::after{content:"";left:50%;top:-26px;width:26px;height:30px;transform:translateX(-50%);background:url(../rasmlar/o/qala10.webp) center/contain no-repeat;font-size:0}
 .drop{position:absolute;left:50%;top:37px;transform:translateX(-58%);width:min(58%,180px);pointer-events:none;z-index:2}
 .drop .cable{position:absolute;left:58%;bottom:100%;width:2px;background:#333;height:600px}
 .debris{position:absolute;width:10px;height:7px;background:color-mix(in srgb,var(--tc) 50%,#b5643c);border-radius:2px;pointer-events:none;z-index:3}
@@ -198,16 +205,16 @@ h1,h2,h3{margin:0}
 .lane b{color:var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 10px var(--tc)}
 .track{position:relative;height:66px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .track .zone{position:absolute;top:0;bottom:0;right:0;border-radius:0 999px 999px 0;background:linear-gradient(90deg,transparent,rgba(255,110,60,.22));overflow:hidden}
-.rock{position:absolute;width:12px;height:10px;border-radius:45% 55% 50% 40%;background:radial-gradient(circle at 35% 35%,#c89a6a,#6b4a2b);box-shadow:-6px 0 8px rgba(255,140,60,.6);animation:rockf linear infinite}
+.rock{position:absolute;width:30px;height:30px;background:url(../rasmlar/o/kosmos10.webp) center/contain no-repeat;animation:rockf linear infinite}
 @keyframes rockf{from{transform:translate(40px,-14px) rotate(0)}to{transform:translate(-60px,76px) rotate(360deg)}}
 .planet{position:absolute;top:50%;transform:translateY(-50%);border-radius:50%}
-.earth{left:4px;width:44px;height:44px;background:radial-gradient(circle at 35% 30%,#9fe0ff 0,#2f8be0 35%,#1b4fa0 70%,#0d2d66);box-shadow:0 0 14px rgba(80,160,255,.7)}
-.earth::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 30% 20% at 40% 40%,#4fbf5a 60%,transparent 62%),radial-gradient(ellipse 22% 28% at 66% 62%,#4fbf5a 60%,transparent 62%);opacity:.9}
-.moon{right:4px;width:48px;height:48px;background:radial-gradient(circle at 35% 30%,#fffef2,#d9d6c8 45%,#9c998c);box-shadow:0 0 18px rgba(255,250,210,.6),inset -6px -6px 0 rgba(0,0,0,.12)}
-.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 60%,rgba(0,0,0,.18) 0 4px,transparent 5px),radial-gradient(circle at 62% 35%,rgba(0,0,0,.15) 0 6px,transparent 7px),radial-gradient(circle at 65% 72%,rgba(0,0,0,.12) 0 3px,transparent 4px)}
+.earth{left:2px;width:54px;height:54px;border-radius:0;background:url(../rasmlar/o/kosmos6.webp) center/contain no-repeat;box-shadow:none}
+.earth::after{display:none;content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 30% 20% at 40% 40%,#4fbf5a 60%,transparent 62%),radial-gradient(ellipse 22% 28% at 66% 62%,#4fbf5a 60%,transparent 62%);opacity:.9}
+.moon{right:2px;width:52px;height:52px;border-radius:0;background:url(../rasmlar/o/kosmos8.webp) center/contain no-repeat;box-shadow:none}
+.moon::after{display:none;content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 60%,rgba(0,0,0,.18) 0 4px,transparent 5px),radial-gradient(circle at 62% 35%,rgba(0,0,0,.15) 0 6px,transparent 7px),radial-gradient(circle at 65% 72%,rgba(0,0,0,.12) 0 3px,transparent 4px)}
 .rk{position:absolute;top:50%;width:76px;height:34px;transform:translate(-50%,-50%);transition:left .4s linear;z-index:2}
 .spd{height:8px;border-radius:99px;background:rgba(127,127,127,.22);overflow:hidden}.spd i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3ddc97,#ffd23f,#ff4d6d);transition:width .3s}
-.rk svg{width:100%;height:100%;overflow:visible}
+.rk{width:76px;height:34px}.rkimg{position:absolute;left:50%;top:50%;width:62px;height:auto;transform:translate(-50%,-50%) rotate(52deg);filter:drop-shadow(0 0 6px rgba(255,255,255,.25));pointer-events:none}.rk.boost .rkimg{filter:drop-shadow(0 0 10px #ffb347) brightness(1.15);animation:rkj .12s ease-in-out infinite alternate}@keyframes rkj{from{transform:translate(-50%,-50%) rotate(52deg) translate(-2px,0)}to{transform:translate(-50%,-50%) rotate(52deg) translate(3px,0)}}
 .flame{animation:flick .12s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 50%}
 @keyframes flick{from{transform:scaleX(.8)}to{transform:scaleX(1.15)}}
 .rk.boost .flame{animation-duration:.06s;transform:scaleX(2)}
@@ -1380,7 +1387,7 @@ function endGame(){
 const IMPL={};
 
 /* ---------- 1. Minora ---------- */
-const CITY=`<svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><g fill="#4e7fae"><rect x="0" y="70" width="34" height="90"/><rect x="38" y="40" width="26" height="120"/><rect x="68" y="90" width="40" height="70"/><rect x="112" y="55" width="22" height="105"/><rect x="138" y="20" width="30" height="140"/><rect x="172" y="80" width="36" height="80"/><rect x="212" y="50" width="24" height="110"/><rect x="240" y="95" width="60" height="65"/></g><g fill="#ffe79a" opacity=".8"><rect x="44" y="50" width="5" height="6"/><rect x="54" y="66" width="5" height="6"/><rect x="144" y="34" width="5" height="6"/><rect x="156" y="52" width="5" height="6"/><rect x="144" y="76" width="5" height="6"/><rect x="218" y="62" width="5" height="6"/><rect x="226" y="86" width="5" height="6"/><rect x="118" y="70" width="5" height="6"/></g></svg>`;
+const CITY=`<img src="../rasmlar/o/joy2.webp" alt="" draggable="false"><img src="../rasmlar/o/joy0.webp" alt="" draggable="false"><img src="../rasmlar/o/joy1.webp" alt="" draggable="false">`;
 function confetti(box,n=70){
   const C=['#ff4d6d','#ffd23f','#3ddc97','#4cc9f0','#b388ff','#ff9f1c'];
   if(!box.animate)return;
@@ -1399,7 +1406,7 @@ IMPL.minora={
       t.pad=makePad(q(t,'.padw'),{max:PADMAX(),onSubmit:v=>this.ans(t,v)});this.draw(t);this.next(t)});
   },
   next(t){t.q=genQ(cfg.L,BIG());q(t,'.qc').innerHTML=qhtml(t.q);keyUpd()},
-  floorHTML(i,top){const lit=k=>((i*7+k*3)%5)!==0;return `<div class="fl${top?' top':''}">${i===0?`<span class="win${lit(0)?'':' off'}"></span><span class="door"></span><span class="win${lit(2)?'':' off'}"></span>`:[0,1,2].map(k=>`<span class="win${lit(k)?'':' off'}"></span>`).join('')}</div>`},
+  floorHTML(i,top){const lit=k=>((i*7+k*3)%5)!==0;return `<div class="fl v${i===0?'d':i%3}${top?' top':''}">${i===0?`<span class="win${lit(0)?'':' off'}"></span><span class="door"></span><span class="win${lit(2)?'':' off'}"></span>`:[0,1,2].map(k=>`<span class="win${lit(k)?'':' off'}"></span>`).join('')}</div>`},
   draw(t,land){
     const tw=q(t,'.tw');
     tw.innerHTML=Array.from({length:t.h},(_,i)=>this.floorHTML(i,i===t.h-1)).join('')+(t.h>=this.goal?'<div class="roof"></div>':'');
@@ -1457,16 +1464,16 @@ IMPL.xazina={
   build(t){
     const P=this.pts,N=this.N,id=t.i,path=P.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
     const isl=P.map((p,i)=>{const fork=this.forks.includes(i),end=i===N,[x,y]=p,rx=end?30:20,ry=end?13:9;
-      return `<ellipse class="foam" cx="${x}" cy="${y+6}" rx="${rx+7}" ry="${ry+5}" fill="#fff" opacity=".45"/><ellipse cx="${x}" cy="${y+6}" rx="${rx}" ry="${ry}" fill="url(#sand${id})"/><ellipse cx="${x}" cy="${y+3}" rx="${rx*.62}" ry="${ry*.55}" fill="#58b04a" id="g${id}_${i}"/>`+
-        (!end&&i%2===1&&!fork?this.palm(x+6,y+3,.8):'')+
-        (fork?`<g transform="translate(${x} ${y-40})"><g fill="#6b7280"><ellipse cx="0" cy="0" rx="22" ry="9"/><ellipse cx="-12" cy="-5" rx="11" ry="9"/><ellipse cx="9" cy="-7" rx="13" ry="10"/></g><path class="bolt" d="M2 6l-7 12h6l-4 12 11-16h-6l5-8z" fill="#ffd23f"/></g>`:'')+
-        (end?`<g id="chest${id}" transform="translate(${x-14} ${y-20})"><rect x="0" y="10" width="28" height="16" rx="2" fill="#8b5a2b" stroke="#5a3a1a" stroke-width="1.5"/><path id="lid${id}" d="M0 11q14-14 28 0z" fill="#a06a35" stroke="#5a3a1a" stroke-width="1.5"/><rect x="0" y="14" width="28" height="3" fill="#e0b52d"/><rect x="11" y="14" width="6" height="7" rx="1" fill="#e0b52d"/></g>`:'')+
+      const isz=end?64:50,im=end?'orol2':['orol0','orol1','orol2'][i%3];
+      return `<ellipse class="foam" cx="${x}" cy="${y+8}" rx="${isz*.5}" ry="${isz*.2}" fill="#fff" opacity=".35"/><image href="../rasmlar/o/${im}.webp" x="${x-isz/2}" y="${y-isz*.62}" width="${isz}" height="${isz}" preserveAspectRatio="xMidYMax meet"/><ellipse id="g${id}_${i}" cx="${x}" cy="${y}" rx="1" ry="1" fill="#58b04a" opacity="0"/>`+
+        (fork?`<image class="bolt" href="../rasmlar/o/orol9.webp" x="${x-22}" y="${y-62}" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>`:'')+
+        (end?`<g id="chest${id}" transform="translate(${x-18} ${y-46})"><image id="cimg${id}" href="../rasmlar/o/orol5.webp" x="0" y="0" width="36" height="36" preserveAspectRatio="xMidYMid meet"/></g>`:'')+
         `<text x="${x}" y="${y+28}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" opacity=".85">${end?'Xazina':i||'Start'}</text>`+(i>0&&!end?`<g id="cn${id}_${i}"><circle cx="${x}" cy="${y-14}" r="9" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><text x="${x}" y="${y-10}" font-size="12" font-weight="800" fill="#5a3a00" text-anchor="middle">${this.val[i]}</text></g>`:'')}).join('');
     q(t,'.map').innerHTML=`<svg viewBox="0 0 600 210" role="img" aria-label="Xarita"><defs><linearGradient id="sea${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cc0f0"/><stop offset=".6" stop-color="#1b86c8"/><stop offset="1" stop-color="#0f5a9a"/></linearGradient><radialGradient id="sand${id}"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#d9b46a"/></radialGradient><pattern id="wv${id}" width="60" height="22" patternUnits="userSpaceOnUse"><path d="M0 11q15-8 30 0t30 0" stroke="#fff" stroke-width="1.5" opacity=".28" fill="none"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="60 0" dur="5s" repeatCount="indefinite"/></pattern></defs>
       <rect width="600" height="210" fill="url(#sea${id})"/><image href="../rasmlar/oyin/xarita.webp" x="-60" y="-75" width="720" height="405" preserveAspectRatio="xMidYMid slice" opacity=".9"/><rect width="600" height="210" fill="url(#wv${id})"/>
       <g stroke="#fff" stroke-width="2" fill="none" opacity=".8"><path d="M0 0l6 4 6-4"><animateTransform attributeName="transform" type="translate" from="-40 30" to="640 20" dur="22s" repeatCount="indefinite"/></path><path d="M0 0l5 3 5-3"><animateTransform attributeName="transform" type="translate" from="-80 50" to="640 40" dur="28s" repeatCount="indefinite"/></path></g>
       <path d="${path}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/>${isl}
-      <g class="ship" id="ship${id}" style="transform:translate(${P[0][0]}px,${P[0][1]-8}px)"><g class="bob"><path d="M-17 0h34l-6 9h-22z" fill="#7a4a29" stroke="#4e2c16" stroke-width="1.5"/><rect x="-1" y="-30" width="2.5" height="30" fill="#4e2c16"/><path d="M2-28l15 22h-15z" fill="#fff"/><path d="M-1-27l-13 21h13z" fill="#f2f2f2"/><path d="M2-30l10 3-10 3z" style="fill:${t.color}"/><rect x="-12" y="2" width="24" height="2.5" style="fill:${t.color}"/></g></g></svg>`;
+      <g class="ship" id="ship${id}" style="transform:translate(${P[0][0]}px,${P[0][1]-8}px)"><g class="bob"><image href="../rasmlar/o/orol3.webp" x="-24" y="-38" width="48" height="48" preserveAspectRatio="xMidYMax meet"/><rect x="-14" y="8" width="28" height="3" rx="1.5" style="fill:${t.color}"/></g></g></svg>`;
     this.upd(t);
   },
   upd(t){
@@ -1477,8 +1484,8 @@ IMPL.xazina={
     q(t,'.sc').textContent=`🏝️ ${Math.min(t.pos,this.N)} / ${this.N} · 🪙 ${t.coins}`;
   },
   flash(t){const m=q(t,'.map'),f=document.createElement('div');f.className='flashfx';m.appendChild(f);setTimeout(()=>f.remove(),800);m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')},
-  win(t){const lid=$('#lid'+t.i);if(lid)lid.setAttribute('d','M0 11l4-16h20l4 16z');
-    const ch=$('#chest'+t.i);if(ch)ch.insertAdjacentHTML('beforeend','<g><circle cx="9" cy="9" r="4" fill="#ffd23f"/><circle cx="16" cy="8" r="4" fill="#ffe066"/><circle cx="21" cy="10" r="3.5" fill="#ffd23f"/><circle cx="14" cy="4" r="12" fill="#ffe066" opacity=".35"/></g>');
+  win(t){const ci=$('#cimg'+t.i);if(ci)ci.setAttribute('href','../rasmlar/o/orol4.webp');
+    
     confetti(q(t,'.map'))},
   step(t){this.newQ(t)},
   newQ(t){t.q=genQ(cfg.L,BIG());q(t,'.qc').innerHTML=qhtml(t.q);keyUpd()},
@@ -1494,7 +1501,7 @@ IMPL.xazina={
 };
 
 /* ---------- 3. Raketa poygasi ---------- */
-const ROCKET=c=>`<svg viewBox="-40 -17 80 34" aria-hidden="true"><g class="flame"><path d="M-22 0q-14-9-22 0q8 9 22 0z" fill="#ff7a1a"/><path d="M-22 0q-9-5-14 0q5 5 14 0z" fill="#ffe066"/></g><path d="M-24-9h8l-6-8h-6z" style="fill:${c}"/><path d="M-24 9h8l-6 8h-6z" style="fill:${c}"/><path d="M-24-8h34q16 2 24 8q-8 6-24 8h-34z" fill="#eef1f7" stroke="#9aa3b5" stroke-width="1.2"/><path d="M18-5.5q9 2 16 5.5q-7 3.5-16 5.5z" fill="#e5484d"/><circle cx="4" cy="0" r="5" fill="#9fdcff" stroke-width="2.5" style="stroke:${c}"/><rect x="-20" y="-1.5" width="14" height="3" style="fill:${c}"/></svg>`;
+const ROCKET=c=>{const i=Math.max(0,TC.indexOf(c));return `<img class="rkimg" src="../rasmlar/o/kosmos${[1,0,5,4][i%4]}.webp" alt="" draggable="false">`};
 IMPL.raketa={
   VMAX:.6,
   start(st,G){
