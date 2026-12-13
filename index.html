@@ -148,7 +148,7 @@ html.nofx .btn.gold.big::after{animation:none;display:none}
 /* subjects & tools */
 .subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .subj{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;align-items:center;gap:12px;font-weight:800}
-.subj .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--bg2)}
+.fi{width:100%;height:100%;object-fit:contain;display:block}.wzfan span .fi{width:28px;height:28px}.subj .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--bg2)}
 .subj.mathcard{grid-column:span 2;flex-direction:column;align-items:stretch;gap:10px;border-color:var(--gold)}
 .subj.mathcard .mt{display:flex;align-items:center;gap:12px}
 .gch{display:flex;gap:6px;flex-wrap:wrap}.gch a{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);font-weight:900;transition:transform .12s,background .12s}.gch a:hover{background:var(--gold);transform:translateY(-2px)}
@@ -1076,7 +1076,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .a4,.a4p{background:#fff;color:#111;font-family:Nunito,Arial,sans-serif;padding:45px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:14px}
 .a4 .mh,.a4p .mh{position:relative;display:flex;align-items:center;gap:12px;padding:0 0 10px;border-bottom:3px solid #1d2433;box-shadow:0 3px 0 #fff,0 5px 0 #ffd43b}
 .a4 .mh .mhi,.a4p .mh .mhi{flex:none;width:54px;height:54px;border-radius:16px;background:#fff8db;border:2.5px solid #1d2433;display:grid;place-items:center;transform:rotate(-6deg)}
-.a4 .mh .mhi svg,.a4p .mh .mhi svg{width:40px;height:40px}
+.a4 .mh .mhi svg,.a4p .mh .mhi svg{width:40px;height:40px}.a4 .mh .mhi img,.a4p .mh .mhi img{width:42px;height:42px;object-fit:contain}
 .a4 .mh .mht,.a4p .mh .mht{flex:1;min-width:0;padding-right:64px}
 .a4 .mh b,.a4p .mh b{display:block;font-family:BKSarlavha,Nunito,Arial,sans-serif;font-size:31px;font-weight:800;line-height:1.05;color:#1d2433;letter-spacing:.2px}
 .a4 .mh b.bub,.a4p .mh b.bub{font-size:37px;color:#fff;letter-spacing:.8px;padding:2px 4px 0 3px;text-shadow:2.40px 0.00px 0 #1d2433,2.22px 0.92px 0 #1d2433,1.70px 1.70px 0 #1d2433,0.92px 2.22px 0 #1d2433,0.00px 2.40px 0 #1d2433,-0.92px 2.22px 0 #1d2433,-1.70px 1.70px 0 #1d2433,-2.22px 0.92px 0 #1d2433,-2.40px 0.00px 0 #1d2433,-2.22px -0.92px 0 #1d2433,-1.70px -1.70px 0 #1d2433,-0.92px -2.22px 0 #1d2433,-0.00px -2.40px 0 #1d2433,0.92px -2.22px 0 #1d2433,1.70px -1.70px 0 #1d2433,2.22px -0.92px 0 #1d2433,4px 5px 0 #1d2433,3px 4px 0 #1d2433}
@@ -2389,7 +2389,8 @@ const MDOO={
 const MDSPARK=`<svg viewBox="0 0 58 30" aria-hidden="true"><g stroke="#1d2433" stroke-width="1.8" stroke-linejoin="round"><path d="M14 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffd43b"/><path d="M42 12l1.4 4 4 1.4-4 1.4L42 23l-1.4-4.2-4-1.4 4-1.4z" fill="#fff"/></g><circle cx="52" cy="6" r="2.4" fill="#1d2433"/><circle cx="28" cy="25" r="1.8" fill="#1d2433"/></svg>`;
 const MDRULE=[[/javob/i,'kalit'],[/qochish|escape/i,'qulf'],[/soʻz qidir|qidiruv/i,'lupa'],[/tezkor/i,'raketa'],[/butun son/i,'plyus'],[/karra/i,'hisob'],[/misol|mental/i,'hisob'],[/rang/i,'palitra'],[/diktant/i,'quloq'],[/sudoku|summa/i,'katak'],[/shifr|kod/i,'kalit'],[/soat|vaqt/i,'soat'],[/farq|ortiqcha|yashirin/i,'lupa'],[/xotira/i,'chiroq'],[/sanab|sana/i,'hisob'],[/nuqta|husnixat/i,'qalam'],[/qator|mantiq/i,'jumboq'],[/boʻgʻin|xato/i,'abc'],[/oʻqish|matn|maqol|hisobot/i,'kitob'],[/topishmoq|ha yoki/i,'savol'],[/ingliz|rus/i,'globus'],[/kartochka/i,'abc'],[/yulduz|stiker|ragʻbat/i,'yulduz'],[/diplom|yorliq/i,'kubok']];
 const mdIcon=t=>{for(const [re,k] of MDRULE)if(re.test(t))return k;return 'yulduz'};
-const mdSvg=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${MDOO[k]||MDOO.yulduz}</svg>`;
+const MDK_IDX=['qalam', 'kitob', 'yulduz', 'palitra', 'soat', 'lupa', 'kalit', 'qulf', 'raketa', 'chiroq', 'jumboq', 'hisob', 'katak', 'abc', 'globus', 'quloq', 'yurak', 'kubok', 'plyus', 'savol'];
+const mdSvg=k=>`<img src="rasmlar/o/vk${Math.max(0,MDK_IDX.indexOf(k)<0?2:MDK_IDX.indexOf(k))}.webp" alt="" draggable="false">`;
 const matHead=(t,sub,ic)=>{t=String(t);const k=ic||mdIcon(t);return `<div class="mh"><div class="mhi">${mdSvg(k)}</div><div class="mht"><b${t.length<=24&&!/javob/i.test(t)?' class="bub"':''}>${esc(t)}</b>${sub?`<span>${esc(sub)}</span>`:''}</div><small>bilimkaliti.github.io<br>Kanal: t.me/bilimkaliti_uz</small><div class="mhs"><img src="rasmlar/maskot/kalit.webp" alt=""></div></div>`};
 const MSTAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6 6.5.7-4.8 4.4 1.3 6.4L12 16.8 6.2 20l1.3-6.4-4.8-4.4 6.5-.7z" fill="#fff" stroke="#1d2433" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 const matName=on=>on?`<div class="mn"><span class="nb">Ism: <i style="width:250px"></i></span><span class="nb">Sinf: <i style="width:56px"></i></span><span class="nb">Sana: <i style="width:96px"></i></span><span class="st">${MSTAR+MSTAR+MSTAR}</span></div>`:'';
@@ -2679,15 +2680,7 @@ function nyInit(){const on=NY&&!store.get('nyoff',false),h=document.documentElem
   // orqa qatlam: sahifa matni va kartalari ortida yogʻadi
   const cb=document.createElement('canvas');cb.id='nySnowB';cb.setAttribute('aria-hidden','true');document.body.prepend(cb);
   // qor parchalari: 3 xil olti burchakli kristall, oldindan chizib qoʻyiladi (tez ishlaydi)
-  const SPR=[0,1,2].map(k=>{const S=128,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d');g.translate(S/2,S/2);
-    g.lineCap=g.lineJoin='round';const L=58,br=(y,l)=>{g.moveTo(0,-y);g.lineTo(-l*.8,-y-l*.62);g.moveTo(0,-y);g.lineTo(l*.8,-y-l*.62)};
-    const arm=()=>{g.beginPath();g.moveTo(0,-5);g.lineTo(0,-L);
-      if(k===0){br(16,14);br(29,17);br(42,11);br(51,6)}
-      else if(k===1){br(22,20);br(40,13);g.moveTo(-6,-L+4);g.lineTo(0,-L-3);g.lineTo(6,-L+4)}
-      else{br(12,8);br(24,16);br(36,19);br(48,10)}g.stroke()};
-    const hex=r=>{g.beginPath();for(let i=0;i<6;i++){const t=i*Math.PI/3;g.lineTo(Math.sin(t)*r,-Math.cos(t)*r)}g.closePath();g.stroke()};
-    for(const [w,col] of [[8,'rgba(60,115,210,.9)'],[3.6,'#ffffff']]){g.strokeStyle=col;g.lineWidth=w;for(let i=0;i<6;i++){arm();g.rotate(Math.PI/3)}hex(k===1?11:8)}
-    return cv});
+  const SPR=[0,1,2].map(()=>{const i=new Image();i.src='rasmlar/o/ny0.webp';return i});
   const x=c.getContext('2d'),xb=cb.getContext('2d');let W,H,F=[];
   const mk=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,s:11+z*z*15,v:.35+z*.9,w:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.025,k:Math.floor(Math.random()*3),o:.8+z*.2,b:z<.6}};
   const sz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=cb.width=W*d;c.height=cb.height=H*d;
@@ -2696,7 +2689,7 @@ function nyInit(){const on=NY&&!store.get('nyoff',false),h=document.documentElem
   const step=t=>{nyInit.raf=requestAnimationFrame(step);if(document.hidden||document.body.classList.contains('brd-on')||document.body.classList.contains('matprint'))return;
     const dt=Math.min(50,t-(last||t))/16.7,d=Math.min(2,devicePixelRatio||1);last=t;for(const g of [x,xb]){g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H)}
     for(const f of F){f.y+=f.v*dt;f.w+=.018*dt;f.x+=Math.sin(f.w)*.5*dt;f.a+=f.va*dt;if(f.y>H+f.s){Object.assign(f,mk(-f.s))}
-      const g=f.b?xb:x;g.setTransform(d,0,0,d,0,0);g.translate(f.x,f.y);g.rotate(f.a);g.globalAlpha=f.o;g.drawImage(SPR[f.k],-f.s/2,-f.s/2,f.s,f.s)}
+      const g=f.b?xb:x;g.setTransform(d,0,0,d,0,0);g.translate(f.x,f.y);g.rotate(f.a);g.globalAlpha=f.o;if(SPR[0].complete&&SPR[0].naturalWidth)g.drawImage(SPR[0],-f.s/2,-f.s/2,f.s,f.s)}
     x.globalAlpha=xb.globalAlpha=1};
   nyInit.raf=requestAnimationFrame(step)}
 /* 🎄 gulchambar: osilib turgan sim va navbat bilan yonib-oʻchadigan chiroqlar (har biri oʻz rangida nur sochadi) */
@@ -2915,7 +2908,7 @@ function bindDraw(){
 let STATIC_SETS=null;
 async function staticSets(){if(STATIC_SETS)return STATIC_SETS;try{const r=await fetch('games/sets.json?v='+Date.now());STATIC_SETS=r.ok?await r.json():[]}catch(e){STATIC_SETS=[]}
   STATIC_SETS=STATIC_SETS.map(s=>({id:'k-'+s.id,name:s.name,fan:s.fan,sinf:s.sinf,mavzu:s.mavzu||'',author:s.author||'Bilim Kaliti',n:s.items.length,mc:s.items.some(i=>i.o),kind:setKind(s.items),plays:null,items:s.items,fixed:1}));return STATIC_SETS}
-const FAN_IC={'Matematika':'🧮','Algebra':'📐','Geometriya':'📏','Boshlangʻich taʼlim':'🎒','Ona tili va adabiyot':'📖','Ingliz tili':'🔤','Rus tili':'🗣️','Tabiiy fan':'🌿','Fizika':'⚛️','Kimyo':'🧪','Biologiya':'🧬','Tarix':'🏛️','Geografiya':'🗺️','Informatika':'💻','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'🎵','Tasviriy sanʼat':'🎨','Jismoniy tarbiya':'⚽'};
+const FAN_IC={'Matematika':'<img class="fi" src="rasmlar/o/fn0.webp" alt="" draggable="false">','Algebra':'<img class="fi" src="rasmlar/o/fn0.webp" alt="" draggable="false">','Geometriya':'📏','Boshlangʻich taʼlim':'<img class="fi" src="rasmlar/o/fn11.webp" alt="" draggable="false">','Ona tili va adabiyot':'<img class="fi" src="rasmlar/o/fn1.webp" alt="" draggable="false">','Ingliz tili':'<img class="fi" src="rasmlar/o/fn2.webp" alt="" draggable="false">','Rus tili':'<img class="fi" src="rasmlar/o/fn3.webp" alt="" draggable="false">','Tabiiy fan':'<img class="fi" src="rasmlar/o/fn4.webp" alt="" draggable="false">','Fizika':'⚛️','Kimyo':'🧪','Biologiya':'<img class="fi" src="rasmlar/o/fn4.webp" alt="" draggable="false">','Tarix':'<img class="fi" src="rasmlar/o/fn5.webp" alt="" draggable="false">','Geografiya':'<img class="fi" src="rasmlar/o/fn6.webp" alt="" draggable="false">','Informatika':'<img class="fi" src="rasmlar/o/fn7.webp" alt="" draggable="false">','Huquq':'⚖️','Iqtisodiyot':'💰','Tarbiya':'🤝','Texnologiya':'🛠️','Musiqa':'<img class="fi" src="rasmlar/o/fn9.webp" alt="" draggable="false">','Tasviriy sanʼat':'<img class="fi" src="rasmlar/o/fn8.webp" alt="" draggable="false">','Jismoniy tarbiya':'<img class="fi" src="rasmlar/o/fn10.webp" alt="" draggable="false">'};
 const fanSlug=f=>encodeURIComponent(f);
 const itKind=it=>it.o?'mc':'t' in it?'tf':'b' in it?'pair':it.s?'order':it.g?'group':'num';
 const setKind=items=>{const k=new Set((items||[]).map(itKind));return k.size===1?[...k][0]:k.has('mc')?'mc':'mix'};
