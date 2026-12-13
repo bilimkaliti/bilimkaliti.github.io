@@ -167,25 +167,23 @@ function genDiplom(o){const tur=DIP[o.tur]?o.tur:'diplom',T=DIP[tur],[c,bg,lt]=D
   const body=tur==='minnat'
     ?`<div style="font-size:21px;font-weight:600;color:#444;line-height:1.55;max-width:86%;margin-top:22px">Sizga <b style="color:#1d2433">${E(why)}</b><br>samimiy minnatdorchilik bildiramiz.</div>`
     :`<div style="font-size:25px;font-weight:800;color:#1d2433;line-height:1.4;max-width:86%;margin-top:22px">${E(why)}</div><div style="font-size:21px;font-weight:700;color:#555;margin-top:8px">${T[2]}</div>`;
-  return[`<div style="position:relative;box-sizing:border-box;height:985px;border:3px solid ${c};outline:1.5px solid ${c};outline-offset:-12px;background:${bg};padding:56px 56px 44px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden">
-    ${corner('left:14px;top:14px')}${corner('right:14px;top:14px;transform:scaleX(-1)')}${corner('left:14px;bottom:14px;transform:scaleY(-1)')}${corner('right:14px;bottom:14px;transform:scale(-1,-1)')}
-    <svg viewBox="-50 -50 100 100" width="520" height="520" style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);opacity:.05" aria-hidden="true"><polygon points="0,-46 11,-15 44,-14 18,6 27,38 0,19 -27,38 -18,6 -44,-14 -11,-15" fill="${c}"/></svg>
-    <div style="position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%">
-    <div style="font-size:18px;font-weight:800;color:#555;letter-spacing:.5px;min-height:24px">${E(sch)}</div>
-    <div style="margin-top:10px">${medal}</div>
-    <div style="font-size:${T[0].length>10?40:64}px;font-weight:900;color:${c};letter-spacing:${T[0].length>10?2:6}px;line-height:1.05;margin-top:6px">${T[0]}</div>
-    <div style="width:180px;height:3px;background:linear-gradient(90deg,transparent,${c},transparent);margin:14px 0 4px"></div>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;padding-bottom:30px">
-    <div style="font-size:22px;font-weight:700;color:#555">${T[1]}</div>
-    ${nameLine}${body}</div>
-    <div style="width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:16px;font-size:16px;font-weight:700;color:#333">
-      <div style="text-align:left;line-height:2.1">Sana: ______________<br>${yr?E(yr)+' oʻquv yili':''}</div>
-      <div style="width:84px;height:84px;border:2px dashed #999;border-radius:50%;display:grid;place-items:center;color:#999;font-size:14px">M.Oʻ.</div>
-      <div style="text-align:right;line-height:2.1">Sinf rahbari: ______________<br>Direktor: ______________</div>
-    </div></div></div>`]}
+  const hue={oltin:0,kok:170,yashil:80,qizil:-25}[o.rang]||0,two=o.varaq!=='1';
+  const card=`<div style="position:relative;width:1000px;height:667px;background:#fff;overflow:hidden;font-family:Nunito,Arial,sans-serif"><img src="rasmlar/o/ramka.webp" alt="" draggable="false" style="position:absolute;inset:0;width:1000px;height:667px;${hue?`filter:hue-rotate(${hue}deg) saturate(1.05)`:''}">
+    <div style="position:absolute;left:150px;top:132px;width:700px;height:350px;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <div style="font-size:17px;font-weight:800;color:#555;min-height:22px">${E(sch)}</div>
+      <div style="font-size:${T[0].length>10?42:62}px;font-weight:900;color:${c};letter-spacing:${T[0].length>10?2:6}px;line-height:1.05;margin-top:2px">${T[0]}</div>
+      <div style="width:180px;height:3px;background:linear-gradient(90deg,transparent,${c},transparent);margin:8px 0 4px"></div>
+      <div style="font-size:20px;font-weight:700;color:#555">${T[1]}</div>
+      <div style="font-size:${nm.length>28?30:38}px;font-weight:900;color:#1d2433;border-bottom:2.5px solid #1d2433;min-width:78%;padding:8px 0 2px;line-height:1.15">${nm?E(nm)+(tur==='minnat'?'!':''):'&nbsp;'}</div>${nm?'':'<div style="font-size:13px;color:#777;margin-top:2px">(ism va familiya)</div>'}
+      ${tur==='minnat'?`<div style="font-size:19px;font-weight:600;color:#444;line-height:1.45;max-width:94%;margin-top:12px">Sizga <b style="color:#1d2433">${E(why)}</b> samimiy minnatdorchilik bildiramiz.</div>`:`<div style="font-size:22px;font-weight:800;color:#1d2433;line-height:1.35;max-width:94%;margin-top:12px">${E(why)}</div><div style="font-size:18px;font-weight:700;color:#555;margin-top:4px">${T[2]}</div>`}
+    </div>
+    <div style="position:absolute;left:175px;top:490px;width:230px;font-size:14px;font-weight:700;color:#333;line-height:1.9">Sana: ____________<br>${yr?E(yr)+' oʻquv yili':'&nbsp;'}</div>
+    <div style="position:absolute;right:175px;top:490px;width:230px;font-size:14px;font-weight:700;color:#333;line-height:1.9;text-align:right">Sinf rahbari: ____________<br>Direktor: ____________</div></div>`;
+  if(two)return[`<div style="height:985px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;overflow:hidden">${[0,1].map(()=>`<div style="width:690px;height:460px"><div style="transform:scale(.69);transform-origin:0 0">${card}</div></div>`).join('')}</div>`];
+  return[`<div style="height:985px;position:relative;overflow:hidden"><div style="position:absolute;left:50%;top:0;width:1000px;height:667px;transform-origin:0 0;transform:translate(328px,0) rotate(90deg) scale(.985)">${card}</div></div>`]}
 reg('diplom',{e:'🏆',n:'Diplom va minnatdorchilik',d:'Chop etishga tayyor diplom, minnatdorchilik xati va faxriy yorliq. Ism, sabab, maktab va rangni oʻzingiz kiritasiz.',c:'#e67700'},
-  {tur:'diplom',rang:'oltin',ism:'',sabab:'',maktab:'',yil:''},genDiplom,
-  (o,F)=>F.two(F.sel('tur','Hujjat',[['diplom','Diplom'],['minnat','Minnatdorchilik xati'],['yorliq','Faxriy yorliq']]),F.sel('rang','Rang',[['oltin','Oltin'],['kok','Koʻk'],['yashil','Yashil'],['qizil','Qizil']]))+F.txt('ism','Ism va familiya <em>(boʻsh qolsa — qoʻlda yoziladi)</em>',50)+F.txt('sabab','Nima uchun <em>(boʻsh qolsa — tayyor matn)</em>',90)+F.two(F.txt('maktab','Maktab',50),F.txt('yil','Oʻquv yili',12)),
+  {tur:'diplom',rang:'oltin',varaq:'2',ism:'',sabab:'',maktab:'',yil:''},genDiplom,
+  (o,F)=>F.two(F.sel('tur','Hujjat',[['diplom','Diplom'],['minnat','Minnatdorchilik xati'],['yorliq','Faxriy yorliq']]),F.sel('rang','Rang',[['oltin','Oltin'],['kok','Koʻk'],['yashil','Yashil'],['qizil','Qizil']]))+F.sel('varaq','Varaqda',[['2','2 ta (qirqib olinadi)'],['1','1 ta (varaqni burib chop eting)']])+F.txt('ism','Ism va familiya <em>(boʻsh qolsa — qoʻlda yoziladi)</em>',50)+F.txt('sabab','Nima uchun <em>(boʻsh qolsa — tayyor matn)</em>',90)+F.two(F.txt('maktab','Maktab',50),F.txt('yil','Oʻquv yili',12)),
   o=>`${(DIP[o.tur]||DIP.diplom)[0].charAt(0)+(DIP[o.tur]||DIP.diplom)[0].slice(1).toLowerCase()}${o.ism?': '+o.ism:''}`);
 
 /* ===================== 3. INGLIZ VA RUS TILI SOʻZLARI ===================== */
