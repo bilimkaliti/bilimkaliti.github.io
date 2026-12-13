@@ -2689,9 +2689,9 @@ function nyInit(){const on=NY&&!store.get('nyoff',false),h=document.documentElem
     for(const [w,col] of [[8,'rgba(60,115,210,.9)'],[3.6,'#ffffff']]){g.strokeStyle=col;g.lineWidth=w;for(let i=0;i<6;i++){arm();g.rotate(Math.PI/3)}hex(k===1?11:8)}
     return cv});
   const x=c.getContext('2d'),xb=cb.getContext('2d');let W,H,F=[];
-  const mk=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,s:13+z*z*19,v:.35+z*.9,w:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.025,k:Math.floor(Math.random()*3),o:.8+z*.2,b:z<.6}};
+  const mk=y=>{const z=Math.random();return {x:Math.random()*W,y:y??Math.random()*H,s:11+z*z*15,v:.35+z*.9,w:Math.random()*6.28,a:Math.random()*6.28,va:(Math.random()-.5)*.025,k:Math.floor(Math.random()*3),o:.8+z*.2,b:z<.6}};
   const sz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=cb.width=W*d;c.height=cb.height=H*d;
-    const n=Math.round(Math.min(150,W*H/9500));while(F.length<n)F.push(mk());F.length=n};
+    const n=Math.round(Math.min(70,W*H/20000));while(F.length<n)F.push(mk());F.length=n};
   sz();addEventListener('resize',sz);let last=0;
   const step=t=>{nyInit.raf=requestAnimationFrame(step);if(document.hidden||document.body.classList.contains('brd-on')||document.body.classList.contains('matprint'))return;
     const dt=Math.min(50,t-(last||t))/16.7,d=Math.min(2,devicePixelRatio||1);last=t;for(const g of [x,xb]){g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H)}
