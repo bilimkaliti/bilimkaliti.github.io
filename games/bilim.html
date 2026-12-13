@@ -484,7 +484,7 @@ function startGame(){
 function finish(){if(G.over)return;G.over=true;stopTimer();clearInterval(G.clk);
   const r=G.teams.slice().sort((a,b)=>b.score-a.score),top=r[0].score,win=r.filter(t=>t.score===top);
   $('#endT').textContent=G.teams.length===1?`Natija: ${top} ball`:win.length>1?'Durang! 🤝':`🏆 ${win[0].name} gʻolib!`;
-  $('#res').innerHTML=r.map((t,i)=>`<div style="--tc:${t.c}"><span>${i===0&&top>0?'🥇 ':i===1?'🥈 ':i===2?'🥉 ':''}${esc(t.name)}</span><b>${t.score}</b></div>`).join('');
+  $('#res').innerHTML=r.map((t,i)=>`<div style="--tc:${t.c}"><span>${(i===0&&top>0)||i===1||i===2?`<img src="../rasmlar/o/md${i}.webp" alt="" draggable="false" style="height:1.2em;width:auto;vertical-align:-.22em"> `:''}${esc(t.name)}</span><b>${t.score}</b></div>`).join('');
   {const m=new Map();G.wr.forEach(x=>{const e=m.get(x.q)||{...x,n:0};e.n++;m.set(x.q,e)});const L=[...m.values()].sort((a,b)=>b.n-a.n).slice(0,5);
   const old=$('#end .rev');if(old)old.remove();if(L.length)$('#res').insertAdjacentHTML('afterend',`<div class="rev"><h4>📚 Takrorlaymiz</h4><ol>${L.map(x=>`<li>${esc(x.q)}<br><small>→ ${esc(x.a)}${x.n>1?` · ${x.n} marta xato`:''}</small></li>`).join('')}</ol></div>`)}
   $('#end').classList.remove('hidden');snd('win');const w=innerWidth;burst(w*.3,innerHeight*.35,70,2.2);setTimeout(()=>burst(w*.7,innerHeight*.35,70,2.2),250)}

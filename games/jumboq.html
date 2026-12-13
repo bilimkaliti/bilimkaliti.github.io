@@ -218,7 +218,7 @@ function buildMaze(T){const {n,Q,edge,key}=T.mz,pb=T.el.querySelector('.pb'),C=2
 /* --- yakun --- */
 function finish(T){if(G.done)return;G.done=true;T.el.classList.add('won');clearInterval(tick);const s=Math.floor((Date.now()-G.t0)/1000);
   const rank=G.teams.slice().sort((a,b)=>(b===T)-(a===T)||(S.mode==='qidiruv'?b.found.size-a.found.size:b.step-a.step));
-  setTimeout(()=>{$('#wt').textContent=`${T.nm} gʻolib!`;$('#wl').innerHTML=rank.map((t,i)=>`<li style="color:${t.col}">${['🥇','🥈','🥉','4️⃣'][i]} ${esc(t.nm)} — ${S.mode==='qidiruv'?t.found.size+' / '+t.need+' soʻz':t.step+' / '+t.need+' qadam'}${i?'':` · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}</li>`).join('');$('#win').style.display='flex';fx('spark',$('#win .cup'))},700)}
+  setTimeout(()=>{$('#wt').textContent=`${T.nm} gʻolib!`;$('#wl').innerHTML=rank.map((t,i)=>`<li style="color:${t.col}">${i<3?`<img src="../rasmlar/o/md${i}.webp" alt="" draggable="false" style="height:1.2em;width:auto;vertical-align:-.22em">`:'4️⃣'} ${esc(t.nm)} — ${S.mode==='qidiruv'?t.found.size+' / '+t.need+' soʻz':t.step+' / '+t.need+' qadam'}${i?'':` · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}</li>`).join('');$('#win').style.display='flex';fx('spark',$('#win .cup'))},700)}
 $('#go').onclick=start;$('#again').onclick=start;$('#toSetup').onclick=()=>{$('#win').style.display='none';$('#game').style.display='none';$('#setup').style.display='flex';drawSetup()};
 (function(){const b=$('#fsBtn'),lab=()=>b.textContent=document.fullscreenElement?'🗗 Kichik ekran':'⛶ Toʻliq ekran';b.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};document.addEventListener('fullscreenchange',lab)})();
 drawSetup();

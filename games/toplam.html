@@ -1376,7 +1376,7 @@ function endGame(){
   else if(hasRobo&&!win.some(r=>r.t.robo))$('#winTitle').textContent=(win.length>1?'Durang: '+win.map(r=>r.t.name).join(' va '):`Gʻolib: ${win[0].t.name}`)+' — Robo yengildi! 🎉';
   else $('#winTitle').textContent=win.length>1?'Durang: '+win.map(r=>r.t.name).join(' va '):`Gʻolib: ${win[0].t.name}`;
   let place=0,prev=null;
-  $('#rank').innerHTML=rows.map((r,i)=>{if(r.score!==prev){place=i+1;prev=r.score}return `<div style="--tc:${r.t.color}"><span class="pl">${['🥇','🥈','🥉'][place-1]||place}</span><span><b>${esc(r.t.name)}</b><small>${r.detail}</small></span><span class="pts">${r.score}</span></div>`}).join('');
+  $('#rank').innerHTML=rows.map((r,i)=>{if(r.score!==prev){place=i+1;prev=r.score}return `<div style="--tc:${r.t.color}"><span class="pl">${place<=3?`<img src="../rasmlar/o/md${place-1}.webp" alt="" draggable="false" style="height:1.3em;width:auto;vertical-align:-.25em">`:place}</span><span><b>${esc(r.t.name)}</b><small>${r.detail}</small></span><span class="pts">${r.score}</span></div>`}).join('');
   try{S.game.after&&S.game.after(rows)}catch(e){}
   $('#final').classList.remove('hidden');snd('win');
   try{reportKey(reportText(rows),true,'report')}catch(e){}

@@ -409,7 +409,7 @@ function advMap(a){const N=a.stops,done=a.done.length,W=1000,rowN=Math.min(N,N<=
     <g transform="translate(${end[0].toFixed(0)} ${end[1].toFixed(0)})"><circle r="44" fill="#ffd43b" opacity=".35"/><text y="14" text-anchor="middle" font-size="46">${done>=N?'🏆':'💰'}</text></g>
     <g transform="translate(${(ship[0]-30).toFixed(0)} ${(ship[1]-62).toFixed(0)})"><g class="adv-ship"><text font-size="44">⛵</text></g></g></svg>`}
 function advBoard(a){const T=a.teams.slice().sort((x,y)=>y.s-x.s),mx=Math.max(1,...T.map(t=>t.s));
-  return `<div class="adv-lb">${T.map((t,i)=>`<div class="adv-t" style="--tc:${t.c}"><span class="pl">${['🥇','🥈','🥉'][i]||i+1}</span><b>${E(t.n)}</b><div class="bar"><i style="width:${Math.round(t.s/mx*100)}%"></i></div><span class="st">${t.s} ⭐</span></div>`).join('')}</div>`}
+  return `<div class="adv-lb">${T.map((t,i)=>`<div class="adv-t" style="--tc:${t.c}"><span class="pl">${i<3?`<img src="rasmlar/o/md${i}.webp" alt="" draggable="false" style="height:1.3em;width:auto;vertical-align:-.25em">`:i+1}</span><b>${E(t.n)}</b><div class="bar"><i style="width:${Math.round(t.s/mx*100)}%"></i></div><span class="st">${t.s} ⭐</span></div>`).join('')}</div>`}
 PAGES.sarguzasht=sub=>{const A=ADV.get(),a=advCur();
   if(sub==='yangi'||!a)return `<section><div class="wrap fade"><div class="sh"><div><h2>🗺 Sinf sarguzashti</h2><p class="sub">Butun chorak davom etadigan oʻyin: har darsda guruhlar bitta orolni zabt etadi, yulduz yigʻadi. Chorak oxirida — xazina va gʻolib guruh!</p></div></div>
     <div class="adv-new card"><h3>Yangi sarguzasht</h3>

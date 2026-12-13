@@ -38,7 +38,7 @@ window.BKLEAVE=function(){var home=location.pathname.replace(/games\/[^\/]*$/,''
   if(box.id==='res'){box.querySelectorAll(':scope>div').forEach(function(d){var s=d.querySelector('span'),b=d.querySelector('b');if(s&&b)rows.push({n:s.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim(),s:+b.textContent,c:d.style.getPropertyValue('--tc')})})}
   else{box.querySelectorAll(':scope>div').forEach(function(d){var n=d.querySelector('b'),p=d.querySelector('.pts');if(n&&p)rows.push({n:n.textContent.trim(),s:+p.textContent,c:d.style.getPropertyValue('--tc')})})}
   if(rows.length<2||rows[0].s<=0)return;rows.sort(function(a,b){return b.s-a.s});
-  var med=['🥇','🥈','🥉'],rk=[],pl=0,prev=null;rows.forEach(function(r,i){if(r.s!==prev){pl=i+1;prev=r.s}r.p=pl});
+  var _b=location.pathname.indexOf('/games/')>=0?'../':'',med=[0,1,2].map(function(n){return '<img src="'+_b+'rasmlar/o/md'+n+'.webp" alt="" draggable="false" style="height:1.3em;width:auto;vertical-align:-.25em">'}),rk=[],pl=0,prev=null;rows.forEach(function(r,i){if(r.s!==prev){pl=i+1;prev=r.s}r.p=pl});
   var top=rows.filter(function(r){return r.p<=3}).slice(0,3),h='';
   top.forEach(function(r){var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
    h+='<div class="fpc p'+r.p+'"><span class="fpm">'+med[r.p-1]+'</span><span class="fpn" style="color:'+(r.c||'inherit')+'">'+esc(r.n)+'</span><div class="fpb">'+r.s+'</div></div>'});
