@@ -30,7 +30,7 @@ document.head.appendChild(st);
 
 /* ---------- roʻyxatdan oʻtkazish ---------- */
 const MAT2=window.MAT2={forms:{},titles:{},
- pk(b){const w=b.closest('.pickf'),i=w.querySelector('input[type=hidden]');w.querySelectorAll('.pc').forEach(x=>x.classList.toggle('on',x===b));i.value=b.dataset.v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},
+ pk(b){const w=b.closest('.pickf'),i=w.querySelector('input[type=hidden]');w.querySelectorAll('.pc').forEach(x=>x.classList.toggle('on',x===b));i.value=b.dataset.v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));if(i.dataset.k==='sahna'){const m=document.querySelector('#matForm .mseed');if(m)m.style.display=i.value?'none':''}},
  pi(im){const w=im.closest('.pickf'),c=w.querySelector('.pc.on'),g=w.querySelector('.pcs');if(c&&g)g.scrollTop=Math.max(0,c.offsetTop-8);im.remove()}};
 function mkF(o){return{
  sel:(k,lab,opts)=>`<label class="f"><span>${lab}</span><select data-k="${k}">${opts.map(([v,t])=>`<option value="${v}"${String(o[k])===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`,
@@ -241,7 +241,7 @@ reg('shifr',{e:'🕵️',n:'Shifr (kodlash)',d:'Har bir harf oʻrniga raqam: bol
 function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7,3,max),color=true,mem=o.rejim==='xotira',t=num(o.vaqt,20,10,60);
   if(window.SAHNA){
     const keys=SAHNA.KEYS,pool=SAHNA.imgKeys,key=keys.includes(o.sahna)?o.sahna:pool[Math.floor(R()*pool.length)],sc=SAHNA.build(R,key,color,k),n=sc.rings.length,
-      vb='0 0 704 420',wd=sc.img?(mem?80:88):(mem?89:0),sub=`${SAHNA.names[sc.key]} · ${n} ta farq · Variant № ${o.seed}`;
+      vb='0 0 704 420',wd=sc.img?(mem?80:88):(mem?89:0),sub=`${SAHNA.names[sc.key]} · ${n} ta farq`+(keys.includes(o.sahna)?'':` · Variant № ${o.seed}`);
     const cut=`<div style="display:flex;align-items:center;gap:8px;margin:10px 0 8px;color:#868e96;font-size:13px;font-weight:700"><span style="font-size:18px">✂</span><span style="flex:1;border-top:2px dashed #adb5bd"></span><span>shu yerdan qirqing yoki buklang</span><span style="flex:1;border-top:2px dashed #adb5bd"></span></div>`;
     const pages=[mem
       ?matHead('Xotira: nima oʻzgardi?',sub)+`<p class="z-note" style="margin:4px 0 6px"><b>1. Eslab qoling.</b> Rasmga ${t} soniya diqqat bilan qarang va nimalar qayerda turganini eslab qoling. Soʻng bu qismni berkiting.</p>${SAHNA.draw(sc,{vb,w:wd})}`+cut+`<p class="z-note" style="margin:4px 0 6px"><b>2. Nima oʻzgardi?</b> Rasm biroz oʻzgardi. ${n} ta oʻzgarishni toping va aylana ichiga oling.</p>${SAHNA.draw(sc,{vb,second:1,w:wd})}`+matName(true)
@@ -250,11 +250,10 @@ function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7
     return pages}
   return [matHead('Ikki rasm orasidagi farqni top','')+`<p class="z-note">Rasmlar yuklanmadi. Sahifani yangilab, qayta urinib koʻring.</p>`+matName(true)]}
 reg('farq',{e:'🔍',n:'Farqni top',d:'Ikki rasm orasidagi farqlarni toping: tayyor rangli rasmlar (piknik, dengiz boʻyi, ferma, sinfxona, ertaklar va boshqalar). «Xotira» rejimida rasmni eslab qolib, nima oʻzgarganini topadilar.',c:'#e03131'},
-  {soni:'7',rang:'rangli',sahna:'',rejim:'oddiy',vaqt:'20',kalit:'1'},genFarq,
-  (o,F)=>F.sel('rejim','Rejim',[['oddiy','Oddiy: ikki rasm yonma-yon'],['xotira','Xotira: yuqorisini eslab qoling, pastkisida topiladi']])+F.pick('sahna','Rasm mavzusi',[['','🎲 Tasodifiy','<span class="pcx">🎲</span>'],...(window.SAHNA?SAHNA.KEYS.map(k=>[k,SAHNA.names[k],SAHNA.isImg(k)?'rasmlar/farq/'+k.slice(2)+'_t.webp':'']):[])])
-   +F.num('soni','Farqlar soni',3,15)
-   +F.num('vaqt','Xotira rejimida: qarash vaqti (soniya)',10,60)+F.chk('kalit','2-betda javob')+F.seed()+F.note('Xotira rejimida varaq oʻrtasidan qirqiladi yoki buklanadi.'),
-  o=>o.rejim==='xotira'?`Xotira: nima oʻzgardi? (${o.soni} ta)`:`Farqni top (${o.soni} ta farq)`);
+  {soni:'15',rang:'rangli',sahna:'',rejim:'oddiy',vaqt:'20',kalit:'1'},genFarq,
+  (o,F)=>F.sel('rejim','Rejim',[['oddiy','Oddiy: ikki rasm yonma-yon'],['xotira','Xotira: yuqorisini eslab qoling, pastkisida topiladi']])+'<div class="pcfull">'+F.pick('sahna','Rasm mavzusi',[['','🎲 Tasodifiy','<span class="pcx">🎲</span>'],...(window.SAHNA?SAHNA.KEYS.map(k=>[k,SAHNA.names[k],SAHNA.isImg(k)?'rasmlar/farq/'+k.slice(2)+'_t.webp':'']):[])])+'</div>'
+   +(o.rejim==='xotira'?F.num('vaqt','Xotira rejimida: qarash vaqti (soniya)',10,60)+F.note('Xotira rejimida varaq oʻrtasidan qirqiladi yoki buklanadi.'):'')+F.chk('kalit','2-betda javob')+(o.sahna?'':F.seed()),
+  o=>o.rejim==='xotira'?'Xotira: nima oʻzgardi?':'Farqni top');
 MATGEN.xotira=o=>genFarq(Object.assign({},o,{rejim:'xotira',soni:o.soni||5}));
 
 /* Rasmli sanash sahnalari: tayyor rasm + har bir narsaning aniq soni */
