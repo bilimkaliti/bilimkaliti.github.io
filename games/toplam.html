@@ -364,7 +364,7 @@ body.tgfs{padding-top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-
 .ks .kt:nth-child(3n){background:linear-gradient(160deg,#ff7aa2,#e0408a);color:#fff;box-shadow:0 6px 0 #8f1f55,inset 0 2px 0 rgba(255,255,255,.4)}
 .ks .kt.open{background:#fff;color:#16213e;border:4px solid var(--tc);box-shadow:none;cursor:default;font-size:clamp(1rem,2.2vw,1.6rem)}
 .ks .kt.open .ke{font-size:1.8em}.ks .kt.open small{font-size:.5em;font-weight:800;margin-top:4px}
-.ks .kt.f-t,.ks .kt.f-b{background:#ffe3e3}.ks .kt.f-x,.ks .kt.f-s,.ks .kt.f-g{background:#efe3ff}.ks .kt.f-p{background:#e0fbe9}
+.ks .kt.f-t,.ks .kt.f-b,.ks .kt.f-z{background:#ffe3e3}.ks .kt.f-x,.ks .kt.f-s,.ks .kt.f-g{background:#efe3ff}.ks .kt.f-p{background:#e0fbe9}
 .ks .kfx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,16,38,.8);z-index:3;animation:kpop .35s ease-out}
 .ks .kfx .big{font-size:clamp(4rem,12vw,8rem);line-height:1}.ks .kfx b{font-size:clamp(1.3rem,3.2vw,2.4rem);padding:0 14px}
 .ks .kfx.bad b{color:#ff8a8a}.ks .kfx.bomb b{color:#ffb454}.ks .kfx.good b{color:#7dffb1}
@@ -1181,7 +1181,7 @@ function makePad(el,{max=1,onSubmit}){
 
 /* ===== settings ===== */
 const GAMES={
- katak:{big:1,icon:'🎲',name:'Kataklar va kuchlar',desc:'Guruhlar navbat bilan katak tanlaydi va savolga javob beradi. Toʻgʻri javobdan keyin katak ochiladi: ball, bomba 💣, almashtirish 🔄, ikki baravar ⭐ yoki timsoh 🐊 chiqadi. Oxirigacha kim gʻolib boʻlishi nomaʼlum!',len:{t:'Kataklar soni',o:[12,16,20],d:16},lvl:1,topics:1,cool:0},
+ katak:{big:1,icon:'🎲',name:'Kataklar va kuchlar',desc:'Guruhlar navbat bilan katak tanlaydi va savolga javob beradi. Ball, ikki baravar ⭐ va sovgʻa 🎁 kataklari toʻgʻri javobdan keyin ochiladi; bomba 💣, almashtirish 🔄, boʻron 🌪 (balni 0 qiladi) va timsoh 🐊 kataklari savolsiz, tanlangan zahoti ishlaydi. Oxirigacha kim gʻolib boʻlishi nomaʼlum!',len:{t:'Kataklar soni',o:[12,16,20],d:16},lvl:1,topics:1,cool:0},
  minora:{big:1,icon:'🏗️',name:'Minora qurish',desc:'Har bir toʻgʻri javob minoraga qavat qoʻshadi. 3 ta xatodan keyin tepadagi qavat qulab tushadi.',len:{t:'Minora balandligi (qavat)',o:[6,8,10,12],d:8},lvl:1,topics:1,cool:1},
  xazina:{big:1,icon:'🗺️',name:'Xazina xaritasi',desc:'Kema orolma-orol suzadi. Har orolda sandiq: toʻgʻri javob tangani beradi, xato qilsangiz qaroqchilar tanga oʻgʻirlaydi. Xazinaga birinchi yetgan +3 bonus oladi, gʻolib — eng koʻp tanga yigʻgan guruh.',len:{t:'Orollar soni',o:[8,10,12],d:10},lvl:1,topics:1,cool:1},
  raketa:{big:1,icon:'🚀',name:'Raketa poygasi',desc:'Har toʻgʻri javob raketani oldinga itaradi va tezlatadi: tez-tez toʻgʻri javob bersangiz raketa oʻzi ham uchib boradi, xato qilsangiz tezlik tushadi. Meteorlar zonasida xato raketani orqaga qaytaradi.',len:{t:'Oygacha masofa (qadam)',o:[10,15,20],d:15},lvl:1,topics:1,cool:1},
@@ -1962,7 +1962,7 @@ IMPL.juft={
 
 /* ---------- 12. Kataklar va kuchlar (Baamboozle usuli) ---------- */
 IMPL.katak={
-  FX:[['p',1],['p',2],['p',3],['b'],['s'],['g'],['x'],['t'],['p',1],['p',2],['p',5],['b'],['p',1],['p',2],['p',3],['t'],['g'],['p',2],['p',1],['x']],
+  FX:[['p',1],['p',2],['p',3],['b'],['s'],['g'],['x'],['t'],['z'],['p',2],['p',5],['b'],['p',1],['p',2],['p',3],['t'],['g'],['p',2],['z'],['x']],
   start(st,N){
     this.N=N;this.turnNo=0;this.cur=0;this.phase='pick';
     this.tiles=shuffle(this.FX.slice(0,N).map(e=>({e,open:false,by:null})));
@@ -1979,7 +1979,7 @@ IMPL.katak={
     this.turn();
   },
   closed(){return this.tiles.map((x,i)=>x.open?-1:i).filter(i=>i>=0)},
-  face(e){const k=e[0];return k==='p'?[e[1]>=5?'💎':'🪙','+'+e[1]]:k==='b'?['💣','Bomba']:k==='s'?['🔄','Almashtir']:k==='g'?['🎁','Sovgʻa']:k==='x'?['⭐','×2']:['🐊','−2']},
+  face(e){const k=e[0];return k==='p'?[e[1]>=5?'💎':'🪙','+'+e[1]]:k==='b'?['💣','Bomba']:k==='s'?['🔄','Almashtir']:k==='g'?['🎁','Sovgʻa']:k==='x'?['⭐','×2']:k==='z'?['🌪','Boʻron']:['🐊','−2']},
   drawBoard(){$('#kb').innerHTML=this.tiles.map((x,i)=>{const [em,tx]=this.face(x.e);return x.open?`<button type="button" class="kt open f-${x.e[0]}" disabled style="--tc:${S.teams[x.by].color}"><span class="ke">${em}</span><small>${tx}</small></button>`:`<button type="button" class="kt" data-k="${i}"><span class="kn">${i+1}</span></button>`}).join('')},
   upd(){S.teams.forEach(t=>{q(t,'.sc').textContent=`⭐ ${t.score}`})},
   turn(){
@@ -1996,7 +1996,9 @@ IMPL.katak={
   finish(){this.phase='end';$('#kbadge').textContent='🏁 Kataklar tugadi!';S.teams.forEach(x=>x.el.classList.remove('turn'));finishSoon(900)},
   pickTile(k){
     if(S.over||S.ending||this.phase!=='pick')return;const x=this.tiles[k];if(!x||x.open)return;
-    this.k=k;this.turnNo++;this.phase='ask';snd('tk');
+    this.k=k;this.turnNo++;snd('tk');
+    if('bstz'.includes(x.e[0])){const tt=S.teams[this.cur];this.phase='res';x.open=true;x.by=tt.i;this.reveal(tt,x);return}
+    this.phase='ask';
     const t=S.teams[this.cur],ref=!!cfg.hakam;this.q=ref?this.refQ():genQ(cfg.L,BIG());const mc=this.q.mc;
     $('#kb').classList.add('hidden');$('#kq').classList.remove('hidden');
     $('#kbadge').innerHTML=`<b style="color:${t.color}">●</b> ${esc(t.name)} · ${k+1}-katak${this.q.topic?' · '+esc(this.q.topic):''}`;
@@ -2037,6 +2039,7 @@ IMPL.katak={
     else if(k==='g'){t.score+=2;oth.forEach(y=>{y.score+=1});txt=oth.length?'Sovgʻa! Siz +2, boshqalar +1':'Sovgʻa! +2 ball'}
     else if(k==='b'){if(lead&&lead.score>0){const d=Math.min(3,lead.score);lead.score-=d;hit=lead;txt=`Bomba! ${lead.name}dan −${d} ball`;cls='bomb'}else if(lead){t.score+=1;txt='Bomba portlamadi: hech kimning balli yoʻq. Tasalli: +1 ball'}else{const d=Math.min(2,t.score);t.score-=d;txt=`Bomba oʻzingizga tushdi! −${d} ball`;cls='bad'}}
     else if(k==='s'){if(lead&&lead.score>t.score){const a=t.score;t.score=lead.score;lead.score=a;hit=lead;txt=`Ballar almashdi! Siz: ${t.score}, ${lead.name}: ${lead.score}`}else{t.score+=2;txt='Almashtirish: oldinda oʻzingiz ekansiz, +2 ball'}}
+    else if(k==='z'){if(lead&&lead.score>0){txt=`Boʻron! ${lead.name}ning balli 0 boʻldi (−${lead.score})`;lead.score=0;hit=lead;cls='bomb'}else{t.score+=1;txt='Boʻron esdi, lekin yoʻqotadigan ball yoʻq. Tasalli: +1 ball'}}
     else{const d=Math.min(2,t.score);t.score-=d;txt=`Timsoh tishladi! −${d} ball`;cls='bad';em='🐊'}
     snd(cls==='good'?'fan':cls==='bomb'?'boom':'bad');
     const fx=$('#kfx');fx.className='kfx '+cls;fx.innerHTML=`<span class="big">${em}</span><b>${esc(txt)}</b>`;
