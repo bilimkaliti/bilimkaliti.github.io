@@ -2659,7 +2659,7 @@ function matPage(id,sub){if(id==='xotira'){try{MATST.farq.rejim='xotira'}catch(e
    <div class="mat"><div class="matf card"><h2>${m.e} ${m.n}</h2><p class="sub">${m.d}</p><div id="matForm" class="mform"></div>
     <div class="mbtn"><button class="btn gold" id="matPrint">🖨️ Chop etish / PDF</button><button class="btn ghost" id="matBoard">🖥 Doskada koʻrsatish</button><button class="btn ghost" id="matShare">📤 Galereyaga ulashish</button></div><p class="small">PDF kerak boʻlsa, chop etish oynasida «PDF sifatida saqlash»ni tanlang.</p></div>
     <div class="matpv"><div class="mpvh"><b>Oldindan koʻrish</b><span id="matPg"></span></div><div class="mpvw" id="matPv"></div></div></div></div>`}
-function bindMat(id,sub){if(id==='galereya')return bindGallery(sub);if(!MATGEN[id])return;const o=MATST[id];let pages=[];
+function bindMat(id,sub){if(id==='xotira')id='farq';if(id==='galereya')return bindGallery(sub);if(!MATGEN[id])return;const o=MATST[id];let pages=[];
   const fit=()=>{const w=$('#matPv');if(!w)return;const s=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--s',s);w.style.height=(pages.length*(1123*s+14))+'px'};
   const draw=()=>{if(!$('#matForm'))return;$('#matForm').innerHTML=matForm(id,o);pages=MATGEN[id](o);
     $('#matPv').innerHTML=pages.map((p,i)=>`<div class="a4o"><div class="a4">${p}</div>${pages.length>1?`<span class="a4n">${i+1}-bet</span>`:''}</div>`).join('');
