@@ -278,51 +278,6 @@ reg('sanash',{e:'🔢',n:'Sanab koʻr',d:'Rasmda nechta olma, baliq, yulduz yoki
   o=>`Sanab koʻr (${{oson:'oson',orta:'oʻrta',qiyin:'qiyin'}[o.daraja]||''})`);
 
 /* =====================================================================
-   6. NUQTALARNI BIRLASHTIR
-   ===================================================================== */
-// Siluetlar — Bekhruzbey Mashrapov rasmlaridan olingan tashqi chiziq (0–100 maydonda, soat yoʻnalishi boʻyicha)
-const DOTP={
- yulduz:{n:'Yulduz',v:[[47.7,9.8],[53.7,11.5],[63.3,34.5],[94.0,39.2],[72.6,60.0],[75.1,90.2],[51.0,78.9],[20.5,89.1],[24.6,60.0],[6.0,39.7],[35.1,34.5]]},
- uy:{n:'Uy',v:[[48.0,8.8],[60.8,17.6],[69.3,10.5],[82.9,12.8],[82.9,38.6],[94.0,52.0],[82.6,54.8],[80.1,91.2],[17.4,89.2],[17.1,54.8],[6.0,49.7]]},
- baliq:{n:'Baliq',v:[[62.8,15.2],[68.8,18.3],[63.9,33.1],[70.1,39.6],[94.0,29.8],[89.6,54.9],[94.0,73.9],[68.8,63.2],[59.0,71.3],[60.5,83.0],[48.6,84.8],[15.9,67.1],[6.0,50.5],[21.8,30.8]]},
- raketa:{n:'Raketa',v:[[86.8,6.0],[86.6,31.4],[69.6,58.6],[65.3,81.0],[55.5,88.6],[52.6,71.3],[47.4,71.1],[40.1,86.4],[20.7,94.0],[18.6,75.9],[25.6,59.7],[13.2,60.8],[20.4,46.8],[39.3,38.7],[62.0,12.5]]},
- archa:{n:'Archa',v:[[48.9,6.0],[73.0,31.0],[69.7,40.4],[82.8,55.1],[77.5,63.7],[89.4,77.3],[58.9,81.2],[57.5,94.0],[41.9,93.7],[41.1,81.2],[10.6,79.3],[22.2,63.7],[17.2,54.6],[29.5,40.4],[25.8,31.5]]},
- kema:{n:'Kema',v:[[48.8,6.0],[79.4,13.9],[71.8,21.4],[58.0,20.4],[58.0,28.5],[78.0,49.9],[87.0,69.1],[93.2,70.4],[79.1,89.9],[20.4,94.0],[6.8,72.1],[22.5,38.0],[36.9,24.4],[46.9,20.6]]},
- olmos:{n:'Olmos',v:[[28.1,11.2],[73.9,11.5],[94.0,35.1],[51.5,88.8],[6.0,37.8]]},
- qoziqorin:{n:'Qoʻziqorin',v:[[48.6,6.0],[76.2,15.1],[93.2,41.2],[88.7,50.9],[67.4,54.6],[69.6,84.3],[52.0,94.0],[29.2,86.1],[31.6,54.6],[12.2,51.8],[6.8,45.4],[21.9,17.8]]},
- quyosh:{n:'Quyosh',v:[[48.4,8.3],[52.9,27.5],[66.3,30.4],[79.3,19.7],[68.7,32.3],[72.4,46.1],[94.0,47.2],[72.4,52.5],[69.5,66.4],[80.7,78.4],[67.1,68.8],[52.7,72.5],[50.3,91.7],[45.7,72.8],[36.4,69.1],[18.8,79.7],[28.9,66.4],[26.0,52.5],[6.0,49.6],[26.3,45.9],[29.7,32.3],[19.6,19.2],[32.1,30.4],[45.5,27.5]]},
- gul:{n:'Gul',v:[[48.3,6.0],[59.1,8.8],[63.3,20.8],[76.7,19.9],[83.8,29.0],[81.8,37.8],[72.7,43.5],[75.8,52.0],[74.4,59.4],[65.6,65.6],[54.0,63.1],[53.7,78.1],[73.8,66.5],[83.5,66.5],[82.4,73.6],[71.3,86.6],[54.0,90.3],[27.3,85.5],[16.2,68.5],[30.1,67.3],[46.6,78.1],[46.3,63.1],[34.7,65.6],[26.4,59.9],[24.7,53.1],[28.1,43.8],[19.6,38.9],[17.1,29.8],[24.7,19.9],[37.8,20.8],[40.6,10.5]]},
- mashina:{n:'Mashina',v:[[60.1,20.1],[72.3,27.2],[80.1,43.1],[94.0,51.1],[94.0,63.8],[72.8,79.9],[63.0,77.7],[58.2,68.6],[37.4,68.6],[32.6,77.4],[22.6,79.9],[13.3,68.6],[6.0,67.7],[6.0,46.0],[17.9,43.1],[33.3,21.8]]},
- yurak:{n:'Yurak',v:[[33.1,11.6],[52.2,20.7],[63.1,12.5],[76.6,11.6],[92.8,25.4],[94.0,39.6],[87.2,54.9],[50.4,88.4],[26.9,72.2],[7.2,47.2],[6.0,26.3],[18.9,12.8]]},
-};
-function dotPts(P,N){if(P.heart){const a=[];for(let i=0;i<N;i++){const t=i/N*2*Math.PI;a.push([50+2.75*16*Math.pow(Math.sin(t),3),46-2.75*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*1.0+8])}return a}
-  const v=P.v,M=v.length,len=v.map((p,i)=>Math.hypot(v[(i+1)%M][0]-p[0],v[(i+1)%M][1]-p[1])),tot=len.reduce((a,b)=>a+b,0),extra=N-M,share=len.map(l=>extra*l/tot),add=share.map(Math.floor);
-  let rest=extra-add.reduce((a,b)=>a+b,0);share.map((s,i)=>[s-Math.floor(s),i]).sort((a,b)=>b[0]-a[0]).slice(0,rest).forEach(([,i])=>add[i]++);
-  const out=[];v.forEach((p,i)=>{const q=v[(i+1)%M];out.push(p);for(let k=1;k<=add[i];k++){const t=k/(add[i]+1);out.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}});return out}
-function genNuqta(o){const P=DOTP[o.rasm]||DOTP.yulduz,N=Math.max(P.heart?8:P.v.length,num(o.soni,20,8,60)),pts=dotPts(P,N),K=7,cx=50*K,cy=50*K;
-  const cen=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]);
-  const svg=ans=>{let s=`<svg class="z-svg" viewBox="0 0 700 700" aria-hidden="true">`;
-    if(ans)s+=`<polygon points="${pts.map(p=>(p[0]*K).toFixed(1)+','+(p[1]*K).toFixed(1)).join(' ')}" fill="#fff3bf" stroke="#1d2433" stroke-width="4" stroke-linejoin="round"/>`;
-    const LB=[];const inP=(x,y)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[a,b]=pts[i],[e,f]=pts[j];if((b>y)!==(f>y)&&x<(e-a)*(y-b)/(f-b)+a)c=!c}return c};
-    pts.forEach((p,i)=>{const pr=pts[(i-1+pts.length)%pts.length],nx=pts[(i+1)%pts.length];let dx=nx[1]-pr[1],dy=pr[0]-nx[0],d=Math.hypot(dx,dy);
-      if(d<1e-6){dx=p[0]-cen[0];dy=p[1]-cen[1];d=Math.hypot(dx,dy)||1}dx/=d;dy/=d;if(inP(p[0]+dx*2,p[1]+dy*2)){dx=-dx;dy=-dy}
-      const x=p[0]*K,y=p[1]*K;let lx=x+dx*21,ly=y+dy*21;
-      // raqam boshqa raqam yoki nuqtaga tegsa, atrofidan boʻsh joy qidiramiz
-      const free=(ax,ay)=>LB.every(([bx,by])=>Math.hypot(ax-bx,ay-by)>22)&&pts.every(q=>Math.hypot(ax-q[0]*K,ay-q[1]*K)>14);
-      if(!free(lx,ly))for(const a of [.6,-.6,1.2,-1.2,1.8,-1.8,Math.PI]){const c=Math.cos(a),sn=Math.sin(a),ex=dx*c-dy*sn,ey=dx*sn+dy*c;
-        let hit=false;for(const r of [21,28]){if(free(x+ex*r,y+ey*r)){lx=x+ex*r;ly=y+ey*r;hit=true;break}}if(hit)break}
-      LB.push([lx,ly]);
-      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#1d2433"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="900" font-family="Nunito,Arial,sans-serif" fill="#111">${i+1}</text>`});
-    return s+'</svg>'};
-  const sub=`${P.n} · ${N} ta nuqta`,pages=[matHead('Nuqtalarni birlashtir',sub)+`<p class="z-note">Nuqtalarni 1 dan boshlab tartib bilan chiziq bilan birlashtiring. Oxirgi nuqtani 1-nuqta bilan ulang, soʻng rasmni boʻyang.</p>${svg(false)}`+matName(true)];
-  if(o.kalit==='1')pages.push(matHead('Nuqtalarni birlashtir — javob',sub)+svg(true));
-  return pages}
-reg('nuqta',{e:'✏️',n:'Nuqtalarni birlashtir',d:'Nuqtalarni 1 dan boshlab birlashtirib, yashirin rasmni toping. 12 ta rasm, 10 dan 60 gacha nuqta.',c:'#1098ad'},
-  {rasm:'yulduz',soni:'20',kalit:'1'},genNuqta,
-  (o,F)=>F.pick('rasm','Rasm',Object.entries(DOTP).map(([k,v])=>[k,v.n,`<svg viewBox="0 0 100 100"><polygon points="${v.v.map(p=>p.join(',')).join(' ')}" fill="#fff3bf" stroke="#e67700" stroke-width="3" stroke-linejoin="round"/>${v.v.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#e03131"/>`).join('')}</svg>`]))+F.num('soni','Nuqtalar soni (8–60)',8,60)+F.chk('kalit','2-betda javob')+F.note('Kichik sinflar uchun 10–20 ta, 3–4-sinflar uchun 30–60 ta nuqta qulay. Nuqta soni rasm burchaklaridan kam boʻlsa, avtomatik oshiriladi.'),
-  o=>`Nuqtalarni birlashtir: ${(DOTP[o.rasm]||{}).n||''}`);
-
-/* =====================================================================
    7. SOAT VA VAQT
    ===================================================================== */
 function clockSvg(h,m,hands){const c=150,r=128;let s=`<svg viewBox="0 0 300 300" width="100%" style="max-width:228px;height:auto" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r+10}" fill="#fff" stroke="#1d2433" stroke-width="5"/>`;
