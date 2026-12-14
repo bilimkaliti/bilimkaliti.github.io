@@ -195,14 +195,4 @@ reg('boyashrasm',{e:'🎨',n:'Tayyor boʻyash rasmlari',d:'Chop etishga tayyor k
   (o,F)=>F.pick('rasm','Rasm',Object.entries(BOY).map(([k,n])=>[k,n,`rasmlar/boyash/${k}_t.webp`]))+F.sel('shakl','Shakl',[['kontur','Konturli rasm (boʻyash)'],['nuqta','Nuqtali chiziqlar (ulab chizish + boʻyash)']]),
   o=>`Boʻyash: ${BOY[o.rasm]||''}`);
 
-/* ---- Nuqtali chiziqlar (eski kodda chizilgan "Nuqtalarni birlashtir" oʻrniga: tayyor rasmlar) ---- */
-function genNuqtaR(o){const k=BOY[o.rasm]?o.rasm:'zolushka',n=BOY[k];
-  const pg=(src,title,note)=>matHead(title,n)+`<p class="z-note">${note}</p><img src="${src}" alt="${E(n)}" style="display:block;margin:4px auto 0;max-width:100%;max-height:880px;width:auto">`;
-  const pages=[pg(`rasmlar/boyash/${k}_n.webp`,'Nuqtalarni birlashtir','Nuqtali chiziqlarni qalam bilan ulab rasmni chizing, soʻng chiroyli boʻyang.')+matName(true)];
-  if(o.kalit==='1')pages.push(pg(`rasmlar/boyash/${k}.webp`,'Nuqtalarni birlashtir — javob','Tayyor rasm shunday koʻrinadi.'));
-  return pages}
-reg('nuqta',{e:'✏️',n:'Nuqtalarni birlashtir',d:'Nuqtali chiziqlarni ulab, ertak rasmini chizish va boʻyash. 10 ta rasm.',c:'#1098ad'},
-  {rasm:'zolushka',kalit:'1'},genNuqtaR,
-  (o,F)=>F.pick('rasm','Rasm',Object.entries(BOY).map(([k,n])=>[k,n,`rasmlar/boyash/${k}_t.webp`]))+F.chk('kalit','2-betda tayyor rasm'),
-  o=>`Nuqtalarni birlashtir: ${BOY[o.rasm]||''}`);
 })();
