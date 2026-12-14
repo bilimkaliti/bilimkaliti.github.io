@@ -29,9 +29,12 @@ st.textContent=[
 document.head.appendChild(st);
 
 /* ---------- roʻyxatdan oʻtkazish ---------- */
-const MAT2=window.MAT2={forms:{},titles:{}};
+const MAT2=window.MAT2={forms:{},titles:{},
+ pk(b){const w=b.closest('.pickf'),i=w.querySelector('input[type=hidden]');w.querySelectorAll('.pc').forEach(x=>x.classList.toggle('on',x===b));i.value=b.dataset.v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))},
+ pi(im){const w=im.closest('.pickf'),c=w.querySelector('.pc.on'),g=w.querySelector('.pcs');if(c&&g)g.scrollTop=Math.max(0,c.offsetTop-8);im.remove()}};
 function mkF(o){return{
  sel:(k,lab,opts)=>`<label class="f"><span>${lab}</span><select data-k="${k}">${opts.map(([v,t])=>`<option value="${v}"${String(o[k])===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`,
+ pick:(k,lab,opts)=>{const cur=opts.some(x=>String(x[0])===String(o[k]))?String(o[k]):String(opts[0]?opts[0][0]:'');return `<div class="f pickf"><span>${lab}</span><input type="hidden" data-k="${k}" value="${E(cur)}"><div class="pcs">${opts.map(([v,t,th])=>`<button type="button" class="pc${String(v)===cur?' on':''}" data-v="${E(v)}" onclick="MAT2.pk(this)" title="${E(t)}"><i>${th?(th[0]==='<'?th:`<img src="${th}" alt="" loading="lazy" decoding="async">`):''}</i><b>${t}</b></button>`).join('')}</div><img alt="" width="1" height="1" style="display:none" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" onload="MAT2.pi(this)"></div>`},
  num:(k,lab,min,max)=>`<label class="f"><span>${lab}</span><input type="number" inputmode="numeric" min="${min}" max="${max}" data-k="${k}" value="${E(o[k])}"></label>`,
  txt:(k,lab,ml)=>`<label class="f"><span>${lab}</span><input data-k="${k}" maxlength="${ml}" value="${E(o[k])}"></label>`,
  chk:(k,lab)=>`<label class="mchk"><input type="checkbox" data-k="${k}"${o[k]==='1'?' checked':''}> ${lab}</label>`,
@@ -248,7 +251,7 @@ function genFarq(o){const R=matRng(o.seed),max=window.SAHNA?15:10,k=num(o.soni,7
   return [matHead('Ikki rasm orasidagi farqni top','')+`<p class="z-note">Rasmlar yuklanmadi. Sahifani yangilab, qayta urinib koʻring.</p>`+matName(true)]}
 reg('farq',{e:'🔍',n:'Farqni top',d:'Ikki rasm orasidagi farqlarni toping: tayyor rangli rasmlar (piknik, dengiz boʻyi, ferma, sinfxona, ertaklar va boshqalar). «Xotira» rejimida rasmni eslab qolib, nima oʻzgarganini topadilar.',c:'#e03131'},
   {soni:'7',rang:'rangli',sahna:'',rejim:'oddiy',vaqt:'20',kalit:'1'},genFarq,
-  (o,F)=>F.two(F.sel('rejim','Rejim',[['oddiy','Oddiy: ikki rasm yonma-yon'],['xotira','Xotira: yuqorisini eslab qoling, pastkisida topiladi']]),F.sel('sahna','Rasm mavzusi',[['','🎲 Tasodifiy'],...(window.SAHNA?SAHNA.KEYS.map(k=>[k,SAHNA.names[k]]):[])]))
+  (o,F)=>F.sel('rejim','Rejim',[['oddiy','Oddiy: ikki rasm yonma-yon'],['xotira','Xotira: yuqorisini eslab qoling, pastkisida topiladi']])+F.pick('sahna','Rasm mavzusi',[['','🎲 Tasodifiy','<span class="pcx">🎲</span>'],...(window.SAHNA?SAHNA.KEYS.map(k=>[k,SAHNA.names[k],SAHNA.isImg(k)?'rasmlar/farq/'+k.slice(2)+'_t.webp':'']):[])])
    +F.num('soni','Farqlar soni',3,15)
    +F.num('vaqt','Xotira rejimida: qarash vaqti (soniya)',10,60)+F.chk('kalit','2-betda javob')+F.seed()+F.note('Xotira rejimida varaq oʻrtasidan qirqiladi yoki buklanadi.'),
   o=>o.rejim==='xotira'?`Xotira: nima oʻzgardi? (${o.soni} ta)`:`Farqni top (${o.soni} ta farq)`);
@@ -317,7 +320,7 @@ function genNuqta(o){const P=DOTP[o.rasm]||DOTP.yulduz,N=Math.max(P.heart?8:P.v.
   return pages}
 reg('nuqta',{e:'✏️',n:'Nuqtalarni birlashtir',d:'Nuqtalarni 1 dan boshlab birlashtirib, yashirin rasmni toping. 12 ta rasm, 10 dan 60 gacha nuqta.',c:'#1098ad'},
   {rasm:'yulduz',soni:'20',kalit:'1'},genNuqta,
-  (o,F)=>F.two(F.sel('rasm','Rasm',Object.entries(DOTP).map(([k,v])=>[k,v.n])),F.num('soni','Nuqtalar soni (8–60)',8,60))+F.chk('kalit','2-betda javob')+F.note('Kichik sinflar uchun 10–20 ta, 3–4-sinflar uchun 30–60 ta nuqta qulay. Nuqta soni rasm burchaklaridan kam boʻlsa, avtomatik oshiriladi.'),
+  (o,F)=>F.pick('rasm','Rasm',Object.entries(DOTP).map(([k,v])=>[k,v.n,`<svg viewBox="0 0 100 100"><polygon points="${v.v.map(p=>p.join(',')).join(' ')}" fill="#fff3bf" stroke="#e67700" stroke-width="3" stroke-linejoin="round"/>${v.v.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#e03131"/>`).join('')}</svg>`]))+F.num('soni','Nuqtalar soni (8–60)',8,60)+F.chk('kalit','2-betda javob')+F.note('Kichik sinflar uchun 10–20 ta, 3–4-sinflar uchun 30–60 ta nuqta qulay. Nuqta soni rasm burchaklaridan kam boʻlsa, avtomatik oshiriladi.'),
   o=>`Nuqtalarni birlashtir: ${(DOTP[o.rasm]||{}).n||''}`);
 
 /* =====================================================================
@@ -370,7 +373,7 @@ function genRangKontur(o){const k=RKPIC[o.rasm]?o.rasm:'baliq',P=RKPIC[k],lv=MLE
   return pages}
 reg('rangkontur',{e:'🖍️',n:'Rang-misol (konturli rasm)',d:'Chiroyli konturli rasm: har bir boʻlakda misol, javobiga qarab boʻyaladi. 8 ta rasm, 5 ta daraja.',c:'#f76707'},
   {rasm:'baliq',daraja:'q10',kalit:'1'},genRangKontur,
-  (o,F)=>F.two(F.sel('rasm','Rasm',Object.entries(RKPIC).map(([k,v])=>[k,v.n])),F.sel('daraja','Misollar',Object.entries(MLEV)))+F.chk('kalit','2-betda rangli javob')+F.seed()+F.note('Rang nomi va javobi jadvalda yozilgan, shuning uchun oq-qora printerda ham ishlaydi.'),
+  (o,F)=>F.pick('rasm','Rasm',Object.entries(RKPIC).map(([k,v])=>[k,v.n,`rasmlar/kontur/${k}.webp`]))+F.sel('daraja','Misollar',Object.entries(MLEV))+F.chk('kalit','2-betda rangli javob')+F.seed()+F.note('Rang nomi va javobi jadvalda yozilgan, shuning uchun oq-qora printerda ham ishlaydi.'),
   o=>`Rang-misol: ${(RKPIC[o.rasm]||{}).n||''} — ${MLEV[o.daraja]||''}`);
 
 })();

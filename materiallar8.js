@@ -192,6 +192,6 @@ function genBoyash(o){const k=BOY[o.rasm]?o.rasm:'zolushka',dot=o.shakl==='nuqta
   return [matHead('Boʻyash: '+BOY[k],dot?'Nuqtali chiziqlar':'Konturli rasm')+`<p class="z-note">${note}</p><img src="${src}" alt="${E(BOY[k])}" style="display:block;margin:4px auto 0;max-width:100%;max-height:880px;width:auto">`+matName(true)]}
 reg('boyashrasm',{e:'🎨',n:'Tayyor boʻyash rasmlari',d:'Chop etishga tayyor konturli rasmlar: oddiy boʻyash yoki nuqtali chiziqlarni ulab chizish. Kichik sinflar uchun.',c:'#d6336c'},
   {rasm:'zolushka',shakl:'kontur'},genBoyash,
-  (o,F)=>F.two(F.sel('rasm','Rasm',Object.entries(BOY)),F.sel('shakl','Shakl',[['kontur','Konturli rasm (boʻyash)'],['nuqta','Nuqtali chiziqlar (ulab chizish + boʻyash)']])),
+  (o,F)=>F.pick('rasm','Rasm',Object.entries(BOY).map(([k,n])=>[k,n,`rasmlar/boyash/${k}_t.webp`]))+F.sel('shakl','Shakl',[['kontur','Konturli rasm (boʻyash)'],['nuqta','Nuqtali chiziqlar (ulab chizish + boʻyash)']]),
   o=>`Boʻyash: ${BOY[o.rasm]||''}`);
 })();

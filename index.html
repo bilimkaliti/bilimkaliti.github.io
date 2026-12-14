@@ -1068,6 +1068,16 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 @media (max-width:860px){.mat{grid-template-columns:1fr}.matf{position:static}}
 .matf{position:sticky;top:84px;padding:22px}.matf h2{margin:0 0 4px}.mform{display:flex;flex-direction:column;gap:14px;margin:16px 0}
 .m2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mchk{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:800;color:var(--ink2);cursor:pointer}.mchk input{width:20px;height:20px;accent-color:var(--gold)}
+.pickf>span{display:block;margin-bottom:6px}
+.pcs{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:330px;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.pc{display:flex;flex-direction:column;gap:5px;align-items:stretch;padding:5px;border-radius:12px;border:2px solid transparent;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;text-align:center;transition:transform .12s,border-color .12s}
+.pc:hover{transform:translateY(-2px);border-color:var(--line)}
+.pc i{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;font-style:normal}
+.pc i img{width:100%;height:100%;object-fit:cover}
+.pc i svg{width:88%;height:88%}
+.pc b{font-size:.72rem;font-weight:700;line-height:1.2;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.pc.on{border-color:#f5b700;background:color-mix(in srgb,#f5b700 18%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,#f5b700 40%,transparent)}
+.pcx{font-size:2.2rem}
 .mseed{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--ink2)}.mbtn{display:flex;gap:10px;flex-wrap:wrap}
 .matpv{background:var(--bg2);border-radius:22px;padding:16px;min-width:0}.mpvh{display:flex;justify-content:space-between;margin:0 4px 12px;font-weight:800;color:var(--ink2)}
 .mpvw{position:relative;overflow:hidden}.a4o{position:relative;width:calc(794px*var(--s,1));height:calc(1123px*var(--s,1));margin:0 auto 14px}
@@ -2519,6 +2529,7 @@ const MPIX={
  mushuk:{n:'Mushuk',g:["................", "................", "..KK........KK..", ".KOOOO....OOOOK.", ".KOPPOOOOOOPPOK.", ".KOPOOOOOOOOPOK.", "..OOOOOOOOOOOOK.", "..OOOKOWWOKOOO..", ".KOOKOWWWWOKOOK.", ".KOOOWWWWWWOOOK.", ".KKOWWWKKWWWWKK.", "..KWWWWPPWWWWK..", "...KWWWWWWWWK...", ".....KKKKKK.....", "................", "................"]},
 };
 const MCOL={'.':['Havorang','#a5d8ff'],B:['Koʻk','#1c7ed6'],R:['Qizil','#e03131'],P:['Pushti','#f783ac'],O:['Toʻq sariq','#fd7e14'],Y:['Sariq','#fcc419'],G:['Yashil','#69db7c'],E:['Toʻq yashil','#2b8a3e'],V:['Binafsha','#9c36b5'],N:['Jigarrang','#8b5a2b'],S:['Kulrang','#adb5bd'],K:['Qora','#212529'],W:['Oq (boʻyalmaydi)','#ffffff']};
+const mpixThumb=v=>{let r='';v.g.forEach((row,y)=>{let x=0;while(x<16){const c=row[x];if(c==='.'||c===undefined){x++;continue}let e=x;while(e<16&&row[e]===c)e++;r+=`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${(MCOL[c]||[0,'#999'])[1]}"/>`;x=e}});return `<svg viewBox="0 0 16 16" shape-rendering="crispEdges">${r}</svg>`};
 const MLEV={q10:'10 ichida + va −',q20:'20 ichida + va −',q100:'100 ichida + va −',kop:'Karra jadvali ×',bol:'Boʻlish :'};
 function matRangForms(v,lv){const f=[];
   if(lv==='kop'){for(let a=2;a<=9;a++)if(v%a===0&&v/a>=2&&v/a<=9)f.push(`${a} · ${v/a}`);return f}
@@ -2577,7 +2588,7 @@ function matForm(id,o){const sel=(k,lab,opts)=>`<label class="f"><span>${lab}</s
     ${sel('n','Jadval oʻlchami',[['9','1 dan 9 gacha'],['10','1 dan 10 gacha']])}
     ${chk('kalit','2-betda javoblar (toʻliq jadval)')}
     ${o.tur==='aralash'?`<div class="mseed"><span>Variant № <b>${esc(o.seed)}</b></span><button class="btn ghost sm" type="button" id="matNew">🔄 Yangi variant</button></div>`:''}`;
-  if(id==='rang')return `<div class="m2">${sel('rasm','Rasm',Object.entries(MPIX).map(([k,v])=>[k,v.n]))}${sel('daraja','Misollar',Object.entries(MLEV))}</div>
+  if(id==='rang')return `${(window.MAT2&&MAT2.mkF?MAT2.mkF(o).pick:sel)('rasm','Rasm',Object.entries(MPIX).map(([k,v])=>[k,v.n,mpixThumb(v)]))}<div class="m2">${sel('daraja','Misollar',Object.entries(MLEV))}</div>
     ${chk('kalit','2-betda rangli javob')}
     <div class="mseed"><span>Variant № <b>${esc(o.seed)}</b></span><button class="btn ghost sm" type="button" id="matNew">🔄 Yangi variant</button></div>
     <p class="small">Chop etish oq-qora boʻlsa ham ishlaydi: ranglar nomi va javobi jadvalda yozilgan.</p>`;
@@ -3877,13 +3888,13 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 })();
 </script>
 <script src="sahnalar.js?v=14"></script>
-<script src="materiallar2.js?v=17"></script>
+<script src="materiallar2.js?v=18"></script>
 <script src="materiallar3.js?v=26"></script>
-<script src="materiallar4.js?v=108"></script>
+<script src="materiallar4.js?v=109"></script>
 <script src="materiallar5.js?v=4"></script>
 <script src="materiallar6.js?v=1"></script>
 <script src="materiallar7.js?v=4"></script>
-<script src="materiallar8.js?v=17"></script>
+<script src="materiallar8.js?v=18"></script>
 <script src="yangi.js?v=6"></script>
 <script src="i18n.js?v=2"></script>
 </body>

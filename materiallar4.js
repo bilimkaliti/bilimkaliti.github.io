@@ -147,7 +147,7 @@ const yScenes=c=>Object.keys(THM).filter(k=>c?(THM[k].img&&THM[k].fx):THM[k].img
 function genYashirin(o){const L=yScenes(o.rang==='1');if(L.length&&!L.includes(o.mavzu))o=Object.assign({},o,{mavzu:L[0]});return genSahna(o)}
 reg('yashirin',{e:'🕵️',n:'Yashirin buyumlarni top',d:'Chiziqli sahna (dengiz tubi, bogʻ, kosmos) ichiga yashiringan buyumlarni topish. Oq-qora yoki rangli, javoblar bilan.',c:'#862e9c'},
   {mavzu:'kosmos',rang:'1',daraja:'orta',soni:'12',kalit:'1'},genYashirin,
-  (o,F)=>F.two(F.sel('mavzu','Sahna',yScenes(o.rang==='1').map(k=>[k,THM[k].n])),F.sel('rang','Rasm',[['0','Oq-qora (boʻyash uchun)'],['1','Rangli']]))+F.chk('kalit','2-betda javob')+F.seed(),
+  (o,F)=>F.sel('rang','Rasm',[['0','Oq-qora (boʻyash uchun)'],['1','Rangli']])+F.pick('mavzu','Sahna',yScenes(o.rang==='1').map(k=>[k,THM[k].n,((o.rang==='1'?THM[k].img:(THM[k].imgBW||THM[k].img))||THM[k].img||THM[k].imgBW).replace(/\.webp$/,'_t.webp')]))+F.chk('kalit','2-betda javob')+F.seed(),
   o=>'Yashirin buyumlarni top');
 
 /* ===================== 2. DIPLOM ===================== */
