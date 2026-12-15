@@ -1191,6 +1191,11 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 }
 @media (max-width:760px){#splash .tip{bottom:13%}#splash .auth{bottom:3%}#splash .badges{top:auto;bottom:24%;right:50%;transform:translateX(50%);max-width:94%;justify-content:center}}
 .logo .k{background:none!important;box-shadow:none!important;transform:none;overflow:visible}.logo .k img{width:auto;height:46px;object-fit:contain;display:block;filter:drop-shadow(0 2px 4px rgba(160,110,0,.35))}.logo:hover .k{transform:rotate(-8deg) scale(1.06)}.mhs img{width:auto;height:72px;object-fit:contain;position:absolute;right:0;bottom:-10px}.mh small{padding-right:64px!important}
+
+.backbtn{display:inline-flex;align-items:center;gap:8px;width:auto!important;padding:0 16px!important;height:42px;font-weight:800;font-size:15px;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;flex:none}
+.backbtn:hover{background:color-mix(in srgb,var(--gold) 22%,var(--bg2))}
+@media (max-width:520px){.backbtn span{display:none}.backbtn{padding:0 11px!important}}
+body.printing .backbtn{display:none!important}
 /* ===== Chap yon panel (kompyuter) ===== */
 :root{--sw:248px}html.sidec{--sw:76px}
 .side{display:none}
@@ -1413,6 +1418,7 @@ function fC(v,t,dt){
 </aside>
 <header>
   <div class="wrap bar">
+    <button type="button" class="icon-btn backbtn hidden" id="backBtn" aria-label="Orqaga" title="Orqaga"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Orqaga</span></button>
     <a class="logo" href="#/"><span class="k"><img src="rasmlar/maskot/kalit.webp" alt="" width="34" height="44"></span><span>Bilim <b>Kaliti</b></span></a>
     <nav class="top">
       <a href="#/" data-r="">🏠<span class="nlh"> Bosh sahifa</span></a>
@@ -3865,6 +3871,22 @@ const msOpen=(o,u)=>{const s=document.getElementById('msheet');if(!s)return;cons
   if(o&&!was){try{if(!HS().bks)history.pushState({bks:1},'')}catch(e){}}
   if(!o&&was&&u&&HS().bks){history.back();return}
   s.classList.toggle('hidden',!o)};
+
+/* ===== Orqaga tugmasi: har bir ichki sahifada ===== */
+(function(){
+  const TOP=['oyinlar','materiallar','vositalar','kutubxona','ai','saqlangan','sinflar','studiya','sarguzasht','toplamlar','uy','fayllar','admin'];
+  const UP={material:'materiallar',vosita:'vositalar',fan:'kutubxona',doc:'ai',sinf:'sinflar'};
+  const seg=()=>(location.hash||'#/').replace(/^#\/?/,'').split(/[/?]/).filter(Boolean);
+  const parent=()=>{const p=seg();if(p.length<2)return '#/';const up=UP[p[0]]||(TOP.includes(p[0])?p[0]:'');return up?'#/'+up:'#/'};
+  const upd=()=>{const b=document.getElementById('backBtn');if(!b)return;b.classList.toggle('hidden',seg().length===0)};
+  const st=()=>{const s=history.state;return s&&typeof s==='object'?s:null};
+  if(!st())try{history.replaceState({d:0},'')}catch(e){}
+  addEventListener('hashchange',()=>{if(!st()){const d=(+((window.__bkd)||0))+1;try{history.replaceState({d},'')}catch(e){}}window.__bkd=(st()||{}).d||0;upd()});
+  window.__bkd=(st()||{}).d||0;
+  addEventListener('popstate',()=>{window.__bkd=(st()||{}).d||0;upd()});
+  document.addEventListener('click',e=>{if(!e.target.closest('#backBtn'))return;e.preventDefault();const d=(st()||{}).d||0;if(d>0)history.back();else location.hash=parent()});
+  addEventListener('DOMContentLoaded',upd);upd();
+})();
 addEventListener('popstate',()=>{if(!HS().bks)msOpen(false)});
 document.addEventListener('click',e=>{
   if(e.target.closest('#sideCol')){const c=document.documentElement.classList.toggle('sidec');try{localStorage.setItem('bk_sidec',c?'1':'0')}catch(_){}return}
@@ -3956,6 +3978,6 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 <script src="materiallar7.js?v=5"></script>
 <script src="materiallar8.js?v=20"></script>
 <script src="yangi.js?v=6"></script>
-<script src="i18n.js?v=15"></script>
+<script src="i18n.js?v=16"></script>
 </body>
 </html>
