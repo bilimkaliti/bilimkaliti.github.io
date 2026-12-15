@@ -1195,35 +1195,50 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .backbtn{display:inline-flex;align-items:center;gap:8px;width:auto!important;padding:0 16px!important;height:42px;font-weight:800;font-size:15px;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;flex:none}
 .backbtn:hover{background:color-mix(in srgb,var(--gold) 22%,var(--bg2))}
 @media (max-width:520px){.backbtn span{display:none}.backbtn{padding:0 11px!important}}
+@media (max-width:480px){header .logo>span:last-child{display:none}header .logo{flex:none}}
 body.printing .backbtn{display:none!important}
-/* ===== Chap yon panel (kompyuter) ===== */
+/* ===== Yon panel: kompyuterda doimiy, kichik ekranda chap tomondan chiqadi ===== */
 :root{--sw:248px}html.sidec{--sw:76px}
-.side{display:none}
+.side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:70;background:var(--card);border-right:1px solid var(--line);padding:14px 12px 12px;overflow-y:auto;overflow-x:hidden;transform:translateX(-104%);transition:transform .28s var(--ease,ease),width .25s var(--ease,ease);scrollbar-width:thin;visibility:hidden}
+html.sideopen .side{transform:none;visibility:visible;box-shadow:0 0 60px rgba(0,0,0,.35)}
+.sd-bg{position:fixed;inset:0;z-index:69;background:rgba(10,14,30,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+html.sideopen .sd-bg{opacity:1;pointer-events:auto}
+.sd-x{position:absolute;right:10px;top:12px;width:40px;height:40px;border-radius:12px;border:0;background:var(--bg2);font-size:18px;font-weight:900;display:grid;place-items:center}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side a,.sd-col{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:14px;font-weight:800;font-size:16px;color:var(--ink2);white-space:nowrap;transition:background-color .2s,color .2s}
+.side a:hover,.sd-col:hover{background:var(--bg2);color:var(--ink)}
+.side nav a.on{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}
+.side nav a.on .si{color:#d99a00}.sd-sub a.on{color:var(--ink)}
+.side .si{flex:none}
+.sd-logo{padding:4px 8px 16px!important;gap:10px!important;margin-bottom:6px;font-size:inherit}
+.sd-logo:hover{background:none!important}
+.sd-logo img{width:auto;height:44px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(160,110,0,.3));flex:none}
+.sd-logo .lb{display:flex;flex-direction:column;line-height:1.15}
+.sd-logo b{font-size:19px;font-weight:900;color:var(--ink)}
+.sd-logo small{font-size:12.5px;font-weight:700;color:var(--muted)}
+.sd-sep{height:1px;background:var(--line);margin:12px 6px}
+.sd-sub a{font-size:15px;padding:11px 14px;color:var(--muted)}
+.sd-col{display:none;margin-top:auto;border:0;background:none;width:100%;font-size:14px;color:var(--muted)}
+.sd-col .si{transition:transform .25s}
+html.sidec .sd-col .si{transform:rotate(180deg)}
+.menubtn{display:none;flex:none}
+@media (max-width:1099px) and (min-width:901px){.menubtn{display:inline-grid}}
 @media (min-width:1100px){
+  .sd-bg,.sd-x{display:none}
   body{padding-left:var(--sw);transition:padding-left .25s var(--ease,ease)}
   header .logo,header nav.top{display:none}
-  .side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--sw);z-index:19;background:var(--card);border-right:1px solid var(--line);padding:16px 12px 12px;overflow-y:auto;overflow-x:hidden;transition:width .25s var(--ease,ease);scrollbar-width:thin}
-  .side nav{display:flex;flex-direction:column;gap:4px}
-  .side a,.sd-col{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;font-weight:800;font-size:15.5px;color:var(--ink2);white-space:nowrap;transition:background-color .2s,color .2s}
-  .side a:hover,.sd-col:hover{background:var(--bg2);color:var(--ink)}
-  .side nav a.on{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}.sd-sub a.on{color:var(--ink)}
-  .side nav a.on .si{color:#d99a00}
-  .side .si{flex:none}
-  .sd-logo{padding:4px 8px 16px!important;gap:10px!important;margin-bottom:6px;font-size:inherit}
-  .sd-logo:hover{background:none!important}
-  .sd-logo img{width:auto;height:44px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(160,110,0,.3));flex:none}
-  .sd-logo .lb{display:flex;flex-direction:column;line-height:1.15}
-  .sd-logo b{font-size:19px;font-weight:900;color:var(--ink)}
-  .sd-logo small{font-size:12.5px;font-weight:700;color:var(--muted)}
-  .sd-sep{height:1px;background:var(--line);margin:12px 6px}
-  .sd-sub a{font-size:14.5px;padding:9px 14px;color:var(--muted)}
-  .sd-col{margin-top:auto;border:0;background:none;width:100%;font-size:14px;color:var(--muted)}
-  .sd-col .si{transition:transform .25s}
-  html.sidec .sd-col .si{transform:rotate(180deg)}
+  .side{width:var(--sw);transform:none;visibility:visible;z-index:19;padding:16px 12px 12px;box-shadow:none}
+  .side a,.sd-col{font-size:15.5px;padding:11px 14px}
+  .sd-sub a{font-size:14.5px;padding:9px 14px}
+  .sd-col{display:flex}
   html.sidec .side .lb{display:none}
   html.sidec .side a,html.sidec .sd-col{justify-content:center;padding-left:0;padding-right:0}
   html.sidec .sd-logo{padding:4px 0 14px!important}
   html.sidec .side nav a.on{box-shadow:none}
+}
+@media (max-width:900px){
+  .mnav a .si{display:block;margin:0 auto 2px}
+  .mnav a span{font-size:inherit}
 }
 </style>
 <link rel="stylesheet" href="fx.css?v=7"><script defer src="fx.js?v=7"></script><script defer src="vendor/gsap.min.js"></script><script defer src="vendor/ScrollTrigger.min.js"></script><script defer src="vendor/lenis.min.js"></script><script defer src="motion.js?v=4"></script>
@@ -1392,7 +1407,8 @@ function fC(v,t,dt){
   if(T>=4.2){end();return}
   requestAnimationFrame(loop)})(last);
 })();</script>
-<aside class="side" id="side" aria-label="Boʻlimlar">
+<div class="sd-bg" id="sideBg"></div>
+<aside class="side" id="side" aria-label="Boʻlimlar"><button type="button" class="sd-x" id="sideX" aria-label="Yopish">✕</button>
   <a class="sd-logo" href="#/"><img src="rasmlar/maskot/kalit.webp" alt="" width="34" height="44"><span class="lb"><b>Bilim Kaliti</b><small>Bepul sinf oʻyinlari</small></span></a>
   <nav class="sd-main">
    <a href="#/" data-r="" title="Bosh sahifa"><svg class="si" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span class="lb">Bosh sahifa</span></a>
@@ -1412,12 +1428,14 @@ function fC(v,t,dt){
    <a href="#/uy" title="Uy vazifalari"><svg class="si" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5h6v-1.5H9zM9 11l1.6 1.6L14 9.5M9 17h6"/></svg><span class="lb">Uy vazifalari</span></a>
    <a href="#/fayllar" title="Fayllarim"><svg class="si" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5a2 2 0 0 1 2-2H9l2 2.5h7.5a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span class="lb">Fayllarim</span></a>
    <a href="#/admin" class="ms-adm hidden" title="Statistika"><svg class="si" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-5M12.5 16V8M17 16v-8"/></svg><span class="lb">Statistika</span></a>
+   <a href="#" data-install title="Ilovani oʻrnatish"><svg class="si" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19h14"/></svg><span class="lb">Ilovani oʻrnatish</span></a>
    <a href="#/" data-about title="Biz haqimizda"><svg class="si" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span class="lb">Biz haqimizda</span></a>
   </nav>
   <button type="button" class="sd-col" id="sideCol" aria-label="Panelni yigʻish" title="Yigʻish / yoyish"><svg class="si" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6.5-5.5 5.5 5.5 5.5"/></svg><span class="lb">Yigʻish</span></button>
 </aside>
 <header>
   <div class="wrap bar">
+    <button type="button" class="icon-btn menubtn" id="menuBtn" aria-label="Menyu" title="Menyu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button type="button" class="icon-btn backbtn hidden" id="backBtn" aria-label="Orqaga" title="Orqaga"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Orqaga</span></button>
     <a class="logo" href="#/"><span class="k"><img src="rasmlar/maskot/kalit.webp" alt="" width="34" height="44"></span><span>Bilim <b>Kaliti</b></span></a>
     <nav class="top">
@@ -1445,12 +1463,12 @@ function fC(v,t,dt){
 <footer><div class="wrap"><span>© Bilim Kaliti · bepul taʼlimiy oʻyinlar · <a href="#/" onclick="setTimeout(()=>{const a=document.getElementById('about');a&&a.scrollIntoView({behavior:'smooth'})},400)" style="color:var(--teal)">Biz haqimizda</a></span><span>📢 Kanal: <a href="https://t.me/bilimkaliti_uz" target="_blank" rel="noopener" style="color:var(--teal)">@bilimkaliti_uz</a> · Taklif va savollar: <a href="https://t.me/bilimkaliti_bot" target="_blank" rel="noopener" style="color:var(--teal)">@bilimkaliti_bot</a> · <button type="button" class="fxlink">✨ Animatsiya: yoqiq</button><button type="button" class="nylink hidden" onclick="nyToggle()">❄️ Qor: yoqiq</button></span></div></footer>
 
 <nav class="mnav">
-  <a href="#/" data-r=""><span>🏠</span>Asosiy</a>
-  <a href="#/oyinlar" data-r="oyinlar"><span>🎮</span>Oʻyinlar</a>
-  <a href="#/ai" data-r="ai"><span>✨</span>AI</a>
-  <a href="#/vositalar" data-r="vositalar"><span>🧰</span>Vositalar</a>
-  <a href="#/kutubxona" data-r="kutubxona"><span>📚</span>Kutubxona</a>
-  <a href="#" id="moreBtn" data-r="__more"><span>☰</span>Yana</a>
+  <a href="#/" data-r=""><svg class="si" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Asosiy</a>
+  <a href="#/oyinlar" data-r="oyinlar"><svg class="si" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10.5" rx="5"/><path d="M7.5 10.5v3M6 12h3"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg>Oʻyinlar</a>
+  <a href="#/ai" data-r="ai"><svg class="si" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>AI</a>
+  <a href="#/vositalar" data-r="vositalar"><svg class="si" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.3-.7-.7-2.3z"/></svg>Vositalar</a>
+  <a href="#/kutubxona" data-r="kutubxona"><svg class="si" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16v-4M8 7h8"/></svg>Kutubxona</a>
+  <a href="#" id="moreBtn" data-r="__more"><svg class="si" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Yana</a>
 </nav>
 <div class="msheet hidden" id="msheet" role="dialog" aria-label="Boʻlimlar"><div class="ms-bg" data-msc></div><div class="ms-p">
   <div class="ms-h"><b>Boʻlimlar</b><button class="icon-btn" data-msc aria-label="Yopish">✕</button></div>
@@ -3872,6 +3890,22 @@ const msOpen=(o,u)=>{const s=document.getElementById('msheet');if(!s)return;cons
   if(!o&&was&&u&&HS().bks){history.back();return}
   s.classList.toggle('hidden',!o)};
 
+
+/* ===== Yon panel (drawer) ochish/yopish ===== */
+(function(){
+  const R=document.documentElement,open=o=>{R.classList.toggle('sideopen',o)};
+  window.sideOpen=open;
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#menuBtn')){open(true);return}
+    if(e.target.closest('#sideBg,#sideX')){open(false);return}
+    const a=e.target.closest('#side a');
+    if(a){if(a.hasAttribute('data-install')){e.preventDefault();if(window.bkInstall)window.bkInstall()}open(false)}
+  });
+  addEventListener('hashchange',()=>open(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+  addEventListener('resize',()=>{if(innerWidth>=1100)open(false)});
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){const i=document.querySelector('#side [data-install]');if(i)i.remove()}
+})();
 /* ===== Orqaga tugmasi: har bir ichki sahifada ===== */
 (function(){
   const TOP=['oyinlar','materiallar','vositalar','kutubxona','ai','saqlangan','sinflar','studiya','sarguzasht','toplamlar','uy','fayllar','admin'];
@@ -3890,7 +3924,7 @@ const msOpen=(o,u)=>{const s=document.getElementById('msheet');if(!s)return;cons
 addEventListener('popstate',()=>{if(!HS().bks)msOpen(false)});
 document.addEventListener('click',e=>{
   if(e.target.closest('#sideCol')){const c=document.documentElement.classList.toggle('sidec');try{localStorage.setItem('bk_sidec',c?'1':'0')}catch(_){}return}
-  if(e.target.closest('#moreBtn')){e.preventDefault();msOpen(true);return}
+  if(e.target.closest('#moreBtn')){e.preventDefault();window.sideOpen&&window.sideOpen(true);return}
   if(e.target.closest('[data-msc]')){msOpen(false,1);return}
   {const ab=e.target.closest('#side [data-about]');if(ab){e.preventDefault();location.hash='#/';setTimeout(()=>{const x=document.getElementById('about');x&&x.scrollIntoView({behavior:'smooth'})},500);return}}
   const a=e.target.closest('#msheet a');if(!a)return;
@@ -3978,6 +4012,6 @@ addEventListener('online',()=>toast('✅ Internet qaytdi'));
 <script src="materiallar7.js?v=5"></script>
 <script src="materiallar8.js?v=20"></script>
 <script src="yangi.js?v=6"></script>
-<script src="i18n.js?v=16"></script>
+<script src="i18n.js?v=17"></script>
 </body>
 </html>
