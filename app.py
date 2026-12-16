@@ -1357,6 +1357,17 @@ def stat_guest(vid: str, ua: str, mobile: bool, page: str, src: str) -> None:
     STAT_DIRTY = True
 
 
+async def api_counts(request: web.Request) -> web.Response:
+    """Ommaviy hisoblagichlar: material va oʻyin ochilishlari (shaxsiy maʼlumotsiz)."""
+    await stat_load()
+    s = STAT or {}
+    def top(k: str) -> dict:
+        d = s.get(k, {}) or {}
+        return {str(a)[:40]: int(b) for a, b in list(d.items())[:400] if isinstance(b, (int, float))}
+    return web.json_response({"mats": top("mats"), "prints": top("prints"), "games": top("games")},
+                             headers={"Cache-Control": "public, max-age=120"})
+
+
 async def api_hit(request: web.Request) -> web.Response:
     """Sayt va oʻyinlardan anonim tashrif belgisi (shaxsiy maʼlumotsiz)."""
     data = await read_json(request)
@@ -3817,7 +3828,7 @@ def build_app() -> web.Application:
                      ("/api/mat/share", api_mat_share), ("/api/mat/list", api_mat_list), ("/api/mat/print", api_mat_print),
                      ("/api/mat/delete", api_mat_delete), ("/api/mat/report", api_mat_report),
                      ("/api/sets/save", api_sets_save), ("/api/sets/delete", api_sets_delete),
-                     ("/api/hit", api_hit), ("/api/admin/stats", api_admin_stats), ("/api/darslik", api_darslik),
+                     ("/api/hit", api_hit), ("/api/counts", api_counts), ("/api/admin/stats", api_admin_stats), ("/api/darslik", api_darslik),
                      ("/api/daily", api_daily), ("/api/hw/create", api_hw_create), ("/api/hw/get", api_hw_get),
                      ("/api/hw/submit", api_hw_submit), ("/api/hw/list", api_hw_list), ("/api/hw/delete", api_hw_delete),
                      ("/api/studio", api_studio), ("/api/adv/report", api_adv_report)):

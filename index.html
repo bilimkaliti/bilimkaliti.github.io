@@ -1116,6 +1116,7 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .mat2 .matf .mform .f{padding:0 4px}
 .mat2 main .mbtn{margin-bottom:6px}
 @media(max-width:900px){.mat2.bgrid{grid-template-columns:1fr}}
+.cnt{margin-left:auto;font-weight:800;color:var(--ink2);white-space:nowrap}.tags .cnt{font-size:12px;align-self:center}
 .dstrip{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:18px}.dstrip h2{font-family:'Clash Display',sans-serif;font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:10px}.dstrip h2 s{text-decoration:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-size:16px}
 .dtiles{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.dt{flex:0 0 190px;border:1.5px solid var(--line);border-radius:14px;padding:8px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dt.sel{border-color:var(--violet);box-shadow:0 0 0 2px color-mix(in srgb,var(--violet) 35%,transparent)}.dt img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#fff;display:block}.dt b{display:block;margin:7px 2px 0;font-size:14px}.dt small{margin:0 2px;color:var(--ink2);font-weight:700}
 .dsoon{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-weight:800;font-size:13px;color:var(--ink2)}.dsoon i{font-style:normal;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}.dsoon em{font-style:normal;font-size:10px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:99px;padding:1px 7px;margin-left:3px}
@@ -1661,7 +1662,7 @@ function gameCard(g,extra=''){
   return `<a class="game" href="${href}">
     <div class="art art-${g.id}" style="background:linear-gradient(135deg,${g.c[0]},${g.c[1]})"><span class="em">${gIc(g)}</span>${FX[g.id]||''}<i class="shine"></i></div>
     <div class="gb"><h3>${esc(g.n)}</h3><p>${esc(g.d)}</p>
-    <div class="tags"><span class="tag">👥 1–4 guruh</span>${g.f==='toplam'?'<span class="tag new">🤖 Robo</span>':''}${g.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div></a>`}
+    <div class="tags"><span class="tag">👥 1–4 guruh</span>${g.f==='toplam'?'<span class="tag new">🤖 Robo</span>':''}${g.t.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${cntGame(g.id)}</div></div></a>`}
 function soonCard(s){const tg=s.href?'a':'div';return `<${tg} class="tool${s.href?' tlink':''}"${s.href?` href="${s.href}"`:''}><div class="ic" style="background:color-mix(in srgb,${s.c} 16%,transparent)">${i3(s.i,s.e)}</div><div><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>${s.href?`<span class="tag new">Ochish →</span>`:'<span class="tag soon">Tez orada</span>'}</div></${tg}>`}
 function gradesGrid(on){return `<div class="grades">${[1,2,3,4,5,6,7].map(n=>`<a class="grade ${on==n?'on':''}" href="#/sinf/${n}"><b>${n}</b><span>${n}-SINF</span><small>${BZ_CNT[n]?BZ_CNT[n]+' tayyor mavzu':(GRADES[n]||[]).length+' mavzu'}</small></a>`).join('')}</div>`}
 
@@ -1892,7 +1893,7 @@ function doRoute(){
   if(r==='materiallar')matInit();
   if(r==='boyash')boyInit();
   if(r==='vosita'&&parts[2]==='chop')setTimeout(()=>{const b=$('#labPrint');if(!b)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.add('hilite');toast('Amal va qiyinlikni tanlang, soʻng «🖨 Chop etish»ni bosing')},450);
-  if(r==='oyinlar')bindGames();
+  if(r==='oyinlar'){bindGames();if(!CNT)cntLoad(()=>{if(location.hash.startsWith('#/oyinlar'))route()})}
   if(r==='admin')bindAdmin();
   if(r==='uy')bindHw();
   if(r==='')bindDaily();
@@ -2583,6 +2584,14 @@ function matCardHtml(o){const m=o.m,pv=MATPV.has(o.k);
   const gc=MATGC[o.grp]||['mat'],nb=MATNEW.has(o.k)?'<span class="bg new">Yangi</span>':'';
   const gl=o.g?(o.g[0]===o.g[1]?o.g[0]:o.g[0]+'–'+o.g[1])+'-sinf':'Barcha sinflar';
   return `<a class="mcd" href="${o.k==='boyashrasm'?'#/boyash':m.href}" title="${esc(m.d)}">${cv}<span class="mtb ${gc[0]}">${esc(matGn(o.grp))}</span>${nb}<div class="bd"><h3>${esc(m.n)}</h3><p>${gl}</p></div></a>`}
+/* ---- Ommaviy hisoblagichlar (koʻrishlar / chop etishlar / oʻynalganlar) ---- */
+let CNT=null;
+function cntLoad(cb){if(CNT){cb&&cb();return}
+ try{const c=JSON.parse(sessionStorage.getItem('bk_cnt')||'null');if(c&&Date.now()-c.t<300000){CNT=c.d;cb&&cb();return}}catch(e){}
+ fetch(API+'/api/counts',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{CNT=d;try{sessionStorage.setItem('bk_cnt',JSON.stringify({t:Date.now(),d}))}catch(e){}cb&&cb()}).catch(()=>{})}
+const cntFmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k':String(n);
+function cntMat(id){if(!CNT)return '';const v=(CNT.mats||{})[id]||0,p=(CNT.prints||{})[id]||0;return `<span class="cnt" title="Ochilgan: ${v}, chop etilgan: ${p}">👁 ${cntFmt(v)}${p?` · 🖨 ${cntFmt(p)}`:''}</span>`}
+function cntGame(id){if(!CNT)return '';const n=(CNT.games||{})[id]||0;return n?`<span class="cnt" title="Necha marta oʻynalgan">▶ ${cntFmt(n)}</span>`:''}
 /* ---- Boʻyash galereyasi (#/boyash) ---- */
 const BOYG=[
  ['zolushka','e','Zolushka va sehrli arava','Ertaklar','Oson',1],['qalpoqcha','e','Qizilqalpoq va bori','Ertaklar','Oʻrta',0],['kolobok','e','Kolobok va oʻrmon hayvonlari','Ertaklar','Oʻrta',0],['uchtoy','e','Uch bolakay choʻchqa va boʻri','Ertaklar','Oʻrta',0],['buratino','e','Buratino ustaxonada','Ertaklar','Oʻrta',0],['ajdaho','e','Ajdaho va malika','Ertaklar','Murakkab',0],['parisi','e','Suv parisi va dengiz doʻstlari','Ertaklar','Murakkab',0],['qasr','e','Sehrli qasr va yakkashox ot','Ertaklar','Murakkab',0],
@@ -2653,7 +2662,7 @@ function matCardNew(o){const m=o.m,pv=MATPV.has(o.k),gc=MATGC[o.grp]||['mat'],nb
   const gl=o.g?(o.g[0]===o.g[1]?o.g[0]:o.g[0]+'–'+o.g[1])+'-sinf':'Barcha sinflar',href=o.k==='boyashrasm'?'#/boyash':m.href,pr=/^#\/material\/(?!galereya)/.test(href);
   const cv=pv?`<img class="mcv" src="rasmlar/mat/${o.k}.webp" alt="${esc(m.n)}" loading="lazy" decoding="async" width="800" height="500">`:`<div class="mcv mfb3" style="background:color-mix(in srgb,${m.c} 15%,var(--card))">${i3(m.i,m.e)}</div>`;
   return `<div class="bcd"><div class="bpv cov"><span class="bbd">${esc(matGn(o.grp))}</span>${nb}${cv}</div>
-  <div class="bct"><small>${gl}</small><h3>${esc(m.n)}</h3><div class="bmt"><span>${esc((m.d||'').split('. ')[0].slice(0,70))}</span><span>A4 · PDF</span></div></div>
+  <div class="bct"><small>${gl}</small><h3>${esc(m.n)}</h3><div class="bmt"><span>${esc((m.d||'').split('. ')[0].slice(0,70))}</span><span>A4 · PDF</span>${cntMat(o.k)}</div></div>
   <div class="bbt"><button data-mo="${esc(href)}" data-a="view">👁 Koʻrish</button>${pr?`<button data-mo="${esc(href)}" data-a="print">🖨 PDF / chop</button>`:`<button data-mo="${esc(href)}" data-a="view">Ochish →</button>`}</div></div>`}
 function matInit(){const g=document.getElementById('mGrid');if(!g)return;
   const F=MATF;F.s=F.s||'new';
@@ -2670,6 +2679,7 @@ function matInit(){const g=document.getElementById('mGrid');if(!g)return;
   document.querySelectorAll('[data-mtb],[data-mt]').forEach(b=>b.onclick=()=>{jump();F.t=b.dataset.mtb??b.dataset.mt;draw()});
   document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{jump();F.g=+b.dataset.mg;draw()});
   const qi=document.getElementById('mQ');qi.value=F.q;qi.oninput=()=>{F.q=qi.value;draw()};
+  if(!CNT)cntLoad(()=>{if(document.getElementById('mGrid'))draw()});
   const so=document.getElementById('mSort');so.value=F.s;so.onchange=()=>{F.s=so.value;draw()};draw()}
 function matHome(){const all=matItems(),grps=MGROUPS.map(g=>g[0]);
   return `<section><div class="wrap fade">
