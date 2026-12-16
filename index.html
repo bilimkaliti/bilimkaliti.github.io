@@ -1102,6 +1102,23 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .matf .mbtn .btn:first-child{grid-column:auto}
 .matf .mbtn .btn{padding:12px 20px;font-size:15.5px}
 .mcc.short{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}.m2 .f:has(.mcc.short){grid-column:1/-1}
+.mat2 .matf{padding:16px 14px}.mat2 .matf h2{display:none}
+.mat2 .mform{display:flex;flex-direction:column;gap:6px;margin:0}.mat2 .mform .m2{display:flex;flex-direction:column;gap:6px}
+.mat2 .mform .f>span,.mat2 .mform .f>label>span{display:block;margin:12px 10px 4px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.mat2 .matf .mcc{grid-template-columns:1fr;gap:1px;margin-top:0}
+.mat2 .matf .mcc button{border:0;background:none;box-shadow:none!important;border-radius:10px;padding:8px 10px;min-height:0;font-size:15px;font-weight:700;justify-content:flex-start;gap:10px}
+.mat2 .matf .mcc button::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--muted)}
+.mat2 .matf .mcc button.on{background:none;color:var(--teal)}.mat2 .matf .mcc button.on::before{border-color:var(--teal);background:radial-gradient(var(--teal) 45%,transparent 50%)}.mat2 .matf .mcc button.on::after{content:none}
+.mat2 .matf .mcc button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.mat2 .matf .mcc.short{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;padding:0 6px}.mat2 .matf .mcc.short button{border:1.5px solid var(--line);justify-content:center;padding:8px 4px}.mat2 .matf .mcc.short button::before{display:none}.mat2 .matf .mcc.short button.on{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent)}
+.mat2 .matf .pcs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;padding:4px;box-sizing:border-box;width:100%}.mat2 .matf .pickf,.mat2 .matf .f,.mat2 .matf .pc{min-width:0}.mat2 .matf .pc img{max-width:100%}
+.mat2 .matf .mform input[type=number],.mat2 .matf .mform input:not([type]),.mat2 .matf .mform input[type=text],.mat2 .matf .mform textarea,.mat2 .matf .mform select{max-width:none;width:100%}
+.mat2 .matf .mform .f{padding:0 4px}
+.mat2 main .mbtn{margin-bottom:6px}
+@media(max-width:900px){.mat2.bgrid{grid-template-columns:1fr}}
+.dstrip{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:18px}.dstrip h2{font-family:'Clash Display',sans-serif;font-size:22px;margin:0 0 12px;display:flex;align-items:center;gap:10px}.dstrip h2 s{text-decoration:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;font-size:16px}
+.dtiles{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.dt{flex:0 0 190px;border:1.5px solid var(--line);border-radius:14px;padding:8px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.dt.sel{border-color:var(--violet);box-shadow:0 0 0 2px color-mix(in srgb,var(--violet) 35%,transparent)}.dt img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#fff;display:block}.dt b{display:block;margin:7px 2px 0;font-size:14px}.dt small{margin:0 2px;color:var(--ink2);font-weight:700}
+.dsoon{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-weight:800;font-size:13px;color:var(--ink2)}.dsoon i{font-style:normal;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--muted)}.dsoon em{font-style:normal;font-size:10px;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:99px;padding:1px 7px;margin-left:3px}
 .pcfull .pcs{max-height:none;overflow:visible}
 .matf .pcs{max-height:none!important;overflow:visible!important}.matf .pcs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.matf .pcn{display:none}
 .pcq{width:100%;box-sizing:border-box;margin:0 0 8px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700}.pcn{font-weight:700;color:var(--muted);margin-left:4px}.pce{padding:8px 4px;color:var(--muted)}
@@ -1871,6 +1888,7 @@ function doRoute(){
   if(r==='kutubxona')bindLib('');if(r==='fan')bindLib(decodeURIComponent(parts[1]||''));if(r==='toplamlar')bindMySets();
   if(r==='vosita'&&TOOLDEFS[parts[1]])bindTool(parts[1]);
   if(r==='material')bindMat(parts[1],parts[2]);
+  if(r==='material'&&parts[1]==='diplom')bindDip();
   if(r==='materiallar')matInit();
   if(r==='boyash')boyInit();
   if(r==='vosita'&&parts[2]==='chop')setTimeout(()=>{const b=$('#labPrint');if(!b)return;b.scrollIntoView({block:'center',behavior:'smooth'});b.classList.add('hilite');toast('Amal va qiyinlikni tanlang, soʻng «🖨 Chop etish»ni bosing')},450);
@@ -2624,6 +2642,13 @@ function boyOpen(k,act){const o=BOYG.find(x=>x.k===k);if(!o)return;
 function matList(){const q=matNorm(MATF.q.trim()),all=matItems();
   const it=all.filter(o=>(!MATF.g||!o.g||(o.g[0]<=MATF.g&&MATF.g<=o.g[1]))&&(!MATF.t||o.grp===MATF.t)&&(!q||matNorm(o.m.n+' '+o.m.d).includes(q)));
   return {n:it.length,html:it.length?it.map(matCardHtml).join(''):`<div style="grid-column:1/-1;text-align:center;padding:30px 0;color:var(--ink2);font-weight:800">Hech narsa topilmadi. <button class="mfc" id="mReset">Filtrni tozalash</button></div>`}}
+/* ---- Diplom: dizayn tanlash lentasi ---- */
+const DIPV=[['diplom','oltin','Diplom','Oltin',0],['diplom','kok','Diplom','Koʻk',170],['diplom','yashil','Diplom','Yashil',80],['diplom','qizil','Diplom','Qizil',-25],['yorliq','oltin','Faxriy yorliq','Oltin',0],['yorliq','kok','Faxriy yorliq','Koʻk',170],['minnat','oltin','Minnatdorchilik xati','Oltin',0],['minnat','yashil','Minnatdorchilik xati','Yashil',80]];
+const DIPSOON=['Matematika','Ona tili','Ingliz tili','Tabiiy fan','Sport','Musiqa','Tasviriy sanʼat','Bitiruv'];
+function dipStrip(){const o=MATST.diplom||{};
+ return `<div class="dstrip"><h2><s>1</s>Dizaynni tanlang</h2><div class="dtiles" id="dTiles">${DIPV.map(v=>`<button class="dt ${o.tur===v[0]&&o.rang===v[1]?'sel':''}" data-dt="${v[0]}" data-dr="${v[1]}"><img src="rasmlar/o/ramka.webp" alt="" style="filter:hue-rotate(${v[4]}deg)" loading="lazy"><b>${v[2]}</b><small>${v[3]} · A4</small></button>`).join('')}</div>
+ <div class="dsoon"><span>Fanlar boʻyicha dizaynlar:</span>${DIPSOON.map(t=>`<i>${t} <em>tez orada</em></i>`).join('')}</div><h2 style="margin-top:18px"><s>2</s>Maʼlumotlarni yozing</h2></div>`}
+function bindDip(){document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{MATST.diplom=Object.assign(MATST.diplom||{},{tur:b.dataset.dt,rang:b.dataset.dr});matSave();document.querySelectorAll('[data-dt]').forEach(x=>x.classList.toggle('sel',x===b));if(window.__matRedraw)window.__matRedraw()})}
 function matCardNew(o){const m=o.m,pv=MATPV.has(o.k),gc=MATGC[o.grp]||['mat'],nb=MATNEW.has(o.k)?'<span class="bnw">Yangi</span>':'';
   const gl=o.g?(o.g[0]===o.g[1]?o.g[0]:o.g[0]+'–'+o.g[1])+'-sinf':'Barcha sinflar',href=o.k==='boyashrasm'?'#/boyash':m.href,pr=/^#\/material\/(?!galereya)/.test(href);
   const cv=pv?`<img class="mcv" src="rasmlar/mat/${o.k}.webp" alt="${esc(m.n)}" loading="lazy" decoding="async" width="800" height="500">`:`<div class="mcv mfb3" style="background:color-mix(in srgb,${m.c} 15%,var(--card))">${i3(m.i,m.e)}</div>`;
@@ -2966,10 +2991,13 @@ function matCards(root){root.querySelectorAll('select[data-k]').forEach(sel=>{
     box.appendChild(b)});
   sel.insertAdjacentElement('afterend',box)})}
 function matPage(id,sub){if(id==='xotira'){try{MATST.farq.rejim='xotira'}catch(e){}id='farq'}if(id==='galereya')return matGallery();const m=MATS.find(x=>x.id===id);if(!m||!MATGEN[id])return matHome();
+  const gk=matKey(m),gp=(MGROUPS.find(g=>g[1].includes(gk))||['✨ Boshqalar'])[0];
   return `<div class="wrap fade"><div class="crumbs"><a href="#/materiallar">Materiallar</a><span>›</span><span>${m.n}</span></div>
-   <div class="mat"><div class="matf card"><h2>${m.e} ${m.n}</h2><p class="sub">${m.d}</p><div id="matForm" class="mform"></div>
-    <div class="mbtn"><button class="btn gold" id="matPrint">🖨️ Chop etish / PDF</button><button class="btn ghost" id="matBoard">🖥 Doskada koʻrsatish</button><button class="btn ghost" id="matShare">📤 Galereyaga ulashish</button></div><p class="small">PDF kerak boʻlsa, chop etish oynasida «PDF sifatida saqlash»ni tanlang.</p></div>
-    <div class="matpv"><div class="mpvh"><b>Oldindan koʻrish</b><span id="matPg"></span></div><div class="mpvw" id="matPv"></div></div></div></div>`}
+   <div class="btop"><small>${esc(matGn(gp)).toUpperCase()}</small><h1>${m.e} ${m.n}</h1><p class="sub" style="margin:0">${m.d}</p></div>
+   ${id==='diplom'?dipStrip():''}
+   <div class="bgrid mat2"><aside class="matf bsb"><div id="matForm" class="mform"></div></aside>
+    <main><div class="mbtn"><button class="btn gold" id="matPrint">🖨️ Chop etish / PDF</button><button class="btn ghost" id="matBoard">🖥 Doskada koʻrsatish</button><button class="btn ghost" id="matShare">📤 Galereyaga ulashish</button></div><p class="small">PDF kerak boʻlsa, chop etish oynasida «PDF sifatida saqlash»ni tanlang.</p>
+    <div class="matpv"><div class="mpvh"><b>Oldindan koʻrish</b><span id="matPg"></span></div><div class="mpvw" id="matPv"></div></div></main></div></div>`}
 function bindMat(id,sub){if(id==='xotira')id='farq';if(id==='galereya')return bindGallery(sub);if(!MATGEN[id])return;const o=MATST[id];let pages=[];
   const fit=()=>{const w=$('#matPv');if(!w)return;const s=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--s',s);w.style.height=(pages.length*(1123*s+14))+'px'};
   const draw=()=>{if(!$('#matForm'))return;$('#matForm').innerHTML=matForm(id,o);matCards($('#matForm'));pages=MATGEN[id](o);
