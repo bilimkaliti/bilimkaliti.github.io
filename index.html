@@ -1155,18 +1155,19 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .bchips{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.bchips::-webkit-scrollbar{display:none}.bchips button{white-space:nowrap;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:9px 18px;font:800 15px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.bchips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .bgrid{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start}
 .bsb{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 12px}.bsb h4{margin:14px 10px 6px;font-size:12px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}.bsb h4:first-child{margin-top:0}
-.bi{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;font:700 15px inherit;font-family:inherit;color:var(--ink);padding:8px 10px;border-radius:10px;cursor:pointer;text-align:left}.bi b{color:var(--ink2);font-weight:700}.bi:hover{background:#f6f1e6}.bi.on{background:#dcf5ee;color:#0b7b6c}.bi.soon{color:#aab0c4;cursor:default}.bi.soon b{font-size:11px;background:#f1ede2;padding:2px 8px;border-radius:99px;color:#8a90a8}.bi.soon:hover{background:none}
-.br{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;font:700 14.5px inherit;font-family:inherit;color:var(--ink);padding:7px 10px;border-radius:10px;cursor:pointer;text-align:left}.br i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #b8bed2}.br.on i{border-color:var(--teal);background:radial-gradient(var(--teal) 45%,#fff 50%)}.br:hover{background:#f6f1e6}
+.bi{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;font:700 15px inherit;font-family:inherit;color:var(--ink);padding:8px 10px;border-radius:10px;cursor:pointer;text-align:left}.bi b{color:var(--ink2);font-weight:700}.bi:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}.bi.on{background:color-mix(in srgb,var(--teal) 22%,transparent);color:var(--teal)}.bi.soon{color:var(--muted);cursor:default}.bi.soon b{font-size:11px;background:color-mix(in srgb,var(--ink) 10%,transparent);padding:2px 8px;border-radius:99px;color:var(--muted)}.bi.soon:hover{background:none}
+.br{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;font:700 14.5px inherit;font-family:inherit;color:var(--ink);padding:7px 10px;border-radius:10px;cursor:pointer;text-align:left}.br i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--muted)}.br.on i{border-color:var(--teal);background:radial-gradient(var(--teal) 45%,transparent 50%)}.br:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .bbar{display:flex;gap:12px;margin-bottom:12px}.bq{flex:1;display:flex;gap:8px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:0 14px}.bq input{flex:1;border:0;outline:0;background:none;font:700 15px inherit;font-family:inherit;color:var(--ink);padding:13px 0;min-width:0}
-#bSort{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:0 12px;font:700 14px inherit;font-family:inherit;color:var(--ink)}
-.bh2{font-family:'Clash Display',sans-serif;font-size:26px;margin:4px 0 2px}.bh2 em{font-style:normal;font-size:15px;background:#ece7da;padding:2px 11px;border-radius:10px;margin-left:8px}
+#bSort,#mSort{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:0 12px;font:700 14px inherit;font-family:inherit;color:var(--ink)}
+.bh2{font-family:'Clash Display',sans-serif;font-size:26px;margin:4px 0 2px}.bh2 em{font-style:normal;font-size:15px;background:color-mix(in srgb,var(--ink) 10%,transparent);padding:2px 11px;border-radius:10px;margin-left:8px}
 .bcds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:14px}.bempty{grid-column:1/-1;text-align:center;padding:30px 0;color:var(--ink2);font-weight:800}
 .bcd{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.bpv{position:relative;height:340px;background:#fff;display:grid;place-items:center;padding:14px;border-bottom:1.5px solid #f1ede2;overflow:hidden}.bpv img{height:100%;width:auto;max-width:100%;object-fit:contain;border:1px solid #e0dccf;background:#fff}
+.bpv{position:relative;height:340px;background:#fff;display:grid;place-items:center;padding:14px;border-bottom:1.5px solid var(--line);overflow:hidden}.bpv img{height:100%;width:auto;max-width:100%;object-fit:contain;border:1px solid #e0dccf;background:#fff}
 .bbd{position:absolute;left:10px;top:10px;font-size:11px;font-weight:900;letter-spacing:.08em;background:#fff;border:1.5px solid var(--line);padding:4px 9px;border-radius:8px;color:var(--ink2);text-transform:uppercase;z-index:1}.bnw{position:absolute;left:10px;top:42px;background:var(--gold);font-size:11px;font-weight:900;padding:3px 9px;border-radius:8px;z-index:1}
 .bct{padding:12px 16px 6px;flex:1}.bct small{font-weight:800;color:var(--ink2)}.bct h3{margin:3px 0 7px;font-size:19px;font-family:'Clash Display',sans-serif}.bmt{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--ink2)}
-.bbt{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid #f1ede2;margin-top:8px}.bbt button{border:0;background:none;padding:13px 6px;font:800 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.bbt button+button{border-left:1.5px solid #f1ede2;color:#0b7b6c}.bbt button:hover{background:#f6f1e6}
+.bbt{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line);margin-top:8px}.bbt button{border:0;background:none;padding:13px 6px;font:800 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.bbt button+button{border-left:1.5px solid var(--line);color:var(--teal)}.bbt button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 @media(max-width:900px){.bgrid{grid-template-columns:1fr}.bsb{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.bsb h4{grid-column:1/-1}.bi.soon{display:none}.bbar{flex-wrap:wrap}#bSort{padding:11px 12px}.bpv{height:300px}}
+.bpv.cov{height:auto;padding:0;aspect-ratio:8/5;background:var(--card)}.bpv.cov .mcv{width:100%;height:100%;object-fit:cover;border:0}.mfb3{display:grid;place-items:center}.bpv.cov .mfb3 svg,.bpv.cov .mfb3 img{max-height:70%}
 .mcd{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(22,33,62,.05);transition:transform .15s,box-shadow .15s}
 
 .mcd:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,33,62,.12)}
@@ -2575,7 +2576,7 @@ const BOYG=[
 const BOYSOON=['Alifbo','Raqamlar','Faslar','Bayramlar','Kasblar','Dinozavrlar','Mevalar','Sabzavotlar','Geometriya','Koinot','Sport','Mandalalar'];
 const BOYTE={'Ertaklar':'🧚','Sharq ertaklari':'🕌','Transport':'🚗','Hayvonlar':'🐾','Tabiat':'🌸','Uy va oila':'🏠','Qish va bayramlar':'⛄'};
 const BOYF={top:'',lv:'',us:'',g:0,q:'',sort:'new'};
-const BOYGR={Oson:[1,4],'Oʻrta':[2,4],Murakkab:[3,4]};
+const BOYGR={Oson:[1,2],'Oʻrta':[2,3],Murakkab:[3,4]};
 function boyList(){const q=matNorm(BOYF.q.trim());
  let it=BOYG.filter(o=>(!BOYF.top||o.top===BOYF.top)&&(!BOYF.lv||o.lv===BOYF.lv)&&(!BOYF.us||(BOYF.us==='misol'?o.t==='k':BOYF.us==='nuqta'?o.t==='e':true))&&(!BOYF.g||(BOYGR[o.lv][0]<=BOYF.g&&BOYF.g<=BOYGR[o.lv][1]))&&(!q||matNorm(o.n+' '+o.top).includes(q)));
  if(BOYF.sort==='az')it=it.slice().sort((a,b)=>a.n.localeCompare(b.n,'uz'));else if(BOYF.sort==='lv')it=it.slice().sort((a,b)=>Object.keys(BOYGR).indexOf(a.lv)-Object.keys(BOYGR).indexOf(b.lv));else it=it.slice().sort((a,b)=>b.nw-a.nw);
@@ -2594,13 +2595,14 @@ function boyPage(){
  ${tops.map(t=>`<button class="bi" data-bt="${esc(t)}">${BOYTE[t]} ${esc(t)}<b>${cnt(t)}</b></button>`).join('')}
  ${BOYSOON.map(t=>`<div class="bi soon">${t}<b>tez orada</b></div>`).join('')}
  <h4>Murakkablik</h4>${[['','Barcha darajalar'],['Oson','Oson'],['Oʻrta','Oʻrta'],['Murakkab','Murakkab']].map(a=>`<button class="br ${a[0]===''?'on':''}" data-bl="${a[0]}"><i></i>${a[1]}</button>`).join('')}
- <h4>Boʻyash usuli</h4>${[['','Barcha usullar'],['nuqta','Erkin va nuqtali (ulab chizish)'],['misol','Misolli boʻyash']].map(a=>`<button class="br ${a[0]===''?'on':''}" data-bu="${a[0]}"><i></i>${a[1]}</button>`).join('')}
+ <h4>Boʻyash usuli</h4>${[['','Barcha usullar'],['nuqta','Ertak rasmlari (erkin / nuqtali)'],['misol','Misolli boʻyash']].map(a=>`<button class="br ${a[0]===''?'on':''}" data-bu="${a[0]}"><i></i>${a[1]}</button>`).join('')}
  <h4>Sinf</h4>${[[0,'Barcha sinflar'],[1,'1-sinf'],[2,'2-sinf'],[3,'3–4-sinf']].map(a=>`<button class="br ${a[0]===0?'on':''}" data-bg="${a[0]}"><i></i>${a[1]}</button>`).join('')}</aside>
  <main><div class="bbar"><label class="bq">🔍<input id="bQ" type="search" placeholder="Zolushka, Afandi, mashina, qorbobo…" autocomplete="off" aria-label="Qidirish"></label>
  <select id="bSort" aria-label="Saralash"><option value="new">Avval yangilari</option><option value="az">Alifbo boʻyicha</option><option value="lv">Oson → murakkab</option></select></div>
  <h2 class="bh2">Barcha boʻyash varaqlari <em id="bCnt"></em></h2><p class="sub">Darsingizga mos rasmni tanlang: oldindan koʻring va bir bosishda A4 varaqda chop eting yoki PDF qiling.</p>
  <div class="bcds" id="bCds"></div></main></div></div></section>`}
 function boyInit(){const g=document.getElementById('bCds');if(!g)return;
+ const jump=()=>{if(innerWidth<=900){const h=document.querySelector('.bh2');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}};
  const draw=()=>{const it=boyList();g.innerHTML=it.length?it.map(boyCard).join(''):`<div class="bempty">Hech narsa topilmadi. <button class="mfc" id="bReset">Filtrni tozalash</button></div>`;
   document.getElementById('bCnt').textContent=it.length;
   const on=(sel,att,v)=>document.querySelectorAll(sel).forEach(b=>b.classList.toggle('on',String(b.getAttribute(att))===String(v)));
@@ -2608,10 +2610,10 @@ function boyInit(){const g=document.getElementById('bCds');if(!g)return;
   document.querySelectorAll('[data-bq]').forEach(b=>b.classList.toggle('on',b.dataset.bq===BOYF.q));
   const rs=document.getElementById('bReset');if(rs)rs.onclick=()=>{Object.assign(BOYF,{top:'',lv:'',us:'',g:0,q:''});document.getElementById('bQ').value='';draw()};
   g.querySelectorAll('[data-bo]').forEach(b=>b.onclick=()=>boyOpen(b.dataset.bo,b.dataset.a))};
- document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{BOYF.top=b.dataset.bt;draw()});
- document.querySelectorAll('[data-bl]').forEach(b=>b.onclick=()=>{BOYF.lv=b.dataset.bl;draw()});
- document.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>{BOYF.us=b.dataset.bu;draw()});
- document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{BOYF.g=+b.dataset.bg;draw()});
+ document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{jump();BOYF.top=b.dataset.bt;draw()});
+ document.querySelectorAll('[data-bl]').forEach(b=>b.onclick=()=>{jump();BOYF.lv=b.dataset.bl;draw()});
+ document.querySelectorAll('[data-bu]').forEach(b=>b.onclick=()=>{jump();BOYF.us=b.dataset.bu;draw()});
+ document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{jump();BOYF.g=+b.dataset.bg;draw()});
  document.querySelectorAll('[data-bq]').forEach(b=>b.onclick=()=>{BOYF.q=b.dataset.bq;document.getElementById('bQ').value=BOYF.q;draw()});
  const qi=document.getElementById('bQ');qi.value=BOYF.q;qi.oninput=()=>{BOYF.q=qi.value;draw()};
  const so=document.getElementById('bSort');so.value=BOYF.sort;so.onchange=()=>{BOYF.sort=so.value;draw()};draw()}
@@ -2622,31 +2624,40 @@ function boyOpen(k,act){const o=BOYG.find(x=>x.k===k);if(!o)return;
 function matList(){const q=matNorm(MATF.q.trim()),all=matItems();
   const it=all.filter(o=>(!MATF.g||!o.g||(o.g[0]<=MATF.g&&MATF.g<=o.g[1]))&&(!MATF.t||o.grp===MATF.t)&&(!q||matNorm(o.m.n+' '+o.m.d).includes(q)));
   return {n:it.length,html:it.length?it.map(matCardHtml).join(''):`<div style="grid-column:1/-1;text-align:center;padding:30px 0;color:var(--ink2);font-weight:800">Hech narsa topilmadi. <button class="mfc" id="mReset">Filtrni tozalash</button></div>`}}
+function matCardNew(o){const m=o.m,pv=MATPV.has(o.k),gc=MATGC[o.grp]||['mat'],nb=MATNEW.has(o.k)?'<span class="bnw">Yangi</span>':'';
+  const gl=o.g?(o.g[0]===o.g[1]?o.g[0]:o.g[0]+'–'+o.g[1])+'-sinf':'Barcha sinflar',href=o.k==='boyashrasm'?'#/boyash':m.href,pr=/^#\/material\/(?!galereya)/.test(href);
+  const cv=pv?`<img class="mcv" src="rasmlar/mat/${o.k}.webp" alt="${esc(m.n)}" loading="lazy" decoding="async" width="800" height="500">`:`<div class="mcv mfb3" style="background:color-mix(in srgb,${m.c} 15%,var(--card))">${i3(m.i,m.e)}</div>`;
+  return `<div class="bcd"><div class="bpv cov"><span class="bbd">${esc(matGn(o.grp))}</span>${nb}${cv}</div>
+  <div class="bct"><small>${gl}</small><h3>${esc(m.n)}</h3><div class="bmt"><span>${esc((m.d||'').split('. ')[0].slice(0,70))}</span><span>A4 · PDF</span></div></div>
+  <div class="bbt"><button data-mo="${esc(href)}" data-a="view">👁 Koʻrish</button>${pr?`<button data-mo="${esc(href)}" data-a="print">🖨 PDF / chop</button>`:`<button data-mo="${esc(href)}" data-a="view">Ochish →</button>`}</div></div>`}
 function matInit(){const g=document.getElementById('mGrid');if(!g)return;
-  const draw=()=>{const r=matList();g.innerHTML=r.html;const c=document.getElementById('mCnt');if(c)c.textContent=r.n+' ta material';
-    const sg=document.getElementById('mSg'),st=document.getElementById('mSt');if(sg)sg.value=String(MATF.g);if(st)st.value=MATF.t;
-    document.querySelectorAll('[data-mtile]').forEach(b=>b.classList.toggle('on',b.dataset.mtile===MATF.t));
-    const act=!!(MATF.q||MATF.g||MATF.t);document.querySelectorAll('.mhide').forEach(e=>e.classList.toggle('hidden',act));
-    const rs=document.getElementById('mReset');if(rs)rs.onclick=()=>{MATF.q='';MATF.g=0;MATF.t='';const i=document.getElementById('mQ');if(i)i.value='';draw()}};
-  const qi=document.getElementById('mQ');if(qi){qi.value=MATF.q;qi.oninput=()=>{MATF.q=qi.value;draw()}}
-  const sg=document.getElementById('mSg'),st=document.getElementById('mSt');if(sg)sg.onchange=()=>{MATF.g=+sg.value;draw()};if(st)st.onchange=()=>{MATF.t=st.value;draw()};
-  document.querySelectorAll('[data-mtile]').forEach(b=>b.onclick=()=>{MATF.t=MATF.t===b.dataset.mtile?'':b.dataset.mtile;draw();const gg=document.getElementById('mGridH');if(gg&&MATF.t)gg.scrollIntoView({behavior:'smooth',block:'start'})});
-  const sc=document.getElementById('mNewRow');document.querySelectorAll('[data-mnav]').forEach(b=>b.onclick=()=>{if(sc)sc.scrollBy({left:+b.dataset.mnav*320,behavior:'smooth'})});draw()}
-function matHome(){const r=matList(),all=matItems(),grps=MGROUPS.map(g=>g[0]);
-  const tile=t=>{const gc=MATGC[t]||['mat','#eee','#ddd'],its=all.filter(o=>o.grp===t),pv=its.filter(o=>MATPV.has(o.k)).slice(0,2);
-    return `<button class="mtile" data-mtile="${esc(t)}" style="--c1:${gc[1]};--c2:${gc[2]}"><b>${esc(matGn(t))}</b><span>${its.length} ta material</span><i>${pv.map(o=>`<img src="rasmlar/mat/${o.k}.webp" alt="" loading="lazy" width="800" height="500">`).join('')}</i></button>`};
-  const nw=all.filter(o=>MATNEW.has(o.k));
+  const F=MATF;F.s=F.s||'new';
+  const list=()=>{const q=matNorm(F.q.trim());let it=matItems().filter(o=>(!F.g||!o.g||(o.g[0]<=F.g&&F.g<=o.g[1]))&&(!F.t||o.grp===F.t)&&(!q||matNorm(o.m.n+' '+o.m.d).includes(q)));
+   it=F.s==='az'?it.sort((a,b)=>a.m.n.localeCompare(b.m.n,'uz')):it.sort((a,b)=>(MATNEW.has(b.k)?1:0)-(MATNEW.has(a.k)?1:0));return it};
+  const jump=()=>{if(innerWidth<=900){const h=document.getElementById('mGridH');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}};
+  const draw=()=>{const it=list();g.innerHTML=it.length?it.map(matCardNew).join(''):`<div class="bempty">Hech narsa topilmadi. <button class="mfc" id="mReset">Filtrni tozalash</button></div>`;
+   document.getElementById('mCnt').textContent=it.length;
+   document.querySelectorAll('[data-mtb]').forEach(b=>b.classList.toggle('on',b.dataset.mtb===F.t));
+   document.querySelectorAll('[data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===F.t));
+   document.querySelectorAll('[data-mg]').forEach(b=>b.classList.toggle('on',+b.dataset.mg===F.g));
+   const rs=document.getElementById('mReset');if(rs)rs.onclick=()=>{F.q='';F.g=0;F.t='';document.getElementById('mQ').value='';draw()};
+   g.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.mo;if(b.dataset.a==='print')setTimeout(()=>{const p=document.getElementById('matPrint');if(p)p.click()},900)})};
+  document.querySelectorAll('[data-mtb],[data-mt]').forEach(b=>b.onclick=()=>{jump();F.t=b.dataset.mtb??b.dataset.mt;draw()});
+  document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{jump();F.g=+b.dataset.mg;draw()});
+  const qi=document.getElementById('mQ');qi.value=F.q;qi.oninput=()=>{F.q=qi.value;draw()};
+  const so=document.getElementById('mSort');so.value=F.s;so.onchange=()=>{F.s=so.value;draw()};draw()}
+function matHome(){const all=matItems(),grps=MGROUPS.map(g=>g[0]);
   return `<section><div class="wrap fade">
-  <div class="sh"><div><h2>📄 Tayyor materiallar</h2><p class="sub">${matCount()} xil chop etishga tayyor ish varagʻi. Tanlang, sozlang, oldindan koʻring va A4 varaqda chop eting yoki PDF qilib saqlang. Har safar yangi variant, javoblar kaliti bilan.</p></div></div>
-  <div class="mfb"><select id="mSt" aria-label="Turi"><option value="">Barcha turlar</option>${grps.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')}</select>
-   <select id="mSg" aria-label="Sinf"><option value="0">Barcha sinflar</option>${[1,2,3,4,5,6,7].map(n=>`<option value="${n}">${n}-sinf</option>`).join('')}</select>
-   <label class="mq">🔍<input id="mQ" type="search" placeholder="Qidirish: rang, soat, krossvord…" autocomplete="off" aria-label="Material qidirish"></label></div>
-  <div class="mhide"><h3 class="mh3"><span class="mi">▦</span>Tayyor materiallar boʻlimlari</h3><div class="mtiles">${grps.map(tile).join('')}</div>
-  <div class="mhs"><h3 class="mh3"><span class="mi">✨</span>Yangi materiallar</h3><span class="mnav"><button data-mnav="-1" aria-label="Orqaga">‹</button><button data-mnav="1" aria-label="Oldinga">›</button></span></div>
-  <div class="mnew" id="mNewRow">${nw.map(matCardHtml).join('')}</div></div>
-  <h3 class="mh3" id="mGridH"><span class="mi">📄</span>Barcha materiallar <em class="mcnt" id="mCnt">${r.n} ta material</em></h3>
-  <div class="mgrid" id="mGrid">${r.html}</div>
-  <p class="small" style="margin-top:22px">💡 Doskada ishlatiladigan vositalar (labirint oʻyini, Pifagor jadvali, taymer) <a href="#/vositalar">Vositalar</a> boʻlimida. Tayyor varaqlar galereyasi: <a href="#/material/galereya">Galereya</a>.</p>
+  <div class="btop"><small>${matCount()} XIL TAYYOR MATERIAL</small><h1>Bugun qaysi materialni chop etamiz?</h1>
+   <div class="bchips" id="mChips"><button class="on" data-mt="">Hammasi</button>${grps.map(t=>`<button data-mt="${esc(t)}">${esc(matGn(t))}</button>`).join('')}</div></div>
+  <div class="bgrid"><aside class="bsb"><h4>Turlari</h4><button class="bi on" data-mtb="">Barcha materiallar<b>${all.length}</b></button>
+   ${grps.map(t=>`<button class="bi" data-mtb="${esc(t)}">${esc(matGn(t))}<b>${all.filter(o=>o.grp===t).length}</b></button>`).join('')}
+   <h4>Sinf</h4>${[[0,'Barcha sinflar'],[1,'1-sinf'],[2,'2-sinf'],[3,'3-sinf'],[4,'4-sinf'],[5,'5-sinf'],[6,'6–7-sinf']].map(a=>`<button class="br ${a[0]===0?'on':''}" data-mg="${a[0]}"><i></i>${a[1]}</button>`).join('')}</aside>
+  <main><div class="bbar"><label class="bq">🔍<input id="mQ" type="search" placeholder="Qidirish: rang, soat, krossvord…" autocomplete="off" aria-label="Material qidirish"></label>
+   <select id="mSort" aria-label="Saralash"><option value="new">Avval yangilari</option><option value="az">Alifbo boʻyicha</option></select></div>
+  <h2 class="bh2" id="mGridH">Barcha materiallar <em id="mCnt"></em></h2><p class="sub">Tanlang, sozlang, oldindan koʻring va A4 varaqda chop eting yoki PDF qilib saqlang. Har safar yangi variant, javoblar kaliti bilan.</p>
+  <div class="bcds" id="mGrid"></div>
+  <p class="small" style="margin-top:22px">💡 Doskada ishlatiladigan vositalar (labirint oʻyini, Pifagor jadvali, taymer) <a href="#/vositalar">Vositalar</a> boʻlimida. Tayyor varaqlar galereyasi: <a href="#/material/galereya">Galereya</a>. Boʻyash rasmlari: <a href="#/boyash">Boʻyash galereyasi</a>.</p></main></div>
  </div></section>`}
 
 // takrorlanadigan tasodif: bir xil «Variant №» — bir xil varaq
