@@ -204,4 +204,13 @@ reg('yashirintayyor',{e:'🔍',n:'Yashirin buyumlar: tayyor varaqlar',d:'20 ta t
   (o,F)=>F.pick('sahna','Sahna',Object.entries(YT).map(([k,n])=>[k,n,`rasmlar/yashirin2/${k}_t.webp`])),
   o=>`Yashirin buyumlar: ${YT[o.sahna]||''}`);
 
+/* Tayyor boyash varaqlari (0–6-sinf): galereya #/boyash orqali ochiladi */
+function genBT(o){const a=(window.BOY2||[]).find(x=>'g'+x[0]+'_'+String(x[1]).padStart(2,'0')===o.rasm)||(window.BOY2||[])[0];if(!a)return ['<p>Rasm topilmadi</p>'];
+  const k='g'+a[0]+'_'+String(a[1]).padStart(2,'0');
+  return [matHead('Boʻyash: '+a[2],a[0]+'-sinf · '+a[3])+`<p class="z-note">Rasmni xohlagan ranglaringiz bilan boʻyang. Burchakdagi kichik rasm — rang namunasi.</p><img src="rasmlar/boyash2/${k}.webp" alt="${E(a[2])}" style="display:block;margin:4px auto 0;max-width:100%;max-height:880px;width:auto">`+matName(true)]}
+reg('boyashtayyor',{e:'🖍️',n:'Boʻyash varaqlari: 0–6-sinf',d:'Sinflar boʻyicha tayyor boʻyash rasmlari: rangli namuna bilan, A4 varaqda chop etishga tayyor.',c:'#d6336c'},
+  {rasm:'g0_01'},genBT,
+  (o,F)=>F.pick('rasm','Rasm',(window.BOY2||[]).map(a=>{const k='g'+a[0]+'_'+String(a[1]).padStart(2,'0');return [k,a[0]+'-sinf · '+a[2],`rasmlar/boyash2/${k}_t.webp`]}))+F.note('Hamma rasmlarni va filtrlarni <a href="#/boyash">Boʻyash galereyasida</a> koʻring.'),
+  o=>{const a=(window.BOY2||[]).find(x=>'g'+x[0]+'_'+String(x[1]).padStart(2,'0')===o.rasm);return 'Boʻyash: '+(a?a[2]:'')});
+
 })();

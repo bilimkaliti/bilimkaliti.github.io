@@ -15,7 +15,7 @@ const CORE = [
   '/vendor/ScrollTrigger.min.js',
   '/vendor/lenis.min.js',
   '/sahnalar.js','/materiallar2.js',
-  '/materiallar3.js','/materiallar4.js','/materiallar5.js','/materiallar6.js','/materiallar7.js','/materiallar8.js','/yangi.js','/i18n.js',
+  '/materiallar3.js','/materiallar4.js','/materiallar5.js','/materiallar6.js','/materiallar7.js','/materiallar8.js','/boyash2.js','/yangi.js','/i18n.js',
   '/fonts.css',
   '/fonts/Satoshi-Variable.woff2',
   '/fonts/ClashDisplay-Variable.woff2',
