@@ -195,4 +195,13 @@ reg('boyashrasm',{e:'🎨',n:'Tayyor boʻyash rasmlari',d:'Chop etishga tayyor k
   (o,F)=>F.pick('rasm','Rasm',Object.entries(BOY).map(([k,n])=>[k,n,`rasmlar/boyash/${k}_t.webp`]))+F.sel('shakl','Shakl',[['kontur','Konturli rasm (boʻyash)'],['nuqta','Nuqtali chiziqlar (ulab chizish + boʻyash)']]),
   o=>`Boʻyash: ${BOY[o.rasm]||''}`);
 
+/* Yashirin buyumlar: tayyor 20 ta varaq */
+const YT={s01:'Bolalar xonasi',s02:'Hayvonot bogʻi',s03:'Oʻyin maydonchasi',s04:'Ferma',s05:'Kafe',s06:'Akvarium',s07:'Kutubxona',s08:'Issiqxona',s09:'Attraksionlar bogʻi',s10:'Qishki bogʻ',s11:'Meva bogʻi',s12:'Kosmik xona',s13:'Dengiz sohili',s14:'Musiqa xonasi',s15:'Oʻrmonda lager',s16:'Poliklinika',s17:'Ustaxona',s18:'Oshxona',s19:'Afrika safari',s20:'Rasm studiyasi'};
+function genYT(o){const k=YT[o.sahna]?o.sahna:'s01',src=`rasmlar/yashirin2/${k}.webp`;
+  return [matHead('Yashirin buyumlarni toping: '+YT[k],'Tayyor varaq')+`<p class="z-note">Rasmdagi yashirin buyumlarni toping va oʻng tomondagi roʻyxatda belgilab boring.</p><img src="${src}" alt="${E(YT[k])}" style="display:block;margin:4px auto 0;max-width:100%;max-height:860px;width:auto">`+matName(true)]}
+reg('yashirintayyor',{e:'🔍',n:'Yashirin buyumlar: tayyor varaqlar',d:'20 ta tayyor sahna (oʻyin xonasi, ferma, kosmos, sohil…): rasmdagi buyumlarni roʻyxat boʻyicha toping. Rangli chop etishga tayyor.',c:'#7b5cff'},
+  {sahna:'s01'},genYT,
+  (o,F)=>F.pick('sahna','Sahna',Object.entries(YT).map(([k,n])=>[k,n,`rasmlar/yashirin2/${k}_t.webp`])),
+  o=>`Yashirin buyumlar: ${YT[o.sahna]||''}`);
+
 })();
