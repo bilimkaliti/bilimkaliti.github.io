@@ -1174,6 +1174,11 @@ html.nofx .labsvg *{animation:none!important}@media (prefers-reduced-motion:redu
 .btop{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:20px 24px;margin-bottom:18px}.btop small{letter-spacing:.2em;font-weight:900;color:var(--ink2);font-size:12px}.btop h1{margin:4px 0 12px;font-family:'Clash Display',sans-serif;font-size:clamp(26px,4vw,36px)}
 .bchips{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.bchips::-webkit-scrollbar{display:none}.bchips button{white-space:nowrap;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:9px 18px;font:800 15px inherit;font-family:inherit;color:var(--ink);cursor:pointer}.bchips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .bgrid{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start}
+
+.bsb{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.bsg{display:flex;flex-wrap:wrap;gap:6px;margin:0 6px 4px}.bsc{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-width:38px;padding:7px 10px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}.bsc:first-child{padding:7px 12px}.bsc.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.bsoon{margin:12px 10px 2px;font-size:12px;color:var(--ink2);line-height:1.5}
+@media(max-width:900px){.bsb{position:static;max-height:none;overflow:visible}.bsg{grid-column:1/-1}.bsoon{display:none}}
 .bsb{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 12px}.bsb h4{margin:14px 10px 6px;font-size:12px;letter-spacing:.14em;color:var(--ink2);text-transform:uppercase}.bsb h4:first-child{margin-top:0}
 .bi{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;font:700 15px inherit;font-family:inherit;color:var(--ink);padding:8px 10px;border-radius:10px;cursor:pointer;text-align:left}.bi b{color:var(--ink2);font-weight:700}.bi:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}.bi.on{background:color-mix(in srgb,var(--teal) 22%,transparent);color:var(--teal)}.bi.soon{color:var(--muted);cursor:default}.bi.soon b{font-size:11px;background:color-mix(in srgb,var(--ink) 10%,transparent);padding:2px 8px;border-radius:99px;color:var(--muted)}.bi.soon:hover{background:none}
 .br{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;font:700 14.5px inherit;font-family:inherit;color:var(--ink);padding:7px 10px;border-radius:10px;cursor:pointer;text-align:left}.br i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--muted)}.br.on i{border-color:var(--teal);background:radial-gradient(var(--teal) 45%,transparent 50%)}.br:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -2622,12 +2627,11 @@ function boyPage(){
  return `<section><div class="wrap fade"><div class="crumbs"><a href="#/materiallar">Materiallar</a><span>›</span><span>Boʻyash varaqlari</span></div>
  <div class="btop"><small>SEVIMLI QAHRAMONINGIZ</small><h1>Bugun nimani boʻyaymiz?</h1>
  <div class="bchips" id="bChips"><button class="on" data-bq="">Hammasi</button>${chips.map(c=>`<button data-bq="${esc(c.n)}">${esc(c.n)}</button>`).join('')}</div></div>
- <div class="bgrid"><aside class="bsb" id="bSb"><h4>Mavzular</h4><button class="bi on" data-bt="">Barcha mavzular<b>${BOYG.length}</b></button>
+ <div class="bgrid"><aside class="bsb" id="bSb"><h4>Sinf</h4><div class="bsg">${[['','Hammasi'],[0,'0'],[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']].map(a=>`<button class="bsc ${a[0]===''?'on':''}" data-bg="${a[0]}">${a[1]}</button>`).join('')}</div><h4>Mavzular</h4><button class="bi on" data-bt="">Barcha mavzular<b>${BOYG.length}</b></button>
  ${tops.map(t=>`<button class="bi" data-bt="${esc(t)}">${BOYTE[t]} ${esc(t)}<b>${cnt(t)}</b></button>`).join('')}
- ${BOYSOON.map(t=>`<div class="bi soon">${t}<b>tez orada</b></div>`).join('')}
  <h4>Murakkablik</h4>${[['','Barcha darajalar'],['Oson','Oson'],['Oʻrta','Oʻrta'],['Murakkab','Murakkab']].map(a=>`<button class="br ${a[0]===''?'on':''}" data-bl="${a[0]}"><i></i>${a[1]}</button>`).join('')}
  <h4>Boʻyash usuli</h4>${[['','Barcha usullar'],['nuqta','Ertak rasmlari (erkin / nuqtali)'],['misol','Misolli boʻyash'],['namuna','Rangli namuna bilan']].map(a=>`<button class="br ${a[0]===''?'on':''}" data-bu="${a[0]}"><i></i>${a[1]}</button>`).join('')}
- <h4>Sinf</h4>${[['','Barcha sinflar'],[0,'0-sinf (maktabgacha)'],[1,'1-sinf'],[2,'2-sinf'],[3,'3-sinf'],[4,'4-sinf'],[5,'5-sinf'],[6,'6-sinf']].map(a=>`<button class="br ${a[0]===''?'on':''}" data-bg="${a[0]}"><i></i>${a[1]}</button>`).join('')}</aside>
+ <p class="bsoon">Tez orada: ${BOYSOON.join(', ')}</p></aside>
  <main><div class="bbar"><label class="bq">🔍<input id="bQ" type="search" placeholder="Zolushka, Afandi, mashina, qorbobo…" autocomplete="off" aria-label="Qidirish"></label>
  <select id="bSort" aria-label="Saralash"><option value="new">Avval yangilari</option><option value="az">Alifbo boʻyicha</option><option value="lv">Oson → murakkab</option></select></div>
  <h2 class="bh2">Barcha boʻyash varaqlari <em id="bCnt"></em></h2><p class="sub">Darsingizga mos rasmni tanlang: oldindan koʻring va bir bosishda A4 varaqda chop eting yoki PDF qiling.</p>
