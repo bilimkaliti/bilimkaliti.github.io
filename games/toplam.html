@@ -95,6 +95,7 @@ h1,h2,h3{margin:0}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .ttl{font-weight:800;font-size:1.25rem;user-select:none}
 .bar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.timeup{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:99;background:#e5484d;color:#fff;font:900 clamp(28px,6vw,60px) inherit;font-family:inherit;padding:.4em 1em;border-radius:24px;box-shadow:0 20px 60px #0008;animation:tupop .4s}@keyframes tupop{from{transform:translate(-50%,-50%) scale(.5);opacity:0}}#timer.low{background:#e5484d;color:#fff;border-color:#e5484d;animation:tlow 1s infinite}@keyframes tlow{50%{opacity:.6}}
 .chip{background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:800}
 .ghost{background:transparent;border:2px solid var(--line);border-radius:10px;padding:4px 12px;font-weight:700}
 
@@ -1317,10 +1318,10 @@ function startGame(){
   $('#soundBtn').textContent=cfg.sound?'🔊':'🔇';
   ['final','keyOv','ask','review'].forEach(id=>$('#'+id).classList.add('hidden'));
   const st=$('#stage');st.innerHTML='';st.style.setProperty('--cols',S.teams.length<=3?S.teams.length:2);
-  S.game=IMPL[GK];S.starting=true;S.game.start(st,lenOf(GK));S.starting=false;
+  S.limit=timeLimit(GK,lenOf(GK));S.game=IMPL[GK];S.starting=true;S.game.start(st,lenOf(GK));S.starting=false;
   clearInterval(S.tickId);let last=Date.now();
-  S.tickId=setInterval(()=>{const now=Date.now(),dt=(now-last)/1000;last=now;if(S.over)return;$('#timer').textContent=fmt(now-S.start);locks();if(S.game.tick)S.game.tick(dt);roboTick()},250);
-  $('#timer').textContent='00:00';
+  S.tickId=setInterval(()=>{const now=Date.now(),dt=(now-last)/1000;last=now;if(S.over)return;{const rem=S.limit*1000-(now-S.start);const tm=$('#timer');tm.textContent='⏱ '+fmt(Math.ceil(rem/1000)*1000);tm.classList.toggle('low',rem<=30000);if(rem<=0&&!S.ending)timeUp()}locks();if(S.game.tick)S.game.tick(dt);roboTick()},250);
+  $('#timer').textContent='⏱ '+fmt(S.limit*1000);$('#timer').classList.remove('low');
   if(!(history.state&&history.state.bkd))try{history.pushState({bkd:1},'')}catch(e){}
   show('play');
   reportKey(keyText(),true);
@@ -1364,6 +1365,10 @@ function reportText(rows){
 function jfFit(bd){if(!bd)return;bd.querySelectorAll('.jf').forEach(f=>{f.style.fontSize='';let fs=parseFloat(getComputedStyle(f).fontSize),n=0;
   f.classList.remove('sm');while((f.scrollHeight>f.clientHeight+1||f.scrollWidth>f.clientWidth+1)&&fs>6.5&&n++<30){fs*=.92;f.style.fontSize=fs+'px';f.classList.add('sm')}})}
 addEventListener('resize',()=>{clearTimeout(jfFit.T);jfFit.T=setTimeout(()=>document.querySelectorAll('.jboard').forEach(jfFit),250)});
+/* ===== vaqt chegarasi: har oʻyinning oʻz qoidasiga qarab (soniyada) ===== */
+const TLSEC={mozaika:20,katak:35,minora:45,xazina:40,raketa:30,bomba:120,tez:25,nishon:55,mental:45,juft:30,zanjir:110};
+function timeLimit(k,len){let n=+len;if(typeof len==='string'){const m=/(\d+)\D+(\d+)/.exec(len);n=m?m[1]*m[2]:20}return Math.round((TLSEC[k]||40)*(n||10))}
+function timeUp(){if(S.over||S.ending)return;const d=document.createElement('div');d.className='timeup';d.textContent='⏰ Vaqt tugadi!';document.body.appendChild(d);setTimeout(()=>d.remove(),2200);try{snd('bad')}catch(e){}finishSoon(900)}
 function finishSoon(ms){S.ending=true;S.teams.forEach(t=>t.pad&&t.pad.disable(true));setTimeout(endGame,ms)}
 function endGame(){
   if(S.over&&!$('#final').classList.contains('hidden'))return;
@@ -1638,7 +1643,7 @@ IMPL.bomba={
     if(S.over)return;t.bi++;const sp=q(t,'.spark');if(sp)sp.style.display='';
     if(t.bi>=this.B){t.finished=true;S.finished++;const tot=t.stars.reduce((a,b)=>a+b,0);
       t.el.insertAdjacentHTML('beforeend',`<div class="done"><span class="big">🛡️</span><b>Hammasi tugadi!</b><span>⭐ ${tot} / ${this.B*3}</span></div>`);
-      q(t,'.sc').textContent=`⭐ ${tot}`;keyUpd();if(S.finished===S.teams.length)setTimeout(endGame,1200);return}
+      q(t,'.sc').textContent=`⭐ ${tot}`;keyUpd();if(!S.ending){t.fb=3;q(t,'.sc').textContent=`⭐ ${tot+3}`;t.el.querySelector('.done').insertAdjacentHTML('beforeend','<span>🏁 Birinchi boʻlib tugatdi! +3 bonus</span>');finishSoon(2200)}return}
     this.arm(t);
   },
   explode(t){
@@ -1658,7 +1663,7 @@ IMPL.bomba={
     if(tk)snd('tk');
   },
   key(){return S.teams.map(t=>t.finished?`${t.name}: tugatdi`:`${t.name}, ${t.bi+1}-bomba: ${t.qs.map(x=>x.ans).join(' → ')}`).join('\n')},
-  result(){return S.teams.map(t=>{const tot=t.stars.reduce((a,b)=>a+b,0);return{t,score:tot,detail:`Zararsizlantirildi: ${t.stars.filter(s=>s>0).length} / ${this.B}`}})}
+  result(){return S.teams.map(t=>{const tot=t.stars.reduce((a,b)=>a+b,0);return{t,score:tot+(t.fb||0),detail:`Zararsizlantirildi: ${t.stars.filter(s=>s>0).length} / ${this.B}${t.fb?' · +3 bonus':''}`}})}
 };
 
 /* ---------- 6. Kim tezroq ---------- */
@@ -1748,7 +1753,7 @@ IMPL.nishon={
       else{snd('bad');setMsg(t,`Oʻtib ketdi! Javob ${t.q.ans} edi`,'bad')}
       this.sc(t);if(ok)POW.roll(t);
       setTimeout(()=>{if(S.over)return;
-        if(t.shots>=this.N){t.finished=true;q(t,'.qc').innerHTML='✅ Tugadi!';if(S.teams.every(x=>x.finished))finishSoon(900);return}
+        if(t.shots>=this.N){t.finished=true;q(t,'.qc').innerHTML='✅ Tugadi!';if(!S.ending){t.score+=2;this.sc(t);setMsg(t,'🏁 Birinchi tugatdi! +2 ball','good');finishSoon(1800)}return}
         this.setShot(t)},1400)});
   },
   key(){return S.teams.map(t=>`${t.name}: ${t.q?t.q.ans:'—'}`).join('\n')},
@@ -1800,7 +1805,7 @@ IMPL.zanjir={
   finish(t){
     t.finished=true;S.finished++;t.place=S.finished;
     t.el.insertAdjacentHTML('beforeend',`<div class="done"><span class="big lockfx">${t.place===1?MI('kubok'):MI('maqtan')}</span><b>${t.place}-boʻlib tugatdi!</b><span>⭐ ${t.stars.reduce((a,b)=>a+b,0)}${t.place===1?' + 2 bonus':''}</span></div>`);
-    keyUpd();if(S.finished===S.teams.length)setTimeout(endGame,1200);
+    keyUpd();if(!S.ending)finishSoon(2200);
   },
   key(){return S.teams.map(t=>t.finished?`${t.name}: tugatdi`:`${t.name}, ${t.ci+1}-zanjir: ${t.ch.start} → ${t.ch.ops.map(o=>o.v).join(' → ')}`).join('\n')},
   result(){return S.teams.map(t=>{const st=t.stars.reduce((a,b)=>a+b,0);return{t,score:st+(t.place===1?2:0),detail:`${t.stars.length} / ${this.C} zanjir${t.place===1?' · +2 bonus':''}`}})}

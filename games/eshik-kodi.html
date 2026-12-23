@@ -150,7 +150,8 @@ button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .askbox{background:var(--surface);border-radius:20px;padding:24px;max-width:460px;width:100%;text-align:center}
 .askbox h3{margin:0 0 16px;font-size:1.3rem}
 .askbtns{display:flex;gap:12px;justify-content:center}
-.brand span,.bk-brand span{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0!important}</style>
+.brand span,.bk-brand span{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0!important}.timeup{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:99;background:#e5484d;color:#fff;font:900 clamp(28px,6vw,60px) inherit;font-family:inherit;padding:.4em 1em;border-radius:24px;box-shadow:0 20px 60px #0008}#timer.low{background:#e5484d!important;color:#fff!important;border-color:#e5484d!important}
+</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style id="bkSkin">/* ===== Bilim Kaliti: eski oʻyinlar uchun yangi koʻrinish (build.py qoʻshadi) ===== */
 html.bk{
@@ -614,8 +615,10 @@ function newGame(){
   if(!DOORS.length)MATH_DOORS.forEach(d=>DOORS.push(d));
   st={door:0,stars:[],start:Date.now()};
   clearInterval(timerId);
-  timerId=setInterval(()=>{$('#timer').textContent=fmtTime(Date.now()-st.start)},500);
-  $('#timer').textContent='00:00';
+  st.limit=DOORS.length*150;
+  timerId=setInterval(()=>{const rem=st.limit*1000-(Date.now()-st.start),tm=$('#timer');tm.textContent='⏱ '+fmtTime(Math.ceil(rem/1000)*1000);tm.classList.toggle('low',rem<=30000);
+    if(rem<=0){clearInterval(timerId);const d=document.createElement('div');d.className='timeup';d.textContent='⏰ Vaqt tugadi!';document.body.appendChild(d);setTimeout(()=>d.remove(),2200);setTimeout(finish,1200)}},500);
+  $('#timer').textContent='⏱ '+fmtTime(st.limit*1000);
   buildDoor();show('game');
 }
 

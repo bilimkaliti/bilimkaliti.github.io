@@ -184,7 +184,8 @@ html.nofx .door3d,html.nofx .door3d *,html.nofx .rbody .clue,html.nofx .slot,htm
 @media (prefers-reduced-motion:reduce){.door3d,.door3d *,.rbody .clue,.slot,.done,.donebox,.donebox .cup{animation:none!important}}
 .shake{animation:shake .45s}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
-.brand span,.bk-brand span{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0!important}</style>
+.brand span,.bk-brand span{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0!important}.timeup{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:99;background:#e5484d;color:#fff;font:900 clamp(28px,6vw,60px) inherit;font-family:inherit;padding:.4em 1em;border-radius:24px;box-shadow:0 20px 60px #0008}#timer.low{background:#e5484d!important;color:#fff!important;border-color:#e5484d!important}
+</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style id="bkSkin">/* ===== Bilim Kaliti: eski oʻyinlar uchun yangi koʻrinish (build.py qoʻshadi) ===== */
 html.bk{
@@ -1346,7 +1347,7 @@ function startGame(){
   const rooms=[];let li=0;
   if((window.BKQ&&BKQ.on))BKQ.chunks(N).forEach(c=>rooms.push({type:'q',name:c.name,items:c.items}));
   else for(let i=0;i<N;i++){if(nl&&Math.floor((i+1)*nl/N)>li){rooms.push({type:'l',r:lrooms[li],name:lrooms[li].name});li++}else rooms.push(mrooms.shift())}
-  Object.assign(st,{rooms,start:Date.now(),order:0,over:false,sound:cfg.sound});
+  Object.assign(st,{rooms,start:Date.now(),order:0,over:false,ending:0,limit:rooms.length*120,sound:cfg.sound});
   const n=cfg.n,ar=$('#arena');ar.className='arena'+(n>=3?' compact':'');
   ar.innerHTML=Array.from({length:n},(_,i)=>`<div class="team" id="t${i}" style="--tc:${TC[i]}"></div>`).join('');
   st.teams=Array.from({length:n},(_,i)=>{
@@ -1358,7 +1359,7 @@ function startGame(){
   reportKey(keyText(),true);
   $('#soundBtn').textContent=st.sound?'🔊':'🔇';
   ['final','keyOv'].forEach(id=>$('#'+id).classList.add('hidden'));
-  clearInterval(st.tick);st.tick=setInterval(tick,1000);$('#timer').textContent='00:00';
+  clearInterval(st.tick);st.tick=setInterval(tick,1000);$('#timer').textContent='⏱ '+fmt(st.limit*1000);
   $('#start').classList.add('hidden');$('#game').classList.remove('hidden');window.scrollTo(0,0);
 }
 
@@ -1450,11 +1451,12 @@ function finishTeam(t){
   const box=q(t,'.donebox');box.classList.remove('hidden');
   box.innerHTML=`<div class="cup"><img class="mimg" src="../rasmlar/maskot/${t.place===1?'kubok':'maqtan'}.webp" alt="" draggable="false"></div><div class="pl">${t.place}-boʻlib chiqdi!</div><p>⭐ ${total}${t.place===1?' + 2 bonus':''}</p><p>Vaqt: ${fmt(t.finished)}</p>`;
   snd(t.place===1?'win':'ok');
-  if(st.teams.every(x=>x.finished))setTimeout(showFinal,1500);
+  if(!st.ending){st.ending=1;st.teams.forEach(x=>setPad(x,true));setTimeout(showFinal,1800)}
 }
 function tick(){
   if(st.over)return;
-  $('#timer').textContent=fmt(Date.now()-st.start);
+  {const rem=st.limit*1000-(Date.now()-st.start),tm=$('#timer');tm.textContent='⏱ '+fmt(Math.ceil(rem/1000)*1000);tm.classList.toggle('low',rem<=30000);
+   if(rem<=0&&!st.ending){st.ending=1;st.teams.forEach(x=>setPad(x,true));const d=document.createElement('div');d.className='timeup';d.textContent='⏰ Vaqt tugadi!';document.body.appendChild(d);setTimeout(()=>d.remove(),2200);setTimeout(showFinal,1200)}}
   st.teams.forEach(t=>{if(t.cool>0&&!t.solved){t.cool--;if(t.cool<=0){t.busy=false;t.code=[];setPad(t,false);renderSlots(t);setFb(t,'','')}else setFb(t,`${t.fbBase} Kuting: ${t.cool} s`,'bad')}});
 }
 function showFinal(){

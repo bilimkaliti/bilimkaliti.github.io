@@ -37,6 +37,7 @@ label.f select{border:2px solid var(--line);border-radius:14px;padding:11px 12px
 #game{height:100%;display:none;flex-direction:column}
 .top{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 70px 6px;min-height:52px}
 .top h2{font-size:clamp(18px,2.4vw,28px)}
+.timeup{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:99;background:#e5484d;color:#fff;font:900 clamp(28px,6vw,60px) Fredoka,sans-serif;padding:.4em 1em;border-radius:24px;box-shadow:0 20px 60px #0008}.clock.low{background:#e5484d;color:#fff;border-color:#e5484d}
 .clock{font-family:Fredoka,sans-serif;font-size:clamp(18px,2.4vw,28px);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 16px}
 .panels{flex:1;display:grid;gap:10px;padding:0 10px 10px;min-height:0}
 .pan{position:relative;display:flex;flex-direction:column;min-height:0;background:var(--card);border:3px solid var(--tc);border-radius:22px;overflow:hidden}
@@ -183,7 +184,9 @@ function start(){const n=S.n;G={t0:Date.now(),done:false,teams:[]};$('#setup').s
     else{// hamma guruhda yoʻl uzunligi bir xil boʻlsin (adolatli poyga)
       let mz=makeMaze(S.lv);if(i){const L=G.teams[0].mz.path.length;for(let k=0;k<400&&mz.path.length!==L;k++)mz=makeMaze(S.lv)}T.mz=mz;T.pos=0;T.step=0;T.need=T.mz.path.length-1;buildMaze(T)}}
   if(S.mode==='qidiruv'){const m=Math.min(...G.teams.map(t=>t.need));G.teams.forEach(t=>{if(t.need>m){t.ws.pl=t.ws.pl.slice(0,m);t.need=m;buildWS(t,N)}})}
-  clearInterval(tick);tick=setInterval(()=>{if(!G||G.done)return;const s=Math.floor((Date.now()-G.t0)/1000);$('#clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},500)}
+  G.limit=S.mode==='qidiruv'?G.teams[0].need*45:Math.max(120,G.teams[0].need*14);const prog=t=>S.mode==='qidiruv'?t.found.size:t.step;
+  clearInterval(tick);tick=setInterval(()=>{if(!G||G.done)return;const rem=Math.max(0,Math.ceil(G.limit-(Date.now()-G.t0)/1000)),c=$('#clock');c.textContent=`⏱ ${Math.floor(rem/60)}:${String(rem%60).padStart(2,'0')}`;c.classList.toggle('low',rem<=30);
+    if(rem<=0){const d=document.createElement('div');d.className='timeup';d.textContent='⏰ Vaqt tugadi!';document.body.appendChild(d);setTimeout(()=>d.remove(),2000);const r=G.teams.slice().sort((a,b)=>prog(b)-prog(a));finish(r[0],G.teams.length>1&&prog(r[0])===prog(r[1]))}},500)}
 function setScore(T){T.el.querySelector('.sc').textContent=S.mode==='qidiruv'?`${T.found.size} / ${T.need}`:`${T.step} / ${T.need}`}
 /* --- soʻz qidirish --- */
 function buildWS(T,N){const pb=T.el.querySelector('.pb'),Z=100,W=N*Z;
@@ -216,9 +219,9 @@ function buildMaze(T){const {n,Q,edge,key}=T.mz,pb=T.el.querySelector('.pb'),C=2
     g.querySelector('circle').setAttribute('fill','#b2f2bb');svg.querySelector(`.e[data-k="${g.dataset.k}"]`).setAttribute('stroke','#2f9e44');svg.querySelector(`.e[data-k="${g.dataset.k}"]`).setAttribute('stroke-width','16');
     T.pos=nx;T.step++;place();setScore(T);fx('pop',T.el.querySelector('.ph'));if(T.pos===n*n-1){fx('spark',T.el.querySelector('.ph'));finish(T)}})}
 /* --- yakun --- */
-function finish(T){if(G.done)return;G.done=true;T.el.classList.add('won');clearInterval(tick);const s=Math.floor((Date.now()-G.t0)/1000);
+function finish(T,tie){if(G.done)return;G.done=true;T.el.classList.add('won');clearInterval(tick);const s=Math.floor((Date.now()-G.t0)/1000);
   const rank=G.teams.slice().sort((a,b)=>(b===T)-(a===T)||(S.mode==='qidiruv'?b.found.size-a.found.size:b.step-a.step));
-  setTimeout(()=>{$('#wt').textContent=`${T.nm} gʻolib!`;$('#wl').innerHTML=rank.map((t,i)=>`<li style="color:${t.col}">${i<3?`<img src="../rasmlar/o/md${i}.webp" alt="" draggable="false" style="height:1.2em;width:auto;vertical-align:-.22em">`:'4️⃣'} ${esc(t.nm)} — ${S.mode==='qidiruv'?t.found.size+' / '+t.need+' soʻz':t.step+' / '+t.need+' qadam'}${i?'':` · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}</li>`).join('');$('#win').style.display='flex';fx('spark',$('#win .cup'))},700)}
+  setTimeout(()=>{$('#wt').textContent=tie?'⏰ Vaqt tugadi: durang! 🤝':`${T.nm} gʻolib!`;$('#wl').innerHTML=rank.map((t,i)=>`<li style="color:${t.col}">${i<3?`<img src="../rasmlar/o/md${i}.webp" alt="" draggable="false" style="height:1.2em;width:auto;vertical-align:-.22em">`:'4️⃣'} ${esc(t.nm)} — ${S.mode==='qidiruv'?t.found.size+' / '+t.need+' soʻz':t.step+' / '+t.need+' qadam'}${i?'':` · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}</li>`).join('');$('#win').style.display='flex';fx('spark',$('#win .cup'))},700)}
 $('#go').onclick=start;$('#again').onclick=start;$('#toSetup').onclick=()=>{$('#win').style.display='none';$('#game').style.display='none';$('#setup').style.display='flex';drawSetup()};
 (function(){const b=$('#fsBtn'),lab=()=>b.textContent=document.fullscreenElement?'🗗 Kichik ekran':'⛶ Toʻliq ekran';b.onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};document.addEventListener('fullscreenchange',lab)})();
 drawSetup();
